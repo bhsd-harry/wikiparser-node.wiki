@@ -44,5 +44,5 @@ assert(Boolean(Parser.isInterwiki('zhwiki:首页')));
 assert(Parser.normalizeTitle('lj', 10) === 'Template:Lj');
 ```
 
-**getTool**(): typeof [$](#-tokencollection)<a id="parser.gettool"></a>
-- 加载[批量操作工具](#-tokencollection)。
+**getTool**(): typeof [$](/bhsd-harry/wikiparser-node/wiki/21.-$-(tokencollection))<a id="parser.gettool"></a>
+- 加载[批量操作工具](/bhsd-harry/wikiparser-node/wiki/21.-$-(tokencollection))。
