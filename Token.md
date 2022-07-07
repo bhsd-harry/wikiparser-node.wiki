@@ -73,6 +73,8 @@ wikiparser-node 解析生成的语法树的每个节点均为一个 [Token](#tok
 
 **type**: string<a id="token.type"></a>
 - 根节点的值为 `root`，下表整理了目前所有定义的 `type` 属性。
+<details>
+    <summary>展开</summary>
 
 |type|说明|
 |:-:|-|
@@ -128,6 +130,7 @@ wikiparser-node 解析生成的语法树的每个节点均为一个 [Token](#tok
 |converter-rule-variant|单条转换规则对应的语言变体
 |converter-rule-to|单条转换规则转换后的结果
 |converter-rule-from|单条转换规则转换前的文本
+</details>
 
 ```js
 var root = Parser.parse(wikitext);
@@ -219,7 +222,7 @@ assert.deepStrictEqual(section, [root.firstChild]);
 ```
 
 **findEnclosingHtml**(tag?: string): [Token, Token]<a id="token.findenclosinghtml"></a>
-- 搜索包裹当前Token的HTML标签对，不指定`tag`参数时会搜索任意HTML标签。
+- 搜索包裹当前 Token 的 HTML 标签对，不指定`tag`参数时会搜索任意 HTML 标签。
 
 ```js
 var root = Parser.parse('<p>{{a}}</p>'),
