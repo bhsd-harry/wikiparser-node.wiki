@@ -1,43 +1,6 @@
 # 简介
 wikiparser-node 是一款由 Bhsd 开发的基于 [Node.js](https://github.com/nodejs/node) 环境的离线[维基文本](https://www.mediawiki.org/wiki/Wikitext)语法解析器，可以解析绝大部分的维基语法并生成[语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree)，还可以很方便地对语法树进行查询和修改，最后返回修改后的维基文本。语法树的每个节点对应一个仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的类 Token。本 Wiki 将依次介绍不同维基语法对应的各类 Token 可用的属性和方法。
 
-# 目录
-<details>
-    <summary>展开</summary>
-
-1. [Parser](#parser)
-    1. [方法](#parser.methods)
-        1. [parse](#parser.parse)
-        2. [isInterwiki](#parser.isinterwiki)
-        3. [normalizeTitle](#parser.normalizetitle)
-        4. [getTool](#parser.gettool)
-    2. [属性](#parser.properties)
-        1. [config](#parser.config)
-2. [AstElement](#astelement)
-3. [Token](#token)
-4. [CommentToken](#commenttoken)
-5. [ExtToken](#exttoken)
-6. [AttributeToken](#attributetoken)
-7. [HeadingToken](#headingtoken)
-8. [ArgToken](#argtoken)
-9. [TranscludeToken](#transcludetoken)
-10. [ParameterToken](#parametertoken)
-11. [HtmlToken](#htmltoken)
-12. [TableToken](#tabletoken)
-13. [TdToken](#tdtoken)
-14. [DoubleUnderscoreToken](#doubleunderscoretoken)
-15. [LinkToken](#linktoken)
-16. [CategoryToken](#categorytoken)
-17. [FileToken](#filetoken)
-18. [ImageParameterToken](#imageparametertoken)
-19. [ExtLinkToken](#extlinktoken)
-20. [MagicLinkToken](#magiclinktoken)
-21. [ConverterToken](#convertertoken)
-22. [ConverterRuleToken](#converterruletoken)
-23. [选择器](#选择器)
-24. [$ (TokenCollection)](#-tokencollection)
-</details>
-
 # Parser
 首先介绍解析工具的入口。通常情况下，所有操作的第一步都是通过 [Parser.parse](#parser.parse) 方法生成一个完整的语法树，然后再对语法树进行查询和修改，最后输出维基文本。
 
