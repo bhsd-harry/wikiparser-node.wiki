@@ -26,7 +26,7 @@ assert(Parser.config === './config/default'); // 这是默认设置的相对路�
 var wikitext = '<includeonly>include</includeonly><noinclude>noinclude</noinclude>',
     include = Parser.parse(wikitext, true),
     noinclude = Parser.parse(wikitext);
-assert(include.text() === 'include'); // Token.text()方法只保留有效部分，详见后文Token章节
+assert(include.text() === 'include'); // Token.text()方法只保留有效部分，详见[01. Token]页面
 assert(noinclude.text() === 'noinclude');
 ```
 
@@ -37,11 +37,12 @@ assert(noinclude.text() === 'noinclude');
 assert(Boolean(Parser.isInterwiki('zhwiki:首页')));
 ```
 
-**normalizeTitle**(title: string, defaultNs?: number = 0): string<a id="parser.normalizetitle"></a>
+**normalizeTitle**(title: string, defaultNs?: number = 0): Title<a id="parser.normalizetitle"></a>
 - 规范化页面标题。
 
 ```js
-assert(Parser.normalizeTitle('lj', 10) === 'Template:Lj');
+var title = {title: 'Template:Lj', ns: 10, interwiki: '', fragment: '', valid: true};
+assert.deepStrictEqual(structuredClone(Parser.normalizeTitle('lj', 10)), title);
 ```
 
 **getTool**(): typeof [$](/bhsd-harry/wikiparser-node/wiki/21.-$-(tokencollection))<a id="parser.gettool"></a>
