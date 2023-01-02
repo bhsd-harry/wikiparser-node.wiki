@@ -41,7 +41,15 @@ assert(Boolean(Parser.isInterwiki('zhwiki:首页')));
 - 规范化页面标题。
 
 ```js
-var title = {title: 'Template:Lj', main: 'Lj', prefix: 'Template:', ns: 10, interwiki: '', fragment: '', valid: true};
+var title = {
+    title: 'Template:Lj',
+    main: 'Lj',
+    prefix: 'Template:',
+    ns: 10,
+    interwiki: '',
+    fragment: '',
+    valid: true,
+};
 assert.deepStrictEqual(structuredClone(Parser.normalizeTitle('lj', 10)), title);
 ```
 
