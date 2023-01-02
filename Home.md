@@ -14,7 +14,7 @@ var Parser = require('wikiparser-node');
 - 指定解析设置 JSON 文件的相对或绝对路径。
 
 ```js
-assert(Parser.config === './config/default'); // 这是默认设置的相对路径
+assert.strictEqual(Parser.config, './config/default'); // 这是默认设置的相对路径
 ```
 
 ## 方法<a id="parser.methods"></a>
@@ -26,8 +26,8 @@ assert(Parser.config === './config/default'); // 这是默认设置的相对路�
 var wikitext = '<includeonly>include</includeonly><noinclude>noinclude</noinclude>',
     include = Parser.parse(wikitext, true),
     noinclude = Parser.parse(wikitext);
-assert(include.text() === 'include'); // Token.text()方法只保留有效部分，详见[01. Token]页面
-assert(noinclude.text() === 'noinclude');
+assert.strictEqual(include.text(), 'include'); // Token.text()方法只保留有效部分，详见[01. Token]页面
+assert.strictEqual(noinclude.text(), 'noinclude');
 ```
 
 **isInterwiki**(title: string): RegExpMatchArray<a id="parser.isinterwiki"></a>
