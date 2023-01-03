@@ -10,7 +10,7 @@ var Parser = require('wikiparser-node');
 
 ## 属性<a id="parser.properties"></a>
 
-**config**: string<a id="parser.config"></a>
+**config**: string<a id="parser.config"></a>  
 - 指定解析设置 JSON 文件的相对或绝对路径。
 
 ```js
@@ -19,7 +19,7 @@ assert.strictEqual(Parser.config, './config/default'); // 这是默认设置的�
 
 ## 方法<a id="parser.methods"></a>
 
-**parse**(wikitext: string, include?: boolean = false): [Token](/bhsd-harry/wikiparser-node/wiki/01.-Token#token)<a id="parser.parse"></a>
+**parse**(wikitext: string, include?: boolean = false): [Token](/bhsd-harry/wikiparser-node/wiki/01.-Token#token)<a id="parser.parse"></a>  
 - 解析维基文本。
 
 ```js
@@ -30,14 +30,14 @@ assert.strictEqual(include.text(), 'include'); // Token.text()方法只保留有
 assert.strictEqual(noinclude.text(), 'noinclude');
 ```
 
-**isInterwiki**(title: string): RegExpMatchArray<a id="parser.isinterwiki"></a>
+**isInterwiki**(title: string): RegExpMatchArray<a id="parser.isinterwiki"></a>  
 - 指定的标题是否是跨维基。
 
 ```js
 assert(Boolean(Parser.isInterwiki('zhwiki:首页')));
 ```
 
-**normalizeTitle**(title: string, defaultNs?: number = 0): Title<a id="parser.normalizetitle"></a>
+**normalizeTitle**(title: string, defaultNs?: number = 0): Title<a id="parser.normalizetitle"></a>  
 - 规范化页面标题。
 
 ```js
@@ -53,5 +53,5 @@ var title = {
 assert.deepStrictEqual(structuredClone(Parser.normalizeTitle('lj', 10)), title);
 ```
 
-**getTool**(): typeof [$](/bhsd-harry/wikiparser-node/wiki/21.-$-(tokencollection))<a id="parser.gettool"></a>
+**getTool**(): typeof [$](/bhsd-harry/wikiparser-node/wiki/21.-$-(tokencollection))<a id="parser.gettool"></a>  
 - 加载[批量操作工具](/bhsd-harry/wikiparser-node/wiki/21.-$-(tokencollection))。
