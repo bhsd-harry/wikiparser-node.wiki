@@ -34,6 +34,7 @@ assert.strictEqual(noinclude.text(), 'noinclude');
 - 指定的标题是否是跨维基。
 
 ```js
+Parser.config = './config/llwiki'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 assert(Boolean(Parser.isInterwiki('zhwiki:首页')));
 ```
 
