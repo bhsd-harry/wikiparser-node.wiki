@@ -50,6 +50,7 @@ var title = {
     interwiki: '',
     fragment: '',
     valid: true,
+    encoded: false,
 };
 assert.deepStrictEqual(structuredClone(Parser.normalizeTitle('lj', 10)), title);
 ```
