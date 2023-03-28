@@ -1,3 +1,13 @@
+- [Parser 简介](#parser-简介)
+- [Properties](#properties)
+	- [config](#config)
+	- [i18n](#i18n)
+- [Methods](#methods)
+	- [getTool](#gettool)
+	- [isInterwiki](#isinterwiki)
+	- [normalizeTitle](#normalizetitle)
+	- [parse](#parse)
+
 # Parser 简介
 
 程序的主入口是个名为 Parser 的对象。通常情况下，所有操作的第一步都是通过 [Parser.parse](#parse) 方法生成一个完整的语法树，然后再对语法树进行查询和修改，最后输出维基文本。  
@@ -100,7 +110,7 @@ assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:首页')}, {
 ## parse
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
 **type**: `(wikitext: string, include?: boolean) => Token`  
 解析维基文本。

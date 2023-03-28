@@ -1,15 +1,11 @@
-<details>
-	<summary>目录</summary>
-
 - [简介](#简介)
 - [其他版本](#其他版本)
-  * [Mini](#mini)
-  * [Browser](#browser)
+	- [Mini](#mini)
+	- [Browser](#browser)
 - [安装方法](#安装方法)
-  * [Node.js](#nodejs)
-  * [浏览器](#浏览器)
+	- [Node.js](#nodejs)
+	- [浏览器](#浏览器)
 - [使用方法](#使用方法)
-</details>
 
 # 简介
 

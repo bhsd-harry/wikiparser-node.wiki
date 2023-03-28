@@ -1,3 +1,53 @@
+<details>
+	<summary>目录</summary>
+
+- [AstNode 简介](#astnode-简介)
+- [Instance Properties](#instance-properties)
+	- [childNodes](#childnodes)
+	- [type](#type)
+- [Prototype Properties](#prototype-properties)
+	- [eof](#eof)
+	- [firstChild](#firstchild)
+	- [isConnected](#isconnected)
+	- [lastChild](#lastchild)
+	- [nextElementSibling](#nextelementsibling)
+	- [nextSibling](#nextsibling)
+	- [offsetHeight](#offsetheight)
+	- [offsetLeft](#offsetleft)
+	- [offsetTop](#offsettop)
+	- [offsetWidth](#offsetwidth)
+	- [ownerDocument](#ownerdocument)
+	- [parentNode](#parentnode)
+	- [previousElementSibling](#previouselementsibling)
+	- [previousSibling](#previoussibling)
+	- [style](#style)
+- [Methods](#methods)
+	- [after](#after)
+	- [appendChild](#appendchild)
+	- [before](#before)
+	- [compareDocumentPosition](#comparedocumentposition)
+	- [contains](#contains)
+	- [getAbsoluteIndex](#getabsoluteindex)
+	- [getAncestors](#getancestors)
+	- [getBoundingClientRect](#getboundingclientrect)
+	- [getGaps](#getgaps)
+	- [getPadding](#getpadding)
+	- [getRelativeIndex](#getrelativeindex)
+	- [getRootNode](#getrootnode)
+	- [indexFromPos](#indexfrompos)
+	- [insertAt](#insertat)
+	- [insertBefore](#insertbefore)
+	- [isEqualNode](#isequalnode)
+	- [normalize](#normalize)
+	- [posFromIndex](#posfromindex)
+	- [remove](#remove)
+	- [removeAt](#removeat)
+	- [removeChild](#removechild)
+	- [replaceChild](#replacechild)
+	- [replaceWith](#replacewith)
+	- [text](#text)
+</details>
+
 # AstNode 简介
 
 AstNode 是所有语法树[节点](./Tokens)的基类，仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计，属性和方法也和 HTMLElement 类非常相似。  
@@ -236,7 +286,7 @@ assert.deepStrictEqual(lastChild.style, {top: 1, left: 0, height: 1, width: 5, p
 
 ```js
 var root = Parser.parse('a'),
-	{firstChild} = root;
+    {firstChild} = root;
 firstChild.after('b', 'c');
 assert.strictEqual(String(root), 'abc');
 ```
@@ -267,7 +317,7 @@ assert.strictEqual(String(root), 'ab');
 
 ```js
 var root = Parser.parse('a'),
-	{firstChild} = root;
+    {firstChild} = root;
 firstChild.before('b', 'c');
 assert.strictEqual(String(root), 'bca');
 ```
@@ -283,8 +333,8 @@ assert.strictEqual(String(root), 'bca');
 
 ```js
 var root = Parser.parse('[[a]]b'),
-	{childNodes: [a, b]} = root,
-	{firstChild} = a;
+    {childNodes: [a, b]} = root,
+    {firstChild} = a;
 assert.strictEqual(String(a), '[[a]]');
 assert.strictEqual(String(b), 'b');
 assert.strictEqual(String(firstChild), 'a');
@@ -307,7 +357,7 @@ assert.strictEqual(b.compareDocumentPosition(firstChild) > 0, true);
 
 ```js
 var root = Parser.parse('a'),
-	{firstChild} = root;
+    {firstChild} = root;
 assert.strictEqual(root.contains(root), true);
 assert.strictEqual(root.contains(firstChild), true);
 assert.strictEqual(firstChild.contains(root), false);
@@ -324,7 +374,7 @@ assert.strictEqual(firstChild.contains(root), false);
 
 ```js
 var {lastChild: link} = Parser.parse('a[[b]]'),
-	{lastChild: page} = link;
+    {lastChild: page} = link;
 assert.strictEqual(String(link), '[[b]]');
 assert.strictEqual(String(page), 'b');
 assert.strictEqual(link.getAbsoluteIndex(), 1);
@@ -342,8 +392,8 @@ assert.strictEqual(page.getAbsoluteIndex(), 3);
 
 ```js
 var root = Parser.parse('[[a]]'),
-	{firstChild: link} = root,
-	{firstChild: page} = link;
+    {firstChild: link} = root,
+    {firstChild: page} = link;
 assert.strictEqual(String(link), '[[a]]');
 assert.strictEqual(String(page), 'a');
 assert.deepStrictEqual(page.getAncestors(), [link, root]);
@@ -390,7 +440,7 @@ assert.strictEqual(firstChild.getGaps(0), 1); // 以模板参数为例
 
 ```js
 var root = Parser.parse('[[a]]'),
-	{firstChild} = root;
+    {firstChild} = root;
 assert.strictEqual(root.getPadding(), 0);
 assert.strictEqual(firstChild.getPadding(), 2); // 以内链为例
 ```
@@ -406,7 +456,7 @@ assert.strictEqual(firstChild.getPadding(), 2); // 以内链为例
 
 ```js
 var {lastChild: link} = Parser.parse('a[[b]]'),
-	{lastChild: page} = link;
+    {lastChild: page} = link;
 assert.strictEqual(String(link), '[[b]]');
 assert.strictEqual(String(page), 'b');
 assert.strictEqual(link.getRelativeIndex(), 1);
@@ -425,7 +475,7 @@ assert.strictEqual(page.getRelativeIndex(), 2);
 
 ```js
 var root = Parser.parse('a'),
-	{firstChild} = root;
+    {firstChild} = root;
 assert.strictEqual(root.getRootNode(), root);
 assert.strictEqual(firstChild.getRootNode(), root);
 ```
@@ -474,7 +524,7 @@ assert.strictEqual(String(root), 'ba');
 
 ```js
 var root = Parser.parse('a'),
-	{firstChild} = root;
+    {firstChild} = root;
 root.insertBefore('b', firstChild);
 assert.strictEqual(String(root), 'ba');
 ```
@@ -490,9 +540,9 @@ assert.strictEqual(String(root), 'ba');
 
 ```js
 var a = Parser.parse('[[a]]'),
-	b = Parser.parse('[[a]]'),
-	c = Parser.parse('<noinclude></noinclude>'),
-	d = Parser.parse('<noinclude></noinclude>', true);
+    b = Parser.parse('[[a]]'),
+    c = Parser.parse('<noinclude></noinclude>'),
+    d = Parser.parse('<noinclude></noinclude>', true);
 assert.strictEqual(a.isEqualNode(b), true);
 assert.strictEqual(c.isEqualNode(d), false);
 ```
@@ -542,7 +592,7 @@ assert.strictEqual(root.posFromIndex(4), undefined);
 
 ```js
 var root = Parser.parse('a'),
-	{firstChild} = root;
+    {firstChild} = root;
 firstChild.remove();
 assert.strictEqual(String(root), '');
 ```
@@ -558,7 +608,7 @@ assert.strictEqual(String(root), '');
 
 ```js
 var root = Parser.parse('[[a]]b'),
-	{lastChild} = root;
+    {lastChild} = root;
 assert.strictEqual(String(lastChild), 'b');
 assert.strictEqual(root.removeAt(1), lastChild);
 assert.strictEqual(String(root), '[[a]]');
@@ -575,7 +625,7 @@ assert.strictEqual(String(root), '[[a]]');
 
 ```js
 var root = Parser.parse('[[a]]b'),
-	{lastChild} = root;
+    {lastChild} = root;
 assert.strictEqual(String(lastChild), 'b');
 assert.strictEqual(root.removeChild(lastChild), lastChild);
 assert.strictEqual(String(root), '[[a]]');
@@ -592,7 +642,7 @@ assert.strictEqual(String(root), '[[a]]');
 
 ```js
 var root = Parser.parse('a'),
-	{firstChild} = root;
+    {firstChild} = root;
 assert.strictEqual(root.replaceChild('b', firstChild), firstChild);
 assert.strictEqual(String(root), 'b');
 ```
@@ -608,7 +658,7 @@ assert.strictEqual(String(root), 'b');
 
 ```js
 var root = Parser.parse('a'),
-	{firstChild} = root;
+    {firstChild} = root;
 firstChild.replaceWith('b', 'c');
 assert.strictEqual(String(root), 'bc');
 ```
