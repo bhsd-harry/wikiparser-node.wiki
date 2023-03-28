@@ -1,3 +1,16 @@
+<details>
+	<summary>目录</summary>
+
+- [简介](#简介)
+- [其他版本](#其他版本)
+  * [Mini](#mini)
+  * [Browser](#browser)
+- [安装方法](#安装方法)
+  * [Node.js](#nodejs)
+  * [浏览器](#浏览器)
+- [使用方法](#使用方法)
+</details>
+
 # 简介
 
 wikiparser-node 是一款由 Bhsd 开发的基于 [Node.js](https://nodejs.org/en/) 环境的离线[维基文本](https://www.mediawiki.org/wiki/Wikitext)语法解析器，可以解析绝大部分的维基语法并生成[语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree)，还可以很方便地对语法树进行查询和修改，最后返回修改后的维基文本。语法树的每个节点对应一个仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的类 [Token](./Tokens)。本 Wiki 将依次介绍不同维基语法对应的各类 Token 可用的属性和方法。
