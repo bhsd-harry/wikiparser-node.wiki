@@ -1,59 +1,49 @@
 # 简介
-wikiparser-node 是一款由 Bhsd 开发的基于 [Node.js](https://nodejs.org/en/) 环境的离线[维基文本](https://www.mediawiki.org/wiki/Wikitext)语法解析器，可以解析绝大部分的维基语法并生成[语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree)，还可以很方便地对语法树进行查询和修改，最后返回修改后的维基文本。语法树的每个节点对应一个仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的类 [Token](/bhsd-harry/wikiparser-node/wiki/01.-Token)。本 Wiki 将依次介绍不同维基语法对应的各类 Token 可用的属性和方法。
 
-# Parser
-首先介绍解析工具的入口。通常情况下，所有操作的第一步都是通过 [Parser.parse](#parser.parse) 方法生成一个完整的语法树，然后再对语法树进行查询和修改，最后输出维基文本。
+wikiparser-node 是一款由 Bhsd 开发的基于 [Node.js](https://nodejs.org/en/) 环境的离线[维基文本](https://www.mediawiki.org/wiki/Wikitext)语法解析器，可以解析绝大部分的维基语法并生成[语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree)，还可以很方便地对语法树进行查询和修改，最后返回修改后的维基文本。语法树的每个节点对应一个仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的类 [Token](./Tokens)。本 Wiki 将依次介绍不同维基语法对应的各类 Token 可用的属性和方法。
 
-```js
-var Parser = require('wikiparser-node');
+# 其他版本
+
+## Mini
+
+仅保留了解析功能和[语法错误分析](./AstElement#lint)功能的轻量版本，解析生成的语法树不能修改。这个版本被应用于 [eslint-plugin-wikitext](/bhsd-harry/eslint-plugin-wikitext) 插件。
+
+## Browser
+
+兼容浏览器的版本，可用于代码高亮或是搭配 [CodeMirror5](https://codemirror.net/5/) 编辑器作为语法分析插件。（[使用实例展示](https://bhsd-harry.github.io/wikiparser-node)）
+
+# 安装方法
+
+## Node.js
+
+请根据需要需要安装对应的版本（`latest` 或 `mini`），如：
+
+```sh
+npm i wikiparser-node # 默认为latest
 ```
 
-## 属性<a id="parser.properties"></a>
+或
 
-**config**: string<a id="parser.config"></a>  
-- 指定解析设置 JSON 文件的相对或绝对路径。
-
-```js
-assert.strictEqual(Parser.config, './config/default'); // 这是默认设置的相对路径
+```sh
+npm i wikiparser-node@mini
 ```
 
-## 方法<a id="parser.methods"></a>
+## 浏览器
 
-**parse**(wikitext: string, include?: boolean = false): [Token](/bhsd-harry/wikiparser-node/wiki/01.-Token#token)<a id="parser.parse"></a>  
-- 解析维基文本。
+可以通过 CDN 下载代码，如：
 
-```js
-var wikitext = '<includeonly>include</includeonly><noinclude>noinclude</noinclude>',
-    include = Parser.parse(wikitext, true),
-    noinclude = Parser.parse(wikitext);
-assert.strictEqual(include.text(), 'include'); // Token.text()方法只保留有效部分，详见[01. Token]页面
-assert.strictEqual(noinclude.text(), 'noinclude');
+```html
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle.min.js"></script>
 ```
 
-**isInterwiki**(title: string): RegExpMatchArray<a id="parser.isinterwiki"></a>  
-- 指定的标题是否是跨维基。
+或
 
-```js
-Parser.config = './config/llwiki'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
-assert(Boolean(Parser.isInterwiki('zhwiki:首页')));
+```html
+<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.min.js"></script>
 ```
 
-**normalizeTitle**(title: string, defaultNs?: number = 0): Title<a id="parser.normalizetitle"></a>  
-- 规范化页面标题。
+更多浏览器端可用的插件见查阅对应[文档](./Browser)。
 
-```js
-var title = {
-    title: 'Template:Lj',
-    main: 'Lj',
-    prefix: 'Template:',
-    ns: 10,
-    interwiki: '',
-    fragment: undefined,
-    valid: true,
-    encoded: false,
-};
-assert.deepStrictEqual(structuredClone(Parser.normalizeTitle('lj', 10)), title);
-```
+# 使用方法
 
-**getTool**(): typeof [$](/bhsd-harry/wikiparser-node/wiki/21.-$-(tokencollection))<a id="parser.gettool"></a>  
-- 加载[批量操作工具](/bhsd-harry/wikiparser-node/wiki/21.-$-(tokencollection))。
+请查阅[主入口](./Parser)文档和各类 Token 对应的文档。
