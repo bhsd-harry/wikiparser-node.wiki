@@ -48,7 +48,7 @@ var title = {
     prefix: 'Template:',
     ns: 10,
     interwiki: '',
-    fragment: '',
+    fragment: undefined,
     valid: true,
     encoded: false,
 };
