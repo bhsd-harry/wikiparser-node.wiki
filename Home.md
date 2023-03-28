@@ -42,7 +42,7 @@ npm i wikiparser-node@mini
 <script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.min.js"></script>
 ```
 
-更多浏览器端可用的插件见查阅对应[文档](./Browser)。
+更多浏览器端可用的插件请查阅对应[文档](./Browser)。
 
 # 使用方法
 
