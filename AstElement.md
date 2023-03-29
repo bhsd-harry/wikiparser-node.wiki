@@ -168,9 +168,9 @@ assert.deepStrictEqual(root.lastElementChild, firstChild);
 后一个可见的兄弟节点。
 
 ```js
-var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->{{c}}');
+var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
 assert.strictEqual(String(firstChild), '[[a]]');
-assert.strictEqual(String(lastChild), '{{c}}');
+assert.strictEqual(String(lastChild), 'c');
 assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
 ```
 </details>
@@ -198,8 +198,8 @@ assert.strictEqual(root.outerText, 'b');
 前一个可见的兄弟节点。
 
 ```js
-var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->{{c}}');
-assert.strictEqual(String(firstChild), '[[a]]');
+var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
+assert.strictEqual(String(firstChild), 'a');
 assert.strictEqual(String(lastChild), '{{c}}');
 assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
 ```
