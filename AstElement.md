@@ -325,7 +325,7 @@ assert.strictEqual(root.getLine(1), 'id=a');
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: `(file: string) => object`  
+**type**: `(file?: string) => object`  
 将语法树保存为 JSON。
 
 ```js
