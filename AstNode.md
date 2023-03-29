@@ -281,7 +281,7 @@ assert.deepStrictEqual(lastChild.style, {top: 1, left: 0, height: 1, width: 5, p
 <details>
 	<summary>展开</summary>
 
-**type**: `(...nodes: this[]) => void`  
+**type**: `(...nodes: (string|this)[]) => void`  
 在后方批量插入兄弟节点。
 
 ```js
@@ -312,7 +312,7 @@ assert.strictEqual(String(root), 'ab');
 <details>
 	<summary>展开</summary>
 
-**type**: `(...nodes: this[]) => void`  
+**type**: `(...nodes: (string|this)[]) => void`  
 在前方批量插入兄弟节点。
 
 ```js
@@ -369,7 +369,7 @@ assert.strictEqual(firstChild.contains(root), false);
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: ``  
+**type**: `() => number`  
 获取当前节点的绝对位置。
 
 ```js
@@ -519,7 +519,7 @@ assert.strictEqual(String(root), 'ba');
 <details>
 	<summary>展开</summary>
 
-**type**: `(node: string|this, i: number) => this`  
+**type**: `(node: string|this, reference: this) => this`  
 在指定子节点的前方插入子节点。
 
 ```js
@@ -653,7 +653,7 @@ assert.strictEqual(String(root), 'b');
 <details>
 	<summary>展开</summary>
 
-**type**: `(...node: this[]) => void`  
+**type**: `(...node: (string|this)[]) => void`  
 将当前节点批量替换为新的节点。
 
 ```js
