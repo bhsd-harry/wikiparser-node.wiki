@@ -132,6 +132,11 @@ assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:首页')}, {
 **param**: `boolean` 是否嵌入  
 **returns**: [`Token`](./Tokens)  
 解析维基文本。
+
+```js
+assert(Parser.parse('<includeonly>a</includeonly><noinclude>b</noinclude>').text() === 'b');
+assert(Parser.parse('<includeonly>a</includeonly><noinclude>b</noinclude>', true).text() === 'a');
+```
 </details>
 
 ## isInterwiki
