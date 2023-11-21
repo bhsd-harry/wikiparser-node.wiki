@@ -2,11 +2,12 @@
 - [Properties](#properties)
 	- [config](#config)
 	- [i18n](#i18n)
+	- [conversionTable](#conversiontable)
+	- [redirects](#redirects)
 - [Methods](#methods)
-	- [getTool](#gettool)
-	- [isInterwiki](#isinterwiki)
 	- [normalizeTitle](#normalizetitle)
 	- [parse](#parse)
+	- [isInterwiki](#isinterwiki)
 
 # Parser 简介
 
