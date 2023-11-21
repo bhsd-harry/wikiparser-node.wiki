@@ -10,11 +10,18 @@
 
 # Parser 简介
 
-程序的主入口是个名为 Parser 的对象。通常情况下，所有操作的第一步都是通过 [Parser.parse](#parse) 方法生成一个完整的语法树，然后再对语法树进行查询和修改，最后输出维基文本。  
+程序的主入口是个名为 Parser 的对象。通常情况下，所有操作的第一步都是通过 [Parser.parse](#parse) 方法生成一个完整的语法树，然后再对语法树进行查询和修改，最后输出维基文本。
+
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-```js
-var Parser = require('wikiparser-node');
+```javascript
+const Parser = require('wikiparser-node'); // CommonJS
+```
+
+或
+
+```javascript
+import Parser from 'wikiparser-node'; // ES module
 ```
 
 # Properties
@@ -25,10 +32,11 @@ var Parser = require('wikiparser-node');
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-指定解析设置的绝对路径或相对于 wikiparser-node 的路径。预设的解析设置包含[中文维基百科](https://zh.wikipedia.org)、[萌娘百科](https://zh.moegirl.org.cn)和 [LLWiki](https://llwiki.org)。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](../blob/main/config/.schema.json) 填入相关内容。
+指定解析设置的绝对路径或相对于 wikiparser-node 的路径。预设的解析设置包含[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](../blob/main/config/.schema.json) 填入相关内容。
 
 ```js
-assert.strictEqual(Parser.config, './config/default'); // 这是默认设置的相对路径
+Parser.config = 'zhwiki'; // 使用中文维基百科的设置
+assert(Parser.normalizeTitle('WP:首页').ns === 4); // WP是Project空间的别名
 ```
 </details>
 
@@ -38,54 +46,58 @@ assert.strictEqual(Parser.config, './config/default'); // 这是默认设置的�
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-指定[语法错误信息](./AstElement#lint)需要用到的 I18N 文件的绝对路径或相对于 wikiparser-node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
+指定[语法错误信息](./AstElement#lint)需要用到的语言文件的绝对路径或相对于 wikiparser-node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
 
 ```js
 Parser.i18n = './i18n/zh-hans';
-var [error] = Parser.parse('{').lint();
-assert.strictEqual(error.message, '孤立的"{"');
+var [error] = Parser.parse('<!--').lint();
+assert(error.message === '未闭合的HTML注释');
+```
+</details>
+
+## conversionTable
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Map<string, string>`  
+用于设置单向语言变体转换。
+
+```js
+Parser.conversionTable.set('頁', '页');
+assert(Parser.normalizeTitle('首頁').title === '首页');
+```
+</details>
+
+## redirects
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Map<string, string>`  
+用于设置重定向。注意页面名称必须首字母大写且空格需替换为下划线。
+
+```js
+Parser.redirects.set('Main_page', '首页');
+assert(Parser.normalizeTitle('Main page').title === '首页');
 ```
 </details>
 
 # Methods
-
-## getTool
-
-<details>
-	<summary>展开</summary>
-
-**type**: `() => typeof $`  
-获取[批处理工具](./Tool)。
-</details>
-
-## isInterwiki
-
-<details>
-	<summary>展开</summary>
-
-**type**: `(title: string) => RegExpMatchArray`  
-判断指定的标题是否是跨维基。注意使用默认的解析设置时不会包含任何跨维基的信息，所以结果总是为 `false`。
-
-```js
-Parser.config = './config/moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
-assert.deepStrictEqual(Parser.isInterwiki('zhwp:首页'), Object.assign(['zhwp:', 'zhwp'], {
-    index: 0, input: 'zhwp:首页', groups: undefined,
-}));
-```
-</details>
 
 ## normalizeTitle
 
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: `(title: string, defaultNs?: number) => Title`  
-规范化页面标题。注意使用默认的解析设置时不会包含任何跨维基的信息，所以结果中的 `interwiki` 属性总是为空字符串。
+**param**: `string` 标题（含或不含命名空间前缀）  
+**param**: `number` 命名空间，默认为 `0`  
+**returns**: [`Title`](./Title)   
+规范化页面标题。注意使用默认的解析设置时不会包含任何跨维基的信息。
 
 ```js
-Parser.config = './config/moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
+Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 assert.deepStrictEqual({...Parser.normalizeTitle('lang#注释', 10)}, {
-    title: 'Template:Lang',
     main: 'Lang',
     prefix: 'Template:',
     ns: 10,
@@ -93,9 +105,10 @@ assert.deepStrictEqual({...Parser.normalizeTitle('lang#注释', 10)}, {
     fragment: '注释',
     valid: true,
     encoded: false,
+    conversionTable: new Map(),
+    redirects: new Map(),
 });
 assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:首页')}, {
-    title: 'zhwp:首页',
     main: '首页',
     prefix: '',
     ns: 0,
@@ -103,6 +116,8 @@ assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:首页')}, {
     fragment: undefined,
     valid: true,
     encoded: false,
+    conversionTable: new Map(),
+    redirects: new Map(),
 });
 ```
 </details>
@@ -110,8 +125,27 @@ assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:首页')}, {
 ## parse
 
 <details>
+	<summary>✅ 展开</summary>
+
+**param**: `string` 维基文本  
+**param**: `boolean` 是否嵌入  
+**returns**: [`Token`](./Tokens)  
+解析维基文本。
+</details>
+
+## isInterwiki
+
+<details>
 	<summary>展开</summary>
 
-**type**: `(wikitext: string, include?: boolean) => Token`  
-解析维基文本。
+**param**: `string` 链接标题  
+**returns**: `RegExpExecArray | null`  
+是否是跨维基链接。注意使用默认的解析设置时不会包含任何跨维基的信息。
+
+```js
+Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
+assert.deepStrictEqual(Parser.isInterwiki('zhwp:首页'), Object.assign(['zhwp:', 'zhwp'], {
+    index: 0, input: 'zhwp:首页', groups: undefined,
+}));
+```
 </details>
