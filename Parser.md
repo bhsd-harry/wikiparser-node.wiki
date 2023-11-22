@@ -1,4 +1,4 @@
-- [Parser 简介](#parser-简介)
+- [简介](#简介)
 - [Properties](#properties)
 	- [config](#config)
 	- [i18n](#i18n)
@@ -9,7 +9,7 @@
 	- [parse](#parse)
 	- [isInterwiki](#isinterwiki)
 
-# Parser 简介
+# 简介
 
 程序的主入口是个名为 Parser 的对象。通常情况下，所有操作的第一步都是通过 [Parser.parse](#parse) 方法生成一个完整的语法树，然后再对语法树进行查询和修改，最后输出维基文本。
 
@@ -47,7 +47,7 @@ assert.strictEqual(Parser.normalizeTitle('WP:首页').ns, 4); // WP是Project空
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-指定[语法错误信息](./AstNode#lint)需要用到的语言文件的绝对路径或相对于 wikiparser-node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
+指定语法错误信息需要用到的语言文件的绝对路径或相对于 wikiparser-node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
 
 ```js
 Parser.i18n = './i18n/zh-hans';

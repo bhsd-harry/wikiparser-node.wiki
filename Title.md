@@ -1,4 +1,4 @@
-- [Title 简介](#title-简介)
+- [简介](#简介)
 - [Properties](#properties)
 	- [valid](#valid)
 	- [ns](#ns)
@@ -8,7 +8,7 @@
 	- [interwiki](#interwiki)
 	- [title](#title)
 
-# Title 简介
+# 简介
 
 Title 对象由 [Parser.normalizeTitle](./Parser#normalizetitle) 方法生成，代表一个页面的标题。
 
