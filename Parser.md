@@ -37,7 +37,7 @@ import Parser from 'wikiparser-node'; // ES module
 
 ```js
 Parser.config = 'zhwiki'; // 使用中文维基百科的设置
-assert(Parser.normalizeTitle('WP:首页').ns === 4); // WP是Project空间的别名
+assert.strictEqual(Parser.normalizeTitle('WP:首页').ns, 4); // WP是Project空间的别名
 ```
 </details>
 
@@ -47,12 +47,12 @@ assert(Parser.normalizeTitle('WP:首页').ns === 4); // WP是Project空间的别
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-指定[语法错误信息](./AstElement#lint)需要用到的语言文件的绝对路径或相对于 wikiparser-node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
+指定[语法错误信息](./AstNode#lint)需要用到的语言文件的绝对路径或相对于 wikiparser-node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
 
 ```js
 Parser.i18n = './i18n/zh-hans';
 var [error] = Parser.parse('<!--').lint();
-assert(error.message === '未闭合的HTML注释');
+assert.strictEqual(error.message, '未闭合的HTML注释');
 ```
 </details>
 
@@ -62,11 +62,11 @@ assert(error.message === '未闭合的HTML注释');
 	<summary>展开</summary>
 
 **type**: `Map<string, string>`  
-用于设置单向语言变体转换。
+用于设置单向[语言变体转换](https://zh.wikipedia.org/wiki/Help:AC)。
 
 ```js
 Parser.conversionTable.set('頁', '页');
-assert(Parser.normalizeTitle('首頁').title === '首页');
+assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 ```
 </details>
 
@@ -76,11 +76,11 @@ assert(Parser.normalizeTitle('首頁').title === '首页');
 	<summary>展开</summary>
 
 **type**: `Map<string, string>`  
-用于设置重定向。注意页面名称必须首字母大写且空格需替换为下划线。
+用于设置[重定向](https://www.mediawiki.org/wiki/Help:Redirects)。注意页面名称必须首字母大写且空格需替换为下划线。
 
 ```js
 Parser.redirects.set('Main_page', '首页');
-assert(Parser.normalizeTitle('Main page').title === '首页');
+assert.strictEqual(Parser.normalizeTitle('Main page').title, '首页');
 ```
 </details>
 
@@ -130,12 +130,12 @@ assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:首页')}, {
 
 **param**: `string` 维基文本  
 **param**: `boolean` 是否嵌入  
-**returns**: [`Token`](./Tokens)  
+**returns**: [`Token`](./Token)  
 解析维基文本。
 
 ```js
-assert(Parser.parse('<includeonly>a</includeonly><noinclude>b</noinclude>').text() === 'b');
-assert(Parser.parse('<includeonly>a</includeonly><noinclude>b</noinclude>', true).text() === 'a');
+assert.strictEqual(Parser.parse('<includeonly>a</includeonly><noinclude>b</noinclude>').text(), 'b');
+assert.strictEqual(Parser.parse('<includeonly>a</includeonly><noinclude>b</noinclude>', true).text(), 'a');
 ```
 </details>
 
@@ -146,7 +146,7 @@ assert(Parser.parse('<includeonly>a</includeonly><noinclude>b</noinclude>', true
 
 **param**: `string` 链接标题  
 **returns**: `RegExpExecArray | null`  
-是否是跨维基链接。注意使用默认的解析设置时不会包含任何跨维基的信息。
+是否是[跨维基链接](https://www.mediawiki.org/wiki/Manual:Interwiki)。注意使用默认的解析设置时不会包含任何跨维基的信息。
 
 ```js
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
