@@ -38,6 +38,7 @@ import Parser from 'wikiparser-node'; // ES module
 ```js
 Parser.config = 'zhwiki'; // 使用中文维基百科的设置
 assert.strictEqual(Parser.normalizeTitle('WP:首页').ns, 4); // WP是Project空间的别名
+assert.strictEqual(Parser.parse('<img>').firstChild.type, 'text'); // 中文维基百科未启用<img>标签
 ```
 </details>
 
@@ -80,7 +81,7 @@ assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 
 ```js
 Parser.redirects.set('Main_page', '首页');
-assert.strictEqual(Parser.normalizeTitle('Main page').title, '首页');
+assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 ```
 </details>
 
@@ -98,23 +99,12 @@ assert.strictEqual(Parser.normalizeTitle('Main page').title, '首页');
 
 ```js
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
-assert.deepStrictEqual({...Parser.normalizeTitle('lang#注释', 10)}, {
+assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:template:lang#參考資料')}, {
     main: 'Lang',
     prefix: 'Template:',
     ns: 10,
-    interwiki: '',
-    fragment: '注释',
-    valid: true,
-    encoded: false,
-    conversionTable: new Map(),
-    redirects: new Map(),
-});
-assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:首页')}, {
-    main: '首页',
-    prefix: '',
-    ns: 0,
     interwiki: 'zhwp',
-    fragment: undefined,
+    fragment: '參考資料',
     valid: true,
     encoded: false,
     conversionTable: new Map(),
@@ -134,8 +124,9 @@ assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:首页')}, {
 解析维基文本。
 
 ```js
-assert.strictEqual(Parser.parse('<includeonly>a</includeonly><noinclude>b</noinclude>').text(), 'b');
-assert.strictEqual(Parser.parse('<includeonly>a</includeonly><noinclude>b</noinclude>', true).text(), 'a');
+var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
+assert.strictEqual(Parser.parse(wikitext).text(), 'n');
+assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 ```
 </details>
 
