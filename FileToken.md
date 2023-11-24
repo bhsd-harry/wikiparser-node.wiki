@@ -132,6 +132,3 @@ file.setValue('width', '100');
 file.setValue('framed', true);
 assert.strictEqual(root.toString(), '[[file:a|100px|framed]]');
 ```
-
-# GalleryImageToken
-[`<gallery>`](./03.-ExtToken#gallerytoken)标签内部的图片。这个类继承了 [FileToken](#filetoken) 类，但移除了[`size`](#filetoken.size)、[`width`](#filetoken.width)和[`height`](#filetoken.height)属性。

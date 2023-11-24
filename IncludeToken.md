@@ -1,40 +1,4 @@
 # 简介
-本页面介绍几类不可见 Token，包括 HTML 注释、`<noinclude>`和`<includeonly>`。
-
-# CommentToken
-HTML 注释。
-
-## 实例属性<a id="commenttoken.instance.properties"></a>
-
-**closed**: boolean<a id="commenttoken.closed"></a>  
-- 是否闭合。
-
-```js
-var root = Parser.parse('<!-- text'),
-    comment = root.firstChild;
-assert(comment.closed === false);
-```
-
-## 原型属性<a id="commenttoken.prototype.properties"></a>
-
-**innerText**: string<a id="commenttoken.innertext"></a>  
-- 标签内部文本（总是不可见）。
-
-```js
-var root = Parser.parse('<!-- a -->'),
-    comment = root.firstChild;
-assert.strictEqual(comment.innerText, ' a ');
-```
-
-# NoincludeToken
-`<noinclude>`。会影响解析时的可见部分。
-
-```js
-var root = Parser.parse('a<noinclude>b</noinclude>');
-assert.strictEqual(root.text(), 'ab');
-```
-
-# IncludeToken
 `<includeonly>`。会影响解析时的可见部分。
 
 ```js
