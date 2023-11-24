@@ -52,7 +52,7 @@ assert.strictEqual(Parser.normalizeTitle('File:A.jpg').ns, 6);
 
 ```js
 assert.strictEqual(Parser.normalizeTitle('首页').fragment, undefined);
-assert.strictEqual(Parser.normalizeTitle('lang#注释', 10).fragment, '注释');
+assert.strictEqual(Parser.normalizeTitle('a#注释', 10).fragment, '注释');
 ```
 </details>
 
@@ -65,7 +65,10 @@ assert.strictEqual(Parser.normalizeTitle('lang#注释', 10).fragment, '注释');
 不含命名空间的标题主体部分。注意首字母将大写且下划线被替换为空格。
 
 ```js
-assert.strictEqual(Parser.normalizeTitle('template:birth_date').main, 'Birth date');
+assert.strictEqual(
+	Parser.normalizeTitle('template:birth_date').main,
+	'Birth date',
+);
 ```
 </details>
 
@@ -78,7 +81,7 @@ assert.strictEqual(Parser.normalizeTitle('template:birth_date').main, 'Birth dat
 命名空间标准前缀。
 
 ```js
-assert.strictEqual(Parser.normalizeTitle('模板:lang').prefix, 'Template:');
+assert.strictEqual(Parser.normalizeTitle('模板:a').prefix, 'Template:');
 ```
 </details>
 
@@ -105,6 +108,9 @@ assert.strictEqual(Parser.normalizeTitle('zhwp:首页').interwiki, 'zhwp');
 规范的完整标题。注意首字母将大写且空格被替换为下划线。
 
 ```js
-assert.strictEqual(Parser.normalizeTitle('模板:birth date').title, 'Template:Birth_date');
+assert.strictEqual(
+	Parser.normalizeTitle('模板:birth date').title,
+	'Template:Birth_date',
+);
 ```
 </details>

@@ -101,17 +101,20 @@ assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 
 ```js
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
-assert.deepStrictEqual({...Parser.normalizeTitle('zhwp:template:lang#參考資料')}, {
-    main: 'Lang',
-    prefix: 'Template:',
-    ns: 10,
-    interwiki: 'zhwp',
-    fragment: '參考資料',
-    valid: true,
-    encoded: false,
-    conversionTable: new Map(),
-    redirects: new Map(),
-});
+assert.deepStrictEqual(
+	{...Parser.normalizeTitle('zhwp:模板:lang#參考資料')},
+	{
+		main: 'Lang',
+		prefix: 'Template:',
+		ns: 10,
+		interwiki: 'zhwp',
+		fragment: '參考資料',
+		valid: true,
+		encoded: false,
+		conversionTable: new Map(),
+		redirects: new Map(),
+	},
+);
 ```
 </details>
 
@@ -143,8 +146,11 @@ assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 
 ```js
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
-assert.deepStrictEqual(Parser.isInterwiki('zhwp:首页'), Object.assign(['zhwp:', 'zhwp'], {
-    index: 0, input: 'zhwp:首页', groups: undefined,
-}));
+assert.deepStrictEqual(
+	Parser.isInterwiki('zhwp:首页'),
+	Object.assign(['zhwp:', 'zhwp'], {
+		index: 0, input: 'zhwp:首页', groups: undefined,
+	}),
+);
 ```
 </details>

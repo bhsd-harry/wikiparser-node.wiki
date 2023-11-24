@@ -35,12 +35,14 @@
 
 这是所有特定维基语法对应[节点](./Tokens)的基础类。Token 类的父类 [AstElement](./AstElement) 是仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的，属性和方法也和 HTMLElement 类非常相似。本页面仅介绍 Token 类新增的属性和方法。
 
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。 
+
 # Properties
 
 ## type
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string`  
 [节点类型](./Tokens)。
@@ -62,7 +64,7 @@ assert.strictEqual(Parser.parse('').type, 'root');
 var root = Parser.parse('[[file:a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[file:a]]');
-assert.deepStrictEqual(root.images, [root.firstChild]);
+assert.deepStrictEqual(root.images, [firstChild]);
 ```
 </details>
 
@@ -76,12 +78,17 @@ assert.deepStrictEqual(root.images, [root.firstChild]);
 
 ```js
 var root = Parser.parse('[[a]][//b]http://c[[file:d|link=e]]'),
-	{childNodes: [link, extLink, magicLink, {lastChild: imageLink}]} = root;
+	{childNodes: [link, extLink, magicLink, {lastChild}]} = root;
 assert.equal(link, '[[a]]');
 assert.equal(extLink, '[//b]');
 assert.equal(magicLink, 'http://c');
-assert.equal(imageLink, 'link=e');
-assert.deepStrictEqual(root.links, [link, extLink, magicLink, imageLink]);
+assert.equal(lastChild, 'link=e');
+assert.deepStrictEqual(root.links, [
+	link,
+	extLink,
+	magicLink,
+	lastChild,
+]);
 ```
 </details>
 
@@ -107,7 +114,7 @@ assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
 ## normalizeTitle
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 **param**: `string` 标题（含或不含命名空间前缀）  
 **param**: `number` 命名空间，默认为 `0`  
@@ -172,8 +179,14 @@ var root = Parser.parse('</p><ref/>'),
 	{firstChild, lastChild} = root;
 assert.equal(firstChild, '</p>');
 assert.equal(lastChild, '<ref/>');
-assert.deepStrictEqual(root.createElement('p', {closing: true}), firstChild);
-assert.deepStrictEqual(root.createElement('ref', {selfClosing: true}), lastChild);
+assert.deepStrictEqual(
+	root.createElement('p', {closing: true}),
+	firstChild,
+);
+assert.deepStrictEqual(
+	root.createElement('ref', {selfClosing: true}),
+	lastChild,
+);
 ```
 </details>
 
@@ -403,11 +416,13 @@ assert.deepStrictEqual(link.findEnclosingHtml(), [start, end]);
 获取全部分类及其排序关键词。
 
 ```js
-var root = Parser.parse('[[category:a]][[category:b|c]]');
-assert.deepStrictEqual(root.getCategories(), [
-	['Category:A', undefined],
-	['Category:B', 'c'],
-]);
+assert.deepStrictEqual(
+	Parser.parse('[[category:a]][[category:b|c]]').getCategories(),
+	[
+		['Category:A', undefined],
+		['Category:B', 'c'],
+	],
+);
 ```
 </details>
 
@@ -420,10 +435,20 @@ assert.deepStrictEqual(root.getCategories(), [
 
 ```js
 var root = Parser.parse("''a'''");
-assert.deepStrictEqual(root.childNodes.map(String), ["''", "a'", "''"]);
+assert.deepStrictEqual(root.childNodes.map(String), [
+	"''",
+	"a'",
+	"''",
+]);
 root.append("b''");
 root.redoQuotes();
-assert.deepStrictEqual(root.childNodes.map(String), ["''", 'a', "'''", 'b', "''"]);
+assert.deepStrictEqual(root.childNodes.map(String), [
+	"''",
+	'a',
+	"'''",
+	'b',
+	"''",
+]);
 ```
 </details>
 

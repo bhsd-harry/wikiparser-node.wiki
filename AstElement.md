@@ -1,45 +1,118 @@
 <details>
 	<summary>目录</summary>
 
-- [AstElement 简介](#astelement-简介)
-- [Prototype Properties](#prototype-properties)
-	- [childElementCount](#childelementcount)
+- [简介](#简介)
+- [Properties](#properties)
+	- [length](#length)
 	- [children](#children)
+	- [firstElementChild](#firstelementchild)
+	- [lastElementChild](#lastelementchild)
+	- [childElementCount](#childelementcount)
+	- [parentElement](#parentelement)
+	- [outerText](#outertext)
+	- [hidden](#hidden)
+	- [nextVisibleSibling](#nextvisiblesibling)
+	- [previousVisibleSibling](#previousvisiblesibling)
 	- [clientHeight](#clientheight)
 	- [clientWidth](#clientwidth)
-	- [firstElementChild](#firstelementchild)
-	- [hidden](#hidden)
-	- [lastElementChild](#lastelementchild)
-	- [length](#length)
-	- [nextVisibleSibling](#nextvisiblesibling)
-	- [outerText](#outertext)
-	- [previousVisibleSibling](#previousvisiblesibling)
 - [Methods](#methods)
-	- [append](#append)
+	- [text](#text)
+	- [normalize](#normalize)
+	- [removeAt](#removeat)
+	- [insertAt](#insertat)
 	- [closest](#closest)
-	- [echo](#echo)
+	- [append](#append)
+	- [replaceChildren](#replacechildren)
+	- [setText](#settext)
+	- [lint](#lint)
+	- [print](#print)
+	- [json](#json)
+	- [destroy](#destroy)
+	- [matches](#matches)
+	- [querySelector](#queryselector)
+	- [getElementByTypes](#getelementbytypes)
 	- [getElementById](#getelementbyid)
+	- [querySelectorAll](#queryselectorall)
 	- [getElementsByClassName](#getelementsbyclassname)
 	- [getElementsByTagName](#getelementsbytagname)
 	- [getLine](#getline)
-	- [json](#json)
-	- [lint](#lint)
-	- [matches](#matches)
 	- [prepend](#prepend)
-	- [print](#print)
-	- [querySelector](#queryselector)
-	- [querySelectorAll](#queryselectorall)
-	- [replaceChildren](#replacechildren)
-	- [setText](#settext)
+	- [removeChild](#removechild)
+	- [appendChild](#appendchild)
+	- [insertBefore](#insertbefore)
+	- [replaceChild](#replacechild)
+	- [echo](#echo)
 </details>
 
-# AstElement 简介
+# 简介
 
-AstElement 是[非文本节点](./Token)的基类，仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计，属性和方法也和 HTMLElement 类非常相似。AstElement 继承了 [AstNode](./AstNode) 类的全部属性和方法，这里不再列出。  
+AstElement 是[非纯文本节点](./Token)的基类，仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计，属性和方法也和 HTMLElement 类非常相似。AstElement 继承了 [AstNode](./AstNode) 类的全部属性和方法，这里不再列出。
+
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。  
 🌐 在 [Browser](./Home#browser) 版本中可用。
 
-# Prototype Properties
+# Properties
+
+## length
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `number`  
+子节点总数。
+
+```js
+assert.strictEqual(Parser.parse('[[a]]b').length, 2);
+```
+</details>
+
+## children
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Token[]`  
+全部非文本子节点。
+
+```js
+var root = Parser.parse('[[a]]b'),
+    {firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.children, [firstChild]);
+```
+</details>
+
+## firstElementChild
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Token`  
+首位非文本子节点。
+
+```js
+var root = Parser.parse('[[a]]b'),
+    {firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.firstElementChild, firstChild);
+```
+</details>
+
+## lastElementChild
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Token`  
+末位非文本子节点。
+
+```js
+var root = Parser.parse('[[a]]b'),
+    {firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.lastElementChild, firstChild);
+```
+</details>
 
 ## childElementCount
 
@@ -50,24 +123,72 @@ AstElement 是[非文本节点](./Token)的基类，仿照 [HTMLElement](https:/
 非文本子节点总数。
 
 ```js
-var root = Parser.parse('[[a]]b');
-assert.strictEqual(root.childElementCount, 1);
+assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 ```
 </details>
 
-## children
+## parentElement
 
 <details>
 	<summary>展开</summary>
 
-**type**: `this[]`  
-全部非文本子节点。
+**type**: `Token`  
+父节点，即 [`parentNode`](./AstNode#parentnode) 属性的别名。
+</details>
+
+## outerText
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+等效 [text](#text) 方法的返回值。 
+</details>
+
+## hidden
+
+<details>
+	<summary>展开</summary>
+
+**type**: `boolean`  
+是否不可见。
 
 ```js
-var root = Parser.parse('a[[b]]'),
-    {lastChild} = root;
-assert.strictEqual(String(lastChild), '[[b]]');
-assert.deepStrictEqual(root.children, [lastChild]);
+var {firstChild} = Parser.parse('<!--a-->');
+assert.equal(firstChild, '<!--a-->');
+assert(firstChild.hidden);
+```
+</details>
+
+## nextVisibleSibling
+
+<details>
+	<summary>展开</summary>
+
+**type**: [`AstNode`](./AstNode)  
+后一个可见的兄弟节点。
+
+```js
+var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
+assert.equal(firstChild, '[[a]]');
+assert.equal(lastChild, 'c');
+assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
+```
+</details>
+
+## previousVisibleSibling
+
+<details>
+	<summary>展开</summary>
+
+**type**: [`AstNode`](./AstNode)  
+前一个可见的兄弟节点。
+
+```js
+var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
+assert.equal(firstChild, 'a');
+assert.equal(lastChild, '{{c}}');
+assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
 ```
 </details>
 
@@ -80,9 +201,9 @@ assert.deepStrictEqual(root.children, [lastChild]);
 内部高度，仅当内部文本 `innerText` 属性有定义时存在。
 
 ```js
-var {firstChild: {childNodes: [,, td]}} = Parser.parse('{|\n|a\n|}');
-assert.strictEqual(String(td), '\n|a');
-assert.strictEqual(td.clientHeight, 1);
+var {firstChild} = Parser.parse('<pre>a\nb</pre>');
+assert.equal(firstChild, '<pre>a\nb</pre>');
+assert.strictEqual(firstChild.clientHeight, 2);
 ```
 </details>
 
@@ -95,130 +216,73 @@ assert.strictEqual(td.clientHeight, 1);
 内部宽度，仅当内部文本 `innerText` 属性有定义时存在。
 
 ```js
-var {firstChild: {childNodes: [,, td]}} = Parser.parse('{|\n|a\n|}');
-assert.strictEqual(String(td), '\n|a');
-assert.strictEqual(td.clientWidth, 1);
-```
-</details>
-
-## firstElementChild
-
-<details>
-	<summary>展开</summary>
-
-**type**: `this`  
-首位非文本子节点。
-
-```js
-var root = Parser.parse('a[[b]]'),
-    {lastChild} = root;
-assert.strictEqual(String(lastChild), '[[b]]');
-assert.deepStrictEqual(root.firstElementChild, lastChild);
-```
-</details>
-
-## hidden
-
-<details>
-	<summary>展开</summary>
-
-**type**: `boolean`  
-有效部分是否为空。
-
-```js
-var root = Parser.parse('<!--a-->b'),
-    {firstChild} = root;
-assert.strictEqual(String(firstChild), '<!--a-->');
-assert.strictEqual(root.hidden, false);
-assert.strictEqual(firstChild.hidden, true);
-```
-</details>
-
-## lastElementChild
-
-<details>
-	<summary>展开</summary>
-
-**type**: `this`  
-末位非文本子节点。
-
-```js
-var root = Parser.parse('[[a]]b'),
-    {firstChild} = root;
-assert.strictEqual(String(firstChild), '[[a]]');
-assert.deepStrictEqual(root.lastElementChild, firstChild);
-```
-</details>
-
-## length
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `number`  
-子节点总数。
-</details>
-
-## nextVisibleSibling
-
-<details>
-	<summary>展开</summary>
-
-**type**: `this`  
-后一个可见的兄弟节点。
-
-```js
-var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
-assert.strictEqual(String(firstChild), '[[a]]');
-assert.strictEqual(String(lastChild), 'c');
-assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
-```
-</details>
-
-## outerText
-
-<details>
-	<summary>展开</summary>
-
-**type**: `string`  
-等效 [text](./AstNode#text) 方法的返回值。  
-
-```js
-var root = Parser.parse('<!--a-->b');
-assert.strictEqual(root.outerText, 'b');
-```
-</details>
-
-## previousVisibleSibling
-
-<details>
-	<summary>展开</summary>
-
-**type**: `this`  
-前一个可见的兄弟节点。
-
-```js
-var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
-assert.strictEqual(String(firstChild), 'a');
-assert.strictEqual(String(lastChild), '{{c}}');
-assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
+var {firstChild} = Parser.parse('<pre>ab</pre>');
+assert.equal(firstChild, '<pre>ab</pre>');
+assert.strictEqual(firstChild.clientWidth, 2);
 ```
 </details>
 
 # Methods
 
-## append
+## text
 
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: `(...elements: (string|this)[]) => void`  
-在末尾批量插入子节点。
+**returns**: `string`  
+可见部分。
+
+```js
+assert.strictEqual(Parser.parse('<!--a-->b').text(), 'b');
+```
+</details>
+
+## normalize
+
+<details>
+	<summary>✅ 展开</summary>
+
+合并相邻的文本子节点。
 
 ```js
 var root = Parser.parse('a');
-root.append('b','c');
-assert.strictEqual(String(root), 'abc');
+root.append('b');
+assert.strictEqual(root.length, 2);
+root.normalize();
+assert.strictEqual(root.length, 1);
+```
+</details>
+
+## removeAt
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 移除位置  
+**returns**: [`AstNode`](./AstNode)  
+移除子节点。
+
+```js
+var root = Parser.parse('[[a]]b');
+root.removeAt(0);
+assert.equal(root, 'b');
+```
+</details>
+
+## insertAt
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `AstNode | string` 待插入的子节点  
+**param**: `number` 插入位置  
+**returns**: `AstNode`  
+插入子节点。
+
+```js
+var root = Parser.parse('a');
+root.insertAt('b', 0);
+assert.equal(root, 'ba');
 ```
 </details>
 
@@ -227,112 +291,106 @@ assert.strictEqual(String(root), 'abc');
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: `(selector?: string) => this`  
-最近的（满足选择器的）祖先节点。
+**param**: `string` 选择器  
+最近的祖先节点。
 
 ```js
 var root = Parser.parse('[[a]]'),
     {firstChild: link} = root,
-    {firstChild: page} = link;
-assert.strictEqual(String(link), '[[a]]');
-assert.strictEqual(String(page), 'a');
-assert.strictEqual(page.closest(), link);
-assert.strictEqual(page.closest('root'), root);
-assert.strictEqual(page.closest('html'), undefined);
+	{firstChild} = link;
+assert.equal(link, '[[a]]');
+assert.equal(firstChild, 'a');
+assert.strictEqual(firstChild.closest('root'), root);
+assert.strictEqual(firstChild.closest('link'), link);
 ```
 </details>
 
-## echo
+## append
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
-**type**: `() => void`  
-在命令行界面上以 XML 格式彩色打印语法树。
+**param**: `AstNode | string` 插入节点  
+在末尾批量插入子节点。
 
 ```js
-var root = Parser.parse('[[a]]');
-root.echo(); // 请自行运行 Node.js 测试效果
+var root = Parser.parse('a');
+root.append('b','c');
+assert.equal(root, 'abc');
 ```
 </details>
 
-## getElementById
+## replaceChildren
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
-**type**: `(id: string) => this`  
-根据 `id` 属性选择第一个标签。
+**param**: `AstNode | string` 新的子节点  
+批量替换子节点。
 
 ```js
-var root = Parser.parse('[[a|<br id=a>]]<poem id=a></poem>'),
-    {firstChild: {lastChild: {firstChild}}} = root;
-assert.strictEqual(String(firstChild), '<br id=a>');
-assert.strictEqual(root.getElementById('a'), firstChild);
+var root = Parser.parse('a[[b]]');
+root.replaceChildren('c', 'd');
+assert.equal(root, 'cd');
 ```
 </details>
 
-## getElementsByClassName
+## setText
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
-**type**: `(className: string) => this[]`  
-根据 `class` 属性选择所有标签。
+**param**: `string` 新文本  
+**param**: `number` 文本子节点位置  
+**returns**: `string`  
+修改文本子节点。
 
 ```js
-var root = Parser.parse('<br class="a b"><poem class="a c"></poem>'),
-    {firstChild, lastChild} = root;
-assert.strictEqual(String(firstChild), '<br class="a b">');
-assert.strictEqual(String(lastChild), '<poem class="a c"></poem>');
-assert.deepStrictEqual(root.getElementsByClassName('a'), [firstChild, lastChild]);
+var root = Parser.parse('[[a]]b');
+root.setText('c', 1);
+assert.equal(root, '[[a]]c');
 ```
 </details>
 
-## getElementsByTagName
+## lint
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
-**type**: `(name: string) => this[]`  
-根据标签名选择所有标签。  
-
-```js
-var root = Parser.parse('<i>a</i>'),
-    {firstChild, lastChild} = root;
-assert.strictEqual(String(firstChild), '<i>');
-assert.strictEqual(String(lastChild), '</i>');
-assert.deepStrictEqual(root.getElementsByTagName('i'), [firstChild, lastChild]);
-```
+**returns**: `LintError[]`  
+报告潜在语法错误，详见各类型[节点](./Tokens)的文档。
 </details>
 
-## getLine
+## print
 
 <details>
-	<summary>展开</summary>
+	<summary>🌐 展开</summary>
 
-**type**: `(n: number) => string`  
-获取某一行的源文本。
+**returns**: `string`  
+以HTML格式输出。
 
 ```js
-var root = Parser.parse('a<br\nid=a\n>');
-assert.strictEqual(root.getLine(1), 'id=a');
+assert.strictEqual(
+    Parser.parse('[[a]]').print(),
+    '<span class="wpb-root">'
+		+ '<span class="wpb-link">'
+			+ '[[<span class="wpb-link-target">a</span>]]'
+		+ '</span>'
+	+ '</span>',
+);
 ```
 </details>
 
 ## json
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
-**type**: `(file?: string) => object`  
-将语法树保存为 JSON。
+**param**: `string` 文件名  
+将语法树保存为 JSON。保存的 JSON 文件都在 wikiparser-node 的 printed/ 路径下。
 
 ```js
-var path = require('path');
-var root = Parser.parse('[[a]]'),
-    json = root.json('example.json');
-assert.deepStrictEqual(json, {
+assert.deepStrictEqual(Parser.parse('[[a]]').json(), {
     childNodes: [{
         childNodes: [{
             childNodes: ['a'],
@@ -343,21 +401,15 @@ assert.deepStrictEqual(json, {
     }],
     type: 'root',
 });
-// 保存的 JSON 文件都在 wikiparser-node 的 printed/ 路径下
-assert.deepStrictEqual(
-    require(path.join(require.resolve('wikiparser-node'), '..', 'printed', 'example')),
-    json,
-);
 ```
 </details>
 
-## lint
+## destroy
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
-**type**: `() => LintError[]`  
-报告潜在语法错误，详见各类型 [Token](./Tokens) 的文档。
+销毁节点。会连锁销毁所有祖先节点，所以使用前请先使用 [`remove`](./AstNode#remove) 方法从父节点上剥离。
 </details>
 
 ## matches
@@ -365,44 +417,13 @@ assert.deepStrictEqual(
 <details>
 	<summary>展开</summary>
 
-**type**: `(selector: string) => boolean`  
-检查是否符合[选择器](./Selector)，包括 `type` 选择器、`name` 选择器、属性选择器、伪选择器、分组选择器和组合器。
+**param**: `string` 选择器  
+**returns**: `boolean`  
+检查是否符合[选择器](./Selector)。
 
 ```js
 var {firstChild} = Parser.parse('<br/>');
-assert.strictEqual(firstChild.matches('somethingWrong, root > :is(#br[selfClosing])'), true);
-```
-</details>
-
-## prepend
-
-<details>
-	<summary>展开</summary>
-
-**type**: `(...elements: (string|this)[]) => void`  
-在开头批量插入子节点。
-
-```js
-var root = Parser.parse('a');
-root.prepend('b','c');
-assert.strictEqual(String(root), 'bca');
-```
-</details>
-
-## print
-
-<details>
-	<summary>🌐 展开</summary>
-
-**type**: `() => string`  
-以HTML格式输出，可直接用于网页代码高亮。
-
-```js
-var root = Parser.parse('[[a]]');
-assert.strictEqual(
-    root.print(),
-    '<span class="wpb-root"><span class="wpb-link">[[<span class="wpb-link-target">a</span>]]</span></span>',
-);
+assert(firstChild.matches('root > :is(#br[selfClosing])'));
 ```
 </details>
 
@@ -411,14 +432,49 @@ assert.strictEqual(
 <details>
 	<summary>展开</summary>
 
-**type**: `(selector: string) => this`  
-符合选择器的第一个子孙节点。
+**param**: `string` 选择器  
+**returns**: `Token`  
+符合选择器的第一个后代节点。
 
 ```js
-var root = Parser.parse('[[a|<br id=a>]]<i>'),
-    {firstChild: {lastChild: {firstChild}}} = root;
-assert.strictEqual(String(firstChild), '<br id=a>');
+var root = Parser.parse('<p><i>'),
+    {firstChild} = root;
+assert.equal(firstChild, '<p>');
 assert.strictEqual(root.querySelector('html'), firstChild);
+```
+</details>
+
+## getElementByTypes
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 以`,`分隔的[节点类型](./Tokens)  
+**returns**: `Token`  
+类型选择器。
+
+```js
+var root = Parser.parse('[[a]]<i>'),
+    {firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.getElementByTypes('html, link'), firstChild);
+```
+</details>
+
+## getElementById
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` id 名  
+**returns**: `Token`  
+`id` 选择器。
+
+```js
+var root = Parser.parse('<p id=a>'),
+    {firstChild} = root;
+assert.equal(firstChild, '<p id=a>');
+assert.strictEqual(root.getElementById('a'), firstChild);
 ```
 </details>
 
@@ -427,44 +483,167 @@ assert.strictEqual(root.querySelector('html'), firstChild);
 <details>
 	<summary>展开</summary>
 
-**type**: `(selector: string) => this[]`  
-符合选择器的所有子孙节点。
+**param**: `string` 选择器  
+**returns**: `Token[]`   
+符合选择器的所有后代节点。
 
 ```js
-var root = Parser.parse('[[a|<br id=a>]]<i>'),
-    {firstChild: {lastChild: {firstChild}}, lastChild} = root;
-assert.strictEqual(String(firstChild), '<br id=a>');
-assert.strictEqual(String(lastChild), '<i>');
-assert.deepStrictEqual(root.querySelectorAll('html'), [firstChild, lastChild]);
+var root = Parser.parse('<p><i>'),
+    {firstChild, lastChild} = root;
+assert.equal(firstChild, '<p>');
+assert.equal(lastChild, '<i>');
+assert.deepStrictEqual(root.querySelectorAll('html'), [
+	firstChild,
+	lastChild,
+]);
 ```
 </details>
 
-## replaceChildren
+## getElementsByClassName
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
-**type**: `(...elements: (string|this)[]) => void`  
-批量替换子节点。
+**param**: `string` 类名之一  
+**returns**: `Token[]`   
+类选择器。
 
 ```js
-var root = Parser.parse('a[[b]]');
-root.replaceChildren('c', 'd');
-assert.strictEqual(String(root), 'cd');
+var root = Parser.parse(`{|class="a b"
+|}<p class="a c"><pre class="a d"></pre>`),
+	{childNodes: [table, html, ext]} = root;
+assert.equal(table, '{|class="a b"\n|}');
+assert.equal(table.childNodes[1], 'class="a b"');
+assert.equal(html, '<p class="a c">');
+assert.equal(html.firstChild, ' class="a c"');
+assert.equal(ext, '<pre class="a d"></pre>');
+assert.equal(ext.firstChild, ' class="a d"');
+assert.deepStrictEqual(root.getElementsByClassName('a'), [
+	table,
+	table.childNodes[1],
+	html,
+	html.firstChild,
+	ext,
+	ext.firstChild,
+]);
 ```
 </details>
 
-## setText
+## getElementsByTagName
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
-**type**: `(str: string, i: number) => string`  
-修改指定位置的文本子节点。
+**param**: `string` 标签名  
+**returns**: `Token[]`   
+标签名选择器。  
+
+```js
+var root = Parser.parse('<i></i>'),
+    {firstChild, lastChild} = root;
+assert.equal(firstChild, '<i>');
+assert.equal(lastChild, '</i>');
+assert.deepStrictEqual(root.getElementsByTagName('i'), [
+	firstChild,
+	lastChild,
+]);
+```
+</details>
+
+## getLine
+
+<details>
+	<summary>展开</summary>
+
+**param**: `number` 行号  
+**returns**: `string`  
+获取某一行的源文本。
+
+```js
+assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
+```
+</details>
+
+## prepend
+
+<details>
+	<summary>展开</summary>
+
+**param**: `AstNode | string` 插入节点  
+在开头批量插入子节点。
 
 ```js
 var root = Parser.parse('a');
-assert.strictEqual(root.setText('b', 0), 'a');
-assert.strictEqual(String(root), 'b');
+root.prepend('b','c');
+assert.equal(root, 'bca');
+```
+</details>
+
+## removeChild
+
+<details>
+	<summary>展开</summary>
+
+**param**: `AstNode` 子节点  
+移除子节点。
+
+```js
+var root = Parser.parse('a');
+root.removeChild(root.firstChild);
+assert.equal(root, '');
+```
+</details>
+
+## appendChild
+
+<details>
+	<summary>展开</summary>
+
+**param**: `AstNode` 插入节点  
+在末尾插入子节点。一般使用 [`append`](#append) 方法代替。
+</details>
+
+## insertBefore
+
+<details>
+	<summary>展开</summary>
+
+**param**: `AstNode` 插入节点  
+**param**: `AstNode` 指定位置处的子节点  
+在指定位置前插入子节点。
+
+```js
+var root = Parser.parse('a');
+root.insertBefore('b', root.firstChild);
+assert.equal(root, 'ba');
+```
+</details>
+
+## replaceChild
+
+<details>
+	<summary>展开</summary>
+
+**param**: `AstNode` 新子节点  
+**param**: `AstNode` 原子节点  
+替换子节点。
+
+```js
+var root = Parser.parse('a');
+root.replaceChild('b', root.firstChild);
+assert.equal(root, 'b');
+```
+</details>
+
+## echo
+
+<details>
+	<summary>展开</summary>
+
+在命令行界面上以 XML 格式彩色打印语法树。
+
+```js
+var root = Parser.parse('[[a]]');
+root.echo(); // 请自行运行 Node.js 测试效果
 ```
 </details>
