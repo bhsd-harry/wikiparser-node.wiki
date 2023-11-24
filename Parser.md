@@ -38,7 +38,9 @@ import Parser from 'wikiparser-node'; // ES module
 ```js
 Parser.config = 'zhwiki'; // 使用中文维基百科的设置
 assert.strictEqual(Parser.normalizeTitle('WP:首页').ns, 4); // WP是Project空间的别名
-assert.strictEqual(Parser.parse('<img>').firstChild.type, 'text'); // 中文维基百科未启用<img>标签
+var {firstChild} = Parser.parse('<img>');
+assert.equal(firstChild, '<img>');
+assert.strictEqual(firstChild.type, 'text'); // 中文维基百科未启用<img>标签
 ```
 </details>
 
