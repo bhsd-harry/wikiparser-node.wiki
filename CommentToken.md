@@ -27,6 +27,8 @@ HTML 注释。
 var {firstChild} = Parser.parse('<!--');
 assert.equal(firstChild, '<!--');
 assert.strictEqual(firstChild.closed, false);
+firstChild.closed = true;
+assert.equal(firstChild, '<!---->');
 ```
 </details>
 

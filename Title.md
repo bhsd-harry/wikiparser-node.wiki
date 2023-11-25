@@ -40,7 +40,10 @@ assert.strictEqual(Parser.normalizeTitle('#').valid, false);
 [命名空间](https://www.mediawiki.org/wiki/Help:Namespaces)编号。
 
 ```js
-assert.strictEqual(Parser.normalizeTitle('File:A.jpg').ns, 6);
+var title = Parser.normalizeTitle('File:A.jpg');
+assert.strictEqual(title.ns, 6);
+title.ns = 2;
+assert.strictEqual(title.title, 'User:A.jpg');
 ```
 </details>
 
@@ -53,8 +56,10 @@ assert.strictEqual(Parser.normalizeTitle('File:A.jpg').ns, 6);
 [URI 片段](https://en.wikipedia.org/wiki/URI_fragment)。
 
 ```js
-assert.strictEqual(Parser.normalizeTitle('首页').fragment, undefined);
-assert.strictEqual(Parser.normalizeTitle('a#注释', 10).fragment, '注释');
+var title = Parser.normalizeTitle('首页');
+assert.strictEqual(title.fragment, undefined);
+title.fragment = '注释';
+assert.equal(title, '首页#注释');
 ```
 </details>
 
@@ -67,10 +72,10 @@ assert.strictEqual(Parser.normalizeTitle('a#注释', 10).fragment, '注释');
 不含命名空间的标题主体部分。注意首字母将大写且下划线被替换为空格。
 
 ```js
-assert.strictEqual(
-	Parser.normalizeTitle('template:birth_date').main,
-	'Birth date',
-);
+var title = Parser.normalizeTitle('template:birth_date');
+assert.strictEqual(title.main, 'Birth date');
+title.main = 'birth_month';
+assert.strictEqual(title.main, 'Birth month');
 ```
 </details>
 
@@ -84,7 +89,10 @@ assert.strictEqual(
 
 ```js
 Parser.config = 'moegirl';
-assert.strictEqual(Parser.normalizeTitle('zhwp:首页').interwiki, 'zhwp');
+var title = Parser.normalizeTitle('zhwp:首页');
+assert.strictEqual(title.interwiki, 'zhwp');
+title.interwiki = 'cm';
+assert.equal(title, 'cm:首页');
 ```
 </details>
 

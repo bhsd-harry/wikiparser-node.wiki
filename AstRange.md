@@ -39,6 +39,7 @@
 </details>
 
 # 简介
+
 仿照 [Range](https://developer.mozilla.org/en-US/docs/Web/API/Range) 类设计，属性和方法也和 Range 类非常相似。
 
 以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。 

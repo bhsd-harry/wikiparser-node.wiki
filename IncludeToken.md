@@ -10,6 +10,7 @@
 	- [removeAttr](#removeattr)
 
 # 简介
+
 非嵌入时为被`<includeonly>`和`</includeonly>`包裹的内容，嵌入时为被`<noinclude>`和`</noinclude>`包裹的内容。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
@@ -43,6 +44,8 @@ assert.strictEqual(firstChild.name, 'includeonly');
 var {firstChild} = Parser.parse('<includeonly>a');
 assert.equal(firstChild, '<includeonly>a');
 assert.strictEqual(firstChild.closed, false);
+firstChild.closed = true;
+assert.equal(firstChild, '<includeonly>a</includeonly>');
 ```
 </details>
 
@@ -73,6 +76,8 @@ assert(firstChild.hidden);
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert.strictEqual(firstChild.selfClosing, false);
+firstChild.selfClosing = true;
+assert.equal(firstChild, '<includeonly/>');
 ```
 </details>
 

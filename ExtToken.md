@@ -42,6 +42,8 @@ assert.strictEqual(firstChild.name, 'pre');
 var {firstChild} = Parser.parse('<ref/>');
 assert.equal(firstChild, '<ref/>');
 assert(firstChild.selfClosing);
+firstChild.selfClosing = false;
+assert.equal(firstChild, '<ref></ref>');
 ```
 </details>
 
