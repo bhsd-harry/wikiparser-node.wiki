@@ -27,7 +27,7 @@ assert.strictEqual(firstChild.innerText, 'a');
 ## cloneNode
 
 **returns**: `this`  
-深拷贝节点
+深拷贝节点。
 
 ```js
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true),

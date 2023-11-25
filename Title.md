@@ -74,19 +74,6 @@ assert.strictEqual(
 ```
 </details>
 
-## prefix
-
-<details>
-	<summary>展开</summary>
-
-**type**: `string`  
-命名空间标准前缀。
-
-```js
-assert.strictEqual(Parser.normalizeTitle('模板:a').prefix, 'Template:');
-```
-</details>
-
 ## interwiki
 
 <details>
@@ -101,13 +88,26 @@ assert.strictEqual(Parser.normalizeTitle('zhwp:首页').interwiki, 'zhwp');
 ```
 </details>
 
+## prefix
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+命名空间标准前缀，只读。
+
+```js
+assert.strictEqual(Parser.normalizeTitle('模板:a').prefix, 'Template:');
+```
+</details>
+
 ## title
 
 <details>
 	<summary>展开</summary>
 
 **type**: `string`  
-规范的完整标题。注意首字母将大写且空格被替换为下划线。
+规范的完整标题，只读。注意首字母将大写且空格被替换为下划线。
 
 ```js
 assert.strictEqual(
