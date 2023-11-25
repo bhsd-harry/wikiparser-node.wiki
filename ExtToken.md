@@ -1,7 +1,4 @@
-<details>
-	<summary>目录</summary>
-
-- [ExtToken](#exttoken)
+- [简介](#简介)
 - [Properties](#properties)
 	- [name](#name)
 	- [fixed](#fixed)
@@ -10,9 +7,9 @@
 - [Methods](#methods)
 	- [lint](#lint)
 	- [cloneNode](#clonenode)
-</details>
 
-# ExtToken
+# 简介
+
 扩展标签。这个类同时混合了 [AttributesToken](./AttributesToken) 类的属性和方法。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。

@@ -1,6 +1,3 @@
-<details>
-	<summary>目录</summary>
-
 - [简介](#简介)
 - [Properties](#properties)
 	- [name](#name)
@@ -12,7 +9,6 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 	- [removeAttr](#removeattr)
-</details>
 
 # 简介
 非嵌入时为被`<includeonly>`和`</includeonly>`包裹的内容，嵌入时为被`<noinclude>`和`</noinclude>`包裹的内容。
