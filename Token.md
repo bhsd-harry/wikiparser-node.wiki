@@ -131,13 +131,11 @@ assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
 一些具有特殊语法作用的节点只能使用这个方法替换为同类节点。注意需要使用这个方法的场合一般也需要搭配 [`AstElement.destroy`](./AstElement#destroy) 方法。
 
 ```js
-var {firstChild, lastChild} = Parser.parse('<p><p lang="zh">'),
-	{lastChild: attrs} = lastChild;
+var {firstChild, lastChild: {lastChild}} = Parser.parse('<p><p lang="zh">'),
+	attrs = lastChild.cloneNode();
 assert.equal(firstChild, '<p>');
-assert.equal(lastChild, '<p lang="zh">');
+assert.equal(lastChild, ' lang="zh"');
 assert.equal(attrs, ' lang="zh"');
-lastChild.remove();
-lastChild.destroy();
 try {
 	firstChild.lastChild.replaceWith(attrs);
 } catch (e) {

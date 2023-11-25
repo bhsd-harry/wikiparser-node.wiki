@@ -1,6 +1,5 @@
 - [简介](#简介)
 - [Properties](#properties)
-	- [fixed](#fixed)
 	- [hidden](#hidden)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
@@ -11,17 +10,6 @@
 以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。
 
 # Properties
-
-## fixed
-
-**type**: `true`  
-不可增删子节点，只读。
-
-```js
-var {firstChild} = Parser.parse('<noinclude>');
-assert.equal(firstChild, '<noinclude>');
-assert(firstChild.fixed);
-```
 
 ## hidden
 

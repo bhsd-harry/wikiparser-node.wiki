@@ -2,7 +2,6 @@
 - [Properties](#properties)
 	- [name](#name)
 	- [closed](#closed)
-	- [fixed](#fixed)
 	- [hidden](#hidden)
 	- [selfClosing](#selfclosing)
 	- [innerText](#innertext)
@@ -23,7 +22,7 @@
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-标签名。
+标签名，只读。
 
 ```js
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
@@ -44,21 +43,6 @@ assert.strictEqual(firstChild.name, 'includeonly');
 var {firstChild} = Parser.parse('<includeonly>a');
 assert.equal(firstChild, '<includeonly>a');
 assert.strictEqual(firstChild.closed, false);
-```
-</details>
-
-## fixed
-
-<details>
-	<summary>展开</summary>
-
-**type**: `true`  
-不可增删子节点，只读。
-
-```js
-var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
-assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert(firstChild.fixed);
 ```
 </details>
 

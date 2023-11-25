@@ -1,7 +1,6 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [name](#name)
-	- [fixed](#fixed)
 	- [selfClosing](#selfclosing)
 	- [innerText](#innertext)
 - [Methods](#methods)
@@ -22,27 +21,12 @@
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-标签名。
+标签名，只读。
 
 ```js
 var {firstChild} = Parser.parse('<pre>a</pre>');
 assert.equal(firstChild, '<pre>a</pre>');
 assert.strictEqual(firstChild.name, 'pre');
-```
-</details>
-
-## fixed
-
-<details>
-	<summary>展开</summary>
-
-**type**: `true`  
-不可增删子节点，只读。
-
-```js
-var {firstChild} = Parser.parse('<pre>a</pre>');
-assert.equal(firstChild, '<pre>a</pre>');
-assert(firstChild.fixed);
 ```
 </details>
 
@@ -101,7 +85,7 @@ assert.deepStrictEqual(ref.lint(), [
         endCol: 24,
         endIndex: 24,
         excerpt: '<b title="a<ref>aa</ref>">aaa</b>',
-    }
+    },
 ]);
 ```
 </details>

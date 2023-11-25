@@ -38,9 +38,7 @@
 	- [getLine](#getline)
 	- [prepend](#prepend)
 	- [removeChild](#removechild)
-	- [appendChild](#appendchild)
 	- [insertBefore](#insertbefore)
-	- [replaceChild](#replacechild)
 	- [echo](#echo)
 </details>
 
@@ -594,15 +592,6 @@ assert.equal(root, '');
 ```
 </details>
 
-## appendChild
-
-<details>
-	<summary>展开</summary>
-
-**param**: `AstNode` 插入节点  
-在末尾插入子节点。一般使用 [`append`](#append) 方法代替。
-</details>
-
 ## insertBefore
 
 <details>
@@ -616,22 +605,6 @@ assert.equal(root, '');
 var root = Parser.parse('a');
 root.insertBefore('b', root.firstChild);
 assert.equal(root, 'ba');
-```
-</details>
-
-## replaceChild
-
-<details>
-	<summary>展开</summary>
-
-**param**: `AstNode` 新子节点  
-**param**: `AstNode` 原子节点  
-替换子节点。
-
-```js
-var root = Parser.parse('a');
-root.replaceChild('b', root.firstChild);
-assert.equal(root, 'b');
 ```
 </details>
 

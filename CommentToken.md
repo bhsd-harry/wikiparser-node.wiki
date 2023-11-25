@@ -1,7 +1,6 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [closed](#closed)
-	- [fixed](#fixed)
 	- [hidden](#hidden)
 	- [innerText](#innertext)
 - [Methods](#methods)
@@ -28,21 +27,6 @@ HTML 注释。
 var {firstChild} = Parser.parse('<!--');
 assert.equal(firstChild, '<!--');
 assert.strictEqual(firstChild.closed, false);
-```
-</details>
-
-## fixed
-
-<details>
-	<summary>展开</summary>
-
-**type**: `true`  
-不可增删子节点，只读。
-
-```js
-var {firstChild} = Parser.parse('<!--a-->');
-assert.equal(firstChild, '<!--a-->');
-assert(firstChild.fixed);
 ```
 </details>
 
@@ -100,7 +84,7 @@ assert.deepStrictEqual(firstChild.lint(), [
         endCol: 4,
         endIndex: 4,
         excerpt: '<!--',
-    }
+    },
 ]);
 ```
 </details>

@@ -1,16 +1,22 @@
-# AstText 简介
+# 简介
 
-# Instance Properties
+纯文本节点，继承了 [`AstNode`](./AstNode) 的属性和方法。仿照 [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) 类设计，属性和方法也和 Text 类非常相似。
+
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+
+# Properties
 
 ## type
 
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: ``  
+**type**: `'text'`  
+只读。反过来 `type: 'text'` 也一定对应纯文本节点。
 
 ```js
-
+var {firstChild} = Parser.parse('a');
+assert.strictEqual(firstChild.type, 'text');
 ```
 </details>
 
@@ -19,24 +25,26 @@
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: ``  
+**type**: `string`  
+文本内容，只读。
 
 ```js
-
+var {firstChild} = Parser.parse('a');
+assert.strictEqual(firstChild.data, 'a');
 ```
 </details>
-
-# Prototype Properties
 
 ## length
 
 <details>
 	<summary>展开</summary>
 
-**type**: ``  
+**type**: `number`  
+文本长度，只读。
 
 ```js
-
+var {firstChild} = Parser.parse('a');
+assert.strictEqual(firstChild.length, 1);
 ```
 </details>
 
@@ -47,10 +55,47 @@
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: ``  
+**returns**: `LintError[]`  
+报告潜在语法错误。
 
 ```js
-
+var {firstChild} = Parser.parse('{{[[<div');
+assert.equal(firstChild, '{{[[<div');
+assert.deepStrictEqual(firstChild.lint(), [
+	{
+		severity: 'error',
+		message: 'lonely "{"',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 2,
+		endIndex: 2,
+		excerpt: '{{[[<div',
+	},
+	{
+		severity: 'error',
+		message: 'lonely "["',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 4,
+		endIndex: 4,
+		excerpt: '{[[<div',
+	},
+	{
+		severity: 'warning',
+		message: 'lonely "<"',
+		startLine: 0,
+		startCol: 4,
+		startIndex: 4,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+		excerpt: '[<div',
+	},
+])
 ```
 </details>
 
@@ -59,22 +104,13 @@
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: ``  
+**param**: `string` 替换的字符串  
+替换字符串。
 
 ```js
-
-```
-</details>
-
-## appendData
-
-<details>
-	<summary>展开</summary>
-
-**type**: ``  
-
-```js
-
+var {firstChild} = Parser.parse('a');
+firstChild.replaceData('b');
+assert.equal(firstChild, 'b');
 ```
 </details>
 
@@ -83,14 +119,27 @@
 <details>
 	<summary>展开</summary>
 
-**type**: `() => this`  
-复制。
+**returns**: `this`  
+拷贝节点。
 
 ```js
-var root = Parser.parse('a'),
-    cloned = root.cloneNode();
-assert.strictEqual(String(cloned), 'a');
-assert.deepStrictEqual(root.json(), cloned.json());
+var {firstChild} = Parser.parse('a');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+</details>
+
+## appendData
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 添加的字符串  
+在后方添加字符串。
+
+```js
+var {firstChild} = Parser.parse('a');
+firstChild.appendData('b');
+assert.equal(firstChild, 'ab');
 ```
 </details>
 
@@ -99,10 +148,14 @@ assert.deepStrictEqual(root.json(), cloned.json());
 <details>
 	<summary>展开</summary>
 
-**type**: ``  
+**param**: `number` 起始位置  
+**param**: `number` 删减字符数  
+删减字符串。
 
 ```js
-
+var {firstChild} = Parser.parse('abc');
+firstChild.deleteData(1, 1);
+assert.equal(firstChild, 'ac');
 ```
 </details>
 
@@ -111,10 +164,14 @@ assert.deepStrictEqual(root.json(), cloned.json());
 <details>
 	<summary>展开</summary>
 
-**type**: ``  
+**param**: `number` 插入位置  
+**param**: `string` 待插入的字符串  
+插入字符串。
 
 ```js
-
+var {firstChild} = Parser.parse('ab');
+firstChild.insertData(1, 'c');
+assert.equal(firstChild, 'acb');
 ```
 </details>
 
@@ -123,10 +180,14 @@ assert.deepStrictEqual(root.json(), cloned.json());
 <details>
 	<summary>展开</summary>
 
-**type**: ``  
+**param**: `number` 起始位置  
+**param**: `number` 字符数  
+**returns**: `string`  
+提取子串。
 
 ```js
-
+var {firstChild} = Parser.parse('abc');
+assert.strictEqual(firstChild.substringData(1, 1), 'b');
 ```
 </details>
 
@@ -135,10 +196,13 @@ assert.deepStrictEqual(root.json(), cloned.json());
 <details>
 	<summary>展开</summary>
 
-**type**: ``  
+**param**: `number` 分裂位置  
+将文本子节点分裂为两部分。
 
 ```js
-
+var {firstChild} = Parser.parse('ab');
+firstChild.splitText(1);
+assert.equal(firstChild, 'a');
+assert.equal(firstChild.nextSibling, 'b');
 ```
 </details>
-
