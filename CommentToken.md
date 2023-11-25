@@ -1,24 +1,128 @@
+- [简介](#简介)
+- [Properties](#properties)
+	- [closed](#closed)
+	- [fixed](#fixed)
+	- [hidden](#hidden)
+	- [innerText](#innertext)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+
 # 简介
+
 HTML 注释。
 
-## 实例属性<a id="commenttoken.instance.properties"></a>
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-**closed**: boolean<a id="commenttoken.closed"></a>  
-- 是否闭合。
+# Properties
 
-```js
-var root = Parser.parse('<!-- text'),
-    comment = root.firstChild;
-assert(comment.closed === false);
-```
+## closed
 
-## 原型属性<a id="commenttoken.prototype.properties"></a>
+<details>
+	<summary>✅ 展开</summary>
 
-**innerText**: string<a id="commenttoken.innertext"></a>  
-- 标签内部文本（总是不可见）。
+**type**: `boolean`  
+是否闭合。
 
 ```js
-var root = Parser.parse('<!-- a -->'),
-    comment = root.firstChild;
-assert.strictEqual(comment.innerText, ' a ');
+var {firstChild} = Parser.parse('<!--');
+assert.equal(firstChild, '<!--');
+assert.strictEqual(firstChild.closed, false);
 ```
+</details>
+
+## fixed
+
+<details>
+	<summary>展开</summary>
+
+**type**: `true`  
+不可增删子节点。
+
+```js
+var {firstChild} = Parser.parse('<!--a-->');
+assert.equal(firstChild, '<!--a-->');
+assert(firstChild.fixed);
+```
+</details>
+
+## hidden
+
+<details>
+	<summary>展开</summary>
+
+**type**: `true`  
+IncludeToken 不可见。
+
+```js
+var {firstChild} = Parser.parse('<!--a-->');
+assert.equal(firstChild, '<!--a-->');
+assert(firstChild.hidden);
+```
+</details>
+
+## innerText
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+内部 wikitext。
+
+```js
+var {firstChild} = Parser.parse('<!--a-->');
+assert.equal(firstChild, '<!--a-->');
+assert.strictEqual(firstChild.innerText, 'a');
+```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns** `LintError[]`  
+报告潜在语法错误。
+
+```js
+var {firstChild} = Parser.parse('<!--');
+assert.equal(firstChild, '<!--');
+assert.deepStrictEqual(firstChild.lint(), [
+    {
+        severity: 'error',
+        message: 'unclosed HTML comment',
+        startLine: 0,
+        startCol: 0,
+        startIndex: 0,
+        endLine: 0,
+        endCol: 4,
+        endIndex: 4,
+        excerpt: '<!--',
+    }
+]);
+```
+</details>
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+var {firstChild, lastChild} = Parser.parse('<!--a--><!--b'),
+    closed = firstChild.cloneNode(),
+    open = lastChild.cloneNode();
+assert.equal(firstChild, '<!--a-->');
+assert.equal(closed, '<!--a-->');
+assert.equal(lastChild, '<!--b');
+assert.equal(open, '<!--b');
+assert.deepStrictEqual(closed, firstChild);
+assert.deepStrictEqual(open, lastChild);
+```
+</details>
+
