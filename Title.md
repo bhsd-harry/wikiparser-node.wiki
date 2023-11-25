@@ -7,6 +7,8 @@
 	- [prefix](#prefix)
 	- [interwiki](#interwiki)
 	- [title](#title)
+- [Methods](#methods)
+	- [autoConvert](#autoconvert)
 
 # 简介
 
@@ -112,5 +114,23 @@ assert.strictEqual(
 	Parser.normalizeTitle('模板:birth date').title,
 	'Template:Birth_date',
 );
+```
+</details>
+
+# Methods
+
+## autoConvert
+
+<details>
+	<summary>展开</summary>
+
+执行单向转换。这会修改 [`main`](#main) 属性。
+
+```js
+Parser.conversionTable.set('頁', '页');
+var title = Parser.normalizeTitle('首頁');
+assert.strictEqual(title.main, '首頁');
+title.autoConvert();
+assert.strictEqual(title.main, '首页');
 ```
 </details>
