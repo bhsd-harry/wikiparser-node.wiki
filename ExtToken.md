@@ -1,53 +1,130 @@
+<details>
+	<summary>目录</summary>
+
+- [ExtToken](#exttoken)
+- [Properties](#properties)
+	- [name](#name)
+	- [fixed](#fixed)
+	- [selfClosing](#selfclosing)
+	- [innerText](#innertext)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+</details>
+
 # ExtToken
-扩展标签。这个类同时混合了 [AttributesToken](./04.-attrsibutesToken) 类的方法。
+扩展标签。这个类同时混合了 [AttributesToken](./AttributesToken) 类的属性和方法。
 
-## 实例属性<a id="exttoken.instance.properties"></a>
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-**selfClosing**: boolean<a id="exttoken.selfclosing"></a>  
-- 是否自封闭。
+# Properties
 
-```js
-var root = Parser.parse('<ref/>'),
-    ref = root.firstChild;
-assert(ref.selfClosing === true);
-```
+## name
 
-**name**: string<a id="exttoken.name"></a>  
-- 小写的标签名。
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string`  
+标签名。
 
 ```js
-var root = Parser.parse('<REF/>'),
-    ref = root.firstChild;
-assert.strictEqual(ref.name, 'ref');
+var {firstChild} = Parser.parse('<pre>a</pre>');
+assert.equal(firstChild, '<pre>a</pre>');
+assert.strictEqual(firstChild.name, 'pre');
 ```
+</details>
 
-## 原型属性<a id="exttoken.prototype.properties"></a>
+## fixed
 
-**innerText**: string<a id="exttoken.innertext"></a>  
-- 标签内部可见文本。
+<details>
+	<summary>展开</summary>
+
+**type**: `true`  
+不可增删子节点。
 
 ```js
-var root = Parser.parse('<pre id="pre"><!-- --></pre><poem class="poem"><!-- --></poem>'),
-    [pre, poem] = root.children;
-assert.strictEqual(pre.innerText, '<!-- -->');
-assert.strictEqual(poem.innerText, '');
+var {firstChild} = Parser.parse('<pre>a</pre>');
+assert.equal(firstChild, '<pre>a</pre>');
+assert(firstChild.fixed);
 ```
+</details>
 
-**clientHeight**: number<a id="exttoken.clientheight"></a>  
-**clientWidth**: number<a id="exttoken.clientWidth"></a>  
-- 标签内部可见文本的行高和最后一行的列宽，参见[IncludeToken](./02-CommentToken等#includetoken.clientheight)。
+## selfClosing
 
-# GalleryToken
-`<gallery>`扩展标签内部。
+<details>
+	<summary>展开</summary>
 
-## 原型方法<a id="gallerytoken.prototype.methods"></a>
-
-**insertImage**(file: string, i: number): [GalleryImageToken](./15.-FileToken和GalleryImageToken#galleryimagetoken)<a id="gallerytoken.insertimage"></a>  
-- 插入一张图片。
+**type**: `boolean`  
+是否自封闭。
 
 ```js
-var root = Parser.parse('<gallery>a.jpg</gallery>'),
-    gallery = root.querySelector('ext-inner#gallery');
-gallery.insertImage('b.png', 0);
-assert.strictEqual(root.toString(), '<gallery>b.png\na.jpg</gallery>');
+var {firstChild} = Parser.parse('<ref/>');
+assert.equal(firstChild, '<ref/>');
+assert(firstChild.selfClosing);
 ```
+</details>
+
+## innerText
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+内部 wikitext。
+
+```js
+var {firstChild} = Parser.parse('<pre>a</pre>');
+assert.equal(firstChild, '<pre>a</pre>');
+assert.strictEqual(firstChild.innerText, 'a');
+```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+报告潜在语法错误。
+
+```js
+var root = Parser.parse('<b title="a<ref>aa</ref>">aaa</b>'),
+    ref = root.querySelector('ext#ref');
+assert.equal(ref, '<ref>aa</ref>');
+assert.deepStrictEqual(ref.lint(), [
+    {
+        severity: 'error',
+        message: 'extension tag in HTML tag attributes',
+        startLine: 0,
+        startCol: 11,
+        startIndex: 11,
+        endLine: 0,
+        endCol: 24,
+        endIndex: 24,
+        excerpt: '<b title="a<ref>aa</ref>">aaa</b>',
+    }
+]);
+```
+</details>
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+var {firstChild, lastChild} = Parser.parse('<ref name="a">a</ref><ref name="a"/>'),
+    closed = firstChild.cloneNode(),
+    selfClosing = lastChild.cloneNode();
+assert.equal(firstChild, '<ref name="a">a</ref>');
+assert.equal(closed, '<ref name="a">a</ref>');
+assert.equal(lastChild, '<ref name="a"/>');
+assert.equal(selfClosing, '<ref name="a"/>');
+assert.deepStrictEqual(closed, firstChild);
+assert.deepStrictEqual(selfClosing, lastChild);
+```
+</details>
