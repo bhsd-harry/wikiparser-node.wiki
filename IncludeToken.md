@@ -1,49 +1,150 @@
+<details>
+	<summary>目录</summary>
+
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+	- [closed](#closed)
+	- [fixed](#fixed)
+	- [hidden](#hidden)
+	- [selfClosing](#selfclosing)
+	- [innerText](#innertext)
+- [Methods](#methods)
+	- [cloneNode](#clonenode)
+	- [removeAttr](#removeattr)
+</details>
+
 # 简介
-`<includeonly>`。会影响解析时的可见部分。
+非嵌入时为被`<includeonly>`和`</includeonly>`包裹的内容，嵌入时为被`<noinclude>`和`</noinclude>`包裹的内容。
+
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+
+# Properties
+
+## name
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string`  
+标签名。
 
 ```js
-var root = Parser.parse('a<includeonly>b</includeonly>');
-assert.strictEqual(root.text(), 'a');
+var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
+assert.equal(firstChild, '<includeonly>a</includeonly>');
+assert.strictEqual(firstChild.name, 'includeonly');
 ```
+</details>
 
-## 实例属性<a id="includetoken.instance.properties"></a>
+## closed
 
-**closed**: boolean<a id="includetoken.closed"></a>  
-- 是否闭合。
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `boolean`  
+是否闭合。
 
 ```js
-var root = Parser.parse('<includeonly>a'),
-    include = root.firstChild;
-assert(include.closed === false);
+var {firstChild} = Parser.parse('<includeonly>a');
+assert.equal(firstChild, '<includeonly>a');
+assert.strictEqual(firstChild.closed, false);
 ```
+</details>
 
-**selfClosed**: boolean<a id="includetoken.selfclosed"></a>  
-- 是否自闭合。
+## fixed
+
+<details>
+	<summary>展开</summary>
+
+**type**: `true`  
+不可增删子节点。
 
 ```js
-var root = Parser.parse('<includeonly/>'),
-    include = root.firstChild;
-assert(include.selfClosing === true);
+var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
+assert.equal(firstChild, '<includeonly>a</includeonly>');
+assert(firstChild.fixed);
 ```
+</details>
 
-## 原型属性<a id="includetoken.prototype.properties"></a>  
+## hidden
 
-**innerText**: string<a id="includetoken.innertext"></a>  
-- 标签内部文本（总是不可见）。
+<details>
+	<summary>展开</summary>
+
+**type**: `true`  
+IncludeToken 不可见。
 
 ```js
-var root = Parser.parse('<includeonly>a</includeonly>'),
-    include = root.firstChild;
-assert.strictEqual(include.innerText, 'a');
+var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
+assert.equal(firstChild, '<includeonly>a</includeonly>');
+assert(firstChild.hidden);
 ```
+</details>
 
-**clientHeight**: number<a id="includetoken.clientheight"></a>  
-**clientWidth**: number<a id="includetoken.clientWidth"></a>  
-- 标签内部文本的行高和最后一行的列宽。
+## selfClosing
+
+<details>
+	<summary>展开</summary>
+
+**type**: `boolean`  
+是否自封闭。
 
 ```js
-var root = Parser.parse('<includeonly>ab\nc</includeonly>'),
-    include = root.firstChild;
-assert.strictEqual(include.clientHeight, 2);
-assert.strictEqual(include.clientWidth, 1);
+var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
+assert.equal(firstChild, '<includeonly>a</includeonly>');
+assert.strictEqual(firstChild.selfClosing, false);
 ```
+</details>
+
+## innerText
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+内部 wikitext。
+
+```js
+var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
+assert.equal(firstChild, '<includeonly>a</includeonly>');
+assert.strictEqual(firstChild.innerText, 'a');
+```
+</details>
+
+# Methods
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+var {
+    childNodes: [closed, selfClosing, open]
+} = Parser.parse('<includeonly>a</includeonly><includeonly/><includeonly>b');
+assert.equal(closed, '<includeonly>a</includeonly>');
+assert.equal(selfClosing, '<includeonly/>');
+assert.equal(open, '<includeonly>b');
+assert.deepStrictEqual(closed.cloneNode(), closed);
+assert.deepStrictEqual(selfClosing.cloneNode(), selfClosing);
+assert.deepStrictEqual(open.cloneNode(), open);
+```
+</details>
+
+## removeAttr
+
+<details>
+	<summary>展开</summary>
+
+清除标签属性。`<includeonly>`标签的属性没有任何效果。
+
+```js
+var {firstChild} = Parser.parse('<includeonly name="a">a</includeonly>');
+assert.equal(firstChild, '<includeonly name="a">a</includeonly>');
+firstChild.removeAttr();
+assert.equal(firstChild, '<includeonly>a</includeonly>');
+```
+</details>
