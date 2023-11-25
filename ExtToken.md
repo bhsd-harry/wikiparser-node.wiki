@@ -37,7 +37,7 @@ assert.strictEqual(firstChild.name, 'pre');
 	<summary>展开</summary>
 
 **type**: `true`  
-不可增删子节点。
+不可增删子节点，只读。
 
 ```js
 var {firstChild} = Parser.parse('<pre>a</pre>');
@@ -67,7 +67,7 @@ assert(firstChild.selfClosing);
 	<summary>展开</summary>
 
 **type**: `string`  
-内部 wikitext。
+内部 wikitext，只读。
 
 ```js
 var {firstChild} = Parser.parse('<pre>a</pre>');

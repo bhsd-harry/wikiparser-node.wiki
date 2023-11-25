@@ -59,7 +59,7 @@ AstElement 是[非纯文本节点](./Token)的基类，仿照 [HTMLElement](http
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
-子节点总数。
+子节点总数，只读。
 
 ```js
 assert.strictEqual(Parser.parse('[[a]]b').length, 2);
@@ -72,7 +72,7 @@ assert.strictEqual(Parser.parse('[[a]]b').length, 2);
 	<summary>展开</summary>
 
 **type**: `Token[]`  
-全部非文本子节点。
+全部非文本子节点，只读。
 
 ```js
 var root = Parser.parse('[[a]]b'),
@@ -88,7 +88,7 @@ assert.deepStrictEqual(root.children, [firstChild]);
 	<summary>展开</summary>
 
 **type**: `Token`  
-首位非文本子节点。
+首位非文本子节点，只读。
 
 ```js
 var root = Parser.parse('[[a]]b'),
@@ -104,7 +104,7 @@ assert.strictEqual(root.firstElementChild, firstChild);
 	<summary>展开</summary>
 
 **type**: `Token`  
-末位非文本子节点。
+末位非文本子节点，只读。
 
 ```js
 var root = Parser.parse('[[a]]b'),
@@ -120,7 +120,7 @@ assert.strictEqual(root.lastElementChild, firstChild);
 	<summary>展开</summary>
 
 **type**: `number`  
-非文本子节点总数。
+非文本子节点总数，只读。
 
 ```js
 assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
@@ -133,7 +133,7 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 	<summary>展开</summary>
 
 **type**: `Token`  
-父节点，即 [`parentNode`](./AstNode#parentnode) 属性的别名。
+父节点，即 [`parentNode`](./AstNode#parentnode) 属性的别名，只读。
 </details>
 
 ## outerText
@@ -142,7 +142,7 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 	<summary>展开</summary>
 
 **type**: `string`  
-等效 [text](#text) 方法的返回值。 
+等效 [text](#text) 方法的返回值，只读。 
 </details>
 
 ## hidden
@@ -151,7 +151,7 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 	<summary>展开</summary>
 
 **type**: `boolean`  
-是否不可见。
+是否不可见，只读。
 
 ```js
 var {firstChild} = Parser.parse('<!--a-->');
@@ -166,7 +166,7 @@ assert(firstChild.hidden);
 	<summary>展开</summary>
 
 **type**: [`AstNode`](./AstNode)  
-后一个可见的兄弟节点。
+后一个可见的兄弟节点，只读。
 
 ```js
 var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
@@ -182,7 +182,7 @@ assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
 	<summary>展开</summary>
 
 **type**: [`AstNode`](./AstNode)  
-前一个可见的兄弟节点。
+前一个可见的兄弟节点，只读。
 
 ```js
 var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
@@ -198,7 +198,7 @@ assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
 	<summary>展开</summary>
 
 **type**: `number`  
-内部高度，仅当内部文本 `innerText` 属性有定义时存在。
+内部高度，仅当内部文本 `innerText` 属性有定义时存在，只读。
 
 ```js
 var {firstChild} = Parser.parse('<pre>a\nb</pre>');
@@ -213,7 +213,7 @@ assert.strictEqual(firstChild.clientHeight, 2);
 	<summary>展开</summary>
 
 **type**: `number`  
-内部宽度，仅当内部文本 `innerText` 属性有定义时存在。
+内部宽度，仅当内部文本 `innerText` 属性有定义时存在，只读。
 
 ```js
 var {firstChild} = Parser.parse('<pre>ab</pre>');

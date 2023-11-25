@@ -15,7 +15,7 @@
 ## fixed
 
 **type**: `true`  
-不可增删子节点。
+不可增删子节点，只读。
 
 ```js
 var {firstChild} = Parser.parse('<noinclude>');
@@ -26,7 +26,7 @@ assert(firstChild.fixed);
 ## hidden
 
 **type**: `true`  
-NoincludeToken 不可见。
+NoincludeToken 不可见，只读。
 
 ```js
 var {firstChild} = Parser.parse('<noinclude>');

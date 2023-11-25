@@ -58,7 +58,7 @@ assert.strictEqual(Parser.parse('').type, 'root');
 	<summary>展开</summary>
 
 **type**: `Token[]`  
-所有[图片节点](./FileToken)。
+所有[图片节点](./FileToken)，只读。
 
 ```js
 var root = Parser.parse('[[file:a]]'),
@@ -74,7 +74,7 @@ assert.deepStrictEqual(root.images, [firstChild]);
 	<summary>展开</summary>
 
 **type**: `Token[]`  
-所有[内链](./LinkToken)、[外链](./ExtLinkToken)、[自由外链](./MagicLinkToken)和[图片链接](./ImageParameterToken)。
+所有[内链](./LinkToken)、[外链](./ExtLinkToken)、[自由外链](./MagicLinkToken)和[图片链接](./ImageParameterToken)，只读。
 
 ```js
 var root = Parser.parse('[[a]][//b]http://c[[file:d|link=e]]'),
@@ -98,7 +98,7 @@ assert.deepStrictEqual(root.links, [
 	<summary>展开</summary>
 
 **type**: `Token[]`  
-所有嵌入的[模板和模块](./TranscludeToken)。
+所有嵌入的[模板和模块](./TranscludeToken)，只读。
 
 ```js
 var root = Parser.parse('{{a}}{{#invoke:b|c}}'),

@@ -37,7 +37,7 @@ assert.strictEqual(firstChild.closed, false);
 	<summary>展开</summary>
 
 **type**: `true`  
-不可增删子节点。
+不可增删子节点，只读。
 
 ```js
 var {firstChild} = Parser.parse('<!--a-->');
@@ -52,7 +52,7 @@ assert(firstChild.fixed);
 	<summary>展开</summary>
 
 **type**: `true`  
-IncludeToken 不可见。
+IncludeToken 不可见，只读。
 
 ```js
 var {firstChild} = Parser.parse('<!--a-->');
@@ -67,7 +67,7 @@ assert(firstChild.hidden);
 	<summary>展开</summary>
 
 **type**: `string`  
-内部 wikitext。
+内部 wikitext，只读。
 
 ```js
 var {firstChild} = Parser.parse('<!--a-->');

@@ -14,7 +14,7 @@
 ## innerText
 
 **type**: `string`  
-内部wikitext。
+内部wikitext，只读。
 
 ```js
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
