@@ -51,6 +51,7 @@
 起点容器，只读。
 
 ```js
+// startContainer
 var root = Parser.parse(''),
 	range = root.createRange();
 range.setStart(root, 0);
@@ -67,6 +68,7 @@ assert.strictEqual(range.startContainer, root);
 起点位置，只读。
 
 ```js
+// startOffset
 var root = Parser.parse(''),
 	range = root.createRange();
 range.setStart(root, 0);
@@ -83,6 +85,7 @@ assert.strictEqual(range.startOffset, 0);
 起点绝对位置，只读。
 
 ```js
+// startIndex
 var root = Parser.parse('[[a]]b'),
 	range = root.createRange();
 range.setStart(root, 1);
@@ -99,6 +102,7 @@ assert.strictEqual(range.startIndex, 5);
 起点行列位置，只读。
 
 ```js
+// startPos
 var root = Parser.parse('[[a]]b'),
 	range = root.createRange();
 range.setStart(root, 1);
@@ -115,6 +119,7 @@ assert.deepStrictEqual(range.startPos, {top: 0, left: 5});
 终点容器，只读。
 
 ```js
+// endContainer
 var root = Parser.parse(''),
 	range = root.createRange();
 range.setEnd(root, 0);
@@ -131,6 +136,7 @@ assert.strictEqual(range.endContainer, root);
 终点位置，只读。
 
 ```js
+// endOffset
 var root = Parser.parse(''),
 	range = root.createRange();
 range.setEnd(root, 0);
@@ -147,6 +153,7 @@ assert.strictEqual(range.endOffset, 0);
 终点绝对位置，只读。
 
 ```js
+// endIndex
 var root = Parser.parse('[[a]]b'),
 	range = root.createRange();
 range.setEnd(root, 1);
@@ -163,6 +170,7 @@ assert.strictEqual(range.endIndex, 5);
 终点行列位置，只读。
 
 ```js
+// endPos
 var root = Parser.parse('[[a]]b'),
 	range = root.createRange();
 range.setEnd(root, 1);
@@ -179,6 +187,7 @@ assert.deepStrictEqual(range.endPos, {top: 0, left: 5});
 起始和终止位置是否重合，只读。
 
 ```js
+// collapsed
 var root = Parser.parse('a'),
 	range = root.createRange();
 range.setStart(root, 0);
@@ -198,6 +207,7 @@ assert.strictEqual(range.collapsed, false);
 最近的公共祖先，只读。
 
 ```js
+// commonAncestorContainer
 var root = Parser.parse('a[[b]]'),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
@@ -242,6 +252,7 @@ assert.strictEqual(range.commonAncestorContainer, root);
 在节点后设置起点。
 
 ```js
+// setStartAfter
 var root = Parser.parse('a'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -260,6 +271,7 @@ assert.strictEqual(range.startOffset, 1);
 在节点后设置终点。
 
 ```js
+// setEndAfter
 var root = Parser.parse('a'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -278,6 +290,7 @@ assert.strictEqual(range.endOffset, 1);
 在节点前设置起点。
 
 ```js
+// setStartBefore
 var root = Parser.parse('a'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -296,6 +309,7 @@ assert.strictEqual(range.startOffset, 0);
 在节点前设置终点。
 
 ```js
+// setEndBefore
 var root = Parser.parse('a'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -314,6 +328,7 @@ assert.strictEqual(range.endOffset, 0);
 设置 Range 包含整个节点的内容。
 
 ```js
+// selectNodeContents
 var {firstChild} = Parser.parse('[[a|b]]'),
 	range = firstChild.createRange();
 range.selectNodeContents(firstChild);
@@ -334,6 +349,7 @@ assert.strictEqual(range.endOffset, 2);
 设置 Range 包含整个节点。
 
 ```js
+// selectNode
 var root = Parser.parse('[[a|b]]'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -355,6 +371,7 @@ assert.strictEqual(range.endOffset, 1);
 使起始和终止位置重合。
 
 ```js
+// collapse
 var root = Parser.parse('a'),
 	range = root.createRange();
 range.setEnd(root, 1);
@@ -379,6 +396,7 @@ assert.strictEqual(range.endOffset, 0);
 比较端点和 Range 的位置。
 
 ```js
+// comparePoint
 var root = Parser.parse('abcd'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -402,6 +420,7 @@ assert.strictEqual(range.comparePoint(firstChild, 4), 1);
 端点是否在Range中。
 
 ```js
+// isPointInRange
 var root = Parser.parse('abcd'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -423,6 +442,7 @@ assert(range.isPointInRange(firstChild, 2));
 是否与节点相交。
 
 ```js
+// intersectsNode
 var root = Parser.parse('ab[[c]]'),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
@@ -445,6 +465,7 @@ assert(range.intersectsNode(lastChild));
 复制 AstRange 对象。
 
 ```js
+// cloneRange
 var root = Parser.parse('a'),
 	range = root.createRange();
 range.setStart(root, 0);
@@ -461,6 +482,7 @@ assert.deepStrictEqual(range.cloneRange(), range);
 删除 Range 中的内容。
 
 ```js
+// deleteContents
 var root = Parser.parse('ab[[c]]'),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
@@ -483,6 +505,7 @@ assert(root, 'a');
 获取行列位置和大小。
 
 ```js
+// getBoundingClientRect
 var root = Parser.parse('ab\n[[c]]'),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
@@ -509,6 +532,7 @@ assert.deepStrictEqual(range.getBoundingClientRect(), {
 在起始位置插入节点。
 
 ```js
+// insertNode
 var root = Parser.parse('ab'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -528,6 +552,7 @@ assert.equal(root, 'acb');
 在满足条件时获取范围内的全部节点。
 
 ```js
+// extractContents
 var root = Parser.parse('ab[[c]]'),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
@@ -554,6 +579,7 @@ assert.strictEqual(extracted[1], lastChild);
 在满足条件时拷贝范围内的全部节点。
 
 ```js
+// cloneContents
 var root = Parser.parse('ab[[c]]'),
 	{firstChild, lastChild} = root,
 	range = root.createRange();

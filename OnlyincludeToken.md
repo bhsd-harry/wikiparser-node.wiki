@@ -18,6 +18,7 @@
 内部wikitext。
 
 ```js
+// innerText
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
 assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
 assert.strictEqual(firstChild.innerText, 'a');
@@ -34,6 +35,7 @@ assert.strictEqual(firstChild.firstChild.type, 'link');
 深拷贝节点。
 
 ```js
+// cloneNode
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true),
 	cloned = firstChild.cloneNode();
 assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');

@@ -26,11 +26,12 @@
 预设值。
 
 ```js
-var arg = Parser.parse('{{{a}}}').firstChild;
-assert.equal(arg, '{{{a}}}');
-assert.strictEqual(arg.default, false);
-arg.default = 'b';
-assert.equal(arg, '{{{a|b}}}');
+// default
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+assert.strictEqual(firstChild.default, false);
+firstChild.default = 'b';
+assert.equal(firstChild, '{{{a|b}}}');
 ```
 </details>
 
@@ -43,9 +44,10 @@ assert.equal(arg, '{{{a|b}}}');
 参数名，只读。
 
 ```js
-var arg = Parser.parse('{{{a}}}').firstChild;
-assert.equal(arg, '{{{a}}}');
-assert.strictEqual(arg.name, 'a');
+// name
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+assert.strictEqual(firstChild.name, 'a');
 ```
 </details>
 
@@ -60,6 +62,7 @@ assert.strictEqual(arg.name, 'a');
 报告潜在语法错误。
 
 ```js
+// lint
 var noinclude = Parser.parse('{{{a}}}').firstChild;
 assert.equal(noinclude, '{{{a}}}');
 assert.deepEqual(noinclude.lint(), [
@@ -102,9 +105,10 @@ assert.deepEqual(include.lint(), [
 深拷贝节点。
 
 ```js
-var arg = Parser.parse('{{{a}}}').firstChild;
-assert.equal(arg, '{{{a}}}');
-assert.deepStrictEqual(arg.cloneNode(), arg);
+// cloneNode
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 </details>
 
@@ -116,10 +120,11 @@ assert.deepStrictEqual(arg.cloneNode(), arg);
 移除无效部分。
 
 ```js
-var arg = Parser.parse('{{{a|b|c}}}').firstChild;
-assert.equal(arg, '{{{a|b|c}}}');
-arg.removeRedundant();
-assert.equal(arg, '{{{a|b}}}');
+// removeRedundant
+var {firstChild} = Parser.parse('{{{a|b|c}}}');
+assert.equal(firstChild, '{{{a|b|c}}}');
+firstChild.removeRedundant();
+assert.equal(firstChild, '{{{a|b}}}');
 ```
 </details>
 
@@ -132,10 +137,11 @@ assert.equal(arg, '{{{a|b}}}');
 设置参数名。
 
 ```js
-var arg = Parser.parse('{{{a}}}').firstChild;
-assert.equal(arg, '{{{a}}}');
-arg.setName('b');
-assert.equal(arg, '{{{b}}}');
+// setName
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+firstChild.setName('b');
+assert.equal(firstChild, '{{{b}}}');
 ```
 </details>
 
@@ -148,9 +154,10 @@ assert.equal(arg, '{{{b}}}');
 设置预设值预设值。
 
 ```js
-var arg = Parser.parse('{{{a}}}').firstChild;
-assert.equal(arg, '{{{a}}}');
-arg.setDefault('b');
-assert.equal(arg, '{{{a|b}}}');
+// setDefault
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+firstChild.setDefault('b');
+assert.equal(firstChild, '{{{a|b}}}');
 ```
 </details>

@@ -24,6 +24,7 @@
 标签名，只读。
 
 ```js
+// name
 var {firstChild} = Parser.parse('<pre>a</pre>');
 assert.equal(firstChild, '<pre>a</pre>');
 assert.strictEqual(firstChild.name, 'pre');
@@ -39,6 +40,7 @@ assert.strictEqual(firstChild.name, 'pre');
 是否自封闭。
 
 ```js
+// selfClosing
 var {firstChild} = Parser.parse('<ref/>');
 assert.equal(firstChild, '<ref/>');
 assert(firstChild.selfClosing);
@@ -56,6 +58,7 @@ assert.equal(firstChild, '<ref></ref>');
 内部 wikitext，只读。
 
 ```js
+// innerText
 var {firstChild} = Parser.parse('<pre>a</pre>');
 assert.equal(firstChild, '<pre>a</pre>');
 assert.strictEqual(firstChild.innerText, 'a');
@@ -73,6 +76,7 @@ assert.strictEqual(firstChild.innerText, 'a');
 报告潜在语法错误。
 
 ```js
+// lint
 var root = Parser.parse('<b title="a<ref>aa</ref>">aaa</b>'),
     ref = root.querySelector('ext#ref');
 assert.equal(ref, '<ref>aa</ref>');
@@ -101,6 +105,7 @@ assert.deepStrictEqual(ref.lint(), [
 深拷贝节点。
 
 ```js
+// cloneNode
 var {firstChild, lastChild} = Parser.parse('<ref name="a">a</ref><ref name="a"/>'),
     closed = firstChild.cloneNode(),
     selfClosing = lastChild.cloneNode();

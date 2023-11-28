@@ -36,6 +36,7 @@ import Parser from 'wikiparser-node'; // ES module
 指定解析设置的绝对路径或相对于 wikiparser-node 的路径。预设的解析设置包含[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](../blob/main/config/.schema.json) 填入相关内容。
 
 ```js
+// config
 Parser.config = 'zhwiki'; // 使用中文维基百科的设置
 assert.strictEqual(Parser.normalizeTitle('WP:首页').ns, 4); // WP是Project空间的别名
 var {firstChild} = Parser.parse('<img>');
@@ -53,6 +54,7 @@ assert.strictEqual(firstChild.type, 'text'); // 中文维基百科未启用<img>
 指定语法错误信息需要用到的语言文件的绝对路径或相对于 wikiparser-node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
 
 ```js
+// i18n
 Parser.i18n = './i18n/zh-hans';
 var [error] = Parser.parse('<!--').lint();
 assert.strictEqual(error.message, '未闭合的HTML注释');
@@ -68,6 +70,7 @@ assert.strictEqual(error.message, '未闭合的HTML注释');
 用于设置单向[语言变体转换](https://zh.wikipedia.org/wiki/Help:AC)。
 
 ```js
+// conversionTable
 Parser.conversionTable.set('頁', '页');
 assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 ```
@@ -82,6 +85,7 @@ assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 用于设置[重定向](https://www.mediawiki.org/wiki/Help:Redirects)。注意页面名称必须首字母大写且空格需替换为下划线。
 
 ```js
+// redirects
 Parser.redirects.set('Main_page', '首页');
 assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 ```
@@ -100,6 +104,7 @@ assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 规范化页面标题。注意使用默认的解析设置时不会包含任何跨维基的信息。
 
 ```js
+// normalizeTitle
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 var title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
 assert.deepStrictEqual({...title}, {
@@ -127,6 +132,7 @@ assert.strictEqual(title.title, 'zhwp:Template:Lang');
 解析维基文本。
 
 ```js
+// parse
 var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
 assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
@@ -143,6 +149,7 @@ assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 是否是[跨维基链接](https://www.mediawiki.org/wiki/Manual:Interwiki)。注意使用默认的解析设置时不会包含任何跨维基的信息。
 
 ```js
+// isInterwiki
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 assert.deepStrictEqual(
 	Parser.isInterwiki('zhwp:首页'),

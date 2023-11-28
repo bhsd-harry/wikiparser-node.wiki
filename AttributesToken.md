@@ -41,6 +41,7 @@
 小写的标签名，只读。
 
 ```js
+// name
 var attrs = Parser.parse('<REF/>').querySelector('ext-attrs');
 assert.equal(attrs, '');
 assert.strictEqual(attrs.name, 'ref');
@@ -65,6 +66,7 @@ assert.strictEqual(attrs.name, 'ref');
 以字符串表示的 `class` 属性。
 
 ```js
+// className
 var attrs = Parser.parse('<p class="a b">').querySelector('html-attrs');
 assert.equal(attrs, ' class="a b"');
 assert.strictEqual(attrs.className, 'a b');
@@ -82,6 +84,7 @@ assert.equal(attrs, ' class="a"');
 以 Set 表示的 `class` 属性，只读。
 
 ```js
+// classList
 var attrs = Parser.parse('{|class="a b"\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'class="a b"');
 assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
@@ -97,6 +100,7 @@ assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
 `id` 属性。
 
 ```js
+// id
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 assert.strictEqual(attrs.id, 'a');
@@ -114,6 +118,7 @@ assert.equal(attrs, ' id="b"');
 是否含有无效属性，只读。
 
 ```js
+// sanitized
 var attrs = Parser.parse('{|id=a | class=b\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'id=a | class=b');
 assert.strictEqual(attrs.sanitized, false);
@@ -132,6 +137,7 @@ assert.strictEqual(attrs.sanitized, false);
 所有指定属性名的 AttributeToken。
 
 ```js
+// getAttrTokens
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs'),
     attr = attrs.querySelector('html-attr');
 assert.equal(attrs, ' id=a');
@@ -150,6 +156,7 @@ assert.deepStrictEqual(attrs.getAttrTokens('id'), [attr]);
 指定属性名的最后一个 AttributeToken。
 
 ```js
+// getAttrToken
 var attrs = Parser.parse('<p id=a id=b>').querySelector('html-attrs'),
     [, attr] = attrs.querySelectorAll('html-attr');
 assert.equal(attrs, ' id=a id=b');
@@ -168,6 +175,7 @@ assert.deepStrictEqual(attrs.getAttrToken('id'), attr);
 获取指定属性。
 
 ```js
+// getAttr
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
     .querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');
@@ -185,6 +193,7 @@ assert.strictEqual(attrs.getAttr('showthumbnails'), true);
 报告潜在语法错误。
 
 ```js
+// lint
 var attrs = Parser.parse('</p id=a / id=b>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a / id=b');
 assert.deepStrictEqual(attrs.lint(), [
@@ -244,6 +253,7 @@ assert.deepStrictEqual(attrs.lint(), [
 清理无效属性。
 
 ```js
+// sanitize
 var attrs = Parser.parse('<p / id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' / id=a');
 attrs.sanitize();
@@ -260,6 +270,7 @@ assert.equal(attrs, ' id=a');
 深拷贝节点。
 
 ```js
+// cloneNode
 var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
     .querySelectorAll('ext-attrs, html-attrs, table-attrs');
 assert.equal(ext, ' name=a');
@@ -281,6 +292,7 @@ assert.deepStrictEqual(table.cloneNode(), table);
 设置指定属性。
 
 ```js
+// setAttr
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 attrs.setAttr('title', 'b');
@@ -299,6 +311,7 @@ assert.equal(attrs, '  title="b"');
 标签是否具有某属性。
 
 ```js
+// hasAttr
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 assert(attrs.hasAttr('id'));
@@ -315,6 +328,7 @@ assert.strictEqual(attrs.hasAttr('title'), false);
 获取全部的属性名。
 
 ```js
+// getAttrNames
 var attrs = Parser.parse('<p id=a title=b>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a title=b');
 assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'title']));
@@ -330,6 +344,7 @@ assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'title']));
 获取全部属性。
 
 ```js
+// getAttrs
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
     .querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');
@@ -349,6 +364,7 @@ assert.deepStrictEqual(attrs.getAttrs(), {
 移除指定属性。
 
 ```js
+// removeAttr
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 attrs.removeAttr('id');
@@ -365,6 +381,7 @@ assert.equal(attrs, ' ');
 开关指定属性。
 
 ```js
+// toggleAttr
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
     .querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');

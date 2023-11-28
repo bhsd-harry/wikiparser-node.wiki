@@ -30,6 +30,7 @@
 只读。反过来 `type: 'text'` 也一定对应纯文本节点。
 
 ```js
+// type
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.type, 'text');
 ```
@@ -44,6 +45,7 @@ assert.strictEqual(firstChild.type, 'text');
 文本内容，只读。
 
 ```js
+// data
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.data, 'a');
 ```
@@ -58,6 +60,7 @@ assert.strictEqual(firstChild.data, 'a');
 文本长度，只读。
 
 ```js
+// length
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.length, 1);
 ```
@@ -74,6 +77,7 @@ assert.strictEqual(firstChild.length, 1);
 报告潜在语法错误。
 
 ```js
+// lint
 var {firstChild} = Parser.parse('{{[[<div');
 assert.equal(firstChild, '{{[[<div');
 assert.deepStrictEqual(firstChild.lint(), [
@@ -123,6 +127,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 替换字符串。
 
 ```js
+// replaceData
 var {firstChild} = Parser.parse('a');
 firstChild.replaceData('b');
 assert.equal(firstChild, 'b');
@@ -138,6 +143,7 @@ assert.equal(firstChild, 'b');
 拷贝节点。
 
 ```js
+// cloneNode
 var {firstChild} = Parser.parse('a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -152,6 +158,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 在后方添加字符串。
 
 ```js
+// appendData
 var {firstChild} = Parser.parse('a');
 firstChild.appendData('b');
 assert.equal(firstChild, 'ab');
@@ -168,6 +175,7 @@ assert.equal(firstChild, 'ab');
 删减字符串。
 
 ```js
+// deleteData
 var {firstChild} = Parser.parse('abc');
 firstChild.deleteData(1, 1);
 assert.equal(firstChild, 'ac');
@@ -184,6 +192,7 @@ assert.equal(firstChild, 'ac');
 插入字符串。
 
 ```js
+// insertData
 var {firstChild} = Parser.parse('ab');
 firstChild.insertData(1, 'c');
 assert.equal(firstChild, 'acb');
@@ -201,6 +210,7 @@ assert.equal(firstChild, 'acb');
 提取子串。
 
 ```js
+// substringData
 var {firstChild} = Parser.parse('abc');
 assert.strictEqual(firstChild.substringData(1, 1), 'b');
 ```
@@ -215,6 +225,7 @@ assert.strictEqual(firstChild.substringData(1, 1), 'b');
 将文本子节点分裂为两部分。
 
 ```js
+// splitText
 var {firstChild} = Parser.parse('ab');
 firstChild.splitText(1);
 assert.equal(firstChild, 'a');

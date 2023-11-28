@@ -58,6 +58,7 @@ AstNode 是所有[纯文本节点](./AstText)和[其他节点](./AstElement)的�
 全部子节点构成的数组，只读。
 
 ```js
+// childNodes
 var root = Parser.parse('[[a]]b'),
 	{firstChild, lastChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -93,6 +94,7 @@ assert.deepStrictEqual(root.childNodes, [firstChild, lastChild]);
 父节点，只读。
 
 ```js
+// parentNode
 var root = Parser.parse('a'),
 	{firstChild} = root;
 assert.equal(firstChild, 'a');
@@ -109,6 +111,7 @@ assert.strictEqual(firstChild.parentNode, root);
 后一个兄弟节点，只读。
 
 ```js
+// nextSibling
 var {firstChild, lastChild} = Parser.parse('[[a]]b');
 assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, 'b');
@@ -125,6 +128,7 @@ assert.strictEqual(firstChild.nextSibling, lastChild);
 前一个兄弟节点，只读。
 
 ```js
+// previousSibling
 var {firstChild, lastChild} = Parser.parse('a[[b]]');
 assert.equal(firstChild, 'a');
 assert.equal(lastChild, '[[b]]');
@@ -141,6 +145,7 @@ assert.strictEqual(lastChild.previousSibling, firstChild);
 行数，只读。
 
 ```js
+// offsetHeight
 var root = Parser.parse('a\nb');
 assert.strictEqual(root.offsetHeight, 2);
 ```
@@ -155,6 +160,7 @@ assert.strictEqual(root.offsetHeight, 2);
 最后一行的列数，只读。
 
 ```js
+// offsetWidth
 var root = Parser.parse('a\nb');
 assert.strictEqual(root.offsetWidth, 1);
 ```
@@ -169,6 +175,7 @@ assert.strictEqual(root.offsetWidth, 1);
 后一个非文本兄弟节点，只读。
 
 ```js
+// nextElementSibling
 var {firstChild, lastChild} = Parser.parse('[[a]]b{{c}}');
 assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, '{{c}}');
@@ -185,6 +192,7 @@ assert.strictEqual(firstChild.nextElementSibling, lastChild);
 前一个非文本兄弟节点，只读。
 
 ```js
+// previousElementSibling
 var {firstChild, lastChild} = Parser.parse('[[a]]b{{c}}');
 assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, '{{c}}');
@@ -201,6 +209,7 @@ assert.strictEqual(lastChild.previousElementSibling, firstChild);
 是否具有根节点，只读。
 
 ```js
+// isConnected
 var {firstChild} = Parser.parse('a');
 assert(firstChild.isConnected);
 firstChild.remove();
@@ -217,6 +226,7 @@ assert.strictEqual(firstChild.isConnected, false);
 不是自身的根节点，只读。
 
 ```js
+// ownerDocument
 var root = Parser.parse('a');
 assert.strictEqual(root.firstChild.ownerDocument, root);
 assert.strictEqual(root.ownerDocument, undefined);
@@ -232,6 +242,7 @@ assert.strictEqual(root.ownerDocument, undefined);
 后方是否还有其他节点（不含后代），只读。
 
 ```js
+// eof
 var {firstChild, lastChild} = Parser.parse('a[[b]]');
 assert.equal(firstChild, 'a');
 assert.equal(lastChild, '[[b]]');
@@ -249,6 +260,7 @@ assert(lastChild.eof);
 相对于父容器的行号（从 `0` 开始计数），只读。
 
 ```js
+// offsetTop
 var {lastChild} = Parser.parse('a\n[[b]]');
 assert.equal(lastChild, '[[b]]');
 assert.strictEqual(lastChild.offsetTop, 1);
@@ -264,6 +276,7 @@ assert.strictEqual(lastChild.offsetTop, 1);
 相对于父容器的列号（从 `0` 开始计数），只读。
 
 ```js
+// offsetLeft
 var {lastChild} = Parser.parse('a[[b]]');
 assert.equal(lastChild, '[[b]]');
 assert.strictEqual(lastChild.offsetLeft, 1);
@@ -279,6 +292,7 @@ assert.strictEqual(lastChild.offsetLeft, 1);
 位置、大小和 padding，只读。
 
 ```js
+// style
 var {lastChild} = Parser.parse('a\n[[b]]');
 assert.equal(lastChild, '[[b]]');
 assert.deepStrictEqual(lastChild.style, {
@@ -302,6 +316,7 @@ assert.deepStrictEqual(lastChild.style, {
 获取根节点。
 
 ```js
+// getRootNode
 var root = Parser.parse('a'),
     {firstChild} = root;
 assert.strictEqual(firstChild.getRootNode(), root);
@@ -318,6 +333,7 @@ assert.strictEqual(firstChild.getRootNode(), root);
 将字符位置转换为行列号。
 
 ```js
+// posFromIndex
 var root = Parser.parse('a\nb');
 assert.deepStrictEqual(root.posFromIndex(3), {top: 1, left: 1});
 assert.strictEqual(root.posFromIndex(4), undefined);
@@ -333,6 +349,7 @@ assert.strictEqual(root.posFromIndex(4), undefined);
 获取当前节点相对于父节点的字符位置。
 
 ```js
+// getRelativeIndex
 var {lastChild: link} = Parser.parse('a[[b]]'),
     {lastChild} = link;
 assert.equal(link, '[[b]]');
@@ -351,6 +368,7 @@ assert.strictEqual(lastChild.getRelativeIndex(), 2);
 获取当前节点的绝对位置。
 
 ```js
+// getAbsoluteIndex
 var {lastChild: {lastChild}} = Parser.parse('a[[b]]');
 assert.equal(lastChild, 'b');
 assert.strictEqual(lastChild.getAbsoluteIndex(), 3);
@@ -367,6 +385,7 @@ assert.strictEqual(lastChild.getAbsoluteIndex(), 3);
 是否是全同节点。
 
 ```js
+// isEqualNode
 var a = Parser.parse('[[a]]'),
     b = Parser.parse('[[a]]');
 assert.strictEqual(a.isEqualNode(b), true);
@@ -382,6 +401,7 @@ assert.strictEqual(a.isEqualNode(b), true);
 在后方批量插入兄弟节点。
 
 ```js
+// after
 var root = Parser.parse('a'),
     {firstChild} = root;
 firstChild.after('b', 'c');
@@ -398,6 +418,7 @@ assert.equal(root, 'abc');
 在前方批量插入兄弟节点。
 
 ```js
+// before
 var root = Parser.parse('a'),
     {firstChild} = root;
 firstChild.before('b', 'c');
@@ -413,6 +434,7 @@ assert.equal(root, 'bca');
 移除当前节点。
 
 ```js
+// remove
 var root = Parser.parse('a'),
     {firstChild} = root;
 firstChild.remove();
@@ -429,6 +451,7 @@ assert.equal(root, '');
 将当前节点批量替换为新的节点。
 
 ```js
+// replaceWith
 var root = Parser.parse('a'),
     {firstChild} = root;
 firstChild.replaceWith('b', 'c');
@@ -445,6 +468,7 @@ assert.equal(root, 'bc');
 是否是自身或后代节点。
 
 ```js
+// contains
 var root = Parser.parse('a'),
     {firstChild} = root;
 assert(root.contains(root));
@@ -492,6 +516,7 @@ assert.strictEqual(firstChild.contains(root), false);
 列举事件监听。
 
 ```js
+// listEventListeners
 var {firstChild} = Parser.parse('[[a]]'),
 	listeners = firstChild.listEventListeners('remove');
 assert.strictEqual(listeners.length, 1);
@@ -518,6 +543,7 @@ assert.strictEqual(listeners[0].name, 'linkListener'); // 解析器预置的监�
 获取所有祖先节点（自下而上）。
 
 ```js
+// getAncestors
 var root = Parser.parse('[[a]]'),
     {firstChild: link} = root,
     {firstChild} = link;
@@ -537,6 +563,7 @@ assert.deepStrictEqual(firstChild.getAncestors(), [link, root]);
 比较和另一个节点的相对位置。
 
 ```js
+// compareDocumentPosition
 var root = Parser.parse('[[a]]b'),
     {firstChild: {firstChild}, lastChild} = root;
 assert.equal(firstChild, 'a');
@@ -560,6 +587,7 @@ assert(lastChild.compareDocumentPosition(firstChild) > 0);
 将字符位置转换为行列号。
 
 ```js
+// indexFromPos
 var root = Parser.parse('a\nb');
 assert.strictEqual(root.indexFromPos(1, 1), 3);
 assert.strictEqual(root.indexFromPos(2, 0), undefined);
@@ -575,6 +603,7 @@ assert.strictEqual(root.indexFromPos(2, 0), undefined);
 获取当前节点的行列位置和大小。
 
 ```js
+// getBoundingClientRect
 var {lastChild} = Parser.parse('a\n[[b]]');
 assert.equal(lastChild, '[[b]]');
 assert.deepStrictEqual(lastChild.getBoundingClientRect(), {

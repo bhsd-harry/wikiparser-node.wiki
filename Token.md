@@ -48,6 +48,7 @@
 [节点类型](./Tokens)。
 
 ```js
+// type
 assert.strictEqual(Parser.parse('').type, 'root');
 ```
 </details>
@@ -61,6 +62,7 @@ assert.strictEqual(Parser.parse('').type, 'root');
 所有[图片节点](./FileToken)，只读。
 
 ```js
+// images
 var root = Parser.parse('[[file:a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[file:a]]');
@@ -77,6 +79,7 @@ assert.deepStrictEqual(root.images, [firstChild]);
 所有[内链](./LinkToken)、[外链](./ExtLinkToken)、[自由外链](./MagicLinkToken)和[图片链接](./ImageParameterToken)，只读。
 
 ```js
+// links
 var root = Parser.parse('[[a]][//b]http://c[[file:d|link=e]]'),
 	{childNodes: [link, extLink, magicLink, {lastChild}]} = root;
 assert.equal(link, '[[a]]');
@@ -101,6 +104,7 @@ assert.deepStrictEqual(root.links, [
 所有嵌入的[模板和模块](./TranscludeToken)，只读。
 
 ```js
+// embeds
 var root = Parser.parse('{{a}}{{#invoke:b|c}}'),
 	{firstChild, lastChild} = root;
 assert.equal(firstChild, '{{a}}');
@@ -131,6 +135,7 @@ assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
 一些具有特殊语法作用的节点只能使用这个方法替换为同类节点。注意需要使用这个方法的场合一般也需要搭配 [`AstElement.destroy`](./AstElement#destroy) 方法。
 
 ```js
+// safeReplaceWith
 var {firstChild, lastChild: {lastChild}} = Parser.parse('<p><p lang="zh">'),
 	attrs = lastChild.cloneNode();
 assert.equal(firstChild, '<p>');
@@ -156,6 +161,7 @@ firstChild.lastChild.safeReplaceWith(attrs);
 生成一个 HTML 注释。
 
 ```js
+// createComment
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
@@ -173,6 +179,7 @@ assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
 生成一个 [HTML 标签](./HtmlToken)或[扩展标签](./ExtToken)。
 
 ```js
+// createElement
 var root = Parser.parse('</p><ref/>'),
 	{firstChild, lastChild} = root;
 assert.equal(firstChild, '</p>');
@@ -198,6 +205,7 @@ assert.deepStrictEqual(
 生成一个纯文本节点。
 
 ```js
+// createTextNode
 var root = Parser.parse('text');
 assert.deepStrictEqual(root.createTextNode('text'), root.firstChild);
 ```
@@ -212,6 +220,7 @@ assert.deepStrictEqual(root.createTextNode('text'), root.firstChild);
 生成一个 AstRange 对象。
 
 ```js
+// createRange
 var root = Parser.parse('text'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -231,6 +240,7 @@ assert.strictEqual(String(range), 'ex');
 找到给定位置。
 
 ```js
+// caretPositionFromIndex
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -252,6 +262,7 @@ assert.deepStrictEqual(root.caretPositionFromIndex(1), {
 找到给定位置。
 
 ```js
+// caretPositionFromPoint
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -272,6 +283,7 @@ assert.deepStrictEqual(root.caretPositionFromPoint(1, 0), {
 找到给定位置所在的最外层节点。
 
 ```js
+// elementFromIndex
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -290,6 +302,7 @@ assert.strictEqual(root.elementFromIndex(1), firstChild);
 找到给定位置所在的最外层节点。
 
 ```js
+// elementFromPoint
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -307,6 +320,7 @@ assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 找到给定位置所在的所有节点。
 
 ```js
+// elementsFromIndex
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -325,6 +339,7 @@ assert.deepStrictEqual(root.elementsFromIndex(1), [root, firstChild]);
 找到给定位置所在的所有节点。
 
 ```js
+// elementsFromPoint
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -360,6 +375,7 @@ assert.deepStrictEqual(root.elementsFromPoint(1, 0), [root, firstChild]);
 获取全部章节（含序言），每个章节均是一个数组。只可用于根节点。
 
 ```js
+// sections
 var root = Parser.parse('a\n==b==\nc'),
 	{childNodes: [a, b, c]} = root;
 assert.equal(a, 'a\n');
@@ -379,6 +395,7 @@ assert.deepStrictEqual(root.sections(), [[a], [b, c]]);
 获取指定章节。只可用于根节点。
 
 ```js
+// section
 var root = Parser.parse('a\n==b==\nc'),
 	{childNodes: [, b, c]} = root;
 assert.equal(b, '==b==');
@@ -397,6 +414,7 @@ assert.deepStrictEqual(root.section(1), [b, c]);
 获取指定的外层HTML标签。注意[纯文本节点](./AstText)无法使用此方法。
 
 ```js
+// findEnclosingHtml
 var {childNodes: [start, link, end]} = Parser.parse('<p>[[a]]</p>');
 assert.equal(start, '<p>');
 assert.equal(link, '[[a]]');
@@ -414,6 +432,7 @@ assert.deepStrictEqual(link.findEnclosingHtml(), [start, end]);
 获取全部分类及其排序关键词。
 
 ```js
+// getCategories
 assert.deepStrictEqual(
 	Parser.parse('[[category:a]][[category:b|c]]').getCategories(),
 	[
@@ -432,6 +451,7 @@ assert.deepStrictEqual(
 重新解析单引号。
 
 ```js
+// redoQuotes
 var root = Parser.parse("''a'''");
 assert.deepStrictEqual(root.childNodes.map(String), [
 	"''",
@@ -458,6 +478,7 @@ assert.deepStrictEqual(root.childNodes.map(String), [
 解析参变量和部分魔术字。
 
 ```js
+// solveConst
 var root = Parser.parse('{{{|a}}}{{#if:||b}}{{#switch:|#default=c}}');
 root.solveConst();
 assert.equal(root, 'abc');
@@ -472,6 +493,7 @@ assert.equal(root, 'abc');
 合并普通节点的普通子节点。 
 
 ```js
+// flatten
 var root = Parser.parse(''),
 	plain = Parser.parse('a'),
 	{firstChild} = plain;

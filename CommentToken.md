@@ -24,6 +24,7 @@ HTML 注释。
 是否闭合。
 
 ```js
+// closed
 var {firstChild} = Parser.parse('<!--');
 assert.equal(firstChild, '<!--');
 assert.strictEqual(firstChild.closed, false);
@@ -41,6 +42,7 @@ assert.equal(firstChild, '<!---->');
 IncludeToken 不可见，只读。
 
 ```js
+// hidden
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
@@ -56,6 +58,7 @@ assert(firstChild.hidden);
 内部 wikitext。
 
 ```js
+// innerText
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert.strictEqual(firstChild.innerText, 'a');
@@ -75,6 +78,7 @@ assert.equal(firstChild, '<!--b-->');
 报告潜在语法错误。
 
 ```js
+// lint
 var {firstChild} = Parser.parse('<!--');
 assert.equal(firstChild, '<!--');
 assert.deepStrictEqual(firstChild.lint(), [
@@ -102,6 +106,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 深拷贝节点。
 
 ```js
+// cloneNode
 var {firstChild, lastChild} = Parser.parse('<!--a--><!--b'),
     closed = firstChild.cloneNode(),
     open = lastChild.cloneNode();

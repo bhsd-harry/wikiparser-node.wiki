@@ -26,6 +26,7 @@
 标签名，只读。
 
 ```js
+// name
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert.strictEqual(firstChild.name, 'includeonly');
@@ -41,6 +42,7 @@ assert.strictEqual(firstChild.name, 'includeonly');
 是否闭合。
 
 ```js
+// closed
 var {firstChild} = Parser.parse('<includeonly>a');
 assert.equal(firstChild, '<includeonly>a');
 assert.strictEqual(firstChild.closed, false);
@@ -58,6 +60,7 @@ assert.equal(firstChild, '<includeonly>a</includeonly>');
 IncludeToken 不可见，只读。
 
 ```js
+// hidden
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert(firstChild.hidden);
@@ -73,6 +76,7 @@ assert(firstChild.hidden);
 是否自封闭。
 
 ```js
+// selfClosing
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert.strictEqual(firstChild.selfClosing, false);
@@ -90,6 +94,7 @@ assert.equal(firstChild, '<includeonly/>');
 内部 wikitext。
 
 ```js
+// innerText
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert.strictEqual(firstChild.innerText, 'a');
@@ -109,6 +114,7 @@ assert.equal(firstChild, '<includeonly>b</includeonly>');
 深拷贝节点。
 
 ```js
+// cloneNode
 var {
     childNodes: [closed, selfClosing, open]
 } = Parser.parse('<includeonly>a</includeonly><includeonly/><includeonly>b');
@@ -129,6 +135,7 @@ assert.deepStrictEqual(open.cloneNode(), open);
 清除标签属性。`<includeonly>`标签的属性没有任何效果。
 
 ```js
+// removeAttr
 var {firstChild} = Parser.parse('<includeonly name="a">a</includeonly>');
 assert.equal(firstChild, '<includeonly name="a">a</includeonly>');
 firstChild.removeAttr();

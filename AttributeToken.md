@@ -34,6 +34,7 @@
 小写的属性名，只读。
 
 ```js
+// name
 var attr = Parser.parse('<REF name=a/>').querySelector('ext-attr');
 assert.equal(attr, 'name=a');
 assert.strictEqual(attr.name, 'name');
@@ -49,6 +50,7 @@ assert.strictEqual(attr.name, 'name');
 小写的标签名，只读。
 
 ```js
+// tag
 var attr = Parser.parse('<REF name=a/>').querySelector('ext-attr');
 assert.equal(attr, 'name=a');
 assert.strictEqual(attr.tag, 'ref');
@@ -64,6 +66,7 @@ assert.strictEqual(attr.tag, 'ref');
 引号是否匹配。
 
 ```js
+// balanced
 var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 assert.equal(attr, 'id="a');
 assert.strictEqual(attr.balanced, false);
@@ -94,6 +97,7 @@ assert.equal(attr, 'id="a"');
 报告潜在语法错误。
 
 ```js
+// lint
 var [lang, tabindex, style] = Parser.parse('<p xml:lang=zh tabindex=1 style="filter:blur(5px)>')
     .querySelectorAll('html-attr');
 assert.equal(lang, 'xml:lang=zh');
@@ -161,6 +165,7 @@ assert.deepStrictEqual(style.lint(), [
 获取属性值。
 
 ```js
+// getValue
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 assert.strictEqual(attr.getValue(), 'a');
@@ -176,6 +181,7 @@ assert.strictEqual(attr.getValue(), 'a');
 深拷贝节点。
 
 ```js
+// cloneNode
 var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
     .querySelectorAll('ext-attr, html-attr, table-attr');
 assert.equal(ext, 'name=a');
@@ -195,6 +201,7 @@ assert.deepStrictEqual(table.cloneNode(), table);
 转义等号。用于模板内。
 
 ```js
+// escape
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.escape();
@@ -210,6 +217,7 @@ assert.equal(attr, 'id{{=}}a');
 闭合引号。
 
 ```js
+// close
 var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 assert.equal(attr, 'id="a');
 attr.close();
@@ -226,6 +234,7 @@ assert.equal(attr, 'id="a"');
 设置属性值。
 
 ```js
+// setValue
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.setValue('b');
@@ -244,6 +253,7 @@ assert.strictEqual(attr.parentNode, undefined);
 修改属性名。
 
 ```js
+// rename
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.rename('class');

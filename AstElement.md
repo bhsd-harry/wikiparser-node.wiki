@@ -60,6 +60,7 @@ AstElement 是[非纯文本节点](./Token)的基类，仿照 [HTMLElement](http
 子节点总数，只读。
 
 ```js
+// length
 assert.strictEqual(Parser.parse('[[a]]b').length, 2);
 ```
 </details>
@@ -73,6 +74,7 @@ assert.strictEqual(Parser.parse('[[a]]b').length, 2);
 全部非文本子节点，只读。
 
 ```js
+// children
 var root = Parser.parse('[[a]]b'),
     {firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -89,6 +91,7 @@ assert.deepStrictEqual(root.children, [firstChild]);
 首位非文本子节点，只读。
 
 ```js
+// firstElementChild
 var root = Parser.parse('[[a]]b'),
     {firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -105,6 +108,7 @@ assert.strictEqual(root.firstElementChild, firstChild);
 末位非文本子节点，只读。
 
 ```js
+// lastElementChild
 var root = Parser.parse('[[a]]b'),
     {firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -121,6 +125,7 @@ assert.strictEqual(root.lastElementChild, firstChild);
 非文本子节点总数，只读。
 
 ```js
+// childElementCount
 assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 ```
 </details>
@@ -152,6 +157,7 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 是否不可见，只读。
 
 ```js
+// hidden
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
@@ -167,6 +173,7 @@ assert(firstChild.hidden);
 后一个可见的兄弟节点，只读。
 
 ```js
+// nextVisibleSibling
 var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
 assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, 'c');
@@ -183,6 +190,7 @@ assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
 前一个可见的兄弟节点，只读。
 
 ```js
+// previousVisibleSibling
 var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
 assert.equal(firstChild, 'a');
 assert.equal(lastChild, '{{c}}');
@@ -199,6 +207,7 @@ assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
 内部高度，仅当内部文本 `innerText` 属性有定义时存在，只读。
 
 ```js
+// clientHeight
 var {firstChild} = Parser.parse('<pre>a\nb</pre>');
 assert.equal(firstChild, '<pre>a\nb</pre>');
 assert.strictEqual(firstChild.clientHeight, 2);
@@ -214,6 +223,7 @@ assert.strictEqual(firstChild.clientHeight, 2);
 内部宽度，仅当内部文本 `innerText` 属性有定义时存在，只读。
 
 ```js
+// clientWidth
 var {firstChild} = Parser.parse('<pre>ab</pre>');
 assert.equal(firstChild, '<pre>ab</pre>');
 assert.strictEqual(firstChild.clientWidth, 2);
@@ -231,6 +241,7 @@ assert.strictEqual(firstChild.clientWidth, 2);
 可见部分。
 
 ```js
+// text
 assert.strictEqual(Parser.parse('<!--a-->b').text(), 'b');
 ```
 </details>
@@ -243,6 +254,7 @@ assert.strictEqual(Parser.parse('<!--a-->b').text(), 'b');
 合并相邻的文本子节点。
 
 ```js
+// normalize
 var root = Parser.parse('a');
 root.append('b');
 assert.strictEqual(root.length, 2);
@@ -261,6 +273,7 @@ assert.strictEqual(root.length, 1);
 移除子节点。
 
 ```js
+// removeAt
 var root = Parser.parse('[[a]]b');
 root.removeAt(0);
 assert.equal(root, 'b');
@@ -278,6 +291,7 @@ assert.equal(root, 'b');
 插入子节点。
 
 ```js
+// insertAt
 var root = Parser.parse('a');
 root.insertAt('b', 0);
 assert.equal(root, 'ba');
@@ -293,6 +307,7 @@ assert.equal(root, 'ba');
 最近的祖先节点。
 
 ```js
+// closest
 var root = Parser.parse('[[a]]'),
     {firstChild: link} = root,
 	{firstChild} = link;
@@ -312,6 +327,7 @@ assert.strictEqual(firstChild.closest('link'), link);
 在末尾批量插入子节点。
 
 ```js
+// append
 var root = Parser.parse('a');
 root.append('b','c');
 assert.equal(root, 'abc');
@@ -327,6 +343,7 @@ assert.equal(root, 'abc');
 批量替换子节点。
 
 ```js
+// replaceChildren
 var root = Parser.parse('a[[b]]');
 root.replaceChildren('c', 'd');
 assert.equal(root, 'cd');
@@ -344,6 +361,7 @@ assert.equal(root, 'cd');
 修改文本子节点。
 
 ```js
+// setText
 var root = Parser.parse('[[a]]b');
 root.setText('c', 1);
 assert.equal(root, '[[a]]c');
@@ -368,6 +386,7 @@ assert.equal(root, '[[a]]c');
 以HTML格式输出。
 
 ```js
+// print
 assert.strictEqual(
     Parser.parse('[[a]]').print(),
     '<span class="wpb-root">'
@@ -388,6 +407,7 @@ assert.strictEqual(
 将语法树保存为 JSON。保存的 JSON 文件都在 wikiparser-node 的 printed/ 路径下。
 
 ```js
+// json
 assert.deepStrictEqual(Parser.parse('[[a]]').json(), {
     childNodes: [{
         childNodes: [{
@@ -420,6 +440,7 @@ assert.deepStrictEqual(Parser.parse('[[a]]').json(), {
 检查是否符合[选择器](./Selector)。
 
 ```js
+// matches
 var {firstChild} = Parser.parse('<br/>');
 assert(firstChild.matches('root > :is(#br[selfClosing])'));
 ```
@@ -435,6 +456,7 @@ assert(firstChild.matches('root > :is(#br[selfClosing])'));
 符合选择器的第一个后代节点。
 
 ```js
+// querySelector
 var root = Parser.parse('<p><i>'),
     {firstChild} = root;
 assert.equal(firstChild, '<p>');
@@ -452,6 +474,7 @@ assert.strictEqual(root.querySelector('html'), firstChild);
 类型选择器。
 
 ```js
+// getElementByTypes
 var root = Parser.parse('[[a]]<i>'),
     {firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -469,6 +492,7 @@ assert.strictEqual(root.getElementByTypes('html, link'), firstChild);
 `id` 选择器。
 
 ```js
+// getElementById
 var root = Parser.parse('<p id=a>'),
     {firstChild} = root;
 assert.equal(firstChild, '<p id=a>');
@@ -486,6 +510,7 @@ assert.strictEqual(root.getElementById('a'), firstChild);
 符合选择器的所有后代节点。
 
 ```js
+// querySelectorAll
 var root = Parser.parse('<p><i>'),
     {firstChild, lastChild} = root;
 assert.equal(firstChild, '<p>');
@@ -507,6 +532,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 类选择器。
 
 ```js
+// getElementsByClassName
 var root = Parser.parse(`{|class="a b"
 |}<p class="a c"><pre class="a d"></pre>`),
 	{childNodes: [table, html, ext]} = root;
@@ -537,6 +563,7 @@ assert.deepStrictEqual(root.getElementsByClassName('a'), [
 标签名选择器。  
 
 ```js
+// getElementsByTagName
 var root = Parser.parse('<i></i>'),
     {firstChild, lastChild} = root;
 assert.equal(firstChild, '<i>');
@@ -558,6 +585,7 @@ assert.deepStrictEqual(root.getElementsByTagName('i'), [
 获取某一行的源文本。
 
 ```js
+// getLine
 assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
 ```
 </details>
@@ -571,6 +599,7 @@ assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
 在开头批量插入子节点。
 
 ```js
+// prepend
 var root = Parser.parse('a');
 root.prepend('b','c');
 assert.equal(root, 'bca');
@@ -586,6 +615,7 @@ assert.equal(root, 'bca');
 移除子节点。
 
 ```js
+// removeChild
 var root = Parser.parse('a');
 root.removeChild(root.firstChild);
 assert.equal(root, '');
@@ -602,6 +632,7 @@ assert.equal(root, '');
 在指定位置前插入子节点。
 
 ```js
+// insertBefore
 var root = Parser.parse('a');
 root.insertBefore('b', root.firstChild);
 assert.equal(root, 'ba');
@@ -616,6 +647,7 @@ assert.equal(root, 'ba');
 在命令行界面上以 XML 格式彩色打印语法树。
 
 ```js
+// echo
 var root = Parser.parse('[[a]]');
 root.echo(); // 请自行运行 Node.js 测试效果
 ```

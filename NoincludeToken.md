@@ -18,6 +18,7 @@
 NoincludeToken 不可见，只读。
 
 ```js
+// hidden
 var {firstChild} = Parser.parse('<noinclude>');
 assert.equal(firstChild, '<noinclude>');
 assert(firstChild.hidden);
@@ -31,6 +32,7 @@ assert(firstChild.hidden);
 深拷贝节点。
 
 ```js
+// cloneNode
 var {firstChild} = Parser.parse('</noinclude>'),
 	cloned = firstChild.cloneNode();
 assert.equal(firstChild, '</noinclude>');
