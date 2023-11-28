@@ -15,12 +15,15 @@
 ## innerText
 
 **type**: `string`  
-内部wikitext，只读。
+内部wikitext。
 
 ```js
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
 assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
 assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = '[[a]]';
+assert.equal(firstChild, '<onlyinclude>[[a]]</onlyinclude>');
+assert.strictEqual(firstChild.firstChild.type, 'link');
 ```
 
 # Methods

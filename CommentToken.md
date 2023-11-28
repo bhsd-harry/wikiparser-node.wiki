@@ -53,12 +53,14 @@ assert(firstChild.hidden);
 	<summary>展开</summary>
 
 **type**: `string`  
-内部 wikitext，只读。
+内部 wikitext。
 
 ```js
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = 'b';
+assert.equal(firstChild, '<!--b-->');
 ```
 </details>
 

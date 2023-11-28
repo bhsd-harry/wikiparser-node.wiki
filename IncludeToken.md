@@ -87,12 +87,14 @@ assert.equal(firstChild, '<includeonly/>');
 	<summary>展开</summary>
 
 **type**: `string`  
-内部 wikitext，只读。
+内部 wikitext。
 
 ```js
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = 'b';
+assert.equal(firstChild, '<includeonly>b</includeonly>');
 ```
 </details>
 

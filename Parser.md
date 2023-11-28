@@ -101,11 +101,8 @@ assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 
 ```js
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
-assert.deepStrictEqual(
-	{...Parser.normalizeTitle('zhwp:模板:lang#參考資料')},
-	{
-		main: 'Lang',
-		prefix: 'Template:',
+var title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
+assert.deepStrictEqual({...title}, {
 		ns: 10,
 		interwiki: 'zhwp',
 		fragment: '參考資料',
@@ -115,6 +112,7 @@ assert.deepStrictEqual(
 		redirects: new Map(),
 	},
 );
+assert.strictEqual(title.title, 'zhwp:Template:Lang');
 ```
 </details>
 

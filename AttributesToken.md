@@ -294,7 +294,7 @@ assert.equal(attrs, '  title="b"');
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
+**param**: `string` 属性键  
 **returns**: `boolean`  
 标签是否具有某属性。
 
