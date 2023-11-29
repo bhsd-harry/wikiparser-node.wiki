@@ -7,6 +7,10 @@
 	- [lint](#lint)
 	- [cloneNode](#clonenode)
 
+## Other Languages
+
+- [English](./ExtToken.en)
+
 # 简介
 
 扩展标签。这个类同时混合了 [AttributesToken](./AttributesToken) 类的属性和方法。

@@ -1,0 +1,396 @@
+<details>
+	<summary>Table of Contents</summary>
+
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [name](#name)
+	- [attributes](#attributes)
+	- [className](#classname)
+	- [classList](#classlist)
+	- [id](#id)
+	- [sanitized](#sanitized)
+- [Methods](#methods)
+	- [getAttrTokens](#getattrtokens)
+	- [getAttrToken](#getattrtoken)
+	- [getAttr](#getattr)
+	- [lint](#lint)
+	- [sanitize](#sanitize)
+	- [cloneNode](#clonenode)
+	- [setAttr](#setattr)
+	- [hasAttr](#hasattr)
+	- [getAttrNames](#getattrnames)
+	- [getAttrs](#getattrs)
+	- [removeAttr](#removeattr)
+	- [toggleAttr](#toggleattr)
+</details>
+
+## Other Languages
+
+- [简体中文](./AttributesToken)
+
+# Introduction
+
+Attributes of extension tags, HTML tags and tables.
+
+✅ Available in the [Mini](./Home.en#mini) and [Browser](./Home.en#browser) versions.
+
+# Properties
+
+## name
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `string`  
+The name of the tag in lowercase, read-only.
+
+```js
+// name
+var attrs = Parser.parse('<REF/>').querySelector('ext-attrs');
+assert.equal(attrs, '');
+assert.strictEqual(attrs.name, 'ref');
+```
+</details>
+
+## attributes
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `Record<string, string | true>`  
+See [`getAttrs`](#getattr) method, read-only.
+</details>
+
+## className
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string`  
+The `class` attribute as a string.
+
+```js
+// className
+var attrs = Parser.parse('<p class="a b">').querySelector('html-attrs');
+assert.equal(attrs, ' class="a b"');
+assert.strictEqual(attrs.className, 'a b');
+attrs.className = 'a';
+assert.equal(attrs, ' class="a"');
+```
+</details>
+
+## classList
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `Set<string>`  
+The `class` attribute as a Set, read-only.
+
+```js
+// classList
+var attrs = Parser.parse('{|class="a b"\n|}').querySelector('table-attrs');
+assert.equal(attrs, 'class="a b"');
+assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
+```
+</details>
+
+## id
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string`  
+The `id` attribute.
+
+```js
+// id
+var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
+assert.equal(attrs, ' id=a');
+assert.strictEqual(attrs.id, 'a');
+attrs.id = 'b';
+assert.equal(attrs, ' id="b"');
+```
+</details>
+
+## sanitized
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `boolean`  
+Whether the attributes contain invalid characters, read-only.
+
+```js
+// sanitized
+var attrs = Parser.parse('{|id=a | class=b\n|}').querySelector('table-attrs');
+assert.equal(attrs, 'id=a | class=b');
+assert.strictEqual(attrs.sanitized, false);
+```
+</details>
+
+# Methods
+
+## getAttrTokens
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `string` Attribute name  
+**returns**: `AttributeToken[]`  
+All AttributeTokens with the specified attribute name.
+
+```js
+// getAttrTokens
+var attrs = Parser.parse('<p id=a>').querySelector('html-attrs'),
+    attr = attrs.querySelector('html-attr');
+assert.equal(attrs, ' id=a');
+assert.equal(attr, 'id=a');
+assert.deepStrictEqual(attrs.getAttrTokens('id'), [attr]);
+```
+</details>
+
+## getAttrToken
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `string` Attribute name  
+**returns**: [`AttributeToken`](./AttributeToken.en)  
+The last AttributeToken with the specified attribute name.
+
+```js
+// getAttrToken
+var attrs = Parser.parse('<p id=a id=b>').querySelector('html-attrs'),
+    [, attr] = attrs.querySelectorAll('html-attr');
+assert.equal(attrs, ' id=a id=b');
+assert.equal(attr, 'id=b');
+assert.deepStrictEqual(attrs.getAttrToken('id'), attr);
+```
+</details>
+
+## getAttr
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `string` Attribute name  
+**returns**: `string | true`  
+Get the value of the specified attribute.
+
+```js
+// getAttr
+var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
+    .querySelector('ext-attrs');
+assert.equal(attrs, ' mode="slideshow" showthumbnails');
+assert.strictEqual(attrs.getAttr('mode'), 'slideshow');
+assert.strictEqual(attrs.getAttr('showthumbnails'), true);
+```
+</details>
+
+## lint
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: `LintError[]`  
+
+Report potential grammar errors.
+
+```js
+// lint
+var attrs = Parser.parse('</p id=a / id=b>').querySelector('html-attrs');
+assert.equal(attrs, ' id=a / id=b');
+assert.deepStrictEqual(attrs.lint(), [
+    {
+        severity: 'error',
+        message: 'attributes of a closing tag',
+        startLine: 0,
+        startCol: 3,
+        startIndex: 3,
+        endLine: 0,
+        endCol: 15,
+        endIndex: 15,
+        excerpt: ' id=a / id=b',
+    },
+    {
+        severity: 'error',
+        message: 'containing invalid attribute',
+        startLine: 0,
+        startCol: 8,
+        startIndex: 8,
+        endLine: 0,
+        endCol: 11,
+        endIndex: 11,
+        excerpt: ' / id=b',
+    },
+    {
+        severity: 'error',
+        message: 'duplicated id attribute',
+        startLine: 0,
+        startCol: 4,
+        startIndex: 4,
+        endLine: 0,
+        endCol: 8,
+        endIndex: 8,
+        excerpt: 'id=a',
+    },
+    {
+        severity: 'error',
+        message: 'duplicated id attribute',
+        startLine: 0,
+        startCol: 11,
+        startIndex: 11,
+        endLine: 0,
+        endCol: 15,
+        endIndex: 15,
+        excerpt: 'id=b',
+    },
+]);
+```
+</details>
+
+## sanitize
+
+<details>
+	<summary>Expand</summary>
+
+Remove invalid attributes.
+
+```js
+// sanitize
+var attrs = Parser.parse('<p / id=a>').querySelector('html-attrs');
+assert.equal(attrs, ' / id=a');
+attrs.sanitize();
+assert.equal(attrs, ' id=a');
+```
+</details>
+
+## cloneNode
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `this`  
+Deep clone of the node.
+
+```js
+// cloneNode
+var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
+    .querySelectorAll('ext-attrs, html-attrs, table-attrs');
+assert.equal(ext, ' name=a');
+assert.equal(html, ' id=b');
+assert.equal(table, 'id=c');
+assert.deepStrictEqual(ext.cloneNode(), ext);
+assert.deepStrictEqual(html.cloneNode(), html);
+assert.deepStrictEqual(table.cloneNode(), table);
+```
+</details>
+
+## setAttr
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Attribute name  
+**param**: `string | boolean` Attribute value  
+Set the specified attribute.
+
+```js
+// setAttr
+var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
+assert.equal(attrs, ' id=a');
+attrs.setAttr('title', 'b');
+attrs.setAttr('id', false);
+assert.equal(attrs, '  title="b"');
+```
+</details>
+
+## hasAttr
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Attribute name   
+**returns**: `boolean`  
+Whether the tag has a certain attribute.
+
+```js
+// hasAttr
+var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
+assert.equal(attrs, ' id=a');
+assert(attrs.hasAttr('id'));
+assert.strictEqual(attrs.hasAttr('title'), false);
+```
+</details>
+
+## getAttrNames
+
+<details>
+	<summary>Expand</summary>
+
+**returns**(): `Set<string>`  
+Get all attribute names.
+
+```js
+// getAttrNames
+var attrs = Parser.parse('<p id=a title=b>').querySelector('html-attrs');
+assert.equal(attrs, ' id=a title=b');
+assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'title']));
+```
+</details>
+
+## getAttrs
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `Record<string, string | true>`  
+Get all attributes.
+
+```js
+// getAttrs
+var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
+    .querySelector('ext-attrs');
+assert.equal(attrs, ' mode="slideshow" showthumbnails');
+assert.deepStrictEqual(attrs.getAttrs(), {
+    mode: 'slideshow',
+    showthumbnails: true,
+});
+```
+</details>
+
+## removeAttr
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Attribute name  
+Remove the specified attribute.
+
+```js
+// removeAttr
+var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
+assert.equal(attrs, ' id=a');
+attrs.removeAttr('id');
+assert.equal(attrs, ' ');
+```
+</details>
+
+## toggleAttr
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Attribute name  
+Toggle the specified attribute.
+
+```js
+// toggleAttr
+var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
+    .querySelector('ext-attrs');
+assert.equal(attrs, ' mode="slideshow" showthumbnails');
+attrs.toggleAttr('showthumbnails');
+assert.equal(attrs, ' mode="slideshow" ');
+```
+</details>

@@ -4,11 +4,15 @@
 	- [ns](#ns)
 	- [fragment](#fragment)
 	- [main](#main)
-	- [prefix](#prefix)
 	- [interwiki](#interwiki)
+	- [prefix](#prefix)
 	- [title](#title)
 - [Methods](#methods)
 	- [autoConvert](#autoconvert)
+
+## Other Languages
+
+- [English](./Title.en)
 
 # 简介
 

@@ -17,6 +17,10 @@
 	- [rename](#rename)
 </details>
 
+## Other Languages
+
+- [English](./AttributeToken.en)
+
 # 简介
 
 扩展和 HTML 标签及表格的单项属性。

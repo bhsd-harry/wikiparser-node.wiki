@@ -1,0 +1,45 @@
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [hidden](#hidden)
+- [Methods](#methods)
+	- [cloneNode](#clonenode)
+
+## Other Languages
+
+- [简体中文](./NoincludeToken)
+
+# Introduction
+
+`<noinclude>` when not transcluded, and `<includeonly>` or `<onlyinclude>` when transcluded.
+
+✅ Available in the [Mini](./Home.en#mini) and [Browser](./Home.en#browser) versions.
+
+# Properties
+
+## hidden
+
+**type**: `true`  
+NoincludeToken is invisible, read-only.
+
+```js
+// hidden
+var {firstChild} = Parser.parse('<noinclude>');
+assert.equal(firstChild, '<noinclude>');
+assert(firstChild.hidden);
+```
+
+# Methods
+
+## cloneNode
+
+**returns**: `this`  
+Deep clone of the node.
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse('</noinclude>'),
+	cloned = firstChild.cloneNode();
+assert.equal(firstChild, '</noinclude>');
+assert.equal(cloned, '</noinclude>');
+assert.deepStrictEqual(firstChild, cloned);
+```

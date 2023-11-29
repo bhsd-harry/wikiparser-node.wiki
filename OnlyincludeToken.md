@@ -4,6 +4,10 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 
+## Other Languages
+
+- [English](./OnlyincludeToken.en)
+
 # 简介
 
 被`<onlyinclude>`和`</onlyinclude>`包裹的内容。仅在嵌入时（即 `Parser.parse(text, true)`）生效。

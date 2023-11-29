@@ -24,6 +24,10 @@
 	- [toggleAttr](#toggleattr)
 </details>
 
+## Other Languages
+
+- [English](./AttributesToken.en)
+
 # 简介
 
 扩展和 HTML 标签及表格的属性。

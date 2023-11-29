@@ -8,6 +8,10 @@
 	- [cloneNode](#clonenode)
 	- [setLevel](#setlevel)
 
+## Other Languages
+
+- [English](./HeadingToken.en)
+
 # 简介
 
 章节标题。

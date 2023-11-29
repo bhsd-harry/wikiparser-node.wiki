@@ -9,6 +9,10 @@
 	- [cloneNode](#clonenode)
 	- [removeAttr](#removeattr)
 
+## Other Languages
+
+- [English](./IncludeToken.en)
+
 # 简介
 
 非嵌入时为被`<includeonly>`和`</includeonly>`包裹的内容，嵌入时为被`<noinclude>`和`</noinclude>`包裹的内容。

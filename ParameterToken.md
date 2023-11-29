@@ -11,6 +11,10 @@
 	- [setValue](#setvalue)
 	- [rename](#rename)
 
+## Other Languages
+
+- [English](./ParameterToken.en)
+
 # 简介
 
 模板或魔术字的参数。

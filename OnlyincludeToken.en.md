@@ -1,0 +1,48 @@
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [innerText](#innertext)
+- [Methods](#methods)
+	- [cloneNode](#clonenode)
+
+## Other Languages
+
+- [简体中文](./OnlyincludeToken)
+
+# Introduction
+
+Content wrapped in `<onlyinclude>` and `</onlyinclude>`. Only available when transcluded (i.e. `Parser.parse(text, true)`).
+
+✅ Available in the [Mini](./Home.en#mini) and [Browser](./Home.en#browser) versions.
+
+# Properties
+
+## innerText
+
+**type**: `string`  
+The text content of the tag.
+
+```js
+// innerText
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
+assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = '[[a]]';
+assert.equal(firstChild, '<onlyinclude>[[a]]</onlyinclude>');
+assert.strictEqual(firstChild.firstChild.type, 'link');
+```
+
+# Methods
+
+## cloneNode
+
+**returns**: `this`  
+Deep clone of the node.
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true),
+	cloned = firstChild.cloneNode();
+assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
+assert.equal(cloned, '<onlyinclude>a</onlyinclude>');
+assert.deepStrictEqual(cloned, firstChild);
+```

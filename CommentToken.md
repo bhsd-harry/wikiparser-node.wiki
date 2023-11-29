@@ -7,6 +7,10 @@
 	- [lint](#lint)
 	- [cloneNode](#clonenode)
 
+## Other Languages
+
+- [English](./CommentToken.en)
+
 # 简介
 
 HTML 注释。
@@ -39,7 +43,7 @@ assert.equal(firstChild, '<!---->');
 	<summary>展开</summary>
 
 **type**: `true`  
-IncludeToken 不可见，只读。
+CommentToken 不可见，只读。
 
 ```js
 // hidden

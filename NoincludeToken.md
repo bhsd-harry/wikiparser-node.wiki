@@ -4,6 +4,10 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 
+## Other Languages
+
+- [English](./NoincludeToken.en)
+
 # 简介
 
 非嵌入时为`<noinclude>`，嵌入时为`<includeonly>`或`<onlyinclude>`。
