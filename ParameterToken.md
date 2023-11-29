@@ -1,72 +1,188 @@
-# ParameterToken
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+	- [anon](#anon)
+	- [value](#value)
+	- [duplicated](#duplicated)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [getValue](#getvalue)
+	- [setValue](#setvalue)
+	- [rename](#rename)
+
+# 简介
+
 模板或魔术字的参数。
 
-## 实例属性<a id="parametertoken.instance.properties"></a>
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-**name**: string<a id="parametertoken.name"></a>  
-- 参数名。
+# Properties
+
+## name
+
+<details>
+    <summary>✅ 展开</summary>
+
+**type**: `string`  
+参数名，只读。
 
 ```js
-var root = Parser.parse('{{a|b| c = 1}}'),
-    [anonymous, named] = root.querySelectorAll('parameter');
+// name
+var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+assert.equal(named, 'c=');
 assert.strictEqual(anonymous.name, '1');
 assert.strictEqual(named.name, 'c');
 ```
+</details>
 
-**anon**: boolean<a id="parametertoken.anon"></a>  
-- 是否是匿名参数。
+## anon
+
+<details>
+    <summary>✅ 展开</summary>
+
+**type**: `boolean`  
+是否是匿名参数。
 
 ```js
-var root = Parser.parse('{{a|b| c = 1}}'),
-    [anonymous, named] = root.querySelectorAll('parameter');
-assert(anonymous.anon === true);
-assert(named.anon === false);
+// anon
+var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+assert.equal(named, 'c=');
+assert(anonymous.anon);
+assert.strictEqual(named.anon, false);
+anonymous.anon = false;
+assert.equal(anonymous, '1=b');
 ```
+</details>
 
-## 原型属性<a id="parametertoken.prototype.properties"></a>
+## value
 
-**value**: string<a id="parametertoken.value"></a>  
-- 参数值。实际上获得自[getValue](#parametertoken.getvalue)方法。
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+参见 [`getValue`](#getvalue) 和 [`setValue`](#setvalue) 方法。
+</details>
+
+## duplicated
+
+<details>
+    <summary>展开</summary>
+
+**type**: `boolean`  
+是否是重复参数。
 
 ```js
-var root = Parser.parse('{{a| b | c = 1 }}'),
+// duplicated
+var root = Parser.parse('{{a|b|1=}}'),
     [anonymous, named] = root.querySelectorAll('parameter');
-assert.strictEqual(anonymous.value, ' b '); // 模板的匿名参数保留首尾的空白字符
-assert.strictEqual(named.value, '1'); // 模板的命名参数不保留首尾的空白字符
+assert.equal(anonymous, 'b');
+assert.equal(named, '1=');
+assert(anonymous.duplicated);
+assert(named.duplicated);
+anonymous.duplicated = false;
+assert.equal(root, '{{a|b}}');
 ```
+</details>
 
-## 原型方法<a id="parametertoken.prototype.methods"></a>
+# Methods
 
-**getValue**(): string<a id="parametertoken.getvalue"></a>  
-- 获取参数值。
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns** `LintError[]`  
+报告潜在语法错误。
 
 ```js
-var root = Parser.parse('{{a| b | c = 1 }}'),
-    [anonymous, named] = root.querySelectorAll('parameter');
+// lint
+var parameter = Parser.parse('{{a|http://a.com/index.php?a=1}}').querySelector('parameter');
+assert.equal(parameter, 'http://a.com/index.php?a=1');
+assert.deepStrictEqual(parameter.lint(), [
+    {
+        severity: 'error',
+        message: 'unescaped query string in an anonymous parameter',
+        startLine: 0,
+        startCol: 28,
+        startIndex: 28,
+        endLine: 0,
+        endCol: 29,
+        endIndex: 29,
+        excerpt: 'http://a.com/index.php?a=1',
+    },
+]);
+```
+</details>
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode
+var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+assert.equal(named, 'c=');
+assert.deepStrictEqual(anonymous.cloneNode(), anonymous);
+assert.deepStrictEqual(named.cloneNode(), named);
+```
+</details>
+
+## getValue
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `string`  
+获取参数值。
+
+```js
+// getValue
+var [anonymous, named] = Parser.parse('{{a| b | c = 1 }}').querySelectorAll('parameter');
+assert.equal(anonymous, ' b ');
+assert.equal(named, ' c = 1 ')
 assert.strictEqual(anonymous.getValue(), ' b '); // 模板的匿名参数保留首尾的空白字符
 assert.strictEqual(named.getValue(), '1'); // 模板的命名参数不保留首尾的空白字符
 ```
+</details>
 
-**setValue**(value: any): void<a id="parametertoken.setvalue"></a>  
-- 设置参数值。
+## setValue
 
-```js
-var root = Parser.parse('{{a|b=1}}'),
-    param = root.querySelector('parameter');
-param.setValue(' 2 ');
-assert.strictEqual(root.toString(), '{{a|b= 2 }}'); // setValue方法总是保留空白字符，哪怕是无效的
-```
+<details>
+    <summary>展开</summary>
 
-**rename**(key: string, force?: boolean = false): void<a id="parametertoken.rename"></a>  
-- 重命名参数，可选是否在导致重复参数时抛出错误。
+**param**: `string` 参数值  
+设置参数值。
 
 ```js
-var root = Parser.parse('{{a|b=1|c=2}}'),
-    param = root.querySelector('parameter');
-try {
-    param.rename('c');
-    throw new Error();
-} catch (e) {
-    assert.strictEqual(e.message, '参数更名造成重复参数：c');
-}
+// setValue
+var parameter = Parser.parse('{{a|b=1}}').querySelector('parameter');
+assert.equal(parameter, 'b=1');
+parameter.setValue(' 2 ');
+assert.equal(parameter, 'b= 2 '); // setValue方法总是保留空白字符，哪怕是无效的
 ```
+</details>
+
+## rename
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string` 新参数名  
+修改参数名。
+
+```js
+// rename
+var parameter = Parser.parse('{{a|b=1}}').querySelector('parameter');
+assert.equal(parameter, 'b=1');
+parameter.rename('c');
+assert.equal(parameter, 'c=1');
+```
+</details>
