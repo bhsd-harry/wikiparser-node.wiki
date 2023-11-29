@@ -155,3 +155,4 @@ assert.equal(firstChild, '==a==');
 firstChild.setLevel(3);
 assert.equal(firstChild, '===a===');
 ```
+</details>

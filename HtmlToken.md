@@ -72,6 +72,7 @@ assert(firstChild.selfClosing);
 firstChild.selfClosing = false;
 assert.equal(firstChild, '<br>');
 ```
+</details>
 
 # Methods
 

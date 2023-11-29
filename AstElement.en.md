@@ -379,6 +379,7 @@ assert.equal(root, '[[a]]c');
 
 **returns**: `LintError[]`  
 Report potential grammar errors, see the documentation for each type of [nodes](./Tokens.en) for details.
+</details>
 
 ## print
 
