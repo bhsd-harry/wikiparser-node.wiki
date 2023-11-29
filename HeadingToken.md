@@ -1,36 +1,153 @@
-# HeadingToken
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+	- [level](#level)
+	- [innerText](#innertext)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [setLevel](#setlevel)
+
+# 简介
+
 章节标题。
 
-## 实例属性<a id="headingtoken.instance.properties"></a>
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-**name**: string<a id="headingtoken.name"></a>  
-- 字符串格式的标题层级。
+# Properties
+
+## name
+
+<details>
+    <summary>✅ 展开</summary>
+
+**type**: `string`  
+字符串格式的标题层级，只读。
 
 ```js
-var root = Parser.parse('==a=='),
-    header = root.firstChild;
-assert.strictEqual(header.name, '2');
+// name
+var {firstChild} = Parser.parse('==a==');
+assert.equal(firstChild, '==a==');
+assert.strictEqual(firstChild.name, '2');
 ```
+</details>
 
-## 原型属性<a id="headingtoken.prototype.properties"></a>
+## level
 
-**innerText**: string<a id="headingtoken.innertext"></a>  
-- 标题内部可见文本。
+<details>
+    <summary>✅ 展开</summary>
+
+**type**: `number`  
+标题层级，只读。
 
 ```js
-var root = Parser.parse('==<noinclude>a</noinclude><includeonly>b</includeonly>=='),
-    header = root.firstChild;
-assert.strictEqual(header.innerText, 'a');
+// name
+var {firstChild} = Parser.parse('==a==');
+assert.equal(firstChild, '==a==');
+assert.strictEqual(firstChild.level, 2);
 ```
+</details>
 
-## 原型方法<a id="headingtoken.prototype.methods"></a>
+## innerText
 
-**setLevel**(n: number): void<a id="headingtoken.setlevel"></a>  
-- 修改标题层级。
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+内部文本。
 
 ```js
-var root = Parser.parse('==a=='),
-    header = root.firstChild;
-header.setLevel(3);
-assert.strictEqual(root.toString(), '===a===');
+// innerText
+var {firstChild} = Parser.parse('==a==');
+assert.equal(firstChild, '==a==');
+assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = 'b';
+assert.equal(firstChild, '==b==');
+```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: `LintError[]`  
+报告潜在语法错误。
+
+```js
+// lint
+var header = Parser.parse(`<p
+=a==
+>`).querySelector('heading');
+assert.equal(header, '=a==');
+assert.deepStrictEqual(header.lint(), [
+    {
+        severity: 'error',
+        message: '<h1>',
+        startLine: 1,
+        startCol: 0,
+        startIndex: 3,
+        endLine: 1,
+        endCol: 4,
+        endIndex: 7,
+        excerpt: '=a==',
+    },
+    {
+        severity: 'error',
+        message: 'unbalanced "=" in a section header',
+        startLine: 1,
+        startCol: 0,
+        startIndex: 3,
+        endLine: 1,
+        endCol: 4,
+        endIndex: 7,
+        excerpt: '=a==',
+    },
+    {
+        severity: 'error',
+        message: 'section header in a HTML tag',
+        startLine: 1,
+        startCol: 0,
+        startIndex: 3,
+        endLine: 1,
+        endCol: 4,
+        endIndex: 7,
+        excerpt: '=a==',
+    },
+])
+```
+</details>
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse('==a==');
+assert.equal(firstChild, '==a==');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+</details>
+
+## setLevel
+
+<details>
+	<summary>展开</summary>
+
+**param**: `number` 标题层级  
+设置标题层级。
+
+```js
+// setLevel
+var {firstChild} = Parser.parse('==a==');
+assert.equal(firstChild, '==a==');
+firstChild.setLevel(3);
+assert.equal(firstChild, '===a===');
 ```
