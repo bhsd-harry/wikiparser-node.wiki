@@ -13,6 +13,10 @@
 	- [substringData](#substringdata)
 	- [splitText](#splittext)
 
+## Other Languages
+
+- [English](./AstText.en)
+
 # 简介
 
 纯文本节点，继承了 [AstNode](./AstNode) 的属性和方法。仿照 [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) 类设计，属性和方法也和 Text 类非常相似。

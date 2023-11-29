@@ -34,6 +34,10 @@
 	- [cloneContents](#clonecontents)
 </details>
 
+## Other Languages
+
+- [English](./AstRange.en)
+
 # 简介
 
 仿照 [Range](https://developer.mozilla.org/en-US/docs/Web/API/Range) 类设计，属性和方法也和 Range 类非常相似。

@@ -42,6 +42,10 @@
 	- [echo](#echo)
 </details>
 
+# Other Languages
+
+- [English](./AstElement.en)
+
 # 简介
 
 AstElement 是[非纯文本节点](./Token)的基类，仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计，属性和方法也和 HTMLElement 类非常相似。AstElement 继承了 [AstNode](./AstNode) 类的全部属性和方法，这里不再列出。

@@ -14,7 +14,6 @@
 	- [nextElementSibling](#nextelementsibling)
 	- [previousElementSibling](#previouselementsibling)
 	- [isConnected](#isconnected)
-	- [ownerDocument](#ownerdocument)
 	- [eof](#eof)
 	- [offsetTop](#offsettop)
 	- [offsetLeft](#offsetleft)
@@ -40,6 +39,10 @@
 	- [indexFromPos](#indexfrompos)
 	- [getBoundingClientRect](#getboundingclientrect)
 </details>
+
+# Other Languages
+
+- [English](./AstNode.en)
 
 # 简介
 
@@ -214,22 +217,6 @@ var {firstChild} = Parser.parse('a');
 assert(firstChild.isConnected);
 firstChild.remove();
 assert.strictEqual(firstChild.isConnected, false);
-```
-</details>
-
-## ownerDocument
-
-<details>
-	<summary>展开</summary>
-
-**type**: [`Token`](./Token)  
-不是自身的根节点，只读。
-
-```js
-// ownerDocument
-var root = Parser.parse('a');
-assert.strictEqual(root.firstChild.ownerDocument, root);
-assert.strictEqual(root.ownerDocument, undefined);
 ```
 </details>
 

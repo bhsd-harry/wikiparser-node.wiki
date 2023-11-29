@@ -9,6 +9,10 @@
 	- [setName](#setname)
 	- [setDefault](#setdefault)
 
+# Other Languages
+
+- [English](./ArgToken.en)
+
 # 简介
 
 被 `{{{}}}` 包裹的模板参数。
