@@ -1,40 +1,160 @@
-# TdToken
+- [简介](#简介)
+- [Properties](#properties)
+	- [subtype](#subtype)
+	- [rowspan](#rowspan)
+	- [colspan](#colspan)
+	- [innerText](#innertext)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [isIndependent](#isindependent)
+	- [cloneNode](#clonenode)
+
+## Other Languages
+
+- [English](./TdToken.en)
+
+# 简介
+
 表格单元格。
 
-## 原型属性<a id="tdtoken.prototype.properties"></a>
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-**subtype**: 'td'\|'th'\|'caption'<a id="tdtoken.subtype"></a>  
-- 单元格类型。
+# Properties
+
+## subtype
+
+<details>
+    <summary>✅ 展开</summary>
+
+**type**: `'td' | 'th' | 'caption'`  
+单元格类型。
 
 ```js
-var root = Parser.parse('{|\n|+\n!\n|\n|}'),
-    [caption, th, td] = root.querySelectorAll('td');
+// subtype
+var [caption, th, td] = Parser.parse('{|\n|+\n!\n|\n|}').querySelectorAll('td');
+assert.equal(caption, '\n|+');
+assert.equal(th, '\n!');
+assert.equal(td, '\n|');
 assert.strictEqual(caption.subtype, 'caption');
 assert.strictEqual(th.subtype, 'th');
 assert.strictEqual(td.subtype, 'td');
+th.subtype = 'td';
+assert.equal(th, '\n|');
 ```
+</details>
 
-**rowspan**: number<a id="tdtoken.rowspan"></a>  
+## rowspan
+
+<details>
+    <summary>展开</summary>
+
+**type**: `number`  
 
 ```js
-var root = Parser.parse('{|\n|\n|}'),
-    td = root.querySelector('td');
+// rowspan
+var td = Parser.parse('{|\n|\n|}').querySelector('td');
+assert.equal(td, '\n|');
 assert.strictEqual(td.rowspan, 1);
+td.rowspan = 2;
+assert.equal(td, '\n|rowspan="2"|');
 ```
+</details>
 
-**colspan**: number<a id="tdtoken.colspan"></a>  
+## colspan
+
+<details>
+    <summary>展开</summary>
+
+**type**: `number`  
 
 ```js
-var root = Parser.parse('{|\n|\n|}'),
-    td = root.querySelector('td');
+// colspan
+var td = Parser.parse('{|\n|\n|}').querySelector('td');
+assert.equal(td, '\n|');
 assert.strictEqual(td.colspan, 1);
+td.colspan = 2;
+assert.equal(td, '\n|colspan="2"|');
 ```
+</details>
 
-**innerText**: string<a id="tdtoken.innertext"></a>  
-- 内部可见文本。
+## innerText
+
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+内部wikitext。
 
 ```js
-var root = Parser.parse('{|\n|<!-- -->\na\n|}'),
-    td = root.querySelector('td');
-assert.strictEqual(td.innerText, '\na');
+// innerText
+var td = Parser.parse('{|\n|\n|}').querySelector('td');
+assert.equal(td, '\n|');
+assert.strictEqual(td.innerText, '');
+td.innerText = 'a';
+assert.equal(td, '\n|a');
 ```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `LintError[]`  
+报告潜在语法错误。
+
+```js
+// lint
+var td = Parser.parse('{|\n|rowspan=2|a|b\n|}').querySelector('td');
+assert.equal(td, '\n|rowspan=2|a|b');
+assert.deepEqual(td.lint(), [
+    {
+        severity: 'warning',
+        message: 'additional "|" in a table cell',
+        startLine: 1,
+        startCol: 11,
+        startIndex: 14,
+        endLine: 1,
+        endCol: 14,
+        endIndex: 17,
+        excerpt: 'a|b',
+    },
+]);
+```
+</details>
+
+## isIndependent
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `boolean`  
+是否位于行首。
+
+```js
+// isIndependent
+var [a, b] = Parser.parse('{|\n!a||b\n|}').querySelectorAll('td');
+assert.equal(a, '\n!a');
+assert.equal(b, '||b');
+assert(a.isIndependent());
+assert.strictEqual(b.isIndependent(), false);
+```
+</details>
+
+## cloneNode
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode
+var th = Parser.parse('{|\n!a\n|}').querySelector('td');
+assert.equal(th, '\n!a');
+assert.deepStrictEqual(th.cloneNode(), th);
+```
+</details>
