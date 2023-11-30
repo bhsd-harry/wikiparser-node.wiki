@@ -13,7 +13,7 @@
 	- [substringData](#substringdata)
 	- [splitText](#splittext)
 
-## Other Languages
+# Other Languages
 
 - [English](./AstText.en)
 

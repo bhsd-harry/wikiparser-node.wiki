@@ -24,7 +24,7 @@
 	- [toggleAttr](#toggleattr)
 </details>
 
-## Other Languages
+# Other Languages
 
 - [English](./AttributesToken.en)
 

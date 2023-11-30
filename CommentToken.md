@@ -7,7 +7,7 @@
 	- [lint](#lint)
 	- [cloneNode](#clonenode)
 
-## Other Languages
+# Other Languages
 
 - [English](./CommentToken.en)
 

@@ -17,7 +17,7 @@
 	- [rename](#rename)
 </details>
 
-## Other Languages
+# Other Languages
 
 - [English](./AttributeToken.en)
 

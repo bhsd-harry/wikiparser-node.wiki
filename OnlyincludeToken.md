@@ -4,7 +4,7 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 
-## Other Languages
+# Other Languages
 
 - [English](./OnlyincludeToken.en)
 

@@ -17,7 +17,7 @@
 	- [getAllRows](#getallrows)
 </details>
 
-## Other Languages
+# Other Languages
 
 - [English](./TableToken.en)
 

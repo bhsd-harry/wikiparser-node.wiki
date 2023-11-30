@@ -35,7 +35,7 @@
 	- [escapeTables](#escapetables)
 </details>
 
-## Other Languages
+# Other Languages
 
 - [English](./TranscludeToken.en)
 

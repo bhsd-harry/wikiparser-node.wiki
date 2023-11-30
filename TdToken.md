@@ -9,7 +9,7 @@
 	- [isIndependent](#isindependent)
 	- [cloneNode](#clonenode)
 
-## Other Languages
+# Other Languages
 
 - [English](./TdToken.en)
 

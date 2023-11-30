@@ -31,7 +31,7 @@
 	- [flatten](#flatten)
 </details>
 
-## Other Languages
+# Other Languages
 
 - [English](./Token.en)
 

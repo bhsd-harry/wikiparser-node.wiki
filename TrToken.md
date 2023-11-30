@@ -8,7 +8,7 @@
 	- [getNthCol](#getnthcol)
 	- [insertTableCell](#inserttablecell)
 
-## Other Languages
+# Other Languages
 
 - [English](./TrToken.en)
 
