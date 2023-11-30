@@ -1,13 +1,51 @@
-# DoubleUnderscoreToken
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+- [Methods](#methods)
+	- [cloneNode](#clonenode)
+
+## Other Languages
+
+- [English](./DoubleUnderscoreToken.en)
+
+# 简介
+
 状态开关。
 
-## 实例属性<a id="doubleunderscoretoken.instance.properties"></a>
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。
 
-**name**: string<a id="doubleunderscoretoken.name"></a>  
-- 小写的状态开关名。
+# Properties
+
+## name
+
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+小写的状态开关名，只读。
 
 ```js
-var root = Parser.parse('__NOTOC__'),
-    doubleUnderscore = root.firstChild;
-assert.strictEqual(doubleUnderscore.name, 'notoc');
+// name
+var {firstChild} = Parser.parse('__NOTOC__');
+assert.equal(firstChild, '__NOTOC__');
+assert.strictEqual(firstChild.name, 'notoc');
 ```
+</details>
+
+# Methods
+
+## cloneNode
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse('__NOTOC__');
+assert.equal(firstChild, '__NOTOC__');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+</details>
