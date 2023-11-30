@@ -11,7 +11,7 @@
 	- [setValue](#setvalue)
 	- [rename](#rename)
 
-## Other Languages
+# Other Languages
 
 - [简体中文](./ParameterToken)
 

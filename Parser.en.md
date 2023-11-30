@@ -9,7 +9,7 @@
 	- [parse](#parse)
 	- [isInterwiki](#isinterwiki)
 
-## Other Languages
+# Other Languages
 
 - [简体中文](./Parser)
 

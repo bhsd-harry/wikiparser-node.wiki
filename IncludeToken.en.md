@@ -9,7 +9,7 @@
 	- [cloneNode](#clonenode)
 	- [removeAttr](#removeattr)
 
-## Other Languages
+# Other Languages
 
 - [简体中文](./IncludeToken)
 

@@ -10,7 +10,7 @@
 - [Methods](#methods)
 	- [autoConvert](#autoconvert)
 
-## Other Languages
+# Other Languages
 
 - [简体中文](./Title)
 

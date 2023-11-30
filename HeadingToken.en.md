@@ -8,7 +8,7 @@
 	- [cloneNode](#clonenode)
 	- [setLevel](#setlevel)
 
-## Other Languages
+# Other Languages
 
 - [简体中文](./HeadingToken)
 

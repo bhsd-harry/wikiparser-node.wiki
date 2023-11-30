@@ -10,7 +10,7 @@
 	- [replaceTag](#replacetag)
 	- [fix](#fix)
 
-## Other Languages
+# Other Languages
 
 - [简体中文](./HtmlToken)
 

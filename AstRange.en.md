@@ -34,7 +34,7 @@
 	- [cloneContents](#clonecontents)
 </details>
 
-## Other Languages
+# Other Languages
 
 - [简体中文](./AstRange)
 
