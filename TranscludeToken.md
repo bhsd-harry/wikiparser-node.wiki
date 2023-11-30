@@ -35,6 +35,10 @@
 	- [escapeTables](#escapetables)
 </details>
 
+## Other Languages
+
+- [English](./TranscludeToken.en)
+
 # 简介
 
 模板或魔术字。

@@ -17,8 +17,7 @@ wikiparser-node 解析生成的语法树的每个非[纯文本节点](./AstText)
 |[arg](./ArgToken)|`{{{}}}`包裹的参数
 |[arg-name<br>arg-default](./Token)|参数名和预设值
 |[magic-word<br>template](./TranscludeToken)|魔术字或模板
-|[magic-word-name](./SyntaxToken)|魔术字名称
-|[template-name<br>invoke-module<br>invoke-function](./Token)|模板名、Lua 模块名或Lua 函数名
+|[magic-word-name<br>template-name<br>invoke-module<br>invoke-function](./Token)|魔术字名、模板名、Lua 模块名或Lua 函数名
 |[parameter](./ParameterToken)|模板参数
 |[parameter-key<br>parameter-value](./Token)|模板参数名和值
 |[heading](./HeadingToken)|章节标题
@@ -27,7 +26,6 @@ wikiparser-node 解析生成的语法树的每个非[纯文本节点](./AstText)
 |[table](./TableToken)|表格
 |[tr](./TrToken)|表格行
 |[td](./TdToken)|表格单元格
-|[table-syntax](./SyntaxToken)|表格语法节点
 |[td-inner](./Token)|表格单元格内的文本
 |[double-underscore](./DoubleUnderscoreToken)|状态开关
 |[hr](./HrToken)|水平线

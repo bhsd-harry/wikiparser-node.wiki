@@ -15,7 +15,7 @@
 
 # Introduction
 
-Template parameters wrapped in `{{{}}}`.
+Template arguments wrapped in `{{{}}}`.
 
 ✅ Available in the [Mini](./Home.en#mini) and [Browser](./Home.en#browser) versions.
 
@@ -45,7 +45,7 @@ assert.equal(firstChild, '{{{a|b}}}');
     <summary>Expand</summary>
     
 **type**: `string`  
-Name of the parameter, read-only.
+Name of the argument, read-only.
 
 ```js
 // name
@@ -137,8 +137,8 @@ assert.equal(firstChild, '{{{a|b}}}');
 <details>
     <summary>Expand</summary>
     
-**param**: `string` new parameter name  
-Set the parameter name.
+**param**: `string` new argument name  
+Set the argument name.
 
 ```js
 // setName
