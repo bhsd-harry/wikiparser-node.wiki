@@ -12,7 +12,7 @@
 
 Content wrapped in `<onlyinclude>` and `</onlyinclude>`. Only available when transcluded (i.e. `Parser.parse(text, true)`).
 
-✅ Available in the [Mini](./Home.en#mini) and [Browser](./Home.en#browser) versions.
+All of the following properties and methods are not available in the [Mini](./Home.en#mini) and [Browser](./Home.en#browser) versions. 
 
 # Properties
 
