@@ -1,26 +1,150 @@
-# CategoryToken
-分类。这个类继承了 [LinkToken](./13.-LinkToken) 类。
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+	- [link](#link)
+	- [sortkey](#sortkey)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [setTarget](#settarget)
+	- [setSortkey](#setsortkey)
 
-## 实例属性<a id="categorytoken.instance.properties"></a>
+# Other Languages
 
-**sortkey**: string<a id="categorytoken.sortkey"></a>  
-- 分类关键字。
+- [English](./CategoryToken.en)
+
+# 简介
+
+分类。
+
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+
+# Properties
+
+## name
+
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+分类名，只读。
 
 ```js
-var root = Parser.parse('[[category:a|*]]'),
-    category = root.firstChild;
-assert.strictEqual(category.sortkey, '*');
+// name
+var {firstChild} = Parser.parse('[[category:a]]');
+assert.strictEqual(firstChild.name, 'Category:A');
 ```
+</details>
 
-## 原型方法<a id="categorytoken.prototype.methods"></a>
+## link
 
-**setSortkey**(text: string): void<a id="categorytoken.setsortkey"></a>  
-- 修改分类关键字，实际上就是 [setLinkText](./13.-LinkToken#linktoken.setlinktext) 方法的别名。
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+完整链接。
 
 ```js
-var root = Parser.parse('[[category:a]]'),
-    category = root.firstChild;
-category.setSortkey('*');
-assert.strictEqual(root.toString(), '[[category:a|*]]');
-````
+// link
+var {firstChild} = Parser.parse('[[category:a]]');
+assert.deepStrictEqual({...firstChild.link}, {
+    valid: true,
+    ns: 14,
+    encoded: false,
+    fragment: undefined,
+    interwiki: '',
+    conversionTable: new Map(),
+    redirects: new Map(),
+});
+firstChild.link = 'category:b';
+assert.equal(firstChild, '[[category:b]]');
+```
+</details>
+
+## sortkey
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+分类关键字。
+
+```js
+// sortkey
+var {firstChild} = Parser.parse('[[category:a|*]]');
+assert.strictEqual(firstChild.sortkey, '*');
+firstChild.sortkey = 'b';
+assert.equal(firstChild, '[[category:a|b]]');
+```
+</details>
+
+# Methods
+
+## lint
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `LintError[]`  
+报告潜在语法错误。
+
+```js
+// lint
+var {firstChild} = Parser.parse('[[category:a#]]');
+assert.deepStrictEqual(firstChild.lint(), [
+    {
+        severity: 'error',
+        message: 'useless fragment',
+        startLine: 0,
+        startCol: 2,
+        startIndex: 2,
+        endLine: 0,
+        endCol: 13,
+        endIndex: 13,
+        excerpt: 'category:a#',
+    }
+]);
+```
+</details>
+
+## cloneNode
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse('[[category:a#]]');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+</details>
+
+## setTarget
+<details>
+    <summary>展开</summary>
+
+**param**: `string` 分类目标  
+设置分类目标。
+
+```js
+// setTarget
+var {firstChild} = Parser.parse('[[category:a]]');
+firstChild.setTarget('category:b');
+assert.equal(firstChild, '[[category:b]]');
+```
+</details>
+
+## setSortkey
+<details>
+    <summary>展开</summary>
+
+**param**: `string` 排序关键字  
+设置排序关键字。
+
+```js
+// setSortkeyvar
+var {firstChild} = Parser.parse('[[category:a]]');
+firstChild.setSortkey('b');
+assert.equal(firstChild, '[[category:a|b]]');
+```
 </details>
