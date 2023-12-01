@@ -149,7 +149,7 @@ assert.strictEqual(b.isIndependent(), false);
     <summary>Expand</summary>
 
 **returns**: `this`  
-Deep clone of the node.
+Deep clone the node.
 
 ```js
 // cloneNode

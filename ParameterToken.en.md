@@ -127,7 +127,7 @@ assert.deepStrictEqual(parameter.lint(), [
 	<summary>Expand</summary>
 
 **returns**: `this`  
-Deep clone of the node.
+Deep clone the node.
 
 ```js
 // cloneNode

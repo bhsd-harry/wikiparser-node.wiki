@@ -1,118 +1,309 @@
-# LinkToken
+<details>
+	<summary>目录</summary>
+
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+	- [link](#link)
+	- [fragment](#fragment)
+	- [innerText](#innertext)
+	- [selfLink](#selflink)
+	- [interwiki](#interwiki)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [setTarget](#settarget)
+	- [setLinkText](#setlinktext)
+	- [setLangLink](#setlanglink)
+	- [setFragment](#setfragment)
+	- [asSelfLink](#asselflink)
+	- [pipeTrick](#pipetrick)
+</details>
+
+# Other Languages
+
+- [English](./LinkToken.en)
+
+# 简介
+
 内链，包括跨维基链接。
 
-## 实例属性<a id="linktoken.instance.properties"></a>
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-**name**: string<a id="linktoken.name"></a>  
-- 规范化的目标页面名称。
+# Properties
 
-```js
-var root = Parser.parse('[[:文件:a]]'),
-    link = root.firstChild;
-assert.strictEqual(link.name, 'File:A');
-```
+## name
 
-**selfLink**: boolean<a id="linktoken.selflink"></a>  
-- 是否是 selfLink。
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+规范化的目标页面名称，只读。
 
 ```js
-var root = Parser.parse('[[#a]]'),
-    link = root.firstChild;
-assert(link.selfLink === true);
+// name
+var {firstChild} = Parser.parse('[[a]]');
+assert.strictEqual(firstChild.name, 'A');
 ```
+</details>
 
-**fragment**: string<a id="linktoken.fragment"></a>  
-- URL 解码后的 fragment。
+## link
+
+<details>
+    <summary>展开</summary>
+
+**type**: [`Title`](./Title)  
+完整链接。
 
 ```js
-var root = Parser.parse('[[#.7B.7D]]'), // 兼容 MediaWiki 式的 fragment 编码
-    link = root.firstChild;
-assert.strictEqual(link.fragment, '{}');
+// name
+var {firstChild} = Parser.parse('[[a]]');
+assert.deepStrictEqual({...firstChild.link}, {
+    valid: true,
+    ns: 0,
+    fragment: undefined,
+    encoded: false,
+    interwiki: '',
+    conversionTable: new Map(),
+    redirects: new Map(),
+});
+firstChild.link = 'b';
+assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
 ```
+</details>
 
-**interwiki**: string<a id="linktoken.interwiki"></a>  
-- 跨维基前缀。
+## fragment
+
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
 
 ```js
-Parser.config = './config/llwiki'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
-var root = Parser.parse('[[zhwiki:a]]'),
-    link = root.firstChild;
-assert.strictEqual(link.interwiki, 'zhwiki');
+// fragment
+var {firstChild} = Parser.parse('[[#.7B.7D]]'); // 兼容 MediaWiki 式的 fragment 编码
+assert.strictEqual(firstChild.fragment, '{}');
+firstChild.fragment = 'a';
+assert.equal(firstChild, '[[#a]]');
 ```
+</details>
 
-## 原型属性<a id="linktoken.prototype.properties"></a>
+## innerText
 
-**innerText**: string<a id="linktoken.innertext"></a>  
-- 链接显示文字。
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+链接显示文字。
 
 ```js
-var root = Parser.parse('[[ : a ]][[b|<!-- -->\nc\n]]'),
-    [a, b] = root.children;
-assert.strictEqual(a.innerText, ' a '); // 未指定链接显示文字时会自动移除标题开头的':'
-assert.strictEqual(b.innerText, '\nc\n');
+// innerText
+var {firstChild, lastChild} = Parser.parse('[[a]][[b|c]]');
+assert.equal(firstChild, '[[a]]');
+assert.equal(lastChild, '[[b|c]]');
+assert.strictEqual(firstChild.innerText, 'a');
+assert.strictEqual(lastChild.innerText, 'c');
+firstChild.innerText = 'b';
+assert.equal(firstChild, '[[a|b]]');
 ```
+</details>
 
-## 原型方法<a id="linktoken.prototype.methods"></a>
+## selfLink
 
-**setTarget**(link: string): void<a id="linktoken.settarget"></a>  
-- 修改内链目标。
+<details>
+    <summary>展开</summary>
+
+**type**: `boolean`  
+是否链接到自身。
 
 ```js
-var root = Parser.parse('[[a]]'),
-    link = root.firstChild;
-link.setTarget('b');
-assert.strictEqual(root.toString(), '[[:b]]'); // 自动在开头添加':'
+// selfLink
+var {firstChild} = Parser.parse('[[a#a]]');
+assert.strictEqual(firstChild.selfLink, false);
+firstChild.selfLink = true;
+assert.equal(firstChild, '[[#a]]');
 ```
+</details>
 
-**setLangLink**(lang: string, link: string): void<a id="linktoken.setlanglink"></a>  
-- 修改为跨语言链接。
+## interwiki
+
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+跨维基前缀。
 
 ```js
-Parser.config = './config/moegirl'; // 跨语言链接依赖每个MediaWiki站点具体的设定
-var root = Parser.parse('[[a]]'),
-    link = root.firstChild;
-link.setLangLink('en', 'b');
-assert.strictEqual(root.toString(), '[[en:b]]'); // 与setTarget方法不同，开头没有':'
+// interwiki
+Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
+var {firstChild} = Parser.parse('[[zhwp:a]]');
+assert.strictEqual(firstChild.interwiki, 'zhwp');
+firstChild.interwiki = 'enwp';
+assert.equal(firstChild, '[[:enwp:A]]');
 ```
+</details>
 
-**setFragment**(fragment: string): void<a id="linktoken.setfragment"></a>  
-- 不改变目标页面，仅修改 fragment。
+# Methods
+
+## lint
+
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `LintError[]`  
+报告潜在语法错误。
 
 ```js
-var root = Parser.parse('[[:file:a]]'),
-    link = root.firstChild;
-link.setFragment('b');
-assert.strictEqual(root.toString(), '[[:File:A#b]]'); // 这个方法会同时规范化页面名
+// lint
+var {firstChild} = Parser.parse('[[%61{{lj|b}}|c|]]');
+assert.deepStrictEqual(firstChild.lint(), [
+    {
+        severity: 'warning',
+        message: 'template in an internal link target',
+        startLine: 0,
+        startCol: 2,
+        startIndex: 2,
+        endLine: 0,
+        endCol: 13,
+        endIndex: 13,
+        excerpt: '%61{{lj|b}}',
+    },
+    {
+        severity: 'error',
+        message: 'unnecessary URL encoding in an internal link',
+        startLine: 0,
+        startCol: 2,
+        startIndex: 2,
+        endLine: 0,
+        endCol: 13,
+        endIndex: 13,
+        excerpt: '%61{{lj|b}}',
+    },
+    {
+        severity: 'warning',
+        message: 'additional "|" in the link text',
+        startLine: 0,
+        startCol: 14,
+        startIndex: 14,
+        endLine: 0,
+        endCol: 16,
+        endIndex: 16,
+        excerpt: 'c|',
+    },
+]);
 ```
+</details>
 
-**asSelfLink**(fragment?: string): void<a id="linktoken.asselflink"></a>  
-- 当原链接带有或指定 fragment 时，将内链修改为 selfLink 格式。
+## cloneNode
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
 
 ```js
-var root = Parser.parse('[[a#b]]'),
-    link = root.firstChild;
-link.asSelfLink();
-assert.strictEqual(root.toString(), '[[#b]]');
+// lint
+var {firstChild} = Parser.parse('[[a]]');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+</details>
 
-**setLinkText**(linkText: string)<a id="linktoken.setlinktext"></a>  
-- 修改链接文本。
+## setTarget
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string`  
+设置链接目标。
 
 ```js
-var root = Parser.parse('[[a]]'),
-    link = root.firstChild;
-link.setLinkText('b');
-assert.strictEqual(root.toString(), '[[a|b]]');
-link.removeAt(1); // 若要移除链接文本，直接使用removeAt方法即可
-assert.strictEqual(root.toString(), '[[a]]');
+// setTarget
+var {firstChild} = Parser.parse('[[a]]');
+firstChild.setTarget('b');
+assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
 ```
+</details>
 
-**pipeTrick**(): void<a id="linktoken.pipetrick"></a>  
-- 模拟解析器预转换的 pipe trick。
+## setLinkText
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string`  
+设置链接显示文字。
 
 ```js
-var root = Parser.parse('[[help:a (b)]]'),
-    link = root.firstChild;
-link.pipeTrick();
-assert.strictEqual(root.toString(), '[[help:a (b)|a]]');
+// setLinkText
+var {firstChild} = Parser.parse('[[a]]');
+firstChild.setLinkText('b');
+assert.equal(firstChild, '[[a|b]]');
+firstChild.setLinkText('c');
+assert.equal(firstChild, '[[a|c]]');
 ```
+</details>
+
+## setLangLink
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string`  
+**param**: `string`  
+设置跨语言链接。
+
+```js
+// setLangLink
+Parser.config = 'moegirl'; // 跨语言链接依赖每个MediaWiki站点具体的设定
+var {firstChild} = Parser.parse('[[a]]');
+firstChild.setLangLink('en', 'b');
+assert.equal(firstChild, '[[en:b]]'); // 与setTarget方法不同，开头没有':'
+```
+</details>
+
+## setFragment
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string`  
+设置fragment。
+
+```js
+// setFragment
+var {firstChild} = Parser.parse('[[a]]');
+firstChild.setFragment('b');
+assert.equal(firstChild, '[[:A#b]]'); // 这个方法会同时规范化页面名
+```
+</details>
+
+## asSelfLink
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string`  
+修改为到自身的链接。
+
+```js
+// asSelfLink
+var {firstChild} = Parser.parse('[[a#b]]');
+firstChild.asSelfLink();
+assert.equal(firstChild, '[[#b]]');
+```
+</details>
+
+## pipeTrick
+
+<details>
+    <summary>展开</summary>
+
+自动生成管道符后的链接文字。
+
+```js
+// pipeTrick
+var {firstChild} = Parser.parse('[[a (b)]]');;
+firstChild.pipeTrick();
+assert.equal(firstChild, '[[a (b)|a]]');
+```
+</details>

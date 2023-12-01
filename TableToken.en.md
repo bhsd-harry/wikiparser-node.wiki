@@ -110,7 +110,7 @@ assert.equal(firstChild, '{|\n!a\n|}');
     <summary>Expand</summary>
 
 **returns**: `this`  
-Deep clone of the node.
+Deep clone the node.
 
 ```js
 // cloneNode

@@ -321,7 +321,7 @@ assert.deepStrictEqual(firstChild.getPossibleValues(), [b.lastChild, c.lastChild
     <summary>Expand</summary>
     
 **returns**: `this`  
-Deep clone of the node.
+Deep clone the node.
 
 ```js
 // cloneNode
@@ -616,6 +616,6 @@ var root = Parser.parse('{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}'),
     {firstChild} = root;
 assert.equal(firstChild, '{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}');
 firstChild.escapeTables();
-assert.equal(root.toString(), '{{a|b=c\n{{(!}}\n{{!}}-\n{{!}}rowspan=2{{!}}d\n{{!)}}\n}}');
+assert.equal(root.toString(), '{{a|b=c\n{{{!}}\n{{!}}-\n{{!}}rowspan=2{{!}}d\n{{!}}}\n}}');
 ```
 </details>

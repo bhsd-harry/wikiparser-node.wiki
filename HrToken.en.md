@@ -20,7 +20,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
     <summary>Expand</summary>
 
 **returns**: `this`  
-Deep clone of the node.
+Deep clone the node.
 
 ```js
 // cloneNode

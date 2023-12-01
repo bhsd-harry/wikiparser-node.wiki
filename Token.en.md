@@ -367,7 +367,7 @@ Similar to [`Parser.isInterwiki`](./Parser.en#isinterwiki), but using the same p
 	<summary>Expand</summary>
 
 **returns**: `this`  
-Deep clone of the node. Different types of nodes use different algorithms.
+Deep clone the node. Different types of nodes use different algorithms.
 </details>
 
 ## sections
