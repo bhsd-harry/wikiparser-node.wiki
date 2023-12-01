@@ -52,7 +52,7 @@ assert.strictEqual(firstChild.name, 'A');
 <details>
     <summary>Expand</summary>
 
-**type**: [`Title`](./Title)  
+**type**: [`Title`](./Title.en)  
 Full link target.
 
 ```js

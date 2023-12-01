@@ -1,0 +1,59 @@
+- [简介](#简介)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+
+# Other Languages
+
+- [English](./QuoteToken.en)
+
+# 简介
+
+单引号（斜体或粗体）。
+
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+
+# Methods
+
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: `LintError[]`  
+报告潜在语法错误。
+
+```js
+// lint
+var {lastChild} = Parser.parse("''''");
+assert.equal(lastChild, "'''");
+assert.deepStrictEqual(lastChild.lint(), [
+	{
+		severity: 'error',
+		message: `lonely "'"`,
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 1,
+		endIndex: 1,
+		excerpt: "''''",
+	},
+])
+```
+</details>
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse("''");
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+</details>
