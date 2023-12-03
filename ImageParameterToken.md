@@ -1,63 +1,219 @@
-# ImageParameterToken
+<details>
+	<summary>目录</summary>
+
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+	- [link](#link)
+	- [value](#value)
+	- [size](#size)
+	- [width](#width)
+	- [height](#height)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [getValue](#getvalue)
+	- [setValue](#setvalue)
+</details>
+
+# Other Languages
+
+- [English](./ImageParameterToken.en)
+
+# 简介
+
 图片参数。
 
-## 原型属性<a id="imageparametertoken.prototype.properties"></a>
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-**link**: string\|Title<a id="imageparametertoken.link"></a>  
-- 链接目标。如果是`link`参数会有此属性。
+# Properties
+
+## name
+
+<details>
+    <summary>✅ 展开</summary>
+
+**type**: `string`  
+参数名。
 
 ```js
-var root = Parser.parse('<gallery>a|link= category : b </gallery>'),
-    link = root.querySelector('image-parameter');
-assert.deepStrictEqual(link.link, root.normalizeTitle('Category:B'));
-link.link = '//c';
-assert.strictEqual(root.toString(), '<gallery>a|link=//c</gallery>');
+// name
+var param = Parser.parse('[[file:a|b]]').querySelector('image-parameter');
+assert.equal(param, 'b');
+assert.strictEqual(param.name, 'caption');
 ```
+</details>
 
-**size**: {width: string, height: string}<a id="imageparametertoken.size"></a>  
-**width**: number<a id="imageparametertoken.width"></a>  
-**height**: number<a id="imageparametertoken.height"></a>  
-- 图片尺寸。如果是大小参数会有此属性，另外这样的参数不会出现在[GalleryImageToken](./15.-FileToken和GalleryImageToken#galleryimagetoken)的子节点中。
+## link
+
+<details>
+    <summary>✅ 展开</summary>
+
+**type**: `string | Title`  
+图片链接。
 
 ```js
-var root = Parser.parse('[[file:a|x1px]]'),
-    width = root.querySelector('image-parameter');
-assert.deepStrictEqual(width.size, {width: '', height: '1'});
-assert.strictEqual(width.width, '');
-assert.strictEqual(width.height, '1');
-width.width = 1;
-assert.strictEqual(root.toString(), '[[file:a|1x1px]]');
+// link
+var param = Parser.parse('[[file:a|link=//b]]').querySelector('image-parameter');
+assert.equal(param, 'link=//b');
+assert.strictEqual(param.link, '//b');
+param.link = 'c';
+assert.equal(param, 'link=c');
 ```
+</details>
 
-**value**: string\|true<a id="imageparametertoken.value"></a>  
-- 参数值。实际上获得自[getValue](#imageparametertoken.getvalue)方法。
+## value
+
+<details>
+    <summary>展开</summary>
+
+**type**: `string | true`  
+见 [`getValue`](#getvalue) 和 [`setValue`](#setValue) 方法。
 
 ```js
-var root = Parser.parse('[[file:a|thumb|100px]]'),
-    [thumbnail, width] = root.querySelectorAll('image-parameter');
-assert(thumbnail.value === true);
-assert.strictEqual(width.value, '100');
+// value
+var param = Parser.parse('[[file:a|thumb]]').querySelector('image-parameter');
+assert.equal(param, 'thumb');
+assert.strictEqual(param.value, true);
+param.value = false;
+assert.strictEqual(param.parentNode, undefined);
 ```
+</details>
 
-## 原型方法<a id="imageparametertoken.prototype.methods"></a>
+## size
 
-**getValue**(): string\|true<a id="imageparametertoken.getvalue"></a>  
-- 获取图片参数值，类似 [ParameterToken.getValue](./08.-ParameterToken#parametertoken.getvalue) 方法。
+<details>
+    <summary>展开</summary>
+
+**type**: `{width: string, height: string}`  
+图片大小。
 
 ```js
-var root = Parser.parse('[[file:a|thumb|100px]]'),
-    [thumbnail, width] = root.querySelectorAll('image-parameter');
-assert(thumbnail.getValue() === true);
+// size
+var param = Parser.parse('[[file:a|1px]]').querySelector('image-parameter');
+assert.equal(param, '1px');
+assert.deepStrictEqual(param.size, {width: '1', height: ''});
+param.size = {width: '', height: '2'};
+assert.equal(param, 'x2px');
+```
+</details>
+
+## width
+
+<details>
+    <summary>展开</summary>
+
+**type**: `number`  
+图片宽度。
+
+```js
+// width
+var param = Parser.parse('[[file:a|1x1px]]').querySelector('image-parameter');
+assert.equal(param, '1x1px');
+assert.strictEqual(param.width, '1');
+param.width = undefined;
+assert.equal(param, 'x1px');
+```
+</details>
+
+## height
+
+<details>
+    <summary>展开</summary>
+
+**type**: `number`  
+图片高度。
+
+```js
+// height
+var param = Parser.parse('[[file:a|1x1px]]').querySelector('image-parameter');
+assert.equal(param, '1x1px');
+assert.strictEqual(param.height, '1');
+param.height = undefined;
+assert.equal(param, '1px');
+```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `LintError[]`  
+报告潜在语法错误。
+
+```js
+// lint
+var param = Parser.parse('[[file:a|link=%25]]').querySelector('image-parameter');
+assert.equal(param, 'link=%25');
+assert.deepStrictEqual(param.lint(), [
+    {
+        severity: 'error',
+        message: 'unnecessary URL encoding in an internal link',
+        startLine: 0,
+        startCol: 9,
+        startIndex: 9,
+        endLine: 0,
+        endCol: 17,
+        endIndex: 17,
+        excerpt: 'link=%25',
+    },
+]);
+```
+</details>
+
+## cloneNode
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode
+var param = Parser.parse('[[file:a|link=b]]').querySelector('image-parameter');
+assert.equal(param, 'link=b');
+assert.deepStrictEqual(param.cloneNode(), param);
+```
+</details>
+
+## getValue
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `string | true`  
+获取参数值。
+
+```js
+// getValue
+var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]').querySelectorAll('image-parameter');
+assert.equal(thumbnail, 'thumb');
+assert.equal(width, '100px');
+assert(thumbnail.getValue());
 assert.strictEqual(width.getValue(), '100');
 ```
+</details>
 
-**setValue**(value: string\|true): void<a id="imageparametertoken.setvalue"></a>  
-- 修改或移除图片参数，类似 [ParameterToken.setValue](./08.-ParameterToken#parametertoken.setvalue) 方法。
+## setValue
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string | true` 参数值  
+设置参数值。
 
 ```js
-var root = Parser.parse('[[file:a|thumb|100px]]'),
-    [thumbnail, width] = root.querySelectorAll('image-parameter');
+// setValue
+var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]').querySelectorAll('image-parameter');
+assert.equal(thumbnail, 'thumb');
+assert.equal(width, '100px');
 thumbnail.setValue(false);
 width.setValue('x100');
-assert.strictEqual(root.toString(), '[[file:a|x100px]]');
+assert.strictEqual(thumbnail.parentNode, undefined);
+assert.equal(width, 'x100px');
 ```
+</details>
