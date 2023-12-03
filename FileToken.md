@@ -1,134 +1,452 @@
-# FileToken
-文件。这个类继承了 [LinkToken](./13.-LinkToken) 类。
+<details>
+	<summary>目录</summary>
 
-## 原型属性<a id="filetoken.prototype.properties"></a>
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+	- [link](#link)
+	- [size](#size)
+	- [width](#width)
+	- [height](#height)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [getAllArgs](#getallargs)
+	- [getArgs](#getargs)
+	- [getFrameArgs](#getframeargs)
+	- [getHorizAlignArgs](#gethorizalignargs)
+	- [getVertAlignArgs](#getvertalignargs)
+	- [cloneNode](#clonenode)
+	- [setTarget](#settarget)
+	- [getArg](#getarg)
+	- [hasArg](#hasarg)
+	- [removeArg](#removearg)
+	- [getKeys](#getkeys)
+	- [getValues](#getvalues)
+	- [getValue](#getvalue)
+	- [setValue](#setvalue)
+</details>
 
-**link**: string\|Title<a id="filetoken.link"></a>  
-- 链接目标。
+# Other Languages
 
-```js
-var root = Parser.parse("[[file:a|link=[[talk:b]]]]"),
-    file = root.firstChild;
-assert.deepStrictEqual(file.link, root.normalizeTitle('Talk:B'));
-file.link = '//c';
-assert.strictEqual(root.toString(), '[[file:a|link=//c]]');
-```
+- [English](./FileToken.en)
 
-**size**: {width: string, height: string}<a id="filetoken.size"></a>  
-- 图片尺寸。
+# 简介
 
-```js
-var root = Parser.parse('[[file:a|x1px]]'),
-    file = root.firstChild;
-assert.deepStrictEqual(file.size, {width: '', height: '1'});
-```
+文件。
 
-**width**: number<a id="filetoken.width"></a>  
-- 图片宽度。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-```js
-var root = Parser.parse('[[file:a|1x1px]]'),
-    file = root.firstChild;
-assert.strictEqual(file.width, '1');
-file.width = undefined;
-assert.strictEqual(root.toString(), '[[file:a|x1px]]');
-```
+# Properties
 
-**height**: number<a id="filetoken.height"></a>  
-- 图片高度。
+## name
 
-```js
-var root = Parser.parse('[[file:a|1x1px]]'),
-    file = root.firstChild;
-assert.strictEqual(file.height, '1');
-file.height = undefined;
-assert.strictEqual(root.toString(), '[[file:a|1px]]');
-```
+<details>
+    <summary>展开</summary>
 
-## 原型方法<a id="filetoken.prototype.methods"></a>
-
-**getAllArgs**(): [ImageParameterToken](./16.-ImageParameterToken)[]<a id="filetoken.getallargs"></a>  
-- 获取所有图片参数，类似 [TranscludeToken.getAllArgs](./07.-TranscludeToken#transcludetoken.getallargs) 方法。
+**type**: `string`  
+文件页面名，只读。
 
 ```js
-var root = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]'),
-    file = root.firstChild;
-assert.deepStrictEqual(file.getAllArgs(), file.children.slice(1));
+// name
+var {firstChild} = Parser.parse('[[file:a]]');
+assert.strictEqual(firstChild.name, 'File:A');
 ```
+</details>
 
-**getFrameArgs**(): [ImageParameterToken](./16.-ImageParameterToken)[]<a id="filetoken.getframeargs"></a>  
-- 获取图片框架参数，即`缩略图`、`无框`、`有框`等。每张图片只有第 **1** 个框架参数会生效。
+## link
+
+<details>
+    <summary>展开</summary>
+
+**type**: `string | Title`  
+图片链接。
 
 ```js
-var root = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]'),
-    file = root.firstChild;
-assert.deepStrictEqual(file.getFrameArgs(), file.children.slice(1, 2));
+// link
+var {firstChild, lastChild} = Parser.parse('[[file:a]][[file:b|link=c]]');
+assert.equal(firstChild, '[[file:a]]');
+assert.equal(lastChild, '[[file:b|link=c]]');
+assert.deepStrictEqual(firstChild.link, firstChild.normalizeTitle('file:a'));
+assert.deepStrictEqual(lastChild.link, lastChild.normalizeTitle('c'));
+firstChild.link = '//c';
+assert.equal(firstChild, '[[file:a|link=//c]]');
 ```
+</details>
 
-**getArgs**(key: string): [ImageParameterToken](./16.-ImageParameterToken)[]><a id="filetoken.getargs"></a>  
-- 获取指定的图片参数，类似 [TranscludeToken.getArgs](./07.-TranscludeToken#transcludetoken.getargs) 方法。
+## size
+
+<details>
+    <summary>展开</summary>
+
+**type**: `{width: string, height: string}`  
+图片大小。
 
 ```js
-var root = Parser.parse('[[file:a|link=b|链接=c]]'), // 这里故意使用一个错误语法的例子，请勿模仿
-    file = root.firstChild;
-assert.deepStrictEqual(file.getArgs('link'), file.children.slice(1));
+// size
+var {firstChild} = Parser.parse('[[file:a|x1px]]');
+assert.deepStrictEqual(firstChild.size, {width: '', height: '1'});
+firstChild.size = {width: '1', height: '1'};
+assert.equal(firstChild, '[[file:a|1x1px]]');
 ```
+</details>
 
-**hasArg**(key: string): boolean<a id="filetoken.hasarg"></a>  
-- 是否带有指定的图片参数，类似 [TranscludeToken.hasArg](./07.-TranscludeToken#transcludetoken.hasarg) 方法。
+## width
+
+<details>
+    <summary>展开</summary>
+
+**type**: `number`  
+图片宽度。
 
 ```js
-var root = Parser.parse('[[file:a|b]]'),
-    file = root.firstChild;
-assert(file.hasArg('caption') === true);
+// width
+var {firstChild} = Parser.parse('[[file:a|1x1px]]');
+assert.strictEqual(firstChild.width, '1');
+firstChild.width = undefined;
+assert.equal(firstChild, '[[file:a|x1px]]');
 ```
+</details>
 
-**getArg**(key: string): [ImageParameterToken](./16.-ImageParameterToken)<a id="filetoken.getarg"></a>  
-- 获取最后一个指定的图片参数，类似 [TranscludeToken.getArg](./07.-TranscludeToken#transcludetoken.getarg) 方法。
+## height
+
+<details>
+    <summary>展开</summary>
+
+**type**: `number`  
+图片高度。
 
 ```js
-var root = Parser.parse('[[file:a|link=b|链接=c]]'), // 这里故意使用一个错误语法的例子，请勿模仿
-    file = root.firstChild;
-assert.strictEqual(file.getArg('link'), file.lastChild);
+// height
+var {firstChild} = Parser.parse('[[file:a|1x1px]]');
+assert.strictEqual(firstChild.height, '1');
+firstChild.height = undefined;
+assert.equal(firstChild, '[[file:a|1px]]');
 ```
+</details>
 
-**removeArg**(key: string): void<a id="filetoken.removearg"></a>  
-- 移除指定的图片参数，类似 [TranscludeToken.removeArg](./07.-TranscludeToken#transcludetoken.removearg) 方法。
+# Methods
+
+## lint
+
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `LintError[]`  
+报告潜在语法错误。
 
 ```js
-var root = Parser.parse('[[file:a|link=b|链接=c]]'), // 这里故意使用一个错误语法的例子，请勿模仿
-    file = root.firstChild;
-file.removeArg('link');
-assert.strictEqual(root.toString(), '[[file:a]]');
+// lint
+var {firstChild} = Parser.parse('[[file:a|frameless|framed|left|none|sub|top|b|c]]');
+assert.deepStrictEqual(firstChild.lint(), [
+    {
+        severity: 'error',
+        message: 'duplicated image caption parameter',
+        startLine: 0,
+        startCol: 44,
+        startIndex: 44,
+        endLine: 0,
+        endCol: 45,
+        endIndex: 45,
+        excerpt: 'b',
+    },
+    {
+        severity: 'error',
+        message: 'duplicated image caption parameter',
+        startLine: 0,
+        startCol: 46,
+        startIndex: 46,
+        endLine: 0,
+        endCol: 47,
+        endIndex: 47,
+        excerpt: 'c',
+    },
+    {
+        severity: 'error',
+        message: 'conflicting image frame parameter',
+        startLine: 0,
+        startCol: 9,
+        startIndex: 9,
+        endLine: 0,
+        endCol: 18,
+        endIndex: 18,
+        excerpt: 'frameless',
+    },
+    {
+        severity: 'error',
+        message: 'conflicting image frame parameter',
+        startLine: 0,
+        startCol: 19,
+        startIndex: 19,
+        endLine: 0,
+        endCol: 25,
+        endIndex: 25,
+        excerpt: 'framed',
+    },
+    {
+        severity: 'error',
+        message: 'conflicting image horizontal-alignment parameter',
+        startLine: 0,
+        startCol: 26,
+        startIndex: 26,
+        endLine: 0,
+        endCol: 30,
+        endIndex: 30,
+        excerpt: 'left',
+    },
+    {
+        severity: 'error',
+        message: 'conflicting image horizontal-alignment parameter',
+        startLine: 0,
+        startCol: 31,
+        startIndex: 31,
+        endLine: 0,
+        endCol: 35,
+        endIndex: 35,
+        excerpt: 'none',
+    },
+    {
+        severity: 'error',
+        message: 'conflicting image vertical-alignment parameter',
+        startLine: 0,
+        startCol: 36,
+        startIndex: 36,
+        endLine: 0,
+        endCol: 39,
+        endIndex: 39,
+        excerpt: 'sub',
+    },
+    {
+        severity: 'error',
+        message: 'conflicting image vertical-alignment parameter',
+        startLine: 0,
+        startCol: 40,
+        startIndex: 40,
+        endLine: 0,
+        endCol: 43,
+        endIndex: 43,
+        excerpt: 'top',
+    },
+])
 ```
+</details>
 
-**getKeys**(): string[]<a id="filetoken.getkeys"></a>  
-- 获取所有图片参数名，类似 [TranscludeToken.getKeys](./07.-TranscludeToken#transcludetoken.getkeys) 方法，但允许重复。
+## getAllArgs
+
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `ImageParameterToken[]`  
+获取所有图片参数节点。
 
 ```js
-var root = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]'),
-    file = root.firstChild;
-assert.deepStrictEqual(file.getKeys(), ['thumbnail', 'width', 'link', 'alt', 'caption']);
+// getAllArgs
+var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
+assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
 ```
+</details>
 
-**getValue**(key: string): string\|true<a id="filetoken.getvalue"></a>  
-- 获取指定的图片参数值，类似 [TranscludeToken.getValue](./07.-TranscludeToken#transcludetoken.getvalue) 方法。
+## getArgs
+
+<details>
+    <summary>✅ 展开</summary>
+
+**param**: `string` 参数名  
+**returns**  `ImageParameterToken[]`  
+获取指定图片参数。
 
 ```js
-var root = Parser.parse('[[file:a|thumb|100px]]'),
-    file = root.firstChild;
-assert(file.getValue('thumbnail') === true);
-assert.strictEqual(file.getValue('width'), '100');
+// getArgs
+var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
+assert.deepStrictEqual(firstChild.getArgs('link'), firstChild.children.slice(1));
 ```
+</details>
 
-**setValue**(key: string, value: string\|boolean): void<a id="filetoken.setvalue"></a>  
-- 修改或设置指定的图片参数，类似 [TranscludeToken.setValue](./07.-TranscludeToken#transcludetoken.setvalue) 方法。
+## getFrameArgs
+
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `ImageParameterToken[]`  
+获取图片框架属性参数节点。
 
 ```js
-var root = Parser.parse('[[file:a|thumb]]'),
-    file = root.firstChild;
-file.setValue('thumbnail', false);
-file.setValue('width', '100');
-file.setValue('framed', true);
-assert.strictEqual(root.toString(), '[[file:a|100px|framed]]');
+// getFrameArgs
+var {firstChild} = Parser.parse('[[file:a|thumb]]');
+assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
 ```
+</details>
+
+## getHorizAlignArgs
+
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `ImageParameterToken[]`  
+获取图片水平对齐参数节点。
+
+```js
+// getHorizAlignArgs
+var {firstChild} = Parser.parse('[[file:a|none]]');
+assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
+```
+</details>
+
+## getVertAlignArgs
+
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `ImageParameterToken[]`  
+获取图片垂直对齐参数节点。
+
+```js
+// getVertAlignArgs
+var {firstChild} = Parser.parse('[[file:a|top]]');
+assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
+```
+</details>
+
+## cloneNode
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse('[[file:a]]');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+</details>
+
+## setTarget
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string` 文件目标  
+设置文件目标。
+
+```js
+// setTarget
+var {firstChild} = Parser.parse('[[file:a]]');
+firstChild.setTarget('file:b');
+assert.equal(firstChild, '[[file:b]]');
+```
+</details>
+
+## getArg
+
+<details>
+    <summary>展开</summary>
+    
+**param**: `string` 参数名  
+**returns**: [`ImageParameterToken`](./ImageParameterToken)  
+获取生效的指定图片参数。
+
+```js
+// getArg
+var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
+assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
+```
+</details>
+
+## hasArg
+
+<details>
+    <summary>展开</summary>
+    
+**param**: `string` 参数名  
+**returns**: `boolean`  
+是否具有指定图片参数。
+
+```js
+// hasArg
+var {firstChild} = Parser.parse('[[file:a|b]]');
+assert(firstChild.hasArg('caption'));
+```
+</details>
+
+## removeArg
+
+<details>
+    <summary>展开</summary>
+    
+**param**: `string` 参数名  
+移除指定图片参数。
+
+```js
+// removeArg
+var {firstChild} = Parser.parse('[[file:a|link=b]]');
+firstChild.removeArg('link');
+assert.equal(firstChild, '[[file:a]]');
+```
+</details>
+
+## getKeys
+
+<details>
+    <summary>展开</summary>
+    
+**returns**(): `Set<string>`  
+获取图片参数名。
+
+```js
+// getKeys
+var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
+assert.deepStrictEqual(firstChild.getKeys(), new Set(['thumbnail', 'width', 'link', 'alt', 'caption']));
+```
+</details>
+
+## getValues
+
+<details>
+    <summary>展开</summary>
+    
+**param**: `string` 参数名  
+**returns**: `(string | true)[]`  
+获取指定的图片参数值。
+
+```js
+// getValues
+var {firstChild} = Parser.parse('[[file:a|b|c]]');
+assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
+```
+</details>
+
+## getValue
+
+<details>
+    <summary>展开</summary>
+    
+**param**: `string` 参数名  
+**returns**: `string | true`  
+获取生效的指定图片参数值。
+
+```js
+// getValue
+var {firstChild} = Parser.parse('[[file:a|b|c]]');
+assert.strictEqual(firstChild.getValue('caption'), 'c');
+```
+</details>
+
+## setValue
+
+<details>
+    <summary>展开</summary>
+    
+**param**: `string` 参数名  
+**param**: `string | boolean` 参数值  
+设置图片参数。
+
+```js
+// setValue
+var {firstChild} = Parser.parse('[[file:a|thumb]]');
+firstChild.setValue('thumbnail', false);
+firstChild.setValue('width', '100');
+firstChild.setValue('framed', true);
+assert.equal(firstChild, '[[file:a|100px|framed]]');
+```
+</details>
