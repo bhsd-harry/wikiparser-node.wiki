@@ -343,7 +343,7 @@ assert.equal(firstChild, '[[file:b]]');
     <summary>Expand</summary>
     
 **param**: `string` parameter name  
-**returns**: [`ImageParameterToken`](./ImageParameterToken)  
+**returns**: [`ImageParameterToken`](./ImageParameterToken.en)  
 Get effective node of the specified image parameter.
 
 ```js

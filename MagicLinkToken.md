@@ -1,32 +1,152 @@
-# MagicLinkToken
+<details>
+	<summary>目录</summary>
+
+- [简介](#简介)
+- [Properties](#properties)
+	- [protocol](#protocol)
+	- [link](#link)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [getUrl](#geturl)
+	- [setTarget](#settarget)
+	- [isParamValue](#isparamvalue)
+</details>
+
+# Other Languages
+
+- [English](./MagicLinkToken.en)
+
+# 简介
+
 自由外链。
 
-## 原型属性<a id="magiclinktoken.prototype.properties"></a>
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
 
-**protocol**: string<a id="magiclinktoken.protocol"></a>  
-- 外链协议。
+# Properties
 
-```js
-var root = Parser.parse('ftp://example.org'),
-    magiclink = root.firstChild;
-assert.strictEqual(magiclink.protocol, 'ftp://');
-magiclink.protocol = 'https://';
-assert.strictEqual(root.toString(), 'https://example.org');
-```
+## protocol
 
-## 原型方法<a id="magiclinktoken.prototype.methods"></a>
+<details>
+    <summary>展开</summary>
 
-**getUrl**(): URL<a id="magiclinktoken.geturl"></a>  
-- 生成一个 URL 对象，以方便解析和修改外链目标。
-
-**setTarget**(url: string\|URL): void<a id="magiclinktoken.settarget"></a>  
-- 修改外链目标。可以和 [getUrl](#magiclinktoken.geturl) 方法联合使用（见以下示例）。
+**type**: `string`  
+外链协议。
 
 ```js
-var root = Parser.parse('https://www.mediawiki.org/wiki/Manual:Parser.php'),
-    magiclink = root.firstChild,
-    url = magiclink.getUrl();
-url.searchParams.set('action', 'info');
-magiclink.setTarget(url);
-assert.strictEqual(root.toString(), 'https://www.mediawiki.org/wiki/Manual:Parser.php?action=info');
+// protocol
+var {firstChild} = Parser.parse('ftp://a');
+assert.strictEqual(firstChild.protocol, 'ftp://');
+firstChild.protocol = 'https://';
+assert.equal(firstChild, 'https://a');
 ```
+</details>
+
+## link
+
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+外链。
+
+```js
+// link
+var {firstChild} = Parser.parse('ftp://a');
+assert.strictEqual(firstChild.link, 'ftp://a');
+firstChild.link = 'https://b';
+assert.equal(firstChild, 'https://b');
+```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+    <summary>✅ 展开</summary>
+
+**returns**: `LintError[]`  
+报告潜在语法错误。
+
+```js
+// lint
+var {firstChild} = Parser.parse('http://a。b');
+assert.equal(firstChild, 'http://a。b');
+assert.deepStrictEqual(firstChild.lint(), [
+    {
+        severity: 'warning',
+        message: 'full-width punctuation in URL',
+        startLine: 0,
+        startCol: 8,
+        startIndex: 8,
+        endLine: 0,
+        endCol: 9,
+        endIndex: 9,
+        excerpt: 'http://a。b',
+    },
+]);
+```
+</details>
+
+## cloneNode
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse('http://a');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+</details>
+
+## getUrl
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `URL`  
+获取网址。
+
+```js
+// getUrl
+var {firstChild} = Parser.parse('http://a');
+assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
+```
+</details>
+
+## setTarget
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string | URL` 含协议的网址  
+设置外链目标。
+
+```js
+// setTarget
+var {firstChild} = Parser.parse('http://a');
+firstChild.setTarget('https://b');
+assert.equal(firstChild, 'https://b');
+```
+</details>
+
+## isParamValue
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `boolean`  
+是否是模板或魔术字参数。
+
+```js
+// isParamValue
+var link = Parser.parse('{{a|http://a}}').querySelector('free-ext-link');
+assert.equal(link, 'http://a');
+assert(link.isParamValue());
+```
+</details>

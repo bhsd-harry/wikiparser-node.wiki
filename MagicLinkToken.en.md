@@ -1,0 +1,152 @@
+<details>
+	<summary>Table of Contents</summary>
+
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [protocol](#protocol)
+	- [link](#link)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [getUrl](#geturl)
+	- [setTarget](#settarget)
+	- [isParamValue](#isparamvalue)
+</details>
+
+# Other Languages
+
+- [简体中文](./MagicLinkToken)
+
+# Introduction
+
+Free external link.
+
+All of the following properties and methods are not available in the [Mini](./Home.en#mini) and [Browser](./Home.en#browser) versions. 
+
+# Properties
+
+## protocol
+
+<details>
+    <summary>Expand</summary>
+
+**type**: `string`  
+Protocol of the external link.
+
+```js
+// protocol
+var {firstChild} = Parser.parse('ftp://a');
+assert.strictEqual(firstChild.protocol, 'ftp://');
+firstChild.protocol = 'https://';
+assert.equal(firstChild, 'https://a');
+```
+</details>
+
+## link
+
+<details>
+    <summary>Expand</summary>
+
+**type**: `string`  
+The external link.
+
+```js
+// link
+var {firstChild} = Parser.parse('ftp://a');
+assert.strictEqual(firstChild.link, 'ftp://a');
+firstChild.link = 'https://b';
+assert.equal(firstChild, 'https://b');
+```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+    <summary>✅ Expand</summary>
+
+**returns**: `LintError[]`  
+Report potential grammar errors.
+
+```js
+// lint
+var {firstChild} = Parser.parse('http://a。b');
+assert.equal(firstChild, 'http://a。b');
+assert.deepStrictEqual(firstChild.lint(), [
+    {
+        severity: 'warning',
+        message: 'full-width punctuation in URL',
+        startLine: 0,
+        startCol: 8,
+        startIndex: 8,
+        endLine: 0,
+        endCol: 9,
+        endIndex: 9,
+        excerpt: 'http://a。b',
+    },
+]);
+```
+</details>
+
+## cloneNode
+
+<details>
+    <summary>Expand</summary>
+
+**returns**: `this`  
+Deep clone the node.
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse('http://a');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+</details>
+
+## getUrl
+
+<details>
+    <summary>Expand</summary>
+
+**returns**: `URL`  
+Get the URL object.
+
+```js
+// getUrl
+var {firstChild} = Parser.parse('http://a');
+assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
+```
+</details>
+
+## setTarget
+
+<details>
+    <summary>Expand</summary>
+
+**param**: `string | URL` URL, contains the protocol  
+Set the target of the external link.
+
+```js
+// setTarget
+var {firstChild} = Parser.parse('http://a');
+firstChild.setTarget('https://b');
+assert.equal(firstChild, 'https://b');
+```
+</details>
+
+## isParamValue
+
+<details>
+    <summary>Expand</summary>
+
+**returns**: `boolean`  
+Whether it is a template or magic word parameter.
+
+```js
+// isParamValue
+var link = Parser.parse('{{a|http://a}}').querySelector('free-ext-link');
+assert.equal(link, 'http://a');
+assert(link.isParamValue());
+```
+</details>
