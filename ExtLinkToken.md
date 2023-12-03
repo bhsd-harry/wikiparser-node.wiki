@@ -1,27 +1,71 @@
-# ExtLinkToken
-`[]`内的外部链接。这个类同时混合了 [MagicLinkToken](#magiclinktoken) 类的方法和原型属性。
+- [简介](#简介)
+- [Properties](#properties)
+	- [innerText](#innertext)
+- [Methods](#methods)
+	- [cloneNode](#clonenode)
+	- [setLinkText](#setlinktext)
 
-## 原型属性<a id="extlinktoken.prototype.properties"></a>
+# Other Languages
 
-**innerText**: string<a id="extlinktoken.innertext"></a>  
-- 链接显示文字。未指定链接显示文字时会根据页面源代码能直接识别的外部链接推测显示文字。
+- [English](./ExtLinkToken.en)
+
+# 简介
+
+`[]`内的外部链接。这个类同时混合了 [MagicLinkToken](./MagicLinkToken) 类的属性和方法。
+
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。
+
+# Properties
+
+## innerText
+
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+链接显示文字。
 
 ```js
-var root = Parser.parse('[//a][//b bb][//c]'),
-    [a, b, c] = root.children;
-assert.strictEqual(a.innerText, '[1]');
-assert.strictEqual(b.innerText, 'bb');
-assert.strictEqual(c.innerText, '[2]');
+// innerText
+var {firstChild, lastChild} = Parser.parse('[//a][//b bb]');
+assert.equal(firstChild, '[//a]');
+assert.equal(lastChild, '[//b bb]');
+assert.strictEqual(firstChild.innerText, '[1]');
+assert.strictEqual(lastChild.innerText, 'bb');
+firstChild.innerText = 'a';
+assert.equal(firstChild, '[//a a]');
 ```
+</details>
 
-## 原型方法<a id="extlinktoken.prototype.methods"></a>
+# Methods
 
-**setLinkText**(text: string): void<a id="extlinktoken.setlinktext"></a>  
-- 修改外链文本。
+## cloneNode
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
 
 ```js
-var root = Parser.parse('[//example.org example]'),
-    extlink = root.firstChild;
-extlink.setLinkText('non-whitespace'); // 注意不能使用这个方法清空外链文本
-assert.strictEqual(root.toString(), '[//example.org non-whitespace]');
+// cloneNode
+var {firstChild} = Parser.parse('[//a b]');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+</details>
+
+## setLinkText
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string` 链接显示文字  
+设置链接显示文字。
+
+```js
+// setLinkText
+var {firstChild} = Parser.parse('[//a]');
+firstChild.setLinkText('a');
+assert.equal(firstChild, '[//a a]');
+```
+</details>
