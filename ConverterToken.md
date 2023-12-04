@@ -1,82 +1,49 @@
-# ConverterToken
-转换。
+- [简介](#简介)
+- [Properties](#properties)
+	- [noConvert](#noconvert)
+- [Methods](#methods)
+	- [cloneNode](#clonenode)
 
-## 原型属性<a id="convertertoken.prototype.properties"></a>
+# Other Languages
 
-**noConvert**: boolean<a id="convertertoken.noconvert"></a>  
-- 是否不会转换。
+- [English](./ConverterToken.en)
 
-```js
-var root = Parser.parse('-{简体}-'),
-    converter = root.firstChild;
-assert(converter.noConvert === true);
-```
+# 简介
 
-## 原型方法<a id="convertertoken.prototype.methods"></a>
+转换。这个类同时混合了 [ConverterFlagsToken](./ConverterFlagsToken) 的属性和方法。
 
-**getAllFlags**(): Set\<string><a id="convertertoken.getallflags"></a>  
-- 获取所有转换 flag，包括无效的。
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。 
 
-```js
-var root = Parser.parse('-{zh-hans;zh-hant|}-'),
-    converter = root.firstChild;
-assert.deepStrictEqual(converter.getAllFlags(), new Set(['zh-hans', 'zh-hant']));
-```
+# Properties
 
-**getEffectiveFlags**(): Set\<string><a id="convertertoken.geteffectiveflags"></a>  
-- 解析有效的转换 flag。
+## noConvert
+
+<details>
+    <summary>展开</summary>
+
+**type**: `boolean`  
+是否不转换，只读。
 
 ```js
-var root = Parser.parse('-{}-'),
-    converter = root.firstChild;
-assert.deepStrictEqual(converter.getEffectiveFlags(), new Set(['S']));
+// noConvert
+var {firstChild} = Parser.parse('-{x}-');
+assert(firstChild.noConvert);
 ```
+</details>
 
-**hasFlag**(flag: string): boolean<a id="convertertoken.hasflag"></a>  
-- 是否包含 flag，即使可能是无效 flag。
+# Methods
+
+## cloneNode
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
 
 ```js
-var root = Parser.parse('-{R|}-'),
-    converter = root.firstChild;
-assert(converter.hasFlag('R') === true);
+// cloneNode
+var {firstChild} = Parser.parse('-{}-');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
-
-**hasEffectiveFlag**(flag: string): boolean<a id="convertertoken.haseffectiveflag"></a>  
-- 是否包含某有效 flag。
-
-```js
-var root = Parser.parse('-{}-'),
-    converter = root.firstChild;
-assert(converter.hasEffectiveFlag('S') === true);
-```
-
-**removeFlag**(flag: string): void<a id="convertertoken.removeflag"></a>  
-- 移除 flag，可能原本就是无效的 flag。
-
-```js
-var root = Parser.parse('-{R|}-'),
-    converter = root.firstChild;
-converter.removeFlag('R');
-assert.strictEqual(root.toString(), '-{}-');
-```
-
-**setFlag**(flag: string): void<a id="convertertoken.setflag"></a>  
-- 添加指定 flag，可能是无效 flag。
-
-```js
-var root = Parser.parse('-{}-'),
-    converter = root.firstChild;
-converter.setFlag('R');
-assert.strictEqual(root.toString(), '-{R|}-');
-```
-
-**toggleFlag**(flag: string): void<a id="convertertoken.toggleflag"></a>  
-- 改变某 flag 的有无，可能是无效 flag。
-
-```js
-var root = Parser.parse('-{R|}-'),
-    converter = root.firstChild;
-converter.toggleFlag('R');
-converter.toggleFlag('D');
-assert.strictEqual(root.toString(), '-{D|}-');
-```
+</details>
