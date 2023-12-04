@@ -1,94 +1,184 @@
-# ConverterRuleToken
+<details>
+	<summary>目录</summary>
+
+- [简介](#简介)
+- [Properties](#properties)
+	- [variant](#variant)
+	- [unidirectional](#unidirectional)
+	- [bidirectional](#bidirectional)
+- [Methods](#methods)
+	- [cloneNode](#clonenode)
+	- [noConvert](#noconvert)
+	- [setTo](#setto)
+	- [setVariant](#setvariant)
+	- [setFrom](#setfrom)
+	- [makeUnidirectional](#makeunidirectional)
+	- [makeBidirectional](#makebidirectional)
+</details>
+
+# Other Languages
+
+- [English](./ConverterRuleToken.en)
+
+# 简介
+
 单条转换规则。
 
-## 实例属性<a id="converterruletoken.instance.properties"></a>
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。 
 
-**variant**: string<a id="converterruletoken.variant"></a>  
-- 规则对应的语言变体。
+# Properties
 
-```js
-var root = Parser.parse('-{繁體=>zh-hans:繁体}-'),
-    converterRule = root.querySelector('converter-rule');
-assert.strictEqual(converterRule.variant, 'zh-hans');
-```
+## variant
 
-**unidirectional**: boolean<a id="converterruletoken.unidirectional"></a>  
-- 是否是单向转换。
+<details>
+    <summary>展开</summary>
+
+**type**: `string`  
+语言变体。
 
 ```js
-var root = Parser.parse('-{繁體=>zh-hans:繁体}-'),
-    converterRule = root.querySelector('converter-rule');
-assert(converterRule.unidirectional === true);
+// variant
+var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+assert.strictEqual(rule.variant, 'zh-hans');
+rule.variant = 'zh-hant';
+assert.equal(rule, '繁體=>zh-hant:繁体');
 ```
+</details>
 
-**bidirectional**: boolean<a id="converterruletoken.bidirectional"></a>  
-- 是否是双向转换。
+## unidirectional
+
+<details>
+    <summary>展开</summary>
+
+**type**: `boolean`  
+是否是单向转换。
 
 ```js
-var root = Parser.parse('-{zh-hans:繁体}-'),
-    converterRule = root.querySelector('converter-rule');
-assert(converterRule.bidirectional === true);
+// unidirectional
+var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+assert(rule.unidirectional);
+rule.unidirectional = false;
+assert.equal(rule, 'zh-hans:繁体');
 ```
+</details>
 
-## 原型方法<a id="converterruletoken.prototype.methods"></a>
+## bidirectional
 
-**noConvert**(): void<a id="converterruletoken.noconvert"></a>  
-- 更改规则使得内容不会转换。
+<details>
+    <summary>展开</summary>
+
+**type**: `boolean`  
+是否是双向转换。
 
 ```js
-var root = Parser.parse('-{繁體=>zh-hans:繁體}-'),
-    converterRule = root.querySelector('converter-rule');
-converterRule.noConvert();
-assert.strictEqual(root.toString(), '-{繁體}-');
+// bidirectional
+var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+assert.strictEqual(rule.bidirectional, false);
+rule.bidirectional = true;
+assert.equal(rule, 'zh-hans:繁体');
 ```
+</details>
 
-**setTo**(to: string): void<a id="converterruletoken.setto"></a>  
-- 修改转换结果。
+# Methods
+
+## cloneNode
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
 
 ```js
-var root = Parser.parse('-{繁體=>zh-hans:繁體}-'),
-    converterRule = root.querySelector('converter-rule');
-converterRule.setTo('繁体');
-assert.strictEqual(root.toString(), '-{繁體=>zh-hans:繁体}-');
+// cloneNode
+var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+assert.deepStrictEqual(rule.cloneNode(), rule);
 ```
+</details>
 
-**setVariant**(variant: string): void<a id="converterruletoken.setvariant"></a>  
-- 修改转换规则对应的语言变体。
+## noConvert
+
+<details>
+    <summary>展开</summary>
+
+修改为不转换。
 
 ```js
-var root = Parser.parse('-{繁體=>zh-hans:繁體}-'),
-    converterRule = root.querySelector('converter-rule');
-converterRule.setVariant('zh-cn');
-assert.strictEqual(root.toString(), '-{繁體=>zh-cn:繁體}-');
+// noConvert
+var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-rule');
+rule.noConvert();
+assert.equal(rule, '繁體');
 ```
+</details>
 
-**setFrom**(from: string): void<a id="converterruletoken.setfrom"></a>  
-- 对单项转换规则，修改待转换的内容。
+## setTo
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string` 转换目标  
+设置转换目标。
 
 ```js
-var root = Parser.parse('-{繁體=>zh-hans:繁体}-'),
-    converterRule = root.querySelector('converter-rule');
-converterRule.setFrom('正體');
-assert.strictEqual(root.toString(), '-{正體=>zh-hans:繁体}-');
+// setTo
+var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-rule');
+rule.setTo('繁体');
+assert.equal(rule, '繁體=>zh-hans:繁体');
 ```
+</details>
 
-**makeUnidirectional**(from: string): void<a id="converterruletoken.makeunidirectional"></a>  
-- [setFrom](#converterruletoken.setfrom) 方法的別名，但这里再提供一个将双向转换规则改为单向转换的例子。
+## setVariant
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string` 语言变体  
+设置语言变体。
 
 ```js
-var root = Parser.parse('-{zh-hant:繁體;zh-hans:繁体}-'),
-    [hantRule, hansRule] = root.querySelectorAll('converter-rule');
-hantRule.setFrom('正體');
-hansRule.setFrom('正體');
-assert.strictEqual(root.toString(), '-{正體=>zh-hant:繁體;正體=>zh-hans:繁体}-');
+// setVariant
+var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-rule');
+rule.setVariant('zh-cn');
+assert.equal(rule, '繁體=>zh-cn:繁體');
 ```
+</details>
 
-**makeBidirectional**(): void<a id="converterruletoken.makebidirectional"></a>  
-- 将规则改为双向转换。
+## setFrom
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string` 转换原文  
+设置转换原文。
 
 ```js
-var root = Parser.parse('-{繁體=>zh-hans:繁体}-'),
-    converterRule = root.querySelector('converter-rule');
-converterRule.makeBidirectional();
-assert.strictEqual(root.toString(), '-{zh-hans:繁体}-');
+// setFrom
+var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+rule.setFrom('正體');
+assert.equal(rule, '正體=>zh-hans:繁体');
 ```
+</details>
+
+## makeUnidirectional
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string`  
+[setFrom](#setfrom) 方法的別名。
+</details>
+
+## makeBidirectional
+
+<details>
+    <summary>展开</summary>
+
+修改为双向转换。
+
+```js
+// makeBidirectional
+var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+rule.makeBidirectional();
+assert.equal(rule, 'zh-hans:繁体');
+```
+</details>
