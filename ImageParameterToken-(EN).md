@@ -1,0 +1,219 @@
+<details>
+	<summary>Table of Contents</summary>
+
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [name](#name)
+	- [link](#link)
+	- [value](#value)
+	- [size](#size)
+	- [width](#width)
+	- [height](#height)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [getValue](#getvalue)
+	- [setValue](#setvalue)
+</details>
+
+# Other Languages
+
+- [简体中文](./ImageParameterToken)
+
+# Introduction
+
+Image parameter.
+
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+
+# Properties
+
+## name
+
+<details>
+    <summary>✅ Expand</summary>
+
+**type**: `string`  
+Parameter name.
+
+```js
+// name
+var param = Parser.parse('[[file:a|b]]').querySelector('image-parameter');
+assert.equal(param, 'b');
+assert.strictEqual(param.name, 'caption');
+```
+</details>
+
+## link
+
+<details>
+    <summary>✅ Expand</summary>
+
+**type**: `string | Title`  
+Image link.
+
+```js
+// link
+var param = Parser.parse('[[file:a|link=//b]]').querySelector('image-parameter');
+assert.equal(param, 'link=//b');
+assert.strictEqual(param.link, '//b');
+param.link = 'c';
+assert.equal(param, 'link=c');
+```
+</details>
+
+## value
+
+<details>
+    <summary>Expand</summary>
+
+**type**: `string | true`  
+See [`getValue`](#getvalue) and [`setValue`](#setValue) methods.
+
+```js
+// value
+var param = Parser.parse('[[file:a|thumb]]').querySelector('image-parameter');
+assert.equal(param, 'thumb');
+assert.strictEqual(param.value, true);
+param.value = false;
+assert.strictEqual(param.parentNode, undefined);
+```
+</details>
+
+## size
+
+<details>
+    <summary>Expand</summary>
+
+**type**: `{width: string, height: string}`  
+Image size.
+
+```js
+// size
+var param = Parser.parse('[[file:a|1px]]').querySelector('image-parameter');
+assert.equal(param, '1px');
+assert.deepStrictEqual(param.size, {width: '1', height: ''});
+param.size = {width: '', height: '2'};
+assert.equal(param, 'x2px');
+```
+</details>
+
+## width
+
+<details>
+    <summary>Expand</summary>
+
+**type**: `number`  
+Image width.
+
+```js
+// width
+var param = Parser.parse('[[file:a|1x1px]]').querySelector('image-parameter');
+assert.equal(param, '1x1px');
+assert.strictEqual(param.width, '1');
+param.width = undefined;
+assert.equal(param, 'x1px');
+```
+</details>
+
+## height
+
+<details>
+    <summary>Expand</summary>
+
+**type**: `number`  
+Image height.
+
+```js
+// height
+var param = Parser.parse('[[file:a|1x1px]]').querySelector('image-parameter');
+assert.equal(param, '1x1px');
+assert.strictEqual(param.height, '1');
+param.height = undefined;
+assert.equal(param, '1px');
+```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+    <summary>✅ Expand</summary>
+
+**returns**: `LintError[]`  
+Report potential grammar errors.
+
+```js
+// lint
+var param = Parser.parse('[[file:a|link=%25]]').querySelector('image-parameter');
+assert.equal(param, 'link=%25');
+assert.deepStrictEqual(param.lint(), [
+    {
+        severity: 'error',
+        message: 'unnecessary URL encoding in an internal link',
+        startLine: 0,
+        startCol: 9,
+        startIndex: 9,
+        endLine: 0,
+        endCol: 17,
+        endIndex: 17,
+        excerpt: 'link=%25',
+    },
+]);
+```
+</details>
+
+## cloneNode
+
+<details>
+    <summary>Expand</summary>
+
+**returns**: `this`  
+Deep clone the node.
+
+```js
+// cloneNode
+var param = Parser.parse('[[file:a|link=b]]').querySelector('image-parameter');
+assert.equal(param, 'link=b');
+assert.deepStrictEqual(param.cloneNode(), param);
+```
+</details>
+
+## getValue
+
+<details>
+    <summary>Expand</summary>
+
+**returns**: `string | true`  
+Get the parameter value.
+
+```js
+// getValue
+var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]').querySelectorAll('image-parameter');
+assert.equal(thumbnail, 'thumb');
+assert.equal(width, '100px');
+assert(thumbnail.getValue());
+assert.strictEqual(width.getValue(), '100');
+```
+</details>
+
+## setValue
+
+<details>
+    <summary>Expand</summary>
+
+**param**: `string | true` parameter value  
+Set the parameter value.
+
+```js
+// setValue
+var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]').querySelectorAll('image-parameter');
+assert.equal(thumbnail, 'thumb');
+assert.equal(width, '100px');
+thumbnail.setValue(false);
+width.setValue('x100');
+assert.strictEqual(thumbnail.parentNode, undefined);
+assert.equal(width, 'x100px');
+```
+</details>

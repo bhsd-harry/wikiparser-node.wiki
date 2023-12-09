@@ -19,7 +19,7 @@
 
 # Other Languages
 
-- [English](./AttributeToken.en)
+- [English](./AttributeToken-%28EN%29)
 
 # 简介
 

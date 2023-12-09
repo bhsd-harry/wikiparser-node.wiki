@@ -22,7 +22,7 @@
 
 # Other Languages
 
-- [English](./LinkToken.en)
+- [English](./LinkToken-%28EN%29)
 
 # 简介
 

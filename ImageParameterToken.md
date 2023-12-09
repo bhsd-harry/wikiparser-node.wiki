@@ -18,7 +18,7 @@
 
 # Other Languages
 
-- [English](./ImageParameterToken.en)
+- [English](./ImageParameterToken-%28EN%29)
 
 # 简介
 

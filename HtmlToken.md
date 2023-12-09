@@ -12,7 +12,7 @@
 
 # Other Languages
 
-- [English](./HtmlToken.en)
+- [English](./HtmlToken-%28EN%29)
 
 # 简介
 

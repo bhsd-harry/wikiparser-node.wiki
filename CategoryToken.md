@@ -11,7 +11,7 @@
 
 # Other Languages
 
-- [English](./CategoryToken.en)
+- [English](./CategoryToken-%28EN%29)
 
 # 简介
 

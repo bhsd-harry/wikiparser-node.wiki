@@ -42,7 +42,7 @@
 
 # Other Languages
 
-- [English](./AstNode.en)
+- [English](./AstNode-%28EN%29)
 
 # 简介
 

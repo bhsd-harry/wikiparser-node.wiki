@@ -18,7 +18,7 @@
 
 # Other Languages
 
-- [English](./ConverterRuleToken.en)
+- [English](./ConverterRuleToken-%28EN%29)
 
 # 简介
 

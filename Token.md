@@ -33,7 +33,7 @@
 
 # Other Languages
 
-- [English](./Token.en)
+- [English](./Token-%28EN%29)
 
 # 简介
 

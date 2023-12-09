@@ -10,7 +10,7 @@
 
 # Other Languages
 
-- [English](./HeadingToken.en)
+- [English](./HeadingToken-%28EN%29)
 
 # 简介
 

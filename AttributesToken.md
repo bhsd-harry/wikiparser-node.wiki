@@ -26,7 +26,7 @@
 
 # Other Languages
 
-- [English](./AttributesToken.en)
+- [English](./AttributesToken-%28EN%29)
 
 # 简介
 

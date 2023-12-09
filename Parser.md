@@ -17,7 +17,7 @@
 
 # Other Languages
 
-- [English](./Parser.en)
+- [English](./Parser-%28EN%29)
 
 # 简介
 

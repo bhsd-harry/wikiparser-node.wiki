@@ -35,7 +35,7 @@
 
 # Other Languages
 
-- [English](./AstRange.en)
+- [English](./AstRange-%28EN%29)
 
 # 简介
 

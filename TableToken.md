@@ -19,7 +19,7 @@
 
 # Other Languages
 
-- [English](./TableToken.en)
+- [English](./TableToken-%28EN%29)
 
 # 简介
 

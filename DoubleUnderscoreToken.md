@@ -6,7 +6,7 @@
 
 ## Other Languages
 
-- [English](./DoubleUnderscoreToken.en)
+- [English](./DoubleUnderscoreToken-%28EN%29)
 
 # 简介
 

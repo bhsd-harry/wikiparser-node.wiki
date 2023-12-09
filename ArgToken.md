@@ -11,7 +11,7 @@
 
 # Other Languages
 
-- [English](./ArgToken.en)
+- [English](./ArgToken-%28EN%29)
 
 # 简介
 

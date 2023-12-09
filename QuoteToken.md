@@ -5,7 +5,7 @@
 
 # Other Languages
 
-- [English](./QuoteToken.en)
+- [English](./QuoteToken-%28EN%29)
 
 # 简介
 

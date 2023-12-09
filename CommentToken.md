@@ -9,7 +9,7 @@
 
 # Other Languages
 
-- [English](./CommentToken.en)
+- [English](./CommentToken-%28EN%29)
 
 # 简介
 

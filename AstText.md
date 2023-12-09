@@ -15,7 +15,7 @@
 
 # Other Languages
 
-- [English](./AstText.en)
+- [English](./AstText-%28EN%29)
 
 # 简介
 

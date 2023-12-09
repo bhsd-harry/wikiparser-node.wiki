@@ -22,7 +22,7 @@
 
 # Other Languages
 
-- [English](./Title.en)
+- [English](./Title-%28EN%29)
 
 # 简介
 

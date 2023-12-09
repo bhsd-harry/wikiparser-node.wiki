@@ -6,7 +6,7 @@
 
 # Other Languages
 
-- [English](./DdToken.en)
+- [English](./DdToken-%28EN%29)
 
 # 简介
 

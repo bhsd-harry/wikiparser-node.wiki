@@ -10,7 +10,7 @@
 
 # Other Languages
 
-- [English](./TrToken.en)
+- [English](./TrToken-%28EN%29)
 
 # 简介
 

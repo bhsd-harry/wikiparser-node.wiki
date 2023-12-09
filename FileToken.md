@@ -28,7 +28,7 @@
 
 # Other Languages
 
-- [English](./FileToken.en)
+- [English](./FileToken-%28EN%29)
 
 # 简介
 

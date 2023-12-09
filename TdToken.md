@@ -11,7 +11,7 @@
 
 # Other Languages
 
-- [English](./TdToken.en)
+- [English](./TdToken-%28EN%29)
 
 # 简介
 

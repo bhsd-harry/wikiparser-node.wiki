@@ -4,7 +4,7 @@
 
 ## Other Languages
 
-- [English](./HrToken.en)
+- [English](./HrToken-%28EN%29)
 
 # 简介
 

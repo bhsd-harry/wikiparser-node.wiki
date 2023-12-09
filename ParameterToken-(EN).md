@@ -1,0 +1,192 @@
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+	- [anon](#anon)
+	- [value](#value)
+	- [duplicated](#duplicated)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [getValue](#getvalue)
+	- [setValue](#setvalue)
+	- [rename](#rename)
+
+# Other Languages
+
+- [简体中文](./ParameterToken)
+
+# 简介
+
+Parameters of a template or magic word.
+
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+
+# Properties
+
+## name
+
+<details>
+    <summary>✅ Expand</summary>
+
+**type**: `string`  
+Name of the parameter, read-only.
+
+```js
+// name
+var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+assert.equal(named, 'c=');
+assert.strictEqual(anonymous.name, '1');
+assert.strictEqual(named.name, 'c');
+```
+</details>
+
+## anon
+
+<details>
+    <summary>✅ Expand</summary>
+
+**type**: `boolean`  
+Whether the parameter is anonymous.
+
+```js
+// anon
+var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+assert.equal(named, 'c=');
+assert(anonymous.anon);
+assert(!named.anon);
+anonymous.anon = false;
+assert.equal(anonymous, '1=b');
+```
+</details>
+
+## value
+
+<details>
+    <summary>Expand</summary>
+
+**type**: `string`  
+See [`getValue`](#getvalue) and [`setValue`](#setvalue) methods.
+</details>
+
+## duplicated
+
+<details>
+    <summary>Expand</summary>
+
+**type**: `boolean`  
+Whether the parameter is duplicated.
+
+```js
+// duplicated
+var root = Parser.parse('{{a|b|1=}}'),
+    [anonymous, named] = root.querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+assert.equal(named, '1=');
+assert(anonymous.duplicated);
+assert(named.duplicated);
+anonymous.duplicated = false;
+assert.equal(root, '{{a|b}}');
+```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns** `LintError[]`  
+Report potential grammar errors.
+
+```js
+// lint
+var parameter = Parser.parse('{{a|http://a.com/index.php?a=1}}').querySelector('parameter');
+assert.equal(parameter, 'http://a.com/index.php?a=1');
+assert.deepStrictEqual(parameter.lint(), [
+    {
+        severity: 'error',
+        message: 'unescaped query string in an anonymous parameter',
+        startLine: 0,
+        startCol: 28,
+        startIndex: 28,
+        endLine: 0,
+        endCol: 29,
+        endIndex: 29,
+        excerpt: 'http://a.com/index.php?a=1',
+    },
+]);
+```
+</details>
+
+## cloneNode
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `this`  
+Deep clone the node.
+
+```js
+// cloneNode
+var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+assert.equal(named, 'c=');
+assert.deepStrictEqual(anonymous.cloneNode(), anonymous);
+assert.deepStrictEqual(named.cloneNode(), named);
+```
+</details>
+
+## getValue
+
+<details>
+    <summary>Expand</summary>
+
+**returns**: `string`  
+Get the value of the parameter.
+
+```js
+// getValue
+var [anonymous, named] = Parser.parse('{{a| b | c = 1 }}').querySelectorAll('parameter');
+assert.equal(anonymous, ' b ');
+assert.equal(named, ' c = 1 ')
+assert.strictEqual(anonymous.getValue(), ' b '); // 模板的匿名参数保留首尾的空白字符
+assert.strictEqual(named.getValue(), '1'); // 模板的命名参数不保留首尾的空白字符
+```
+</details>
+
+## setValue
+
+<details>
+    <summary>Expand</summary>
+
+**param**: `string` new value  
+Set the value of the parameter.
+
+```js
+// setValue
+var parameter = Parser.parse('{{a|b=1}}').querySelector('parameter');
+assert.equal(parameter, 'b=1');
+parameter.setValue(' 2 ');
+assert.equal(parameter, 'b= 2 '); // setValue方法总是保留空白字符，哪怕是无效的
+```
+</details>
+
+## rename
+
+<details>
+    <summary>Expand</summary>
+
+**param**: `string` new name  
+Rename the parameter.
+
+```js
+// rename
+var parameter = Parser.parse('{{a|b=1}}').querySelector('parameter');
+assert.equal(parameter, 'b=1');
+parameter.rename('c');
+assert.equal(parameter, 'c=1');
+```
+</details>

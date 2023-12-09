@@ -9,7 +9,7 @@
 
 # Other Languages
 
-- [English](./ExtToken.en)
+- [English](./ExtToken-%28EN%29)
 
 # 简介
 

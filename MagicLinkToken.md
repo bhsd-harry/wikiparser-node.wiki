@@ -15,7 +15,7 @@
 
 # Other Languages
 
-- [English](./MagicLinkToken.en)
+- [English](./MagicLinkToken-%28EN%29)
 
 # 简介
 

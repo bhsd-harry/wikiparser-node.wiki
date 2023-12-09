@@ -37,7 +37,7 @@
 
 # Other Languages
 
-- [English](./TranscludeToken.en)
+- [English](./TranscludeToken-%28EN%29)
 
 # 简介
 

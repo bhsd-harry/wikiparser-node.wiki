@@ -23,7 +23,7 @@
 
 The main entry point of the program is an object called `Parser`. Typically, the first step in all operations is to generate a complete syntax tree via the [Parser.parse](#parse) method, then query and modify the syntax tree to output the wikitext.
 
-✅ Available in the [Mini](./Home.en#mini) and [Browser](./Home.en#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
 
 ```javascript
 const Parser = require('wikiparser-node'); // CommonJS
@@ -129,7 +129,7 @@ Whether to output debugging messages, defaults to `false`.
 
 **param**: `string` Title (with or without namespace prefix)  
 **param**: `number` Namespace, default to `0`  
-**returns**: [`Title`](./Title.en)   
+**returns**: [`Title`](./Title-%28EN%29)   
 Normalize the page title. Note that when using the default parsing configurations, no interwiki information will be included.
 
 ```js
@@ -164,7 +164,7 @@ assert.equal(title, 'Template:Lang');
 
 **param**: `string` Wikitext  
 **param**: `boolean` Whether to be transcluded  
-**returns**: [`Token`](./Token.en)  
+**returns**: [`Token`](./Token-%28EN%29)  
 Parse wikitext.
 
 ```js

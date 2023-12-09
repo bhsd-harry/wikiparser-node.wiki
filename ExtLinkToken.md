@@ -7,7 +7,7 @@
 
 # Other Languages
 
-- [English](./ExtLinkToken.en)
+- [English](./ExtLinkToken-%28EN%29)
 
 # 简介
 

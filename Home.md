@@ -9,7 +9,7 @@
 
 # Other Languages
 
-- [English](./Home.en)
+- [English](./Home-%28EN%29)
 
 # 简介
 

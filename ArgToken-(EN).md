@@ -1,0 +1,167 @@
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [default](#default)
+	- [name](#name)
+- [Methods](#methods)
+	- [lint](#lint)
+	- [cloneNode](#clonenode)
+	- [removeRedundant](#removeredundant)
+	- [setName](#setname)
+	- [setDefault](#setdefault)
+
+# Other Languages
+
+- [简体中文](./ArgToken)
+
+# Introduction
+
+Template arguments wrapped in `{{{}}}`.
+
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+
+# Properties
+
+## default
+
+<details>
+    <summary>✅ Expand</summary>
+    
+**type**: `string | false`  
+Default value.
+
+```js
+// default
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+assert.strictEqual(firstChild.default, false);
+firstChild.default = 'b';
+assert.equal(firstChild, '{{{a|b}}}');
+```
+</details>
+
+## name
+
+<details>
+    <summary>Expand</summary>
+    
+**type**: `string`  
+Name of the argument, read-only.
+
+```js
+// name
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+assert.strictEqual(firstChild.name, 'a');
+```
+</details>
+
+# Methods
+
+## lint
+
+<details>
+    <summary>✅ Expand</summary>
+    
+**returns**: `LintError[]`  
+Report potential grammar errors.
+
+```js
+// lint
+var noinclude = Parser.parse('{{{a}}}').firstChild;
+assert.equal(noinclude, '{{{a}}}');
+assert.deepEqual(noinclude.lint(), [
+    {
+        severity: 'error',
+        message: 'unexpected template argument',
+        startLine: 0,
+        startCol: 0,
+        startIndex: 0,
+        endLine: 0,
+        endCol: 7,
+        endIndex: 7,
+        excerpt: '{{{a}}}',
+    },
+]);
+var include = Parser.parse('{{{a|b|c}}}', true).firstChild;
+assert.equal(include, '{{{a|b|c}}}');
+assert.deepEqual(include.lint(), [
+    {
+        severity: 'error',
+        message: 'invisible content inside triple braces',
+        startLine: 0,
+        startCol: 6,
+        startIndex: 6,
+        endLine: 0,
+        endCol: 8,
+        endIndex: 8,
+        excerpt: '|c',
+    },
+]);
+```
+</details>
+
+## cloneNode
+
+<details>
+    <summary>Expand</summary>
+    
+**returns**: `this`  
+Deep clone the node.
+
+```js
+// cloneNode
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+</details>
+
+## removeRedundant
+
+<details>
+    <summary>Expand</summary>
+    
+Remove redundant parts.
+
+```js
+// removeRedundant
+var {firstChild} = Parser.parse('{{{a|b|c}}}');
+assert.equal(firstChild, '{{{a|b|c}}}');
+firstChild.removeRedundant();
+assert.equal(firstChild, '{{{a|b}}}');
+```
+</details>
+
+## setName
+
+<details>
+    <summary>Expand</summary>
+    
+**param**: `string` new argument name  
+Set the argument name.
+
+```js
+// setName
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+firstChild.setName('b');
+assert.equal(firstChild, '{{{b}}}');
+```
+</details>
+
+## setDefault
+
+<details>
+    <summary>Expand</summary>
+    
+**param**: `string`  
+Set the default value.
+
+```js
+// setDefault
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+firstChild.setDefault('b');
+assert.equal(firstChild, '{{{a|b}}}');
+```
+</details>

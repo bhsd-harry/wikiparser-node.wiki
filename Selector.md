@@ -8,7 +8,7 @@
 
 # Other Languages
 
-- [English](./Selector.en)
+- [English](./Selector-%28EN%29)
 
 # 简介
 

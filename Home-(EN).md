@@ -1,0 +1,64 @@
+- [Introduction](#introduction)
+- [Other Versions](#other-versions)
+	- [Mini](#mini)
+	- [Browser](#browser)
+- [Installation](#installation)
+	- [Node.js](#nodejs)
+	- [Browser](#browser)
+- [Usage](#usage)
+
+# Other Languages
+
+- [简体中文](./Home)
+
+# Introduction
+
+wikiparser-node is an offline [Wikitext](https://www.mediawiki.org/wiki/Wikitext) parser developed by Bhsd for the [Node.js](https://nodejs.org/) environment. It can parse almost all wiki syntax and generate an [Abstract Syntax Tree (AST)](https://en.wikipedia.org/wiki/Abstract_syntax_tree). It also allows for easy querying and modification of the AST, and returns the modified wikitext.
+
+Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled after the [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) class. This Wiki will introduce the properties and methods available for each type of Token corresponding to different wiki syntax.
+
+# Other Versions
+
+## Mini
+
+See [wikilint](https://www.npmjs.com/package/wikilint). This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing functionality and linting functionality. The parsed AST cannot be modified. It is used in the [eslint-plugin-wikitext](https://www.npmjs.com/package/eslint-plugin-wikitext) plugin.
+
+## Browser
+
+A browser-compatible version, which can be used for code highlighting or as a linting plugin in conjunction with the [CodeMirror5](https://codemirror.net/5/) editor. ([Usage example](https://bhsd-harry.github.io/wikiparser-node))
+
+# Installation
+
+## Node.js
+
+Please install the corresponding version as needed (`wikiparser-node` or `wikilint`), for example:
+
+```sh
+npm i wikiparser-node
+```
+
+or
+
+```sh
+npm i wikilint
+```
+
+## Browser
+
+You can download the code via CDN, for example:
+
+```html
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle.min.js"></script>
+```
+
+or
+
+```html
+<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.min.js"></script>
+```
+
+For more browser extensions, please refer to the corresponding [documentation](./Browser-%28EN%29).
+
+# Usage
+
+Please refer to the document of the [main entry](./Parser-%28EN%29) and the corresponding documents of each type of Token.

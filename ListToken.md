@@ -10,7 +10,7 @@
 
 # Other Languages
 
-- [English](./ListToken.en)
+- [English](./ListToken-%28EN%29)
 
 # 简介
 

@@ -13,7 +13,7 @@
 
 # Other Languages
 
-- [English](./ParameterToken.en)
+- [English](./ParameterToken-%28EN%29)
 
 # 简介
 

@@ -21,7 +21,7 @@
 
 # Other Languages
 
-- [English](./ConverterFlagsToken.en)
+- [English](./ConverterFlagsToken-%28EN%29)
 
 # 简介
 
