@@ -52,7 +52,7 @@ var {firstChild} = Parser.parse('<b>');
 assert.equal(firstChild, '<b>');
 assert(!firstChild.closing);
 firstChild.closing = true;
-assert(firstChild, '</b>');
+assert.equal(firstChild, '</b>');
 ```
 </details>
 

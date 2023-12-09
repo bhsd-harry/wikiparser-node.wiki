@@ -25,7 +25,6 @@
 	- [collapse](#collapse)
 	- [comparePoint](#comparepoint)
 	- [isPointInRange](#ispointinrange)
-	- [intersectsNode](#intersectsnode)
 	- [cloneRange](#clonerange)
 	- [deleteContents](#deletecontents)
 	- [getBoundingClientRect](#getboundingclientrect)
@@ -40,7 +39,7 @@
 
 # 简介
 
-仿照 [Range](https://developer.mozilla.org/en-US/docs/Web/API/Range) 类设计，属性和方法也和 Range 类非常相似。
+仿照 [Range](https://developer.mozilla.org/en-US/docs/Web/API/Range) 类设计，属性和方法也和 Range 类非常相似。主要的区别在于 AstRange 的起点和终点间必须为同一节点的连续子节点。
 
 以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。 
 
@@ -198,7 +197,7 @@ range.setStart(root, 0);
 range.setEnd(root, 0);
 assert(range.collapsed);
 range.setEnd(root, 1);
-assert.strictEqual(range.collapsed, false);
+assert(!range.collapsed);
 ```
 </details>
 
@@ -213,14 +212,12 @@ assert.strictEqual(range.collapsed, false);
 ```js
 // commonAncestorContainer
 var root = Parser.parse('a[[b]]'),
-	{firstChild, lastChild} = root,
+	{firstChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, 'a');
-assert.equal(lastChild, '[[b]]');
 range.setStart(firstChild, 0);
 range.setEnd(firstChild, 1);
 assert.strictEqual(range.commonAncestorContainer, firstChild);
-range.setEnd(lastChild, 0);
+range.setEnd(root, 2);
 assert.strictEqual(range.commonAncestorContainer, root);
 ```
 </details>
@@ -336,7 +333,6 @@ assert.strictEqual(range.endOffset, 0);
 var {firstChild} = Parser.parse('[[a|b]]'),
 	range = firstChild.createRange();
 range.selectNodeContents(firstChild);
-assert.equal(firstChild, '[[a|b]]');
 assert.strictEqual(range.startContainer, firstChild);
 assert.strictEqual(range.startOffset, 0);
 assert.strictEqual(range.endContainer, firstChild);
@@ -354,11 +350,10 @@ assert.strictEqual(range.endOffset, 2);
 
 ```js
 // selectNode
-var root = Parser.parse('[[a|b]]'),
+var root = Parser.parse('[[a]]'),
 	{firstChild} = root,
 	range = root.createRange();
 range.selectNode(firstChild);
-assert.equal(firstChild, '[[a|b]]');
 assert.strictEqual(range.startContainer, root);
 assert.strictEqual(range.startOffset, 0);
 assert.strictEqual(range.endContainer, root);
@@ -431,32 +426,8 @@ var root = Parser.parse('abcd'),
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 3);
 assert.equal(range, 'bc');
-assert.strictEqual(range.isPointInRange(firstChild, 0), false);
+assert(!range.isPointInRange(firstChild, 0));
 assert(range.isPointInRange(firstChild, 2));
-```
-</details>
-
-## intersectsNode
-
-<details>
-	<summary>展开</summary>
-
-**param**: [`AstNode`](./AstNode) 节点  
-**returns**: `boolean`  
-是否与节点相交。
-
-```js
-// intersectsNode
-var root = Parser.parse('ab[[c]]'),
-	{firstChild, lastChild} = root,
-	range = root.createRange();
-range.setStart(firstChild, 1);
-range.setEnd(root, 2);
-assert.equal(firstChild, 'ab');
-assert.equal(lastChild, '[[c]]');
-assert.equal(range, 'b[[c]]');
-assert(range.intersectsNode(firstChild));
-assert(range.intersectsNode(lastChild));
 ```
 </details>
 
@@ -488,15 +459,17 @@ assert.deepStrictEqual(range.cloneRange(), range);
 ```js
 // deleteContents
 var root = Parser.parse('ab[[c]]'),
-	{firstChild, lastChild} = root,
+	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(root, 2);
-assert.equal(firstChild, 'ab');
-assert.equal(lastChild, '[[c]]');
 assert.equal(range, 'b[[c]]');
 range.deleteContents();
-assert(root, 'a');
+assert.equal(root, 'a');
+assert.strictEqual(range.startContainer, root);
+assert.strictEqual(range.startOffset, 1);
+assert.strictEqual(range.endContainer, root);
+assert.strictEqual(range.endOffset, 1);
 ```
 </details>
 
@@ -511,12 +484,10 @@ assert(root, 'a');
 ```js
 // getBoundingClientRect
 var root = Parser.parse('ab\n[[c]]'),
-	{firstChild, lastChild} = root,
+	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(root, 2);
-assert.equal(firstChild, 'ab\n');
-assert.equal(lastChild, '[[c]]');
 assert.equal(range, 'b\n[[c]]');
 assert.deepStrictEqual(range.getBoundingClientRect(), {
 	top: 0,
@@ -537,13 +508,15 @@ assert.deepStrictEqual(range.getBoundingClientRect(), {
 
 ```js
 // insertNode
-var root = Parser.parse('ab'),
+var root = Parser.parse('ab[[c]]'),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
-assert.equal(firstChild, 'ab');
-range.insertNode('c');
-assert.equal(root, 'acb');
+range.setEnd(root, 2);
+assert.equal(range, 'b[[c]]');
+range.insertNode('d');
+assert.equal(root, 'adb[[c]]');
+assert.equal(range, 'b[[c]]');
 ```
 </details>
 
@@ -562,8 +535,6 @@ var root = Parser.parse('ab[[c]]'),
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(root, 2);
-assert.equal(firstChild, 'ab');
-assert.equal(lastChild, '[[c]]');
 assert.equal(range, 'b[[c]]');
 var extracted = range.extractContents();
 assert.deepStrictEqual(extracted, [
@@ -571,6 +542,7 @@ assert.deepStrictEqual(extracted, [
 	lastChild,
 ]);
 assert.strictEqual(extracted[1], lastChild);
+assert.equal(range, 'b[[c]]');
 ```
 </details>
 
@@ -589,8 +561,6 @@ var root = Parser.parse('ab[[c]]'),
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(root, 2);
-assert.equal(firstChild, 'ab');
-assert.equal(lastChild, '[[c]]');
 assert.equal(range, 'b[[c]]');
 var cloned = range.cloneContents();
 assert.deepStrictEqual(cloned, [
@@ -598,5 +568,6 @@ assert.deepStrictEqual(cloned, [
 	lastChild,
 ]);
 assert(cloned[1] !== lastChild);
+assert.equal(range, 'b[[c]]');
 ```
 </details>
