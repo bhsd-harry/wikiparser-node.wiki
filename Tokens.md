@@ -1,3 +1,7 @@
+# Other Languages
+
+- [English](./Tokens-%28EN%29)
+
 # 简介
 
 wikiparser-node 解析生成的语法树的每个非[纯文本节点](./AstText)均为一个 [Token](./Token) 对象。下表整理了所有不同 [`type`](./AstNode#type) 属性的节点。
