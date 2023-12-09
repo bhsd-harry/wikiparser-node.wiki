@@ -116,9 +116,6 @@ assert.deepStrictEqual({...title}, {
 		interwiki: 'zhwp',
 		fragment: '參考資料',
 		valid: true,
-		encoded: false,
-		conversionTable: new Map(),
-		redirects: new Map(),
 	},
 );
 assert.strictEqual(title.title, 'zhwp:Template:Lang');
@@ -158,7 +155,10 @@ Parser.config = 'moegirl'; // Interwiki prefixes depend on the specific settings
 assert.deepStrictEqual(
 	Parser.isInterwiki('zhwp:首页'),
 	Object.assign(['zhwp:', 'zhwp'], {
-		index: 0, input: 'zhwp:首页', groups: undefined,
+		index: 0,
+		input: 'zhwp:首页',
+		groups: undefined,
+		indices: Object.assign([[0, 5], [0, 4]], {groups: undefined}),
 	}),
 );
 ```

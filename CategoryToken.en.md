@@ -50,11 +50,8 @@ var {firstChild} = Parser.parse('[[category:a]]');
 assert.deepStrictEqual({...firstChild.link}, {
     valid: true,
     ns: 14,
-    encoded: false,
     fragment: undefined,
     interwiki: '',
-    conversionTable: new Map(),
-    redirects: new Map(),
 });
 firstChild.link = 'category:b';
 assert.equal(firstChild, '[[category:b]]');

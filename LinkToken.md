@@ -62,10 +62,7 @@ assert.deepStrictEqual({...firstChild.link}, {
     valid: true,
     ns: 0,
     fragment: undefined,
-    encoded: false,
     interwiki: '',
-    conversionTable: new Map(),
-    redirects: new Map(),
 });
 firstChild.link = 'b';
 assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
