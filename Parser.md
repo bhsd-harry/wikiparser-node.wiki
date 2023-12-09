@@ -1,13 +1,19 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Properties](#properties)
 	- [config](#config)
 	- [i18n](#i18n)
 	- [conversionTable](#conversiontable)
 	- [redirects](#redirects)
+	- [warning](#warning)
+	- [debugging](#debugging)
 - [Methods](#methods)
 	- [normalizeTitle](#normalizetitle)
 	- [parse](#parse)
 	- [isInterwiki](#isinterwiki)
+</details>
 
 # Other Languages
 
@@ -42,7 +48,8 @@ import Parser from 'wikiparser-node'; // ES module
 ```js
 // config
 Parser.config = 'zhwiki'; // 使用中文维基百科的设置
-assert.strictEqual(Parser.normalizeTitle('WP:首页').ns, 4); // WP是Project空间的别名
+Parser.config = './config/zhwiki'; // 使用相对路径也是等效的
+assert.strictEqual(Parser.normalizeTitle('WP:Main Page').ns, 4); // WP是Project空间的别名
 var {firstChild} = Parser.parse('<img>');
 assert.equal(firstChild, '<img>');
 assert.strictEqual(firstChild.type, 'text'); // 中文维基百科未启用<img>标签
@@ -60,8 +67,8 @@ assert.strictEqual(firstChild.type, 'text'); // 中文维基百科未启用<img>
 ```js
 // i18n
 Parser.i18n = './i18n/zh-hans';
-var [error] = Parser.parse('<!--').lint();
-assert.strictEqual(error.message, '未闭合的HTML注释');
+var [{message}] = Parser.parse('<!--').lint();
+assert.strictEqual(message, '未闭合的HTML注释');
 ```
 </details>
 
@@ -95,6 +102,24 @@ assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 ```
 </details>
 
+## warning
+
+<details>
+	<summary>展开</summary>
+
+**type**: `boolean`  
+是否输出警告信息，默认为 `true`。
+</details>
+
+## debugging
+
+<details>
+	<summary>展开</summary>
+
+**type**: `boolean`  
+是否输出调试信息，默认为 `false`。
+</details>
+
 # Methods
 
 ## normalizeTitle
@@ -118,7 +143,7 @@ assert.deepStrictEqual({...title}, {
 		valid: true,
 	},
 );
-assert.strictEqual(title.title, 'zhwp:Template:Lang');
+assert.equal(title, 'zhwp:Template:Lang#參考資料');
 ```
 </details>
 
@@ -151,14 +176,14 @@ assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 
 ```js
 // isInterwiki
-Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
+Parser.config = 'zhwiki'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 assert.deepStrictEqual(
-	Parser.isInterwiki('zhwp:首页'),
-	Object.assign(['zhwp:', 'zhwp'], {
+	Parser.isInterwiki('mw:Main Page'),
+	Object.assign(['mw:', 'mw'], {
 		index: 0,
-		input: 'zhwp:首页',
+		input: 'mw:Main Page',
 		groups: undefined,
-		indices: Object.assign([[0, 5], [0, 4]], {groups: undefined}),
+		indices: Object.assign([[0, 3], [0, 2]], {groups: undefined}),
 	}),
 );
 ```

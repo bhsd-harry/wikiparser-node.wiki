@@ -1,13 +1,19 @@
+<details>
+	<summary>Table of Contents</summary>
+
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [config](#config)
 	- [i18n](#i18n)
 	- [conversionTable](#conversiontable)
 	- [redirects](#redirects)
+	- [warning](#warning)
+	- [debugging](#debugging)
 - [Methods](#methods)
 	- [normalizeTitle](#normalizetitle)
 	- [parse](#parse)
 	- [isInterwiki](#isinterwiki)
+</details>
 
 # Other Languages
 
@@ -42,7 +48,8 @@ The absolute path or relative path to the parsing configurations. The default co
 ```js
 // config
 Parser.config = 'zhwiki'; // Use the default configuration of Chinese Wikipedia
-assert.strictEqual(Parser.normalizeTitle('WP:首页').ns, 4); // WP is the alias of the Project namespace
+Parser.config = './config/zhwiki'; // Equivalent to the above using relative paths
+assert.strictEqual(Parser.normalizeTitle('WP:Main Page').ns, 4); // WP is the alias of the Project namespace
 var {firstChild} = Parser.parse('<img>');
 assert.equal(firstChild, '<img>');
 assert.strictEqual(firstChild.type, 'text'); // Chinese Wikipedia does not support the <img> tag
@@ -60,8 +67,8 @@ The absolute path or relative path to the language file used to specify the lint
 ```js
 // i18n
 Parser.i18n = './i18n/zh-hans';
-var [error] = Parser.parse('<!--').lint();
-assert.strictEqual(error.message, '未闭合的HTML注释');
+var [{message}] = Parser.parse('<!--').lint();
+assert.strictEqual(message, '未闭合的HTML注释');
 ```
 </details>
 
@@ -95,6 +102,24 @@ assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 ```
 </details>
 
+## warning
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `boolean`  
+Whether to output warning messages, defaults to `true`.
+</details>
+
+## debugging
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `boolean`  
+Whether to output debugging messages, defaults to `false`.
+</details>
+
 # Methods
 
 ## normalizeTitle
@@ -118,7 +143,7 @@ assert.deepStrictEqual({...title}, {
 		valid: true,
 	},
 );
-assert.strictEqual(title.title, 'zhwp:Template:Lang');
+assert.equal(title, 'zhwp:Template:Lang#參考資料');
 ```
 </details>
 
@@ -153,12 +178,12 @@ Determine whether it is an [interwiki link](https://www.mediawiki.org/wiki/Manua
 // isInterwiki
 Parser.config = 'moegirl'; // Interwiki prefixes depend on the specific settings of each MediaWiki site
 assert.deepStrictEqual(
-	Parser.isInterwiki('zhwp:首页'),
-	Object.assign(['zhwp:', 'zhwp'], {
+	Parser.isInterwiki('mw:Main Page'),
+	Object.assign(['mw:', 'mw'], {
 		index: 0,
-		input: 'zhwp:首页',
+		input: 'mw:Main Page',
 		groups: undefined,
-		indices: Object.assign([[0, 5], [0, 4]], {groups: undefined}),
+		indices: Object.assign([[0, 3], [0, 2]], {groups: undefined}),
 	}),
 );
 ```
