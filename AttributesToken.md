@@ -125,7 +125,7 @@ assert.equal(attrs, ' id="b"');
 // sanitized
 var attrs = Parser.parse('{|id=a | class=b\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'id=a | class=b');
-assert.strictEqual(attrs.sanitized, false);
+assert(!attrs.sanitized);
 ```
 </details>
 
@@ -319,7 +319,7 @@ assert.equal(attrs, '  title="b"');
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 assert(attrs.hasAttr('id'));
-assert.strictEqual(attrs.hasAttr('title'), false);
+assert(!attrs.hasAttr('title'));
 ```
 </details>
 

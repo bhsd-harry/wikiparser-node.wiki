@@ -49,7 +49,7 @@ assert.strictEqual(firstChild.name, 'includeonly');
 // closed
 var {firstChild} = Parser.parse('<includeonly>a');
 assert.equal(firstChild, '<includeonly>a');
-assert.strictEqual(firstChild.closed, false);
+assert(!firstChild.closed);
 firstChild.closed = true;
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 ```
@@ -83,7 +83,7 @@ assert(firstChild.hidden);
 // selfClosing
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert.strictEqual(firstChild.selfClosing, false);
+assert(!firstChild.selfClosing);
 firstChild.selfClosing = true;
 assert.equal(firstChild, '<includeonly/>');
 ```

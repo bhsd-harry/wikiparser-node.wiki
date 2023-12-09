@@ -73,7 +73,7 @@ assert.strictEqual(attr.tag, 'ref');
 // balanced
 var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 assert.equal(attr, 'id="a');
-assert.strictEqual(attr.balanced, false);
+assert(!attr.balanced);
 attr.balanced = true;
 assert.equal(attr, 'id="a"');
 ```

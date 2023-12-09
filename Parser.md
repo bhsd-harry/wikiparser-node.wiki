@@ -144,6 +144,16 @@ assert.deepStrictEqual({...title}, {
 	},
 );
 assert.equal(title, 'zhwp:Template:Lang#參考資料');
+
+title = Parser.normalizeTitle('lang', 10);
+assert.deepStrictEqual({...title}, {
+		ns: 10,
+		interwiki: '',
+		fragment: undefined,
+		valid: true,
+	},
+);
+assert.equal(title, 'Template:Lang');
 ```
 </details>
 

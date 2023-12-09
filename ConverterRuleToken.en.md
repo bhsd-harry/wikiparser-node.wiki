@@ -73,7 +73,7 @@ Whether it is a bidirectional conversion.
 ```js
 // bidirectional
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
-assert.strictEqual(rule.bidirectional, false);
+assert(!rule.bidirectional);
 rule.bidirectional = true;
 assert.equal(rule, 'zh-hans:繁体');
 ```

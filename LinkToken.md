@@ -116,7 +116,7 @@ assert.equal(firstChild, '[[a|b]]');
 ```js
 // selfLink
 var {firstChild} = Parser.parse('[[a#a]]');
-assert.strictEqual(firstChild.selfLink, false);
+assert(!firstChild.selfLink);
 firstChild.selfLink = true;
 assert.equal(firstChild, '[[#a]]');
 ```

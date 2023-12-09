@@ -50,7 +50,7 @@ Whether the tag is a closing tag.
 // closing
 var {firstChild} = Parser.parse('<b>');
 assert.equal(firstChild, '<b>');
-assert.strictEqual(firstChild.closing, false);
+assert(!firstChild.closing);
 firstChild.closing = true;
 assert(firstChild, '</b>');
 ```

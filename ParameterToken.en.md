@@ -55,7 +55,7 @@ var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter'
 assert.equal(anonymous, 'b');
 assert.equal(named, 'c=');
 assert(anonymous.anon);
-assert.strictEqual(named.anon, false);
+assert(!named.anon);
 anonymous.anon = false;
 assert.equal(anonymous, '1=b');
 ```

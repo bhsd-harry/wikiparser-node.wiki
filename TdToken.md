@@ -139,7 +139,7 @@ var [a, b] = Parser.parse('{|\n!a||b\n|}').querySelectorAll('td');
 assert.equal(a, '\n!a');
 assert.equal(b, '||b');
 assert(a.isIndependent());
-assert.strictEqual(b.isIndependent(), false);
+assert(!b.isIndependent());
 ```
 </details>
 

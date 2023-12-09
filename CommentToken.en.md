@@ -31,7 +31,7 @@ Whether the comment is closed.
 // closed
 var {firstChild} = Parser.parse('<!--');
 assert.equal(firstChild, '<!--');
-assert.strictEqual(firstChild.closed, false);
+assert(!firstChild.closed);
 firstChild.closed = true;
 assert.equal(firstChild, '<!---->');
 ```

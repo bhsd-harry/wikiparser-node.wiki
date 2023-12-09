@@ -216,7 +216,7 @@ Whether the node has a root node, read-only.
 var {firstChild} = Parser.parse('a');
 assert(firstChild.isConnected);
 firstChild.remove();
-assert.strictEqual(firstChild.isConnected, false);
+assert(!firstChild.isConnected);
 ```
 </details>
 
@@ -233,7 +233,7 @@ Whether there are other nodes (excluding descendants) behind, read-only.
 var {firstChild, lastChild} = Parser.parse('a[[b]]');
 assert.equal(firstChild, 'a');
 assert.equal(lastChild, '[[b]]');
-assert.strictEqual(firstChild.eof, false);
+assert(!firstChild.eof);
 assert(lastChild.eof);
 ```
 </details>
@@ -375,7 +375,7 @@ Whether the node is identical to the other node.
 // isEqualNode
 var a = Parser.parse('[[a]]'),
     b = Parser.parse('[[a]]');
-assert.strictEqual(a.isEqualNode(b), true);
+assert(a.isEqualNode(b));
 ```
 </details>
 
@@ -460,7 +460,7 @@ var root = Parser.parse('a'),
     {firstChild} = root;
 assert(root.contains(root));
 assert(root.contains(firstChild));
-assert.strictEqual(firstChild.contains(root), false);
+assert(!firstChild.contains(root));
 ```
 </details>
 

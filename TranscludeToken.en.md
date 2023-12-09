@@ -131,7 +131,7 @@ var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
 assert.equal(firstChild, '{{a}}');
 assert.equal(lastChild, '{{!}}');
 assert(firstChild.isTemplate());
-assert.strictEqual(lastChild.isTemplate(), false);
+assert(!lastChild.isTemplate());
 ```
 </details>
 
