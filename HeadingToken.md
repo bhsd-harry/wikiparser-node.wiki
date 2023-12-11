@@ -1,6 +1,5 @@
 - [简介](#简介)
 - [Properties](#properties)
-	- [name](#name)
 	- [level](#level)
 	- [innerText](#innertext)
 - [Methods](#methods)
@@ -19,23 +18,6 @@
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
-
-## name
-
-<details>
-    <summary>✅ 展开</summary>
-
-**type**: `string`  
-字符串格式的标题层级，只读。
-
-```js
-// name
-var {firstChild} = Parser.parse('==a==');
-assert.equal(firstChild, '==a==');
-assert.strictEqual(firstChild.name, '2');
-```
-
-</details>
 
 ## level
 

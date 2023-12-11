@@ -1,6 +1,5 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [name](#name)
 	- [level](#level)
 	- [innerText](#innertext)
 - [Methods](#methods)
@@ -19,23 +18,6 @@ Header of a section.
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
-
-## name
-
-<details>
-    <summary>✅ Expand</summary>
-
-**type**: `string`  
-The level of the header as a string, read-only.
-
-```js
-// name
-var {firstChild} = Parser.parse('==a==');
-assert.equal(firstChild, '==a==');
-assert.strictEqual(firstChild.name, '2');
-```
-
-</details>
 
 ## level
 
