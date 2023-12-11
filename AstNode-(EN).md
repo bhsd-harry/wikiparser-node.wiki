@@ -38,6 +38,7 @@
 	- [compareDocumentPosition](#comparedocumentposition)
 	- [indexFromPos](#indexfrompos)
 	- [getBoundingClientRect](#getboundingclientrect)
+
 </details>
 
 # Other Languages
@@ -48,7 +49,7 @@
 
 AstNode is the base class for all [text nodes](./AstText-%28EN%29) and other [nodes](./AstElement-%28EN%29), modeled after the [Node](https://developer.mozilla.org/en-US/docs/Web/API/Node) class, with properties and methods very similar to the Node class.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -68,6 +69,7 @@ assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, 'b');
 assert.deepStrictEqual(root.childNodes, [firstChild, lastChild]);
 ```
+
 </details>
 
 ## firstChild
@@ -103,6 +105,7 @@ var root = Parser.parse('a'),
 assert.equal(firstChild, 'a');
 assert.strictEqual(firstChild.parentNode, root);
 ```
+
 </details>
 
 ## nextSibling
@@ -120,6 +123,7 @@ assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, 'b');
 assert.strictEqual(firstChild.nextSibling, lastChild);
 ```
+
 </details>
 
 ## previousSibling
@@ -137,6 +141,7 @@ assert.equal(firstChild, 'a');
 assert.equal(lastChild, '[[b]]');
 assert.strictEqual(lastChild.previousSibling, firstChild);
 ```
+
 </details>
 
 ## offsetHeight
@@ -152,6 +157,7 @@ Number of rows, read-only.
 var root = Parser.parse('a\nb');
 assert.strictEqual(root.offsetHeight, 2);
 ```
+
 </details>
 
 ## offsetWidth
@@ -167,6 +173,7 @@ Number of columns in the last row, read-only.
 var root = Parser.parse('a\nb');
 assert.strictEqual(root.offsetWidth, 1);
 ```
+
 </details>
 
 ## nextElementSibling
@@ -184,6 +191,7 @@ assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, '{{c}}');
 assert.strictEqual(firstChild.nextElementSibling, lastChild);
 ```
+
 </details>
 
 ## previousElementSibling
@@ -201,6 +209,7 @@ assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, '{{c}}');
 assert.strictEqual(lastChild.previousElementSibling, firstChild);
 ```
+
 </details>
 
 ## isConnected
@@ -218,6 +227,7 @@ assert(firstChild.isConnected);
 firstChild.remove();
 assert(!firstChild.isConnected);
 ```
+
 </details>
 
 ## eof
@@ -236,6 +246,7 @@ assert.equal(lastChild, '[[b]]');
 assert(!firstChild.eof);
 assert(lastChild.eof);
 ```
+
 </details>
 
 ## offsetTop
@@ -252,6 +263,7 @@ var {lastChild} = Parser.parse('a\n[[b]]');
 assert.equal(lastChild, '[[b]]');
 assert.strictEqual(lastChild.offsetTop, 1);
 ```
+
 </details>
 
 ## offsetLeft
@@ -268,6 +280,7 @@ var {lastChild} = Parser.parse('a[[b]]');
 assert.equal(lastChild, '[[b]]');
 assert.strictEqual(lastChild.offsetLeft, 1);
 ```
+
 </details>
 
 ## style
@@ -290,6 +303,7 @@ assert.deepStrictEqual(lastChild.style, {
 	padding: 2,
 });
 ```
+
 </details>
 
 # Methods
@@ -308,6 +322,7 @@ var root = Parser.parse('a'),
     {firstChild} = root;
 assert.strictEqual(firstChild.getRootNode(), root);
 ```
+
 </details>
 
 ## posFromIndex
@@ -325,6 +340,7 @@ var root = Parser.parse('a\nb');
 assert.deepStrictEqual(root.posFromIndex(3), {top: 1, left: 1});
 assert.strictEqual(root.posFromIndex(4), undefined);
 ```
+
 </details>
 
 ## getRelativeIndex
@@ -344,6 +360,7 @@ assert.equal(lastChild, 'b');
 assert.strictEqual(link.getRelativeIndex(), 1);
 assert.strictEqual(lastChild.getRelativeIndex(), 2);
 ```
+
 </details>
 
 ## getAbsoluteIndex
@@ -360,6 +377,7 @@ var {lastChild: {lastChild}} = Parser.parse('a[[b]]');
 assert.equal(lastChild, 'b');
 assert.strictEqual(lastChild.getAbsoluteIndex(), 3);
 ```
+
 </details>
 
 ## isEqualNode
@@ -377,6 +395,7 @@ var a = Parser.parse('[[a]]'),
     b = Parser.parse('[[a]]');
 assert(a.isEqualNode(b));
 ```
+
 </details>
 
 ## after
@@ -394,6 +413,7 @@ var root = Parser.parse('a'),
 firstChild.after('b', 'c');
 assert.equal(root, 'abc');
 ```
+
 </details>
 
 ## before
@@ -411,6 +431,7 @@ var root = Parser.parse('a'),
 firstChild.before('b', 'c');
 assert.equal(root, 'bca');
 ```
+
 </details>
 
 ## remove
@@ -427,6 +448,7 @@ var root = Parser.parse('a'),
 firstChild.remove();
 assert.equal(root, '');
 ```
+
 </details>
 
 ## replaceWith
@@ -444,6 +466,7 @@ var root = Parser.parse('a'),
 firstChild.replaceWith('b', 'c');
 assert.equal(root, 'bc');
 ```
+
 </details>
 
 ## contains
@@ -462,6 +485,7 @@ assert(root.contains(root));
 assert(root.contains(firstChild));
 assert(!firstChild.contains(root));
 ```
+
 </details>
 
 ## addEventListener
@@ -509,6 +533,7 @@ var {firstChild} = Parser.parse('[[a]]'),
 assert.strictEqual(listeners.length, 1);
 assert.strictEqual(listeners[0].name, 'linkListener'); // predefined listener in the Parser
 ```
+
 </details>
 
 ## dispatchEvent
@@ -538,6 +563,7 @@ assert.equal(link, '[[a]]');
 assert.equal(firstChild, 'a');
 assert.deepStrictEqual(firstChild.getAncestors(), [link, root]);
 ```
+
 </details>
 
 ## compareDocumentPosition
@@ -561,6 +587,7 @@ assert(firstChild.compareDocumentPosition(root) > 0);
 assert(firstChild.compareDocumentPosition(lastChild) < 0);
 assert(lastChild.compareDocumentPosition(firstChild) > 0);
 ```
+
 </details>
 
 ## indexFromPos
@@ -579,6 +606,7 @@ var root = Parser.parse('a\nb');
 assert.strictEqual(root.indexFromPos(1, 1), 3);
 assert.strictEqual(root.indexFromPos(2, 0), undefined);
 ```
+
 </details>
 
 ## getBoundingClientRect
@@ -600,4 +628,5 @@ assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
 	width: 5,
 });
 ```
+
 </details>

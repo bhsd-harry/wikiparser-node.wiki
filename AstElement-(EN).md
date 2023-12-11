@@ -40,6 +40,7 @@
 	- [removeChild](#removechild)
 	- [insertBefore](#insertbefore)
 	- [echo](#echo)
+
 </details>
 
 # Other Languages
@@ -50,8 +51,8 @@
 
 AstElement is the base class for [non-text nodes](./Token-%28EN%29). It is modeled after the [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) class, and has properties and methods very similar to the HTMLElement class. AstElement inherits all the properties and methods of the [AstNode](./AstNode-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.  
-🌐 Available in the [Browser](./Home-%28EN%29#browser) version.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -67,6 +68,7 @@ Total number of child nodes, read-only.
 // length
 assert.strictEqual(Parser.parse('[[a]]b').length, 2);
 ```
+
 </details>
 
 ## children
@@ -84,6 +86,7 @@ var root = Parser.parse('[[a]]b'),
 assert.equal(firstChild, '[[a]]');
 assert.deepStrictEqual(root.children, [firstChild]);
 ```
+
 </details>
 
 ## firstElementChild
@@ -101,6 +104,7 @@ var root = Parser.parse('[[a]]b'),
 assert.equal(firstChild, '[[a]]');
 assert.strictEqual(root.firstElementChild, firstChild);
 ```
+
 </details>
 
 ## lastElementChild
@@ -118,6 +122,7 @@ var root = Parser.parse('[[a]]b'),
 assert.equal(firstChild, '[[a]]');
 assert.strictEqual(root.lastElementChild, firstChild);
 ```
+
 </details>
 
 ## childElementCount
@@ -132,6 +137,7 @@ Total number of non-text child nodes, read-only.
 // childElementCount
 assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 ```
+
 </details>
 
 ## parentElement
@@ -166,6 +172,7 @@ var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
 ```
+
 </details>
 
 ## nextVisibleSibling
@@ -183,6 +190,7 @@ assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, 'c');
 assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
 ```
+
 </details>
 
 ## previousVisibleSibling
@@ -200,6 +208,7 @@ assert.equal(firstChild, 'a');
 assert.equal(lastChild, '{{c}}');
 assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
 ```
+
 </details>
 
 ## clientHeight
@@ -216,6 +225,7 @@ var {firstChild} = Parser.parse('<pre>a\nb</pre>');
 assert.equal(firstChild, '<pre>a\nb</pre>');
 assert.strictEqual(firstChild.clientHeight, 2);
 ```
+
 </details>
 
 ## clientWidth
@@ -232,6 +242,7 @@ var {firstChild} = Parser.parse('<pre>ab</pre>');
 assert.equal(firstChild, '<pre>ab</pre>');
 assert.strictEqual(firstChild.clientWidth, 2);
 ```
+
 </details>
 
 # Methods
@@ -248,6 +259,7 @@ Visible text.
 // text
 assert.strictEqual(Parser.parse('<!--a-->b').text(), 'b');
 ```
+
 </details>
 
 ## normalize
@@ -265,6 +277,7 @@ assert.strictEqual(root.length, 2);
 root.normalize();
 assert.strictEqual(root.length, 1);
 ```
+
 </details>
 
 ## removeAt
@@ -282,6 +295,7 @@ var root = Parser.parse('[[a]]b');
 root.removeAt(0);
 assert.equal(root, 'b');
 ```
+
 </details>
 
 ## insertAt
@@ -300,6 +314,7 @@ var root = Parser.parse('a');
 root.insertAt('b', 0);
 assert.equal(root, 'ba');
 ```
+
 </details>
 
 ## closest
@@ -320,6 +335,7 @@ assert.equal(firstChild, 'a');
 assert.strictEqual(firstChild.closest('root'), root);
 assert.strictEqual(firstChild.closest('link'), link);
 ```
+
 </details>
 
 ## append
@@ -336,6 +352,7 @@ var root = Parser.parse('a');
 root.append('b','c');
 assert.equal(root, 'abc');
 ```
+
 </details>
 
 ## replaceChildren
@@ -352,6 +369,7 @@ var root = Parser.parse('a[[b]]');
 root.replaceChildren('c', 'd');
 assert.equal(root, 'cd');
 ```
+
 </details>
 
 ## setText
@@ -370,6 +388,7 @@ var root = Parser.parse('[[a]]b');
 root.setText('c', 1);
 assert.equal(root, '[[a]]c');
 ```
+
 </details>
 
 ## lint
@@ -400,6 +419,7 @@ assert.strictEqual(
 	+ '</span>',
 );
 ```
+
 </details>
 
 ## json
@@ -424,6 +444,7 @@ assert.deepStrictEqual(Parser.parse('[[a]]').json(), {
     type: 'root',
 });
 ```
+
 </details>
 
 ## destroy
@@ -448,6 +469,7 @@ Check if it matches the [selector](./Selector-%28EN%29).
 var {firstChild} = Parser.parse('<br/>');
 assert(firstChild.matches('root > :is(#br[selfClosing])'));
 ```
+
 </details>
 
 ## querySelector
@@ -466,6 +488,7 @@ var root = Parser.parse('<p><i>'),
 assert.equal(firstChild, '<p>');
 assert.strictEqual(root.querySelector('html'), firstChild);
 ```
+
 </details>
 
 ## getElementByTypes
@@ -484,6 +507,7 @@ var root = Parser.parse('[[a]]<i>'),
 assert.equal(firstChild, '[[a]]');
 assert.strictEqual(root.getElementByTypes('html, link'), firstChild);
 ```
+
 </details>
 
 ## getElementById
@@ -502,6 +526,7 @@ var root = Parser.parse('<p id=a>'),
 assert.equal(firstChild, '<p id=a>');
 assert.strictEqual(root.getElementById('a'), firstChild);
 ```
+
 </details>
 
 ## querySelectorAll
@@ -510,7 +535,7 @@ assert.strictEqual(root.getElementById('a'), firstChild);
 	<summary>Expand</summary>
 
 **param**: `string` Selector  
-**returns**: `Token[]`   
+**returns**: `Token[]`  
 All descendant nodes that match the selector.
 
 ```js
@@ -524,6 +549,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 	lastChild,
 ]);
 ```
+
 </details>
 
 ## getElementsByClassName
@@ -532,7 +558,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 	<summary>Expand</summary>
 
 **param**: `string` Class name  
-**returns**: `Token[]`   
+**returns**: `Token[]`  
 Select by class name.
 
 ```js
@@ -555,6 +581,7 @@ assert.deepStrictEqual(root.getElementsByClassName('a'), [
 	ext.firstChild,
 ]);
 ```
+
 </details>
 
 ## getElementsByTagName
@@ -563,7 +590,7 @@ assert.deepStrictEqual(root.getElementsByClassName('a'), [
 	<summary>Expand</summary>
 
 **param**: `string` Tag name  
-**returns**: `Token[]`   
+**returns**: `Token[]`  
 Select by tag name.
 
 ```js
@@ -577,6 +604,7 @@ assert.deepStrictEqual(root.getElementsByTagName('i'), [
 	lastChild,
 ]);
 ```
+
 </details>
 
 ## getLine
@@ -592,6 +620,7 @@ Extract the source text of a line.
 // getLine
 assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
 ```
+
 </details>
 
 ## prepend
@@ -608,6 +637,7 @@ var root = Parser.parse('a');
 root.prepend('b','c');
 assert.equal(root, 'bca');
 ```
+
 </details>
 
 ## removeChild
@@ -624,6 +654,7 @@ var root = Parser.parse('a');
 root.removeChild(root.firstChild);
 assert.equal(root, '');
 ```
+
 </details>
 
 ## insertBefore
@@ -641,6 +672,7 @@ var root = Parser.parse('a');
 root.insertBefore('b', root.firstChild);
 assert.equal(root, 'ba');
 ```
+
 </details>
 
 ## echo
@@ -655,4 +687,5 @@ Print the syntax tree in XML format on the command line.
 var root = Parser.parse('[[a]]');
 root.echo(); // Please run in a Node.js shell to see the output
 ```
+
 </details>

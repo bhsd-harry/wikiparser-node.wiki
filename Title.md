@@ -18,6 +18,7 @@
 	- [isTalkPage](#istalkpage)
 	- [toBasePage](#tobasepage)
 	- [toRootPage](#torootpage)
+
 </details>
 
 # Other Languages
@@ -28,7 +29,7 @@
 
 Title 对象由 [Parser.normalizeTitle](./Parser#normalizetitle) 方法生成，代表一个页面的标题。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -47,6 +48,7 @@ assert(!Parser.normalizeTitle('<').valid);
 assert(!Parser.normalizeTitle('#a').valid);
 assert(Parser.normalizeTitle('mw:').valid);
 ```
+
 </details>
 
 ## ns
@@ -65,6 +67,7 @@ assert.strictEqual(title.ns, 10);
 title.ns = 0;
 assert.equal(title, 'A');
 ```
+
 </details>
 
 ## fragment
@@ -82,6 +85,7 @@ assert.strictEqual(title.fragment, undefined);
 title.fragment = 'Notes';
 assert.equal(title, 'Wikitext#Notes');
 ```
+
 </details>
 
 ## interwiki
@@ -100,6 +104,7 @@ assert.strictEqual(title.interwiki, 'mw');
 title.interwiki = 'metawiki';
 assert.equal(title, 'metawiki:Main_Page');
 ```
+
 </details>
 
 ## main
@@ -117,6 +122,7 @@ assert.strictEqual(title.main, 'Birth date');
 title.main = 'birth_month';
 assert.strictEqual(title.main, 'Birth month');
 ```
+
 </details>
 
 ## prefix
@@ -131,6 +137,7 @@ assert.strictEqual(title.main, 'Birth month');
 // prefix
 assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
 ```
+
 </details>
 
 ## title
@@ -148,6 +155,7 @@ assert.strictEqual(
 	'Template:Birth_date',
 );
 ```
+
 </details>
 
 ## extension
@@ -167,6 +175,7 @@ assert.strictEqual(title.extension, 'css');
 title.extension = 'js';
 assert.equal(title, 'A.js');
 ```
+
 </details>
 
 # Methods
@@ -186,6 +195,7 @@ assert.strictEqual(title.main, '首頁');
 title.autoConvert();
 assert.strictEqual(title.main, '首页');
 ```
+
 </details>
 
 ## toSubjectPage
@@ -203,6 +213,7 @@ var title = Parser.normalizeTitle('file talk:a.jpg');
 title.toSubjectPage();
 assert.equal(title, 'File:A.jpg');
 ```
+
 </details>
 
 ## toTalkPage
@@ -220,6 +231,7 @@ var title = Parser.normalizeTitle('file:a.jpg');
 title.toTalkPage();
 assert.equal(title, 'File_talk:A.jpg');
 ```
+
 </details>
 
 ## isTalkPage
@@ -236,6 +248,7 @@ assert.equal(title, 'File_talk:A.jpg');
 var title = Parser.normalizeTitle('file talk:a.jpg');
 assert(title.isTalkPage());
 ```
+
 </details>
 
 ## toBasePage
@@ -255,6 +268,7 @@ assert.equal(title, 'A/AA');
 title.toBasePage();
 assert.equal(title, 'A');
 ```
+
 </details>
 
 ## toRootPage
@@ -272,4 +286,5 @@ var title = Parser.normalizeTitle('A/AA/AAA');
 title.toRootPage();
 assert.equal(title, 'A');
 ```
+
 </details>

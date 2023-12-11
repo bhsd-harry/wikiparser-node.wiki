@@ -16,7 +16,7 @@
 
 章节标题。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -34,6 +34,7 @@ var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.strictEqual(firstChild.name, '2');
 ```
+
 </details>
 
 ## level
@@ -50,6 +51,7 @@ var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.strictEqual(firstChild.level, 2);
 ```
+
 </details>
 
 ## innerText
@@ -68,6 +70,7 @@ assert.strictEqual(firstChild.innerText, 'a');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '==b==');
 ```
+
 </details>
 
 # Methods
@@ -122,6 +125,7 @@ assert.deepStrictEqual(header.lint(), [
     },
 ])
 ```
+
 </details>
 
 ## cloneNode
@@ -138,6 +142,7 @@ var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## setLevel
@@ -155,4 +160,5 @@ assert.equal(firstChild, '==a==');
 firstChild.setLevel(3);
 assert.equal(firstChild, '===a===');
 ```
+
 </details>

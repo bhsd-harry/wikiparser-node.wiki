@@ -14,7 +14,7 @@
 
 [Token](./Token) 选择器的设计仿照了 [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) 和 [jQuery](https://api.jquery.com/category/selectors/) 的选择器。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # type
 
@@ -28,6 +28,7 @@
 var root = Parser.parse('');
 assert(root.matches('root'));
 ```
+
 </details>
 
 # name
@@ -42,6 +43,7 @@ assert(root.matches('root'));
 var {firstChild} = Parser.parse('<ref/>');
 assert(firstChild.matches('#ref'));
 ```
+
 </details>
 
 # 属性
@@ -65,6 +67,7 @@ assert(attr.matches('[id=ab-c]'));
 assert(attr.matches('[id|=ab]'));
 assert(attr.matches('[class~=class1]'));
 ```
+
 </details>
 
 # 组合器
@@ -79,6 +82,7 @@ assert(attr.matches('[class~=class1]'));
 var param = Parser.parse('<gallery>a.jpg\nb.png\nc.gif|link=category:d</gallery>').querySelector('image-parameter');
 assert(param.matches(':root gallery-image:first-child ~ [link=Category:D] > #link'));
 ```
+
 </details>
 
 # 伪选择器
@@ -115,6 +119,7 @@ assert(lastChild.matches(':only-whitespace')) // 忽略所有不可见节点
 assert(file.matches(':any-link'));
 assert(file.matches(':local-link'));
 ```
+
 </details>
 
 # 正则选择器
@@ -129,4 +134,5 @@ assert(file.matches(':local-link'));
 var {firstChild} = Parser.parse('[[aa]]');
 assert(firstChild.matches(':regex("name, /a+/")'));
 ```
+
 </details>

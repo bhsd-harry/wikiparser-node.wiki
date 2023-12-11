@@ -12,7 +12,7 @@
 
 转换。这个类同时混合了 [ConverterFlagsToken](./ConverterFlagsToken) 的属性和方法。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。 
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 
 # Properties
 
@@ -29,6 +29,7 @@
 var {firstChild} = Parser.parse('-{x}-');
 assert(firstChild.noConvert);
 ```
+
 </details>
 
 # Methods
@@ -46,4 +47,5 @@ assert(firstChild.noConvert);
 var {firstChild} = Parser.parse('-{}-');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>

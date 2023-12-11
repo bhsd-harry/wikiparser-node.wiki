@@ -29,6 +29,7 @@
 	- [redoQuotes](#redoquotes)
 	- [solveConst](#solveconst)
 	- [flatten](#flatten)
+
 </details>
 
 # Other Languages
@@ -39,7 +40,7 @@
 
 This is the base class for all specific [nodes](./Tokens-%28EN%29) corresponding to different wiki syntax. The parent class of the Token class, [AstElement](./AstElement-%28EN%29), is modeled after the [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) class. This page only describes the unique properties and methods of the Token class.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -55,6 +56,7 @@ This is the base class for all specific [nodes](./Tokens-%28EN%29) corresponding
 // type
 assert.strictEqual(Parser.parse('').type, 'root');
 ```
+
 </details>
 
 ## images
@@ -72,6 +74,7 @@ var root = Parser.parse('[[file:a]]'),
 assert.equal(firstChild, '[[file:a]]');
 assert.deepStrictEqual(root.images, [firstChild]);
 ```
+
 </details>
 
 ## links
@@ -97,6 +100,7 @@ assert.deepStrictEqual(root.links, [
 	lastChild,
 ]);
 ```
+
 </details>
 
 ## embeds
@@ -115,6 +119,7 @@ assert.equal(firstChild, '{{a}}');
 assert.equal(lastChild, '{{#invoke:b|c}}');
 assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
 ```
+
 </details>
 
 # Methods
@@ -153,6 +158,7 @@ try {
 }
 firstChild.lastChild.safeReplaceWith(attrs);
 ```
+
 </details>
 
 ## createComment
@@ -170,6 +176,7 @@ var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
 ```
+
 </details>
 
 ## createElement
@@ -197,6 +204,7 @@ assert.deepStrictEqual(
 	lastChild,
 );
 ```
+
 </details>
 
 ## createTextNode
@@ -213,6 +221,7 @@ Create a text node.
 var root = Parser.parse('text');
 assert.deepStrictEqual(root.createTextNode('text'), root.firstChild);
 ```
+
 </details>
 
 ## createRange
@@ -232,6 +241,7 @@ range.setStart(firstChild, 1);
 range.setEnd(firstChild, 3);
 assert.strictEqual(String(range), 'ex');
 ```
+
 </details>
 
 ## caretPositionFromIndex
@@ -253,6 +263,7 @@ assert.deepStrictEqual(root.caretPositionFromIndex(1), {
 	offset: 1,
 });
 ```
+
 </details>
 
 ## caretPositionFromPoint
@@ -275,6 +286,7 @@ assert.deepStrictEqual(root.caretPositionFromPoint(1, 0), {
 	offset: 1,
 });
 ```
+
 </details>
 
 ## elementFromIndex
@@ -293,6 +305,7 @@ var root = Parser.parse('[[a]]'),
 assert.equal(firstChild, '[[a]]');
 assert.strictEqual(root.elementFromIndex(1), firstChild);
 ```
+
 </details>
 
 ## elementFromPoint
@@ -312,6 +325,7 @@ var root = Parser.parse('[[a]]'),
 assert.equal(firstChild, '[[a]]');
 assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 ```
+
 </details>
 
 ## elementsFromIndex
@@ -330,6 +344,7 @@ var root = Parser.parse('[[a]]'),
 assert.equal(firstChild, '[[a]]');
 assert.deepStrictEqual(root.elementsFromIndex(1), [root, firstChild]);
 ```
+
 </details>
 
 ## elementsFromPoint
@@ -349,6 +364,7 @@ var root = Parser.parse('[[a]]'),
 assert.equal(firstChild, '[[a]]');
 assert.deepStrictEqual(root.elementsFromPoint(1, 0), [root, firstChild]);
 ```
+
 </details>
 
 ## isInterwiki
@@ -387,6 +403,7 @@ assert.equal(b, '==b==');
 assert.equal(c, '\nc');
 assert.deepStrictEqual(root.sections(), [[a], [b, c]]);
 ```
+
 </details>
 
 ## section
@@ -406,6 +423,7 @@ assert.equal(b, '==b==');
 assert.equal(c, '\nc');
 assert.deepStrictEqual(root.section(1), [b, c]);
 ```
+
 </details>
 
 ## findEnclosingHtml
@@ -425,6 +443,7 @@ assert.equal(link, '[[a]]');
 assert.equal(end, '</p>');
 assert.deepStrictEqual(link.findEnclosingHtml(), [start, end]);
 ```
+
 </details>
 
 ## getCategories
@@ -445,6 +464,7 @@ assert.deepStrictEqual(
 	],
 );
 ```
+
 </details>
 
 ## redoQuotes
@@ -472,6 +492,7 @@ assert.deepStrictEqual(root.childNodes.map(String), [
 	"''",
 ]);
 ```
+
 </details>
 
 ## solveConst
@@ -487,6 +508,7 @@ var root = Parser.parse('{{{|a}}}{{#if:||b}}{{#switch:|#default=c}}');
 root.solveConst();
 assert.equal(root, 'abc');
 ```
+
 </details>
 
 ## flatten
@@ -505,5 +527,5 @@ root.append(plain);
 root.flatten();
 assert.strictEqual(root.lastChild, firstChild);
 ```
-</details>
 
+</details>

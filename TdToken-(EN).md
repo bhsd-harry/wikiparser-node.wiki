@@ -17,7 +17,7 @@
 
 Table cell.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -41,6 +41,7 @@ assert.strictEqual(td.subtype, 'td');
 th.subtype = 'td';
 assert.equal(th, '\n|');
 ```
+
 </details>
 
 ## rowspan
@@ -58,6 +59,7 @@ assert.strictEqual(td.rowspan, 1);
 td.rowspan = 2;
 assert.equal(td, '\n|rowspan="2"|');
 ```
+
 </details>
 
 ## colspan
@@ -75,6 +77,7 @@ assert.strictEqual(td.colspan, 1);
 td.colspan = 2;
 assert.equal(td, '\n|colspan="2"|');
 ```
+
 </details>
 
 ## innerText
@@ -93,6 +96,7 @@ assert.strictEqual(td.innerText, '');
 td.innerText = 'a';
 assert.equal(td, '\n|a');
 ```
+
 </details>
 
 # Methods
@@ -123,6 +127,7 @@ assert.deepEqual(td.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## isIndependent
@@ -141,6 +146,7 @@ assert.equal(b, '||b');
 assert(a.isIndependent());
 assert(!b.isIndependent());
 ```
+
 </details>
 
 ## cloneNode
@@ -157,4 +163,5 @@ var th = Parser.parse('{|\n!a\n|}').querySelector('td');
 assert.equal(th, '\n!a');
 assert.deepStrictEqual(th.cloneNode(), th);
 ```
+
 </details>

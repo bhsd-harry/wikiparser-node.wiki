@@ -1,4 +1,4 @@
-# 相关 NPM 包
+## 相关 NPM 包
 
 [**wikilint**](https://npmjs.com/package/wikilint)
 
@@ -8,7 +8,7 @@
 
 用于维基文本的 ESLint 插件
 
-# Related NPM Packages
+## Related NPM Packages
 
 [**wikilint**](https://npmjs.com/package/wikilint)
 

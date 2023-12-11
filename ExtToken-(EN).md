@@ -15,7 +15,7 @@
 
 Extended tags. This class includes the properties and methods of the [AttributesToken](./AttributesToken-%28EN%29) class.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -33,6 +33,7 @@ var {firstChild} = Parser.parse('<pre>a</pre>');
 assert.equal(firstChild, '<pre>a</pre>');
 assert.strictEqual(firstChild.name, 'pre');
 ```
+
 </details>
 
 ## selfClosing
@@ -51,6 +52,7 @@ assert(firstChild.selfClosing);
 firstChild.selfClosing = false;
 assert.equal(firstChild, '<ref></ref>');
 ```
+
 </details>
 
 ## innerText
@@ -67,6 +69,7 @@ var {firstChild} = Parser.parse('<pre>a</pre>');
 assert.equal(firstChild, '<pre>a</pre>');
 assert.strictEqual(firstChild.innerText, 'a');
 ```
+
 </details>
 
 # Methods
@@ -98,6 +101,7 @@ assert.deepStrictEqual(ref.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -120,4 +124,5 @@ assert.equal(selfClosing, '<ref name="a"/>');
 assert.deepStrictEqual(closed, firstChild);
 assert.deepStrictEqual(selfClosing, lastChild);
 ```
+
 </details>

@@ -17,7 +17,7 @@
 
 非嵌入时为被`<includeonly>`和`</includeonly>`包裹的内容，嵌入时为被`<noinclude>`和`</noinclude>`包裹的内容。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -35,6 +35,7 @@ var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert.strictEqual(firstChild.name, 'includeonly');
 ```
+
 </details>
 
 ## closed
@@ -53,6 +54,7 @@ assert(!firstChild.closed);
 firstChild.closed = true;
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 ```
+
 </details>
 
 ## hidden
@@ -69,6 +71,7 @@ var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert(firstChild.hidden);
 ```
+
 </details>
 
 ## selfClosing
@@ -87,6 +90,7 @@ assert(!firstChild.selfClosing);
 firstChild.selfClosing = true;
 assert.equal(firstChild, '<includeonly/>');
 ```
+
 </details>
 
 ## innerText
@@ -105,6 +109,7 @@ assert.strictEqual(firstChild.innerText, 'a');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '<includeonly>b</includeonly>');
 ```
+
 </details>
 
 # Methods
@@ -129,6 +134,7 @@ assert.deepStrictEqual(closed.cloneNode(), closed);
 assert.deepStrictEqual(selfClosing.cloneNode(), selfClosing);
 assert.deepStrictEqual(open.cloneNode(), open);
 ```
+
 </details>
 
 ## removeAttr
@@ -145,4 +151,5 @@ assert.equal(firstChild, '<includeonly name="a">a</includeonly>');
 firstChild.removeAttr();
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 ```
+
 </details>

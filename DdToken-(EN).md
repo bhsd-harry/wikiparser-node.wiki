@@ -12,7 +12,7 @@
 
 `:` which is at the same line with `;`.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -32,6 +32,7 @@ assert.strictEqual(lastElementChild.indent, 2);
 lastElementChild.indent = 1;
 assert.equal(lastElementChild, ':');
 ```
+
 </details>
 
 # Methods
@@ -50,4 +51,5 @@ var {lastElementChild} = Parser.parse(';a::');
 assert.equal(lastElementChild, ':');
 assert.deepStrictEqual(lastElementChild.cloneNode(), lastElementChild);
 ```
+
 </details>

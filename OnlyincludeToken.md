@@ -12,7 +12,7 @@
 
 被`<onlyinclude>`和`</onlyinclude>`包裹的内容。仅在嵌入时（即 `Parser.parse(text, true)`）生效。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。 
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 
 # Properties
 

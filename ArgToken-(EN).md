@@ -17,7 +17,7 @@
 
 Template arguments wrapped in `{{{}}}`.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -25,7 +25,7 @@ Template arguments wrapped in `{{{}}}`.
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **type**: `string | false`  
 Default value.
 
@@ -37,13 +37,14 @@ assert.strictEqual(firstChild.default, false);
 firstChild.default = 'b';
 assert.equal(firstChild, '{{{a|b}}}');
 ```
+
 </details>
 
 ## name
 
 <details>
     <summary>Expand</summary>
-    
+
 **type**: `string`  
 Name of the argument, read-only.
 
@@ -53,6 +54,7 @@ var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 assert.strictEqual(firstChild.name, 'a');
 ```
+
 </details>
 
 # Methods
@@ -61,7 +63,7 @@ assert.strictEqual(firstChild.name, 'a');
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **returns**: `LintError[]`  
 Report potential grammar errors.
 
@@ -98,13 +100,14 @@ assert.deepEqual(include.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
 
 <details>
     <summary>Expand</summary>
-    
+
 **returns**: `this`  
 Deep clone the node.
 
@@ -114,13 +117,14 @@ var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## removeRedundant
 
 <details>
     <summary>Expand</summary>
-    
+
 Remove redundant parts.
 
 ```js
@@ -130,13 +134,14 @@ assert.equal(firstChild, '{{{a|b|c}}}');
 firstChild.removeRedundant();
 assert.equal(firstChild, '{{{a|b}}}');
 ```
+
 </details>
 
 ## setName
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string` new argument name  
 Set the argument name.
 
@@ -147,13 +152,14 @@ assert.equal(firstChild, '{{{a}}}');
 firstChild.setName('b');
 assert.equal(firstChild, '{{{b}}}');
 ```
+
 </details>
 
 ## setDefault
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string`  
 Set the default value.
 
@@ -164,4 +170,5 @@ assert.equal(firstChild, '{{{a}}}');
 firstChild.setDefault('b');
 assert.equal(firstChild, '{{{a|b}}}');
 ```
+
 </details>

@@ -17,7 +17,7 @@
 
 分类。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -34,6 +34,7 @@
 var {firstChild} = Parser.parse('[[category:a]]');
 assert.strictEqual(firstChild.name, 'Category:A');
 ```
+
 </details>
 
 ## link
@@ -56,9 +57,11 @@ assert.deepStrictEqual({...firstChild.link}, {
 firstChild.link = 'category:b';
 assert.equal(firstChild, '[[category:b]]');
 ```
+
 </details>
 
 ## sortkey
+
 <details>
     <summary>展开</summary>
 
@@ -72,11 +75,13 @@ assert.strictEqual(firstChild.sortkey, '*');
 firstChild.sortkey = 'b';
 assert.equal(firstChild, '[[category:a|b]]');
 ```
+
 </details>
 
 # Methods
 
 ## lint
+
 <details>
     <summary>✅ 展开</summary>
 
@@ -100,9 +105,11 @@ assert.deepStrictEqual(firstChild.lint(), [
     }
 ]);
 ```
+
 </details>
 
 ## cloneNode
+
 <details>
     <summary>展开</summary>
 
@@ -114,9 +121,11 @@ assert.deepStrictEqual(firstChild.lint(), [
 var {firstChild} = Parser.parse('[[category:a#]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## setTarget
+
 <details>
     <summary>展开</summary>
 
@@ -129,9 +138,11 @@ var {firstChild} = Parser.parse('[[category:a]]');
 firstChild.setTarget('category:b');
 assert.equal(firstChild, '[[category:b]]');
 ```
+
 </details>
 
 ## setSortkey
+
 <details>
     <summary>展开</summary>
 
@@ -144,4 +155,5 @@ var {firstChild} = Parser.parse('[[category:a]]');
 firstChild.setSortkey('b');
 assert.equal(firstChild, '[[category:a|b]]');
 ```
+
 </details>

@@ -31,6 +31,7 @@
 	- [insertNode](#insertnode)
 	- [extractContents](#extractcontents)
 	- [cloneContents](#clonecontents)
+
 </details>
 
 # Other Languages
@@ -41,7 +42,7 @@
 
 Modeled after the [Range](https://developer.mozilla.org/en-US/docs/Web/API/Range) class, the properties and methods are also very similar to the Range class. The main difference is that the starting and ending points of AstRange must be consecutive child nodes of the same node.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions. 
+All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -60,6 +61,7 @@ var root = Parser.parse(''),
 range.setStart(root, 0);
 assert.strictEqual(range.startContainer, root);
 ```
+
 </details>
 
 ## startOffset
@@ -77,6 +79,7 @@ var root = Parser.parse(''),
 range.setStart(root, 0);
 assert.strictEqual(range.startOffset, 0);
 ```
+
 </details>
 
 ## startIndex
@@ -94,6 +97,7 @@ var root = Parser.parse('[[a]]b'),
 range.setStart(root, 1);
 assert.strictEqual(range.startIndex, 5);
 ```
+
 </details>
 
 ## startPos
@@ -111,6 +115,7 @@ var root = Parser.parse('[[a]]b'),
 range.setStart(root, 1);
 assert.deepStrictEqual(range.startPos, {top: 0, left: 5});
 ```
+
 </details>
 
 ## endContainer
@@ -128,6 +133,7 @@ var root = Parser.parse(''),
 range.setEnd(root, 0);
 assert.strictEqual(range.endContainer, root);
 ```
+
 </details>
 
 ## endOffset
@@ -145,6 +151,7 @@ var root = Parser.parse(''),
 range.setEnd(root, 0);
 assert.strictEqual(range.endOffset, 0);
 ```
+
 </details>
 
 ## endIndex
@@ -162,6 +169,7 @@ var root = Parser.parse('[[a]]b'),
 range.setEnd(root, 1);
 assert.strictEqual(range.endIndex, 5);
 ```
+
 </details>
 
 ## endPos
@@ -179,6 +187,7 @@ var root = Parser.parse('[[a]]b'),
 range.setEnd(root, 1);
 assert.deepStrictEqual(range.endPos, {top: 0, left: 5});
 ```
+
 </details>
 
 ## collapsed
@@ -199,6 +208,7 @@ assert(range.collapsed);
 range.setEnd(root, 1);
 assert(!range.collapsed);
 ```
+
 </details>
 
 ## commonAncestorContainer
@@ -220,6 +230,7 @@ assert.strictEqual(range.commonAncestorContainer, firstChild);
 range.setEnd(root, 2);
 assert.strictEqual(range.commonAncestorContainer, root);
 ```
+
 </details>
 
 # Methods
@@ -261,6 +272,7 @@ range.setStartAfter(firstChild);
 assert.strictEqual(range.startContainer, root);
 assert.strictEqual(range.startOffset, 1);
 ```
+
 </details>
 
 ## setEndAfter
@@ -280,6 +292,7 @@ range.setEndAfter(firstChild);
 assert.strictEqual(range.endContainer, root);
 assert.strictEqual(range.endOffset, 1);
 ```
+
 </details>
 
 ## setStartBefore
@@ -299,6 +312,7 @@ range.setStartBefore(firstChild);
 assert.strictEqual(range.startContainer, root);
 assert.strictEqual(range.startOffset, 0);
 ```
+
 </details>
 
 ## setEndBefore
@@ -318,6 +332,7 @@ range.setEndBefore(firstChild);
 assert.strictEqual(range.endContainer, root);
 assert.strictEqual(range.endOffset, 0);
 ```
+
 </details>
 
 ## selectNodeContents
@@ -338,6 +353,7 @@ assert.strictEqual(range.startOffset, 0);
 assert.strictEqual(range.endContainer, firstChild);
 assert.strictEqual(range.endOffset, 2);
 ```
+
 </details>
 
 ## selectNode
@@ -359,6 +375,7 @@ assert.strictEqual(range.startOffset, 0);
 assert.strictEqual(range.endContainer, root);
 assert.strictEqual(range.endOffset, 1);
 ```
+
 </details>
 
 ## collapse
@@ -382,6 +399,7 @@ range.collapse(true);
 assert.strictEqual(range.endContainer, root);
 assert.strictEqual(range.endOffset, 0);
 ```
+
 </details>
 
 ## comparePoint
@@ -406,6 +424,7 @@ assert.strictEqual(range.comparePoint(firstChild, 0), -1);
 assert.strictEqual(range.comparePoint(firstChild, 2), 0);
 assert.strictEqual(range.comparePoint(firstChild, 4), 1);
 ```
+
 </details>
 
 ## isPointInRange
@@ -429,6 +448,7 @@ assert.equal(range, 'bc');
 assert(!range.isPointInRange(firstChild, 0));
 assert(range.isPointInRange(firstChild, 2));
 ```
+
 </details>
 
 ## cloneRange
@@ -447,6 +467,7 @@ range.setStart(root, 0);
 range.setEnd(root, 1);
 assert.deepStrictEqual(range.cloneRange(), range);
 ```
+
 </details>
 
 ## deleteContents
@@ -467,6 +488,7 @@ assert.equal(range, 'b[[c]]');
 range.deleteContents();
 assert.equal(root, 'a');
 ```
+
 </details>
 
 ## getBoundingClientRect
@@ -492,6 +514,7 @@ assert.deepStrictEqual(range.getBoundingClientRect(), {
 	width: 5,
 });
 ```
+
 </details>
 
 ## insertNode
@@ -514,6 +537,7 @@ range.insertNode('d');
 assert.equal(root, 'adb[[c]]');
 assert.equal(range, 'b[[c]]');
 ```
+
 </details>
 
 ## extractContents
@@ -540,6 +564,7 @@ assert.deepStrictEqual(extracted, [
 assert.strictEqual(extracted[1], lastChild);
 assert.equal(range, 'b[[c]]');
 ```
+
 </details>
 
 ## cloneContents
@@ -566,4 +591,5 @@ assert.deepStrictEqual(cloned, [
 assert(cloned[1] !== lastChild);
 assert.equal(range, 'b[[c]]');
 ```
+
 </details>

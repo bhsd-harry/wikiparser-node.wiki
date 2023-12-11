@@ -21,7 +21,7 @@
 
 Text nodes that inherit the properties and methods of [AstNode](./AstNode-%28EN%29). Modeled after the [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) class, the properties and methods are also very similar to the Text class.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -38,6 +38,7 @@ Read-only. The text node type is always `'text'`. Conversely, `type: 'text'` mus
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.type, 'text');
 ```
+
 </details>
 
 ## data
@@ -53,6 +54,7 @@ The text content of the node, read-only.
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.data, 'a');
 ```
+
 </details>
 
 ## length
@@ -68,6 +70,7 @@ The length of the text content, read-only.
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.length, 1);
 ```
+
 </details>
 
 # Methods
@@ -121,6 +124,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 	},
 ])
 ```
+
 </details>
 
 ## replaceData
@@ -137,6 +141,7 @@ var {firstChild} = Parser.parse('a');
 firstChild.replaceData('b');
 assert.equal(firstChild, 'b');
 ```
+
 </details>
 
 ## cloneNode
@@ -152,6 +157,7 @@ Clone the node.
 var {firstChild} = Parser.parse('a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## appendData
@@ -168,6 +174,7 @@ var {firstChild} = Parser.parse('a');
 firstChild.appendData('b');
 assert.equal(firstChild, 'ab');
 ```
+
 </details>
 
 ## deleteData
@@ -185,6 +192,7 @@ var {firstChild} = Parser.parse('abc');
 firstChild.deleteData(1, 1);
 assert.equal(firstChild, 'ac');
 ```
+
 </details>
 
 ## insertData
@@ -202,6 +210,7 @@ var {firstChild} = Parser.parse('ab');
 firstChild.insertData(1, 'c');
 assert.equal(firstChild, 'acb');
 ```
+
 </details>
 
 ## substringData
@@ -219,6 +228,7 @@ Extract a substring.
 var {firstChild} = Parser.parse('abc');
 assert.strictEqual(firstChild.substringData(1, 1), 'b');
 ```
+
 </details>
 
 ## splitText
@@ -236,4 +246,5 @@ firstChild.splitText(1);
 assert.equal(firstChild, 'a');
 assert.equal(firstChild.nextSibling, 'b');
 ```
+
 </details>

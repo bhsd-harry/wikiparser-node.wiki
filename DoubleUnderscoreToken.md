@@ -4,7 +4,7 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 
-## Other Languages
+# Other Languages
 
 - [English](./DoubleUnderscoreToken-%28EN%29)
 
@@ -12,7 +12,7 @@
 
 状态开关。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 
 # Properties
 
@@ -30,6 +30,7 @@ var {firstChild} = Parser.parse('__NOTOC__');
 assert.equal(firstChild, '__NOTOC__');
 assert.strictEqual(firstChild.name, 'notoc');
 ```
+
 </details>
 
 # Methods
@@ -48,4 +49,5 @@ var {firstChild} = Parser.parse('__NOTOC__');
 assert.equal(firstChild, '__NOTOC__');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>

@@ -16,7 +16,7 @@
 
 List at the start of the line.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions. 
+All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -33,6 +33,7 @@ Whether it contains `:`, read-only.
 var {firstChild} = Parser.parse(':');
 assert(firstChild.dd);
 ```
+
 </details>
 
 ## dt
@@ -48,6 +49,7 @@ Whether it contains `;`, read-only.
 var {firstChild} = Parser.parse(';');
 assert(firstChild.dt);
 ```
+
 </details>
 
 ## ul
@@ -63,6 +65,7 @@ Whether it contains `*`, read-only.
 var {firstChild} = Parser.parse('*');
 assert(firstChild.ul);
 ```
+
 </details>
 
 ## ol
@@ -78,6 +81,7 @@ Whether it contains `#`, read-only.
 var {firstChild} = Parser.parse('#');
 assert(firstChild.ol);
 ```
+
 </details>
 
 # Methods
@@ -95,6 +99,7 @@ Deep clone the node.
 var {firstChild} = Parser.parse(';');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## getRange
@@ -111,4 +116,5 @@ var {firstChild} = Parser.parse(';a'),
 	range = firstChild.getRange();
 assert.equal(range, ';a');
 ```
+
 </details>

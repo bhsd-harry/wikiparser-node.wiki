@@ -17,6 +17,7 @@
 	- [removeFlag](#removeflag)
 	- [setFlag](#setflag)
 	- [toggleFlag](#toggleflag)
+
 </details>
 
 # Other Languages
@@ -27,7 +28,7 @@
 
 转换类型标记。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -46,6 +47,7 @@ assert.deepStrictEqual(flags.flags, new Set(['H']));
 flags.flags = new Set(['R']);
 assert.equal(flags, 'R');
 ```
+
 </details>
 
 # Methods
@@ -63,6 +65,7 @@ assert.equal(flags, 'R');
 var flags = Parser.parse('-{{{{a}}}|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getUnknownFlags(), new Set(['{{{a}}}']));
 ```
+
 </details>
 
 ## getVariantFlags
@@ -78,6 +81,7 @@ assert.deepStrictEqual(flags.getUnknownFlags(), new Set(['{{{a}}}']));
 var flags = Parser.parse('-{zh-cn|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getVariantFlags(), new Set(['zh-cn']));
 ```
+
 </details>
 
 ## lint
@@ -105,6 +109,7 @@ assert.deepStrictEqual(flags.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -120,6 +125,7 @@ assert.deepStrictEqual(flags.lint(), [
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.cloneNode(), flags);
 ```
+
 </details>
 
 ## getAllFlags
@@ -135,6 +141,7 @@ assert.deepStrictEqual(flags.cloneNode(), flags);
 var flags = Parser.parse('-{A|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getAllFlags(), new Set(['A']));
 ```
+
 </details>
 
 ## getFlagTokens
@@ -151,6 +158,7 @@ assert.deepStrictEqual(flags.getAllFlags(), new Set(['A']));
 var flags = Parser.parse('-{A|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getFlagTokens('A'), [flags.firstChild]);
 ```
+
 </details>
 
 ## getEffectiveFlags
@@ -166,6 +174,7 @@ assert.deepStrictEqual(flags.getFlagTokens('A'), [flags.firstChild]);
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getEffectiveFlags(), new Set(['S']));
 ```
+
 </details>
 
 ## hasFlag
@@ -182,6 +191,7 @@ assert.deepStrictEqual(flags.getEffectiveFlags(), new Set(['S']));
 var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
 assert(flags.hasFlag('R'));
 ```
+
 </details>
 
 ## hasEffectiveFlag
@@ -198,6 +208,7 @@ assert(flags.hasFlag('R'));
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 assert(flags.hasEffectiveFlag('S'));
 ```
+
 </details>
 
 ## removeFlag
@@ -205,7 +216,7 @@ assert(flags.hasEffectiveFlag('S'));
 <details>
     <summary>展开</summary>
 
-**param**: `string` 转换类型标记   
+**param**: `string` 转换类型标记  
 移除某转换类型标记。
 
 ```js
@@ -214,6 +225,7 @@ var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
 flags.removeFlag('R');
 assert.equal(flags, '');
 ```
+
 </details>
 
 ## setFlag
@@ -221,7 +233,7 @@ assert.equal(flags, '');
 <details>
     <summary>展开</summary>
 
-**param**: `string` 转换类型标记   
+**param**: `string` 转换类型标记  
 添加转换类型标记。
 
 ```js
@@ -230,6 +242,7 @@ var flags = Parser.parse('-{}-').querySelector('converter-flags');
 flags.setFlag('R');
 assert.equal(flags, 'R');
 ```
+
 </details>
 
 ## toggleFlag
@@ -237,7 +250,7 @@ assert.equal(flags, 'R');
 <details>
     <summary>展开</summary>
 
-**param**: `string` 转换类型标记   
+**param**: `string` 转换类型标记  
 开关转换类型标记。
 
 ```js
@@ -247,4 +260,5 @@ flags.toggleFlag('R');
 flags.toggleFlag('D');
 assert.equal(flags, 'D');
 ```
+
 </details>

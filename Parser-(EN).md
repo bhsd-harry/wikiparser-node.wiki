@@ -13,6 +13,7 @@
 	- [normalizeTitle](#normalizetitle)
 	- [parse](#parse)
 	- [isInterwiki](#isinterwiki)
+
 </details>
 
 # Other Languages
@@ -23,7 +24,7 @@
 
 The main entry point of the program is an object called `Parser`. Typically, the first step in all operations is to generate a complete syntax tree via the [Parser.parse](#parse) method, then query and modify the syntax tree to output the wikitext.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```javascript
 const Parser = require('wikiparser-node'); // CommonJS
@@ -54,6 +55,7 @@ var {firstChild} = Parser.parse('<img>');
 assert.equal(firstChild, '<img>');
 assert.strictEqual(firstChild.type, 'text'); // Chinese Wikipedia does not support the <img> tag
 ```
+
 </details>
 
 ## i18n
@@ -70,6 +72,7 @@ Parser.i18n = './i18n/zh-hans';
 var [{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 ```
+
 </details>
 
 ## conversionTable
@@ -85,6 +88,7 @@ Used to define unidirectional [language variant conversion](https://zh.wikipedia
 Parser.conversionTable.set('頁', '页');
 assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 ```
+
 </details>
 
 ## redirects
@@ -100,6 +104,7 @@ Used to define [redirects](https://www.mediawiki.org/wiki/Help:Redirects). Note 
 Parser.redirects.set('Main_page', '首页');
 assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 ```
+
 </details>
 
 ## warning
@@ -129,7 +134,7 @@ Whether to output debugging messages, defaults to `false`.
 
 **param**: `string` Title (with or without namespace prefix)  
 **param**: `number` Namespace, default to `0`  
-**returns**: [`Title`](./Title-%28EN%29)   
+**returns**: [`Title`](./Title-%28EN%29)  
 Normalize the page title. Note that when using the default parsing configurations, no interwiki information will be included.
 
 ```js
@@ -155,6 +160,7 @@ assert.deepStrictEqual({...title}, {
 );
 assert.equal(title, 'Template:Lang');
 ```
+
 </details>
 
 ## parse
@@ -173,6 +179,7 @@ var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
 assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 ```
+
 </details>
 
 ## isInterwiki
@@ -197,4 +204,5 @@ assert.deepStrictEqual(
 	}),
 );
 ```
+
 </details>

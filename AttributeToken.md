@@ -15,6 +15,7 @@
 	- [close](#close)
 	- [setValue](#setvalue)
 	- [rename](#rename)
+
 </details>
 
 # Other Languages
@@ -25,7 +26,7 @@
 
 扩展和 HTML 标签及表格的单项属性。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -43,6 +44,7 @@ var attr = Parser.parse('<REF name=a/>').querySelector('ext-attr');
 assert.equal(attr, 'name=a');
 assert.strictEqual(attr.name, 'name');
 ```
+
 </details>
 
 ## tag
@@ -59,6 +61,7 @@ var attr = Parser.parse('<REF name=a/>').querySelector('ext-attr');
 assert.equal(attr, 'name=a');
 assert.strictEqual(attr.tag, 'ref');
 ```
+
 </details>
 
 ## balanced
@@ -158,6 +161,7 @@ assert.deepStrictEqual(style.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## getValue
@@ -174,6 +178,7 @@ var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 assert.strictEqual(attr.getValue(), 'a');
 ```
+
 </details>
 
 ## cloneNode
@@ -195,6 +200,7 @@ assert.deepStrictEqual(ext.cloneNode(), ext);
 assert.deepStrictEqual(html.cloneNode(), html);
 assert.deepStrictEqual(table.cloneNode(), table);
 ```
+
 </details>
 
 ## escape
@@ -211,6 +217,7 @@ assert.equal(attr, 'id=a');
 attr.escape();
 assert.equal(attr, 'id{{=}}a');
 ```
+
 </details>
 
 ## close
@@ -227,13 +234,14 @@ assert.equal(attr, 'id="a');
 attr.close();
 assert.equal(attr, 'id="a"');
 ```
+
 </details>
 
 ## setValue
 
 <details>
 	<summary>展开</summary>
- 
+
 **param**: `string | boolean` 属性值  
 设置属性值。
 
@@ -246,6 +254,7 @@ assert.equal(attr, 'id="b"');
 attr.setValue(false);
 assert.strictEqual(attr.parentNode, undefined);
 ```
+
 </details>
 
 ## rename
@@ -263,4 +272,5 @@ assert.equal(attr, 'id=a');
 attr.rename('class');
 assert.equal(attr, 'class=a');
 ```
+
 </details>

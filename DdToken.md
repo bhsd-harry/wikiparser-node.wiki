@@ -12,7 +12,7 @@
 
 与`;`位于同一行的`:`。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。 
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 
 # Properties
 
@@ -32,6 +32,7 @@ assert.strictEqual(lastElementChild.indent, 2);
 lastElementChild.indent = 1;
 assert.equal(lastElementChild, ':');
 ```
+
 </details>
 
 # Methods
@@ -50,4 +51,5 @@ var {lastElementChild} = Parser.parse(';a::');
 assert.equal(lastElementChild, ':');
 assert.deepStrictEqual(lastElementChild.cloneNode(), lastElementChild);
 ```
+
 </details>

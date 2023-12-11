@@ -18,7 +18,7 @@
 
 HTML标签，未进行匹配。这个类同时混合了 [AttributesToken](./AttributesToken) 类的方法。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -36,6 +36,7 @@ var {firstChild} = Parser.parse('<b>');
 assert.equal(firstChild, '<b>');
 assert.strictEqual(firstChild.name, 'b');
 ```
+
 </details>
 
 ## closing
@@ -54,6 +55,7 @@ assert(!firstChild.closing);
 firstChild.closing = true;
 assert.equal(firstChild, '</b>');
 ```
+
 </details>
 
 ## selfClosing
@@ -72,6 +74,7 @@ assert(firstChild.selfClosing);
 firstChild.selfClosing = false;
 assert.equal(firstChild, '<br>');
 ```
+
 </details>
 
 # Methods
@@ -155,6 +158,7 @@ assert.deepStrictEqual(b.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## findMatchingTag
@@ -173,6 +177,7 @@ assert.equal(lastChild, '</p>');
 assert.strictEqual(firstChild.findMatchingTag(), lastChild);
 assert.strictEqual(lastChild.findMatchingTag(), firstChild);
 ```
+
 </details>
 
 ## cloneNode
@@ -189,6 +194,7 @@ var {firstChild} = Parser.parse('<p>');
 assert.equal(firstChild, '<p>');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## replaceTag
@@ -206,6 +212,7 @@ assert.equal(firstChild, '<b>');
 firstChild.replaceTag('i');
 assert.equal(firstChild, '<i>');
 ```
+
 </details>
 
 ## fix
@@ -222,4 +229,5 @@ assert.equal(lastChild, '<b/>');
 lastChild.fix();
 assert.equal(lastChild, '</b>');
 ```
+
 </details>

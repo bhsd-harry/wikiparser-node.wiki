@@ -16,7 +16,7 @@
 
 位于行首的列表。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。 
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 
 # Properties
 
@@ -33,6 +33,7 @@
 var {firstChild} = Parser.parse(':');
 assert(firstChild.dd);
 ```
+
 </details>
 
 ## dt
@@ -48,6 +49,7 @@ assert(firstChild.dd);
 var {firstChild} = Parser.parse(';');
 assert(firstChild.dt);
 ```
+
 </details>
 
 ## ul
@@ -63,6 +65,7 @@ assert(firstChild.dt);
 var {firstChild} = Parser.parse('*');
 assert(firstChild.ul);
 ```
+
 </details>
 
 ## ol
@@ -78,6 +81,7 @@ assert(firstChild.ul);
 var {firstChild} = Parser.parse('#');
 assert(firstChild.ol);
 ```
+
 </details>
 
 # Methods
@@ -95,6 +99,7 @@ assert(firstChild.ol);
 var {firstChild} = Parser.parse(';');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## getRange
@@ -111,4 +116,5 @@ var {firstChild} = Parser.parse(';a'),
 	range = firstChild.getRange();
 assert.equal(range, ';a');
 ```
+
 </details>

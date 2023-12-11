@@ -19,7 +19,7 @@
 
 模板或魔术字的参数。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -39,6 +39,7 @@ assert.equal(named, 'c=');
 assert.strictEqual(anonymous.name, '1');
 assert.strictEqual(named.name, 'c');
 ```
+
 </details>
 
 ## anon
@@ -59,6 +60,7 @@ assert(!named.anon);
 anonymous.anon = false;
 assert.equal(anonymous, '1=b');
 ```
+
 </details>
 
 ## value
@@ -89,6 +91,7 @@ assert(named.duplicated);
 anonymous.duplicated = false;
 assert.equal(root, '{{a|b}}');
 ```
+
 </details>
 
 # Methods
@@ -119,6 +122,7 @@ assert.deepStrictEqual(parameter.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -137,6 +141,7 @@ assert.equal(named, 'c=');
 assert.deepStrictEqual(anonymous.cloneNode(), anonymous);
 assert.deepStrictEqual(named.cloneNode(), named);
 ```
+
 </details>
 
 ## getValue
@@ -155,6 +160,7 @@ assert.equal(named, ' c = 1 ')
 assert.strictEqual(anonymous.getValue(), ' b '); // 模板的匿名参数保留首尾的空白字符
 assert.strictEqual(named.getValue(), '1'); // 模板的命名参数不保留首尾的空白字符
 ```
+
 </details>
 
 ## setValue
@@ -172,6 +178,7 @@ assert.equal(parameter, 'b=1');
 parameter.setValue(' 2 ');
 assert.equal(parameter, 'b= 2 '); // setValue方法总是保留空白字符，哪怕是无效的
 ```
+
 </details>
 
 ## rename
@@ -189,4 +196,5 @@ assert.equal(parameter, 'b=1');
 parameter.rename('c');
 assert.equal(parameter, 'c=1');
 ```
+
 </details>

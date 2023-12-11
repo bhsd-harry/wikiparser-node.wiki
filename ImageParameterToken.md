@@ -14,6 +14,7 @@
 	- [cloneNode](#clonenode)
 	- [getValue](#getvalue)
 	- [setValue](#setvalue)
+
 </details>
 
 # Other Languages
@@ -24,7 +25,7 @@
 
 图片参数。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -42,6 +43,7 @@ var param = Parser.parse('[[file:a|b]]').querySelector('image-parameter');
 assert.equal(param, 'b');
 assert.strictEqual(param.name, 'caption');
 ```
+
 </details>
 
 ## link
@@ -60,6 +62,7 @@ assert.strictEqual(param.link, '//b');
 param.link = 'c';
 assert.equal(param, 'link=c');
 ```
+
 </details>
 
 ## value
@@ -68,7 +71,7 @@ assert.equal(param, 'link=c');
     <summary>展开</summary>
 
 **type**: `string | true`  
-见 [`getValue`](#getvalue) 和 [`setValue`](#setValue) 方法。
+见 [`getValue`](#getvalue) 和 [`setValue`](#setvalue) 方法。
 
 ```js
 // value
@@ -78,6 +81,7 @@ assert.strictEqual(param.value, true);
 param.value = false;
 assert.strictEqual(param.parentNode, undefined);
 ```
+
 </details>
 
 ## size
@@ -96,6 +100,7 @@ assert.deepStrictEqual(param.size, {width: '1', height: ''});
 param.size = {width: '', height: '2'};
 assert.equal(param, 'x2px');
 ```
+
 </details>
 
 ## width
@@ -114,6 +119,7 @@ assert.strictEqual(param.width, '1');
 param.width = undefined;
 assert.equal(param, 'x1px');
 ```
+
 </details>
 
 ## height
@@ -132,6 +138,7 @@ assert.strictEqual(param.height, '1');
 param.height = undefined;
 assert.equal(param, '1px');
 ```
+
 </details>
 
 # Methods
@@ -162,6 +169,7 @@ assert.deepStrictEqual(param.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -178,6 +186,7 @@ var param = Parser.parse('[[file:a|link=b]]').querySelector('image-parameter');
 assert.equal(param, 'link=b');
 assert.deepStrictEqual(param.cloneNode(), param);
 ```
+
 </details>
 
 ## getValue
@@ -196,6 +205,7 @@ assert.equal(width, '100px');
 assert(thumbnail.getValue());
 assert.strictEqual(width.getValue(), '100');
 ```
+
 </details>
 
 ## setValue
@@ -216,4 +226,5 @@ width.setValue('x100');
 assert.strictEqual(thumbnail.parentNode, undefined);
 assert.equal(width, 'x100px');
 ```
+
 </details>

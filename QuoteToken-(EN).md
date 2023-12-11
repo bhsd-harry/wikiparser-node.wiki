@@ -11,7 +11,7 @@
 
 Single quotes (italic or bold).
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Methods
 
@@ -41,6 +41,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 	},
 ])
 ```
+
 </details>
 
 ## cloneNode
@@ -56,4 +57,5 @@ Deep clone the node.
 var {firstChild} = Parser.parse("''");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>

@@ -14,6 +14,7 @@
 	- [setFrom](#setfrom)
 	- [makeUnidirectional](#makeunidirectional)
 	- [makeBidirectional](#makebidirectional)
+
 </details>
 
 # Other Languages
@@ -24,7 +25,7 @@
 
 A single conversion rule.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions. 
+All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -43,6 +44,7 @@ assert.strictEqual(rule.variant, 'zh-hans');
 rule.variant = 'zh-hant';
 assert.equal(rule, '繁體=>zh-hant:繁体');
 ```
+
 </details>
 
 ## unidirectional
@@ -60,6 +62,7 @@ assert(rule.unidirectional);
 rule.unidirectional = false;
 assert.equal(rule, 'zh-hans:繁体');
 ```
+
 </details>
 
 ## bidirectional
@@ -77,6 +80,7 @@ assert(!rule.bidirectional);
 rule.bidirectional = true;
 assert.equal(rule, 'zh-hans:繁体');
 ```
+
 </details>
 
 # Methods
@@ -94,6 +98,7 @@ Deep clone the node.
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 assert.deepStrictEqual(rule.cloneNode(), rule);
 ```
+
 </details>
 
 ## noConvert
@@ -109,6 +114,7 @@ var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-r
 rule.noConvert();
 assert.equal(rule, '繁體');
 ```
+
 </details>
 
 ## setTo
@@ -125,6 +131,7 @@ var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-r
 rule.setTo('繁体');
 assert.equal(rule, '繁體=>zh-hans:繁体');
 ```
+
 </details>
 
 ## setVariant
@@ -141,6 +148,7 @@ var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-r
 rule.setVariant('zh-cn');
 assert.equal(rule, '繁體=>zh-cn:繁體');
 ```
+
 </details>
 
 ## setFrom
@@ -157,6 +165,7 @@ var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-r
 rule.setFrom('正體');
 assert.equal(rule, '正體=>zh-hans:繁体');
 ```
+
 </details>
 
 ## makeUnidirectional
@@ -181,4 +190,5 @@ var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-r
 rule.makeBidirectional();
 assert.equal(rule, 'zh-hans:繁体');
 ```
+
 </details>

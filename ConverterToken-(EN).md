@@ -12,7 +12,7 @@
 
 Language conversion. This class mixes the properties and methods of [ConverterFlagsToken](./ConverterFlagsToken-%28EN%29).
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.  
+All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 
 # Properties
 
@@ -29,6 +29,7 @@ Whether it is not converted, read-only.
 var {firstChild} = Parser.parse('-{x}-');
 assert(firstChild.noConvert);
 ```
+
 </details>
 
 # Methods
@@ -46,4 +47,5 @@ Deep clone the node.
 var {firstChild} = Parser.parse('-{}-');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>

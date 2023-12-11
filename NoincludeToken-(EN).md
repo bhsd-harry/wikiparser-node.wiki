@@ -12,7 +12,7 @@
 
 `<noinclude>` when not transcluded, and `<includeonly>` or `<onlyinclude>` when transcluded.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions. 
+All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 

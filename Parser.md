@@ -13,6 +13,7 @@
 	- [normalizeTitle](#normalizetitle)
 	- [parse](#parse)
 	- [isInterwiki](#isinterwiki)
+
 </details>
 
 # Other Languages
@@ -23,7 +24,7 @@
 
 程序的主入口是个名为 `Parser` 的对象。通常情况下，所有操作的第一步都是通过 [Parser.parse](#parse) 方法生成一个完整的语法树，然后再对语法树进行查询和修改，最后输出维基文本。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 ```javascript
 const Parser = require('wikiparser-node'); // CommonJS
@@ -54,6 +55,7 @@ var {firstChild} = Parser.parse('<img>');
 assert.equal(firstChild, '<img>');
 assert.strictEqual(firstChild.type, 'text'); // 中文维基百科未启用<img>标签
 ```
+
 </details>
 
 ## i18n
@@ -70,6 +72,7 @@ Parser.i18n = './i18n/zh-hans';
 var [{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 ```
+
 </details>
 
 ## conversionTable
@@ -85,6 +88,7 @@ assert.strictEqual(message, '未闭合的HTML注释');
 Parser.conversionTable.set('頁', '页');
 assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 ```
+
 </details>
 
 ## redirects
@@ -100,6 +104,7 @@ assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 Parser.redirects.set('Main_page', '首页');
 assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 ```
+
 </details>
 
 ## warning
@@ -129,7 +134,7 @@ assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 
 **param**: `string` 标题（含或不含命名空间前缀）  
 **param**: `number` 命名空间，默认为 `0`  
-**returns**: [`Title`](./Title)   
+**returns**: [`Title`](./Title)  
 规范化页面标题。注意使用默认的解析设置时不会包含任何跨维基的信息。
 
 ```js
@@ -155,6 +160,7 @@ assert.deepStrictEqual({...title}, {
 );
 assert.equal(title, 'Template:Lang');
 ```
+
 </details>
 
 ## parse
@@ -173,6 +179,7 @@ var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
 assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 ```
+
 </details>
 
 ## isInterwiki
@@ -197,4 +204,5 @@ assert.deepStrictEqual(
 	}),
 );
 ```
+
 </details>

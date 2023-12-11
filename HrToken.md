@@ -2,7 +2,7 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 
-## Other Languages
+# Other Languages
 
 - [English](./HrToken-%28EN%29)
 
@@ -10,7 +10,7 @@
 
 水平线。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中均不可用。
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 
 # Methods
 
@@ -28,4 +28,5 @@ var {firstChild} = Parser.parse('----');
 assert.equal(firstChild, '----');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>

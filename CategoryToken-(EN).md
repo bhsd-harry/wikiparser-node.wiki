@@ -17,7 +17,7 @@
 
 Category.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -34,6 +34,7 @@ Name of the category, read-only.
 var {firstChild} = Parser.parse('[[category:a]]');
 assert.strictEqual(firstChild.name, 'Category:A');
 ```
+
 </details>
 
 ## link
@@ -56,9 +57,11 @@ assert.deepStrictEqual({...firstChild.link}, {
 firstChild.link = 'category:b';
 assert.equal(firstChild, '[[category:b]]');
 ```
+
 </details>
 
 ## sortkey
+
 <details>
     <summary>Expand</summary>
 
@@ -72,11 +75,13 @@ assert.strictEqual(firstChild.sortkey, '*');
 firstChild.sortkey = 'b';
 assert.equal(firstChild, '[[category:a|b]]');
 ```
+
 </details>
 
 # Methods
 
 ## lint
+
 <details>
     <summary>✅ Expand</summary>
 
@@ -100,9 +105,11 @@ assert.deepStrictEqual(firstChild.lint(), [
     }
 ]);
 ```
+
 </details>
 
 ## cloneNode
+
 <details>
     <summary>Expand</summary>
 
@@ -114,9 +121,11 @@ Deep clone the node.
 var {firstChild} = Parser.parse('[[category:a#]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## setTarget
+
 <details>
     <summary>Expand</summary>
 
@@ -129,9 +138,11 @@ var {firstChild} = Parser.parse('[[category:a]]');
 firstChild.setTarget('category:b');
 assert.equal(firstChild, '[[category:b]]');
 ```
+
 </details>
 
 ## setSortkey
+
 <details>
     <summary>Expand</summary>
 
@@ -144,4 +155,5 @@ var {firstChild} = Parser.parse('[[category:a]]');
 firstChild.setSortkey('b');
 assert.equal(firstChild, '[[category:a|b]]');
 ```
+
 </details>

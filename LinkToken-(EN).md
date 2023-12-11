@@ -18,6 +18,7 @@
 	- [setFragment](#setfragment)
 	- [asSelfLink](#asselflink)
 	- [pipeTrick](#pipetrick)
+
 </details>
 
 # Other Languages
@@ -28,7 +29,7 @@
 
 Internal link, including interwiki link.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -45,6 +46,7 @@ Normalized target page name, read-only.
 var {firstChild} = Parser.parse('[[a]]');
 assert.strictEqual(firstChild.name, 'A');
 ```
+
 </details>
 
 ## link
@@ -67,6 +69,7 @@ assert.deepStrictEqual({...firstChild.link}, {
 firstChild.link = 'b';
 assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
 ```
+
 </details>
 
 ## fragment
@@ -83,6 +86,7 @@ assert.strictEqual(firstChild.fragment, '{}');
 firstChild.fragment = 'a';
 assert.equal(firstChild, '[[#a]]');
 ```
+
 </details>
 
 ## innerText
@@ -103,6 +107,7 @@ assert.strictEqual(lastChild.innerText, 'c');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '[[a|b]]');
 ```
+
 </details>
 
 ## selfLink
@@ -120,6 +125,7 @@ assert(!firstChild.selfLink);
 firstChild.selfLink = true;
 assert.equal(firstChild, '[[#a]]');
 ```
+
 </details>
 
 ## interwiki
@@ -138,6 +144,7 @@ assert.strictEqual(firstChild.interwiki, 'zhwp');
 firstChild.interwiki = 'enwp';
 assert.equal(firstChild, '[[:enwp:A]]');
 ```
+
 </details>
 
 # Methods
@@ -189,6 +196,7 @@ assert.deepStrictEqual(firstChild.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -204,6 +212,7 @@ Deep clone the node.
 var {firstChild} = Parser.parse('[[a]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## setTarget
@@ -220,6 +229,7 @@ var {firstChild} = Parser.parse('[[a]]');
 firstChild.setTarget('b');
 assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
 ```
+
 </details>
 
 ## setLinkText
@@ -238,6 +248,7 @@ assert.equal(firstChild, '[[a|b]]');
 firstChild.setLinkText('c');
 assert.equal(firstChild, '[[a|c]]');
 ```
+
 </details>
 
 ## setLangLink
@@ -256,6 +267,7 @@ var {firstChild} = Parser.parse('[[a]]');
 firstChild.setLangLink('en', 'b');
 assert.equal(firstChild, '[[en:b]]'); // unlike `setTarget`, this method will not automatically add ':'
 ```
+
 </details>
 
 ## setFragment
@@ -272,6 +284,7 @@ var {firstChild} = Parser.parse('[[a]]');
 firstChild.setFragment('b');
 assert.equal(firstChild, '[[:A#b]]'); // this method will normalize the target page name
 ```
+
 </details>
 
 ## asSelfLink
@@ -288,6 +301,7 @@ var {firstChild} = Parser.parse('[[a#b]]');
 firstChild.asSelfLink();
 assert.equal(firstChild, '[[#b]]');
 ```
+
 </details>
 
 ## pipeTrick
@@ -303,4 +317,5 @@ var {firstChild} = Parser.parse('[[a (b)]]');;
 firstChild.pipeTrick();
 assert.equal(firstChild, '[[a (b)|a]]');
 ```
+
 </details>

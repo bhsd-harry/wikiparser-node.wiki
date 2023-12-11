@@ -21,7 +21,7 @@
 
 纯文本节点，继承了 [AstNode](./AstNode) 的属性和方法。仿照 [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) 类设计，属性和方法也和 Text 类非常相似。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -38,6 +38,7 @@
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.type, 'text');
 ```
+
 </details>
 
 ## data
@@ -53,6 +54,7 @@ assert.strictEqual(firstChild.type, 'text');
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.data, 'a');
 ```
+
 </details>
 
 ## length
@@ -68,6 +70,7 @@ assert.strictEqual(firstChild.data, 'a');
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.length, 1);
 ```
+
 </details>
 
 # Methods
@@ -120,6 +123,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 	},
 ])
 ```
+
 </details>
 
 ## replaceData
@@ -136,6 +140,7 @@ var {firstChild} = Parser.parse('a');
 firstChild.replaceData('b');
 assert.equal(firstChild, 'b');
 ```
+
 </details>
 
 ## cloneNode
@@ -151,6 +156,7 @@ assert.equal(firstChild, 'b');
 var {firstChild} = Parser.parse('a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## appendData
@@ -167,6 +173,7 @@ var {firstChild} = Parser.parse('a');
 firstChild.appendData('b');
 assert.equal(firstChild, 'ab');
 ```
+
 </details>
 
 ## deleteData
@@ -184,6 +191,7 @@ var {firstChild} = Parser.parse('abc');
 firstChild.deleteData(1, 1);
 assert.equal(firstChild, 'ac');
 ```
+
 </details>
 
 ## insertData
@@ -201,6 +209,7 @@ var {firstChild} = Parser.parse('ab');
 firstChild.insertData(1, 'c');
 assert.equal(firstChild, 'acb');
 ```
+
 </details>
 
 ## substringData
@@ -218,6 +227,7 @@ assert.equal(firstChild, 'acb');
 var {firstChild} = Parser.parse('abc');
 assert.strictEqual(firstChild.substringData(1, 1), 'b');
 ```
+
 </details>
 
 ## splitText
@@ -235,4 +245,5 @@ firstChild.splitText(1);
 assert.equal(firstChild, 'a');
 assert.equal(firstChild.nextSibling, 'b');
 ```
+
 </details>

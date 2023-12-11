@@ -16,7 +16,7 @@
 
 Table row.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Methods
 
@@ -46,6 +46,7 @@ assert.deepStrictEqual(tr.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -62,6 +63,7 @@ var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\n|a');
 assert.deepStrictEqual(tr.cloneNode(), tr);
 ```
+
 </details>
 
 ## getColCount
@@ -78,6 +80,7 @@ var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\n|a');
 assert.strictEqual(tr.getColCount(), 1);
 ```
+
 </details>
 
 ## getNextRow
@@ -95,6 +98,7 @@ assert.equal(a, '\n|-\n|a');
 assert.equal(b, '\n|-\n!b');
 assert.strictEqual(a.getNextRow(), b);
 ```
+
 </details>
 
 ## getPreviousRow
@@ -112,6 +116,7 @@ assert.equal(a, '\n|-\n|a');
 assert.equal(b, '\n|-\n!b');
 assert.strictEqual(b.getPreviousRow(), a);
 ```
+
 </details>
 
 ## getNthCol
@@ -130,6 +135,7 @@ var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr'),
 assert.equal(tr, '\n|-\n|a');
 assert.deepStrictEqual(tr.getNthCol(0), lastChild);
 ```
+
 </details>
 
 ## insertTableCell
@@ -152,4 +158,5 @@ assert.equal(tr, '\n|-\n|a');
 tr.insertTableCell('b', {column: 1}, 'th', {rowspan: 2});
 assert.equal(tr.toString(), '\n|-\n|a\n!rowspan="2"|b');
 ```
+
 </details>

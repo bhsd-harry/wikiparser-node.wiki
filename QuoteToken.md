@@ -11,7 +11,7 @@
 
 单引号（斜体或粗体）。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Methods
 
@@ -41,6 +41,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 	},
 ])
 ```
+
 </details>
 
 ## cloneNode
@@ -56,4 +57,5 @@ assert.deepStrictEqual(lastChild.lint(), [
 var {firstChild} = Parser.parse("''");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>

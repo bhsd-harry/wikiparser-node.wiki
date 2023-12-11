@@ -15,7 +15,7 @@
 
 HTML 注释。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -35,6 +35,7 @@ assert(!firstChild.closed);
 firstChild.closed = true;
 assert.equal(firstChild, '<!---->');
 ```
+
 </details>
 
 ## hidden
@@ -51,6 +52,7 @@ var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
 ```
+
 </details>
 
 ## innerText
@@ -69,6 +71,7 @@ assert.strictEqual(firstChild.innerText, 'a');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '<!--b-->');
 ```
+
 </details>
 
 # Methods
@@ -99,6 +102,7 @@ assert.deepStrictEqual(firstChild.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -121,5 +125,5 @@ assert.equal(open, '<!--b');
 assert.deepStrictEqual(closed, firstChild);
 assert.deepStrictEqual(open, lastChild);
 ```
-</details>
 
+</details>

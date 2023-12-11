@@ -33,6 +33,7 @@
 	- [hasDuplicatedArgs](#hasduplicatedargs)
 	- [fixDuplication](#fixduplication)
 	- [escapeTables](#escapetables)
+
 </details>
 
 # Other Languages
@@ -43,7 +44,7 @@
 
 模板或魔术字。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -51,7 +52,7 @@
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **type**: `string`  
 模板名（含名字空间）或魔术字，只读。
 
@@ -63,13 +64,14 @@ assert.equal(lastChild, '{{!}}');
 assert.strictEqual(firstChild.name, 'Template:A');
 assert.strictEqual(lastChild.name, '!');
 ```
+
 </details>
 
 ## modifier
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **type**: `string`  
 `subst` 和 `safesubst` 等，包含 `:`，只读。
 
@@ -80,13 +82,14 @@ var magicWord = Parser.parse('<includeonly>{{subst:REVISIONUSER}}</includeonly>'
 assert.equal(magicWord, '{{subst:REVISIONUSER}}');
 assert.strictEqual(magicWord.modifier, 'subst:');
 ```
+
 </details>
 
 ## duplication
 
 <details>
     <summary>展开</summary>
-    
+
 **type**: `boolean`  
 是否存在重复参数。
 
@@ -96,6 +99,7 @@ var {firstChild} = Parser.parse('{{a|b|1=b}}');
 assert.equal(firstChild, '{{a|b|1=b}}');
 assert(firstChild.duplication);
 ```
+
 </details>
 
 # Methods
@@ -104,7 +108,7 @@ assert(firstChild.duplication);
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **param**: `string` 引用修饰符  
 设置引用修饰符。
 
@@ -115,13 +119,14 @@ assert.equal(firstChild, '{{a}}');
 firstChild.setModifier('subst:');
 assert.equal(firstChild, '{{subst:a}}');
 ```
+
 </details>
 
 ## isTemplate
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **returns**: `boolean`  
 是否是模板或模块。
 
@@ -133,13 +138,14 @@ assert.equal(lastChild, '{{!}}');
 assert(firstChild.isTemplate());
 assert(!lastChild.isTemplate());
 ```
+
 </details>
 
 ## lint
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **returns**: `LintError[]`  
 报告潜在语法错误。
 
@@ -225,13 +231,14 @@ assert.deepEqual(c.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## getAllArgs
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **returns**: `ParameterToken[]`  
 获取所有参数。
 
@@ -241,13 +248,14 @@ var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
 assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.querySelectorAll('parameter'));
 ```
+
 </details>
 
 ## getAnonArgs
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **returns**: `ParameterToken[]`  
 获取所有匿名参数。
 
@@ -257,13 +265,14 @@ var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
 assert.deepStrictEqual(firstChild.getAnonArgs(), [firstChild.querySelector('parameter')]);
 ```
+
 </details>
 
 ## getArgs
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **param**: `string | number`  
 **returns**: `Set<ParameterToken>`  
 获取指定参数。
@@ -277,13 +286,14 @@ assert.deepStrictEqual(
     new Set(firstChild.querySelectorAll('parameter')),
 );
 ```
+
 </details>
 
 ## getDuplicatedArgs
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **returns**: `[string, ParameterToken[]][]`  
 获取重名参数。
 
@@ -293,13 +303,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getDuplicatedArgs(), [['1', firstChild.querySelectorAll('parameter')]]);
 ```
+
 </details>
 
 ## getPossibleValues
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **returns**: `Token[]`  
 对特定魔术字获取可能的取值。
 
@@ -313,13 +324,14 @@ assert.equal(b, 'b');
 assert.equal(c, 'c');
 assert.deepStrictEqual(firstChild.getPossibleValues(), [b.lastChild, c.lastChild]);
 ```
+
 </details>
 
 ## cloneNode
 
 <details>
     <summary>展开</summary>
-    
+
 **returns**: `this`  
 深拷贝节点。
 
@@ -331,13 +343,14 @@ assert.equal(lastChild, '{{!}}');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 ```
+
 </details>
 
 ## subst
 
 <details>
     <summary>展开</summary>
-    
+
 替换引用。
 
 ```js
@@ -347,13 +360,14 @@ assert.equal(firstChild, '{{a}}');
 firstChild.subst();
 assert.equal(firstChild, '{{subst:a}}');
 ```
+
 </details>
 
 ## safesubst
 
 <details>
     <summary>展开</summary>
-    
+
 安全的替换引用。
 
 ```js
@@ -363,13 +377,14 @@ assert.equal(firstChild, '{{a}}');
 firstChild.safesubst();
 assert.equal(firstChild, '{{safesubst:a}}');
 ```
+
 </details>
 
 ## hasArg
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string | number` 参数名  
 **returns**: `boolean`  
 是否具有某参数。
@@ -380,13 +395,14 @@ var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 assert(firstChild.hasArg(1));
 ```
+
 </details>
 
 ## getArg
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string | number` 参数名  
 **returns**: [`ParameterToken`](./ParameterToken)  
 获取生效的指定参数。
@@ -397,13 +413,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.strictEqual(firstChild.getArg(1), firstChild.lastChild);
 ```
+
 </details>
 
 ## removeArg
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string | number` 参数名  
 移除指定参数。
 
@@ -414,13 +431,14 @@ assert.equal(firstChild, '{{a|b}}');
 firstChild.removeArg(1);
 assert.equal(firstChild, '{{a}}');
 ```
+
 </details>
 
 ## getKeys
 
 <details>
     <summary>展开</summary>
-    
+
 **returns**: `string[]`  
 获取所有参数名。
 
@@ -430,13 +448,14 @@ var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 assert.deepStrictEqual(firstChild.getKeys(), ['1']);
 ```
+
 </details>
 
 ## getValues
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string | number` 参数名  
 **returns**: `string[]`  
 获取参数值。
@@ -447,13 +466,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getValues(1), ['b', 'c']);
 ```
+
 </details>
 
 ## getValue
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string | number` 参数名  
 **returns**: `string`  
 获取生效的指定参数值。
@@ -464,13 +484,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getValue(1), 'c');
 ```
+
 </details>
 
 ## newAnonArg
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string` 参数值  
 插入匿名参数。
 
@@ -481,6 +502,7 @@ assert.equal(firstChild, '{{a}}');
 firstChild.newAnonArg('b');
 assert.equal(firstChild, '{{a|b}}');
 ```
+
 </details>
 
 ## setValue
@@ -500,13 +522,14 @@ firstChild.setValue('1', 'c');
 firstChild.setValue('2', 'd');
 assert.equal(firstChild, '{{a|1=c|2=d}}');
 ```
+
 </details>
 
 ## anonToNamed
 
 <details>
     <summary>展开</summary>
-    
+
 将匿名参数改写为命名参数。
 
 ```js
@@ -516,6 +539,7 @@ assert.equal(firstChild, '{{a|b|c}}');
 firstChild.anonToNamed();
 assert.equal(firstChild, '{{a|1=b|2=c}}');
 ```
+
 </details>
 
 ## replaceTemplate
@@ -533,6 +557,7 @@ assert.equal(firstChild, '{{a}}')
 firstChild.replaceTemplate('b');
 assert.equal(firstChild, '{{b}}');
 ```
+
 </details>
 
 ## replaceModule
@@ -550,6 +575,7 @@ assert.equal(firstChild, '{{#invoke:a|b}}');
 firstChild.replaceModule('c');
 assert.equal(firstChild, '{{#invoke:c|b}}');
 ```
+
 </details>
 
 ## replaceFunction
@@ -567,13 +593,14 @@ assert.equal(firstChild, '{{#invoke:a|b}}');
 firstChild.replaceFunction('c');
 assert.equal(firstChild, '{{#invoke:a|c}}');
 ```
+
 </details>
 
 ## hasDuplicatedArgs
 
 <details>
     <summary>展开</summary>
-    
+
 **returns**: `number`  
 重复参数计数。
 
@@ -583,13 +610,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.strictEqual(firstChild.hasDuplicatedArgs(), 1);
 ```
+
 </details>
 
 ## fixDuplication
 
 <details>
     <summary>展开</summary>
-    
+
 **returns**: `string[]`  
 修复重名参数。
 
@@ -600,13 +628,14 @@ assert.equal(firstChild, '{{a|b|1=b|1=}}');
 firstChild.fixDuplication();
 assert.equal(firstChild, '{{a|b}}');
 ```
+
 </details>
 
 ## escapeTables
 
 <details>
     <summary>展开</summary>
-    
+
 **returns**: `this`  
 转义模板内的表格。
 
@@ -618,4 +647,5 @@ assert.equal(firstChild, '{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}');
 firstChild.escapeTables();
 assert.equal(root.toString(), '{{a|b=c\n{{{!}}\n{{!}}-\n{{!}}rowspan=2{{!}}d\n{{!}}}\n}}');
 ```
+
 </details>

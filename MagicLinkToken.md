@@ -11,6 +11,7 @@
 	- [getUrl](#geturl)
 	- [setTarget](#settarget)
 	- [isParamValue](#isparamvalue)
+
 </details>
 
 # Other Languages
@@ -21,7 +22,7 @@
 
 自由外链。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -40,6 +41,7 @@ assert.strictEqual(firstChild.protocol, 'ftp://');
 firstChild.protocol = 'https://';
 assert.equal(firstChild, 'https://a');
 ```
+
 </details>
 
 ## link
@@ -57,6 +59,7 @@ assert.strictEqual(firstChild.link, 'ftp://a');
 firstChild.link = 'https://b';
 assert.equal(firstChild, 'https://b');
 ```
+
 </details>
 
 # Methods
@@ -87,6 +90,7 @@ assert.deepStrictEqual(firstChild.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -102,6 +106,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 var {firstChild} = Parser.parse('http://a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## getUrl
@@ -117,6 +122,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 var {firstChild} = Parser.parse('http://a');
 assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
 ```
+
 </details>
 
 ## setTarget
@@ -133,6 +139,7 @@ var {firstChild} = Parser.parse('http://a');
 firstChild.setTarget('https://b');
 assert.equal(firstChild, 'https://b');
 ```
+
 </details>
 
 ## isParamValue
@@ -149,4 +156,5 @@ var link = Parser.parse('{{a|http://a}}').querySelector('free-ext-link');
 assert.equal(link, 'http://a');
 assert(link.isParamValue());
 ```
+
 </details>

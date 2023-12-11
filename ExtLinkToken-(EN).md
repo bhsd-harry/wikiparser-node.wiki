@@ -13,7 +13,7 @@
 
 External link wrapped by `[]`. This class mixes the properties and methods of the [MagicLinkToken](./MagicLinkToken-%28EN%29) class.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions. 
+All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -35,6 +35,7 @@ assert.strictEqual(lastChild.innerText, 'bb');
 firstChild.innerText = 'a';
 assert.equal(firstChild, '[//a a]');
 ```
+
 </details>
 
 # Methods
@@ -52,6 +53,7 @@ Deep clone the node.
 var {firstChild} = Parser.parse('[//a b]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## setLinkText
@@ -68,4 +70,5 @@ var {firstChild} = Parser.parse('[//a]');
 firstChild.setLinkText('a');
 assert.equal(firstChild, '[//a a]');
 ```
+
 </details>

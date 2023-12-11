@@ -22,6 +22,7 @@
 	- [getAttrs](#getattrs)
 	- [removeAttr](#removeattr)
 	- [toggleAttr](#toggleattr)
+
 </details>
 
 # Other Languages
@@ -32,7 +33,7 @@
 
 扩展和 HTML 标签及表格的属性。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -50,6 +51,7 @@ var attrs = Parser.parse('<REF/>').querySelector('ext-attrs');
 assert.equal(attrs, '');
 assert.strictEqual(attrs.name, 'ref');
 ```
+
 </details>
 
 ## attributes
@@ -77,6 +79,7 @@ assert.strictEqual(attrs.className, 'a b');
 attrs.className = 'a';
 assert.equal(attrs, ' class="a"');
 ```
+
 </details>
 
 ## classList
@@ -93,6 +96,7 @@ var attrs = Parser.parse('{|class="a b"\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'class="a b"');
 assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
 ```
+
 </details>
 
 ## id
@@ -111,6 +115,7 @@ assert.strictEqual(attrs.id, 'a');
 attrs.id = 'b';
 assert.equal(attrs, ' id="b"');
 ```
+
 </details>
 
 ## sanitized
@@ -127,6 +132,7 @@ var attrs = Parser.parse('{|id=a | class=b\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'id=a | class=b');
 assert(!attrs.sanitized);
 ```
+
 </details>
 
 # Methods
@@ -148,6 +154,7 @@ assert.equal(attrs, ' id=a');
 assert.equal(attr, 'id=a');
 assert.deepStrictEqual(attrs.getAttrTokens('id'), [attr]);
 ```
+
 </details>
 
 ## getAttrToken
@@ -167,6 +174,7 @@ assert.equal(attrs, ' id=a id=b');
 assert.equal(attr, 'id=b');
 assert.deepStrictEqual(attrs.getAttrToken('id'), attr);
 ```
+
 </details>
 
 ## getAttr
@@ -186,6 +194,7 @@ assert.equal(attrs, ' mode="slideshow" showthumbnails');
 assert.strictEqual(attrs.getAttr('mode'), 'slideshow');
 assert.strictEqual(attrs.getAttr('showthumbnails'), true);
 ```
+
 </details>
 
 ## lint
@@ -247,6 +256,7 @@ assert.deepStrictEqual(attrs.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## sanitize
@@ -263,6 +273,7 @@ assert.equal(attrs, ' / id=a');
 attrs.sanitize();
 assert.equal(attrs, ' id=a');
 ```
+
 </details>
 
 ## cloneNode
@@ -284,6 +295,7 @@ assert.deepStrictEqual(ext.cloneNode(), ext);
 assert.deepStrictEqual(html.cloneNode(), html);
 assert.deepStrictEqual(table.cloneNode(), table);
 ```
+
 </details>
 
 ## setAttr
@@ -303,6 +315,7 @@ attrs.setAttr('title', 'b');
 attrs.setAttr('id', false);
 assert.equal(attrs, '  title="b"');
 ```
+
 </details>
 
 ## hasAttr
@@ -321,6 +334,7 @@ assert.equal(attrs, ' id=a');
 assert(attrs.hasAttr('id'));
 assert(!attrs.hasAttr('title'));
 ```
+
 </details>
 
 ## getAttrNames
@@ -337,6 +351,7 @@ var attrs = Parser.parse('<p id=a title=b>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a title=b');
 assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'title']));
 ```
+
 </details>
 
 ## getAttrs
@@ -357,6 +372,7 @@ assert.deepStrictEqual(attrs.getAttrs(), {
     showthumbnails: true,
 });
 ```
+
 </details>
 
 ## removeAttr
@@ -374,6 +390,7 @@ assert.equal(attrs, ' id=a');
 attrs.removeAttr('id');
 assert.equal(attrs, ' ');
 ```
+
 </details>
 
 ## toggleAttr
@@ -392,4 +409,5 @@ assert.equal(attrs, ' mode="slideshow" showthumbnails');
 attrs.toggleAttr('showthumbnails');
 assert.equal(attrs, ' mode="slideshow" ');
 ```
+
 </details>

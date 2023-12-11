@@ -15,7 +15,7 @@
 
 HTML comment.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -35,6 +35,7 @@ assert(!firstChild.closed);
 firstChild.closed = true;
 assert.equal(firstChild, '<!---->');
 ```
+
 </details>
 
 ## hidden
@@ -51,6 +52,7 @@ var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
 ```
+
 </details>
 
 ## innerText
@@ -69,6 +71,7 @@ assert.strictEqual(firstChild.innerText, 'a');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '<!--b-->');
 ```
+
 </details>
 
 # Methods
@@ -99,6 +102,7 @@ assert.deepStrictEqual(firstChild.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -121,5 +125,5 @@ assert.equal(open, '<!--b');
 assert.deepStrictEqual(closed, firstChild);
 assert.deepStrictEqual(open, lastChild);
 ```
-</details>
 
+</details>

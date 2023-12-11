@@ -15,6 +15,7 @@
 	- [getNthRow](#getnthrow)
 	- [getNthCol](#getnthcol)
 	- [getAllRows](#getallrows)
+
 </details>
 
 # Other Languages
@@ -25,7 +26,7 @@
 
 Table.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -45,6 +46,7 @@ assert(!firstChild.closed);
 firstChild.closed = true;
 assert.equal(firstChild, '{|\n!a\n|}');
 ```
+
 </details>
 
 # Methods
@@ -86,6 +88,7 @@ assert.deepStrictEqual(firstChild.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## close
@@ -102,6 +105,7 @@ assert.equal(firstChild, '{|\n!a');
 firstChild.close();
 assert.equal(firstChild, '{|\n!a\n|}');
 ```
+
 </details>
 
 ## cloneNode
@@ -118,6 +122,7 @@ var {firstChild} = Parser.parse('{|\n!a');
 assert.equal(firstChild, '{|\n!a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## escape
@@ -134,6 +139,7 @@ assert.equal(firstChild, '{|\n|-\n|a\n|}');
 firstChild.escape();
 assert.equal(firstChild, '{{{!}}\n{{!}}-\n{{!}}a\n{{!}}}');
 ```
+
 </details>
 
 ## getRowCount
@@ -150,6 +156,7 @@ var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
 assert.equal(firstChild, '{|\n|a\n|-\n|}');
 assert.strictEqual(firstChild.getRowCount(), 1); // The first row can be the table itself. Empty rows are not counted.
 ```
+
 </details>
 
 ## getColCount
@@ -166,6 +173,7 @@ var {firstChild} = Parser.parse('{|\n|a\n|}');
 assert.equal(firstChild, '{|\n|a\n|}');
 assert.strictEqual(firstChild.getColCount(), 1);
 ```
+
 </details>
 
 ## getNextRow
@@ -183,6 +191,7 @@ var {firstChild} = Parser.parse('{|\n|-\n|a\n|}'),
 assert.equal(firstChild, '{|\n|-\n|a\n|}');
 assert.strictEqual(firstChild.getNextRow(), tr);
 ```
+
 </details>
 
 ## getNthRow
@@ -202,6 +211,7 @@ assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
 assert.strictEqual(firstChild.getNthRow(0), firstChild);
 assert.strictEqual(firstChild.getNthRow(1), tr);
 ```
+
 </details>
 
 ## getNthCol
@@ -220,6 +230,7 @@ var {firstChild} = Parser.parse('{|\n!a\n|}'),
 assert.equal(firstChild, '{|\n!a\n|}');
 assert.strictEqual(firstChild.getNthCol(0), td);
 ```
+
 </details>
 
 ## getAllRows
@@ -237,4 +248,5 @@ var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
 assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
 assert.deepStrictEqual(firstChild.getAllRows(), [firstChild, tr]);
 ```
+
 </details>

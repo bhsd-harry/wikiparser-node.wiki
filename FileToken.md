@@ -24,6 +24,7 @@
 	- [getValues](#getvalues)
 	- [getValue](#getvalue)
 	- [setValue](#setvalue)
+
 </details>
 
 # Other Languages
@@ -34,7 +35,7 @@
 
 文件。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -51,6 +52,7 @@
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.strictEqual(firstChild.name, 'File:A');
 ```
+
 </details>
 
 ## link
@@ -71,6 +73,7 @@ assert.deepStrictEqual(lastChild.link, lastChild.normalizeTitle('c'));
 firstChild.link = '//c';
 assert.equal(firstChild, '[[file:a|link=//c]]');
 ```
+
 </details>
 
 ## size
@@ -88,6 +91,7 @@ assert.deepStrictEqual(firstChild.size, {width: '', height: '1'});
 firstChild.size = {width: '1', height: '1'};
 assert.equal(firstChild, '[[file:a|1x1px]]');
 ```
+
 </details>
 
 ## width
@@ -105,6 +109,7 @@ assert.strictEqual(firstChild.width, '1');
 firstChild.width = undefined;
 assert.equal(firstChild, '[[file:a|x1px]]');
 ```
+
 </details>
 
 ## height
@@ -122,6 +127,7 @@ assert.strictEqual(firstChild.height, '1');
 firstChild.height = undefined;
 assert.equal(firstChild, '[[file:a|1px]]');
 ```
+
 </details>
 
 # Methods
@@ -228,6 +234,7 @@ assert.deepStrictEqual(firstChild.lint(), [
     },
 ])
 ```
+
 </details>
 
 ## getAllArgs
@@ -243,6 +250,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
 assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
 ```
+
 </details>
 
 ## getArgs
@@ -259,6 +267,7 @@ assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.deepStrictEqual(firstChild.getArgs('link'), firstChild.children.slice(1));
 ```
+
 </details>
 
 ## getFrameArgs
@@ -274,6 +283,7 @@ assert.deepStrictEqual(firstChild.getArgs('link'), firstChild.children.slice(1))
 var {firstChild} = Parser.parse('[[file:a|thumb]]');
 assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
 ```
+
 </details>
 
 ## getHorizAlignArgs
@@ -289,6 +299,7 @@ assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
 var {firstChild} = Parser.parse('[[file:a|none]]');
 assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
 ```
+
 </details>
 
 ## getVertAlignArgs
@@ -304,6 +315,7 @@ assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
 var {firstChild} = Parser.parse('[[file:a|top]]');
 assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 ```
+
 </details>
 
 ## cloneNode
@@ -319,6 +331,7 @@ assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## setTarget
@@ -335,13 +348,14 @@ var {firstChild} = Parser.parse('[[file:a]]');
 firstChild.setTarget('file:b');
 assert.equal(firstChild, '[[file:b]]');
 ```
+
 </details>
 
 ## getArg
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string` 参数名  
 **returns**: [`ImageParameterToken`](./ImageParameterToken)  
 获取生效的指定图片参数。
@@ -351,13 +365,14 @@ assert.equal(firstChild, '[[file:b]]');
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ```
+
 </details>
 
 ## hasArg
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string` 参数名  
 **returns**: `boolean`  
 是否具有指定图片参数。
@@ -367,13 +382,14 @@ assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 var {firstChild} = Parser.parse('[[file:a|b]]');
 assert(firstChild.hasArg('caption'));
 ```
+
 </details>
 
 ## removeArg
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string` 参数名  
 移除指定图片参数。
 
@@ -383,13 +399,14 @@ var {firstChild} = Parser.parse('[[file:a|link=b]]');
 firstChild.removeArg('link');
 assert.equal(firstChild, '[[file:a]]');
 ```
+
 </details>
 
 ## getKeys
 
 <details>
     <summary>展开</summary>
-    
+
 **returns**(): `Set<string>`  
 获取图片参数名。
 
@@ -398,13 +415,14 @@ assert.equal(firstChild, '[[file:a]]');
 var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
 assert.deepStrictEqual(firstChild.getKeys(), new Set(['thumbnail', 'width', 'link', 'alt', 'caption']));
 ```
+
 </details>
 
 ## getValues
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string` 参数名  
 **returns**: `(string | true)[]`  
 获取指定的图片参数值。
@@ -414,13 +432,14 @@ assert.deepStrictEqual(firstChild.getKeys(), new Set(['thumbnail', 'width', 'lin
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
 ```
+
 </details>
 
 ## getValue
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string` 参数名  
 **returns**: `string | true`  
 获取生效的指定图片参数值。
@@ -430,13 +449,14 @@ assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.strictEqual(firstChild.getValue('caption'), 'c');
 ```
+
 </details>
 
 ## setValue
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string` 参数名  
 **param**: `string | boolean` 参数值  
 设置图片参数。
@@ -449,4 +469,5 @@ firstChild.setValue('width', '100');
 firstChild.setValue('framed', true);
 assert.equal(firstChild, '[[file:a|100px|framed]]');
 ```
+
 </details>

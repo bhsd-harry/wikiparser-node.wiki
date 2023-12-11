@@ -2,7 +2,7 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 
-## Other Languages
+# Other Languages
 
 - [简体中文](./HrToken)
 
@@ -10,7 +10,7 @@
 
 Horizontal Rule.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions. 
+All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Methods
 
@@ -28,4 +28,5 @@ var {firstChild} = Parser.parse('----');
 assert.equal(firstChild, '----');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>

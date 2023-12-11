@@ -33,6 +33,7 @@
 	- [hasDuplicatedArgs](#hasduplicatedargs)
 	- [fixDuplication](#fixduplication)
 	- [escapeTables](#escapetables)
+
 </details>
 
 # Other Languages
@@ -43,7 +44,7 @@
 
 Template or magic word.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -51,7 +52,7 @@ Template or magic word.
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **type**: `string`  
 Name of template (with namespace) or magic word, read-only.
 
@@ -63,13 +64,14 @@ assert.equal(lastChild, '{{!}}');
 assert.strictEqual(firstChild.name, 'Template:A');
 assert.strictEqual(lastChild.name, '!');
 ```
+
 </details>
 
 ## modifier
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **type**: `string`  
 Modifier of magic word, such as `subst` and `safesubst`, containing `:`, read-only.
 
@@ -80,13 +82,14 @@ var magicWord = Parser.parse('<includeonly>{{subst:REVISIONUSER}}</includeonly>'
 assert.equal(magicWord, '{{subst:REVISIONUSER}}');
 assert.strictEqual(magicWord.modifier, 'subst:');
 ```
+
 </details>
 
 ## duplication
 
 <details>
     <summary>Expand</summary>
-    
+
 **type**: `boolean`  
 Whether there are duplicate parameters, read-only.
 
@@ -96,6 +99,7 @@ var {firstChild} = Parser.parse('{{a|b|1=b}}');
 assert.equal(firstChild, '{{a|b|1=b}}');
 assert(firstChild.duplication);
 ```
+
 </details>
 
 # Methods
@@ -104,7 +108,7 @@ assert(firstChild.duplication);
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **param**: `string` Modifier of transclusion  
 Set modifier of transclusion.
 
@@ -115,13 +119,14 @@ assert.equal(firstChild, '{{a}}');
 firstChild.setModifier('subst:');
 assert.equal(firstChild, '{{subst:a}}');
 ```
+
 </details>
 
 ## isTemplate
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **returns**: `boolean`  
 Whether is template / module or not.
 
@@ -133,13 +138,14 @@ assert.equal(lastChild, '{{!}}');
 assert(firstChild.isTemplate());
 assert(!lastChild.isTemplate());
 ```
+
 </details>
 
 ## lint
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **returns**: `LintError[]`  
 Report potential grammar errors.
 
@@ -225,13 +231,14 @@ assert.deepEqual(c.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## getAllArgs
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **returns**: `ParameterToken[]`  
 Get all parameters.
 
@@ -241,13 +248,14 @@ var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
 assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.querySelectorAll('parameter'));
 ```
+
 </details>
 
 ## getAnonArgs
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **returns**: `ParameterToken[]`  
 Get all anonymous parameters.
 
@@ -257,13 +265,14 @@ var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
 assert.deepStrictEqual(firstChild.getAnonArgs(), [firstChild.querySelector('parameter')]);
 ```
+
 </details>
 
 ## getArgs
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **param**: `string | number`  
 **returns**: `Set<ParameterToken>`  
 Get specified parameters.
@@ -277,13 +286,14 @@ assert.deepStrictEqual(
     new Set(firstChild.querySelectorAll('parameter')),
 );
 ```
+
 </details>
 
 ## getDuplicatedArgs
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **returns**: `[string, ParameterToken[]][]`  
 Get duplicated parameters.
 
@@ -293,13 +303,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getDuplicatedArgs(), [['1', firstChild.querySelectorAll('parameter')]]);
 ```
+
 </details>
 
 ## getPossibleValues
 
 <details>
     <summary>✅ Expand</summary>
-    
+
 **returns**: `Token[]`  
 Get possible values for specific magic word.
 
@@ -313,13 +324,14 @@ assert.equal(b, 'b');
 assert.equal(c, 'c');
 assert.deepStrictEqual(firstChild.getPossibleValues(), [b.lastChild, c.lastChild]);
 ```
+
 </details>
 
 ## cloneNode
 
 <details>
     <summary>Expand</summary>
-    
+
 **returns**: `this`  
 Deep clone the node.
 
@@ -331,6 +343,7 @@ assert.equal(lastChild, '{{!}}');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 ```
+
 </details>
 
 ## subst
@@ -347,6 +360,7 @@ assert.equal(firstChild, '{{a}}');
 firstChild.subst();
 assert.equal(firstChild, '{{subst:a}}');
 ```
+
 </details>
 
 ## safesubst
@@ -363,13 +377,14 @@ assert.equal(firstChild, '{{a}}');
 firstChild.safesubst();
 assert.equal(firstChild, '{{safesubst:a}}');
 ```
+
 </details>
 
 ## hasArg
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string | number` Name of parameter  
 **returns**: `boolean`  
 Whether the node has specified parameter.
@@ -380,13 +395,14 @@ var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 assert(firstChild.hasArg(1));
 ```
+
 </details>
 
 ## getArg
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string | number` Name of parameter  
 **returns**: [`ParameterToken`](./ParameterToken-%28EN%29)  
 Get specified parameter.
@@ -397,13 +413,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.strictEqual(firstChild.getArg(1), firstChild.lastChild);
 ```
+
 </details>
 
 ## removeArg
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string | number` Name of parameter  
 Remove specified parameter.
 
@@ -414,13 +431,14 @@ assert.equal(firstChild, '{{a|b}}');
 firstChild.removeArg(1);
 assert.equal(firstChild, '{{a}}');
 ```
+
 </details>
 
 ## getKeys
 
 <details>
     <summary>Expand</summary>
-    
+
 **returns**: `string[]`  
 Get all parameter names.
 
@@ -430,13 +448,14 @@ var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 assert.deepStrictEqual(firstChild.getKeys(), ['1']);
 ```
+
 </details>
 
 ## getValues
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string | number` Name of parameter  
 **returns**: `string[]`  
 Get specified parameter values.
@@ -447,13 +466,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getValues(1), ['b', 'c']);
 ```
+
 </details>
 
 ## getValue
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string | number` Name of parameter  
 **returns**: `string`  
 Get effective value of the specified parameter.
@@ -464,13 +484,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getValue(1), 'c');
 ```
+
 </details>
 
 ## newAnonArg
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string` Parameter value  
 Insert anonymous parameter.
 
@@ -481,6 +502,7 @@ assert.equal(firstChild, '{{a}}');
 firstChild.newAnonArg('b');
 assert.equal(firstChild, '{{a|b}}');
 ```
+
 </details>
 
 ## setValue
@@ -500,6 +522,7 @@ firstChild.setValue('1', 'c');
 firstChild.setValue('2', 'd');
 assert.equal(firstChild, '{{a|1=c|2=d}}');
 ```
+
 </details>
 
 ## anonToNamed
@@ -516,6 +539,7 @@ assert.equal(firstChild, '{{a|b|c}}');
 firstChild.anonToNamed();
 assert.equal(firstChild, '{{a|1=b|2=c}}');
 ```
+
 </details>
 
 ## replaceTemplate
@@ -533,6 +557,7 @@ assert.equal(firstChild, '{{a}}')
 firstChild.replaceTemplate('b');
 assert.equal(firstChild, '{{b}}');
 ```
+
 </details>
 
 ## replaceModule
@@ -550,6 +575,7 @@ assert.equal(firstChild, '{{#invoke:a|b}}');
 firstChild.replaceModule('c');
 assert.equal(firstChild, '{{#invoke:c|b}}');
 ```
+
 </details>
 
 ## replaceFunction
@@ -567,13 +593,14 @@ assert.equal(firstChild, '{{#invoke:a|b}}');
 firstChild.replaceFunction('c');
 assert.equal(firstChild, '{{#invoke:a|c}}');
 ```
+
 </details>
 
 ## hasDuplicatedArgs
 
 <details>
     <summary>Expand</summary>
-    
+
 **returns**: `number`  
 Get the number of duplicated parameters.
 
@@ -583,13 +610,14 @@ var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.strictEqual(firstChild.hasDuplicatedArgs(), 1);
 ```
+
 </details>
 
 ## fixDuplication
 
 <details>
     <summary>Expand</summary>
-    
+
 **returns**: `string[]`  
 Fix duplicated parameters.
 
@@ -600,13 +628,14 @@ assert.equal(firstChild, '{{a|b|1=b|1=}}');
 firstChild.fixDuplication();
 assert.equal(firstChild, '{{a|b}}');
 ```
+
 </details>
 
 ## escapeTables
 
 <details>
     <summary>Expand</summary>
-    
+
 **returns**: `this`  
 Escape tables in template.
 
@@ -618,4 +647,5 @@ assert.equal(firstChild, '{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}');
 firstChild.escapeTables();
 assert.equal(root.toString(), '{{a|b=c\n{{{!}}\n{{!}}-\n{{!}}rowspan=2{{!}}d\n{{!}}}\n}}');
 ```
+
 </details>

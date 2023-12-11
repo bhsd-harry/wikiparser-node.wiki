@@ -24,6 +24,7 @@
 	- [getValues](#getvalues)
 	- [getValue](#getvalue)
 	- [setValue](#setvalue)
+
 </details>
 
 # Other Languages
@@ -34,7 +35,7 @@
 
 File。
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -51,6 +52,7 @@ File name，read-only.
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.strictEqual(firstChild.name, 'File:A');
 ```
+
 </details>
 
 ## link
@@ -71,6 +73,7 @@ assert.deepStrictEqual(lastChild.link, lastChild.normalizeTitle('c'));
 firstChild.link = '//c';
 assert.equal(firstChild, '[[file:a|link=//c]]');
 ```
+
 </details>
 
 ## size
@@ -88,6 +91,7 @@ assert.deepStrictEqual(firstChild.size, {width: '', height: '1'});
 firstChild.size = {width: '1', height: '1'};
 assert.equal(firstChild, '[[file:a|1x1px]]');
 ```
+
 </details>
 
 ## width
@@ -105,6 +109,7 @@ assert.strictEqual(firstChild.width, '1');
 firstChild.width = undefined;
 assert.equal(firstChild, '[[file:a|x1px]]');
 ```
+
 </details>
 
 ## height
@@ -122,6 +127,7 @@ assert.strictEqual(firstChild.height, '1');
 firstChild.height = undefined;
 assert.equal(firstChild, '[[file:a|1px]]');
 ```
+
 </details>
 
 # Methods
@@ -228,6 +234,7 @@ assert.deepStrictEqual(firstChild.lint(), [
     },
 ])
 ```
+
 </details>
 
 ## getAllArgs
@@ -243,6 +250,7 @@ Get all image parameter nodes.
 var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
 assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
 ```
+
 </details>
 
 ## getArgs
@@ -259,6 +267,7 @@ Get specified image parameter nodes.
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.deepStrictEqual(firstChild.getArgs('link'), firstChild.children.slice(1));
 ```
+
 </details>
 
 ## getFrameArgs
@@ -274,6 +283,7 @@ Get image frame parameter nodes.
 var {firstChild} = Parser.parse('[[file:a|thumb]]');
 assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
 ```
+
 </details>
 
 ## getHorizAlignArgs
@@ -289,6 +299,7 @@ Get image horizontal alignment parameter nodes.
 var {firstChild} = Parser.parse('[[file:a|none]]');
 assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
 ```
+
 </details>
 
 ## getVertAlignArgs
@@ -304,6 +315,7 @@ Get image vertical alignment parameter nodes.
 var {firstChild} = Parser.parse('[[file:a|top]]');
 assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 ```
+
 </details>
 
 ## cloneNode
@@ -319,6 +331,7 @@ Deep clone the node.
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## setTarget
@@ -335,13 +348,14 @@ var {firstChild} = Parser.parse('[[file:a]]');
 firstChild.setTarget('file:b');
 assert.equal(firstChild, '[[file:b]]');
 ```
+
 </details>
 
 ## getArg
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string` parameter name  
 **returns**: [`ImageParameterToken`](./ImageParameterToken-%28EN%29)  
 Get effective node of the specified image parameter.
@@ -351,13 +365,14 @@ Get effective node of the specified image parameter.
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ```
+
 </details>
 
 ## hasArg
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string` parameter name  
 **returns**: `boolean`  
 Whether the image has the specified parameter.
@@ -367,13 +382,14 @@ Whether the image has the specified parameter.
 var {firstChild} = Parser.parse('[[file:a|b]]');
 assert(firstChild.hasArg('caption'));
 ```
+
 </details>
 
 ## removeArg
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string` parameter name  
 Remove the specified image parameter.
 
@@ -383,13 +399,14 @@ var {firstChild} = Parser.parse('[[file:a|link=b]]');
 firstChild.removeArg('link');
 assert.equal(firstChild, '[[file:a]]');
 ```
+
 </details>
 
 ## getKeys
 
 <details>
     <summary>Expand</summary>
-    
+
 **returns**(): `Set<string>`  
 Get image parameter names.
 
@@ -398,13 +415,14 @@ Get image parameter names.
 var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
 assert.deepStrictEqual(firstChild.getKeys(), new Set(['thumbnail', 'width', 'link', 'alt', 'caption']));
 ```
+
 </details>
 
 ## getValues
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string` parameter name  
 **returns**: `(string | true)[]`  
 Get specified image parameter values.
@@ -414,13 +432,14 @@ Get specified image parameter values.
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
 ```
+
 </details>
 
 ## getValue
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string` parameter name  
 **returns**: `string | true`  
 Get effective value of the specified image parameter.
@@ -430,13 +449,14 @@ Get effective value of the specified image parameter.
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.strictEqual(firstChild.getValue('caption'), 'c');
 ```
+
 </details>
 
 ## setValue
 
 <details>
     <summary>Expand</summary>
-    
+
 **param**: `string` parameter name  
 **param**: `string | boolean` parameter value  
 Set the specified image parameter.
@@ -449,4 +469,5 @@ firstChild.setValue('width', '100');
 firstChild.setValue('framed', true);
 assert.equal(firstChild, '[[file:a|100px|framed]]');
 ```
+
 </details>

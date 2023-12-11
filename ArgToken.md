@@ -17,7 +17,7 @@
 
 被 `{{{}}}` 包裹的模板参数。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -25,7 +25,7 @@
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **type**: `string | false`  
 预设值。
 
@@ -37,13 +37,14 @@ assert.strictEqual(firstChild.default, false);
 firstChild.default = 'b';
 assert.equal(firstChild, '{{{a|b}}}');
 ```
+
 </details>
 
 ## name
 
 <details>
     <summary>展开</summary>
-    
+
 **type**: `string`  
 参数名，只读。
 
@@ -53,6 +54,7 @@ var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 assert.strictEqual(firstChild.name, 'a');
 ```
+
 </details>
 
 # Methods
@@ -61,7 +63,7 @@ assert.strictEqual(firstChild.name, 'a');
 
 <details>
     <summary>✅ 展开</summary>
-    
+
 **returns**: `LintError[]`  
 报告潜在语法错误。
 
@@ -98,13 +100,14 @@ assert.deepEqual(include.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
 
 <details>
     <summary>展开</summary>
-    
+
 **returns**: `this`  
 深拷贝节点。
 
@@ -114,13 +117,14 @@ var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
+
 </details>
 
 ## removeRedundant
 
 <details>
     <summary>展开</summary>
-    
+
 移除无效部分。
 
 ```js
@@ -130,13 +134,14 @@ assert.equal(firstChild, '{{{a|b|c}}}');
 firstChild.removeRedundant();
 assert.equal(firstChild, '{{{a|b}}}');
 ```
+
 </details>
 
 ## setName
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string` 新参数名  
 设置参数名。
 
@@ -147,13 +152,14 @@ assert.equal(firstChild, '{{{a}}}');
 firstChild.setName('b');
 assert.equal(firstChild, '{{{b}}}');
 ```
+
 </details>
 
 ## setDefault
 
 <details>
     <summary>展开</summary>
-    
+
 **param**: `string`  
 设置预设值预设值。
 
@@ -164,4 +170,5 @@ assert.equal(firstChild, '{{{a}}}');
 firstChild.setDefault('b');
 assert.equal(firstChild, '{{{a|b}}}');
 ```
+
 </details>

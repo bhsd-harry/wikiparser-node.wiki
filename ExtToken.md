@@ -15,7 +15,7 @@
 
 扩展标签。这个类同时混合了 [AttributesToken](./AttributesToken) 类的属性和方法。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -33,6 +33,7 @@ var {firstChild} = Parser.parse('<pre>a</pre>');
 assert.equal(firstChild, '<pre>a</pre>');
 assert.strictEqual(firstChild.name, 'pre');
 ```
+
 </details>
 
 ## selfClosing
@@ -51,6 +52,7 @@ assert(firstChild.selfClosing);
 firstChild.selfClosing = false;
 assert.equal(firstChild, '<ref></ref>');
 ```
+
 </details>
 
 ## innerText
@@ -67,6 +69,7 @@ var {firstChild} = Parser.parse('<pre>a</pre>');
 assert.equal(firstChild, '<pre>a</pre>');
 assert.strictEqual(firstChild.innerText, 'a');
 ```
+
 </details>
 
 # Methods
@@ -98,6 +101,7 @@ assert.deepStrictEqual(ref.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -120,4 +124,5 @@ assert.equal(selfClosing, '<ref name="a"/>');
 assert.deepStrictEqual(closed, firstChild);
 assert.deepStrictEqual(selfClosing, lastChild);
 ```
+
 </details>

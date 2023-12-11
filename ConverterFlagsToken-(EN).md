@@ -17,6 +17,7 @@
 	- [removeFlag](#removeflag)
 	- [setFlag](#setflag)
 	- [toggleFlag](#toggleflag)
+
 </details>
 
 # Other Languages
@@ -27,7 +28,7 @@
 
 Flags of language conversion.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -46,6 +47,7 @@ assert.deepStrictEqual(flags.flags, new Set(['H']));
 flags.flags = new Set(['R']);
 assert.equal(flags, 'R');
 ```
+
 </details>
 
 # Methods
@@ -63,6 +65,7 @@ Get unknown conversion flags.
 var flags = Parser.parse('-{{{{a}}}|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getUnknownFlags(), new Set(['{{{a}}}']));
 ```
+
 </details>
 
 ## getVariantFlags
@@ -78,6 +81,7 @@ Get conversion flags of language variants.
 var flags = Parser.parse('-{zh-cn|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getVariantFlags(), new Set(['zh-cn']));
 ```
+
 </details>
 
 ## lint
@@ -105,6 +109,7 @@ assert.deepStrictEqual(flags.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## cloneNode
@@ -120,6 +125,7 @@ Deep clone the node.
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.cloneNode(), flags);
 ```
+
 </details>
 
 ## getAllFlags
@@ -135,6 +141,7 @@ Get all conversion flags.
 var flags = Parser.parse('-{A|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getAllFlags(), new Set(['A']));
 ```
+
 </details>
 
 ## getFlagTokens
@@ -151,6 +158,7 @@ Get conversion flag tokens.
 var flags = Parser.parse('-{A|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getFlagTokens('A'), [flags.firstChild]);
 ```
+
 </details>
 
 ## getEffectiveFlags
@@ -166,6 +174,7 @@ Get effective conversion flags.
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getEffectiveFlags(), new Set(['S']));
 ```
+
 </details>
 
 ## hasFlag
@@ -182,6 +191,7 @@ Whether it has a specific conversion flag.
 var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
 assert(flags.hasFlag('R'));
 ```
+
 </details>
 
 ## hasEffectiveFlag
@@ -198,6 +208,7 @@ Whether it has a specific effective conversion flag.
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 assert(flags.hasEffectiveFlag('S'));
 ```
+
 </details>
 
 ## removeFlag
@@ -205,7 +216,7 @@ assert(flags.hasEffectiveFlag('S'));
 <details>
     <summary>Expand</summary>
 
-**param**: `string` conversion flag   
+**param**: `string` conversion flag  
 Remove a specific conversion flag.
 
 ```js
@@ -214,6 +225,7 @@ var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
 flags.removeFlag('R');
 assert.equal(flags, '');
 ```
+
 </details>
 
 ## setFlag
@@ -221,7 +233,7 @@ assert.equal(flags, '');
 <details>
     <summary>Expand</summary>
 
-**param**: `string` conversion flag   
+**param**: `string` conversion flag  
 Add a specific conversion flag.
 
 ```js
@@ -230,6 +242,7 @@ var flags = Parser.parse('-{}-').querySelector('converter-flags');
 flags.setFlag('R');
 assert.equal(flags, 'R');
 ```
+
 </details>
 
 ## toggleFlag
@@ -237,7 +250,7 @@ assert.equal(flags, 'R');
 <details>
     <summary>Expand</summary>
 
-**param**: `string` conversion flag   
+**param**: `string` conversion flag  
 Toggle a specific conversion flag.
 
 ```js
@@ -247,4 +260,5 @@ flags.toggleFlag('R');
 flags.toggleFlag('D');
 assert.equal(flags, 'D');
 ```
+
 </details>

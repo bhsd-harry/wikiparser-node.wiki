@@ -14,7 +14,7 @@
 
 The design of [Token](./Token-%28EN%29) selector is inspired by [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) and [jQuery](https://api.jquery.com/category/selectors/).
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # type
 
@@ -28,6 +28,7 @@ Similar to CSS tag name selector.
 var root = Parser.parse('');
 assert(root.matches('root'));
 ```
+
 </details>
 
 # name
@@ -42,6 +43,7 @@ Similar to CSS id selector.
 var {firstChild} = Parser.parse('<ref/>');
 assert(firstChild.matches('#ref'));
 ```
+
 </details>
 
 # attribute
@@ -65,6 +67,7 @@ assert(attr.matches('[id=ab-c]'));
 assert(attr.matches('[id|=ab]'));
 assert(attr.matches('[class~=class1]'));
 ```
+
 </details>
 
 # combinator
@@ -79,6 +82,7 @@ Similar to CSS combinator.
 var param = Parser.parse('<gallery>a.jpg\nb.png\nc.gif|link=category:d</gallery>').querySelector('image-parameter');
 assert(param.matches(':root gallery-image:first-child ~ [link=Category:D] > #link'));
 ```
+
 </details>
 
 # pseudo selector
@@ -115,6 +119,7 @@ assert(lastChild.matches(':only-whitespace')) // ignore all invisible childNodes
 assert(file.matches(':any-link'));
 assert(file.matches(':local-link'));
 ```
+
 </details>
 
 # regex selector
@@ -129,4 +134,5 @@ The format is similar to pseudo selector.
 var {firstChild} = Parser.parse('[[aa]]');
 assert(firstChild.matches(':regex("name, /a+/")'));
 ```
+
 </details>

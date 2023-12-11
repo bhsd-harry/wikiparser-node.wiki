@@ -1,10 +1,10 @@
 - [Introduction](#introduction)
 - [Other Versions](#other-versions)
 	- [Mini](#mini)
-	- [Browser](#browser)
+	- [Browser-compatible](#browser-compatible)
 - [Installation](#installation)
 	- [Node.js](#nodejs)
-	- [Browser](#browser)
+	- [Browser](#browser-compatible)
 - [Usage](#usage)
 
 # Other Languages
@@ -23,7 +23,7 @@ Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled a
 
 See [wikilint](https://www.npmjs.com/package/wikilint). This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing functionality and linting functionality. The parsed AST cannot be modified. It is used in the [eslint-plugin-wikitext](https://www.npmjs.com/package/eslint-plugin-wikitext) plugin.
 
-## Browser
+## Browser-compatible
 
 A browser-compatible version, which can be used for code highlighting or as a linting plugin in conjunction with the [CodeMirror5](https://codemirror.net/5/) editor. ([Usage example](https://bhsd-harry.github.io/wikiparser-node))
 

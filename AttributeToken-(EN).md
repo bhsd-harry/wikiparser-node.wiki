@@ -15,6 +15,7 @@
 	- [close](#close)
 	- [setValue](#setvalue)
 	- [rename](#rename)
+
 </details>
 
 # Other Languages
@@ -25,7 +26,7 @@
 
 A single attribute of extension tags, HTML tags and tables.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 
@@ -43,6 +44,7 @@ var attr = Parser.parse('<REF name=a/>').querySelector('ext-attr');
 assert.equal(attr, 'name=a');
 assert.strictEqual(attr.name, 'name');
 ```
+
 </details>
 
 ## tag
@@ -59,6 +61,7 @@ var attr = Parser.parse('<REF name=a/>').querySelector('ext-attr');
 assert.equal(attr, 'name=a');
 assert.strictEqual(attr.tag, 'ref');
 ```
+
 </details>
 
 ## balanced
@@ -158,6 +161,7 @@ assert.deepStrictEqual(style.lint(), [
     },
 ]);
 ```
+
 </details>
 
 ## getValue
@@ -174,6 +178,7 @@ var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 assert.strictEqual(attr.getValue(), 'a');
 ```
+
 </details>
 
 ## cloneNode
@@ -195,6 +200,7 @@ assert.deepStrictEqual(ext.cloneNode(), ext);
 assert.deepStrictEqual(html.cloneNode(), html);
 assert.deepStrictEqual(table.cloneNode(), table);
 ```
+
 </details>
 
 ## escape
@@ -211,6 +217,7 @@ assert.equal(attr, 'id=a');
 attr.escape();
 assert.equal(attr, 'id{{=}}a');
 ```
+
 </details>
 
 ## close
@@ -227,13 +234,14 @@ assert.equal(attr, 'id="a');
 attr.close();
 assert.equal(attr, 'id="a"');
 ```
+
 </details>
 
 ## setValue
 
 <details>
 	<summary>Expand</summary>
- 
+
 **param**: `string | boolean` Attribute value  
 Set the value of the attribute.
 
@@ -246,6 +254,7 @@ assert.equal(attr, 'id="b"');
 attr.setValue(false);
 assert.strictEqual(attr.parentNode, undefined);
 ```
+
 </details>
 
 ## rename
@@ -263,4 +272,5 @@ assert.equal(attr, 'id=a');
 attr.rename('class');
 assert.equal(attr, 'class=a');
 ```
+
 </details>
