@@ -1,0 +1,66 @@
+- [Introduction](#introduction)
+- [Direct use](#direct-use)
+- [Extensions](#extensions)
+	- [Base](#base)
+	- [Highlight](#highlight)
+	- [Editor](#editor)
+
+# Other Languages
+
+- [简体中文](./Browser)
+
+# Introduction
+
+A simplified API is provided for browsers, which does not support modifying the syntax tree. In general, it is recommended to use the various [extensions](#extensions) listed below rather than [direct use](#direct-use).
+
+# Direct use
+
+If you are using wikiparser-node through [extensions](#extensions), skip this section.
+
+You can download the code through CDN, such as:
+
+```html
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle.min.js"></script>
+```
+
+or
+
+```html
+<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.min.js"></script>
+```
+
+This script will add a global variable [`Parser`](./Parser-%28EN%29).
+
+# Extensions
+
+## Base
+
+This is the base extension, and is also a dependency of other extensions. You can download the code through CDN (it is recommended to use [jsDelivr](https://www.jsdelivr.com/) to combine multiple extensions), such as:
+
+```html
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/extensions/dist/base.min.js"></script>
+```
+
+or
+
+```html
+<script src="//unpkg.com/wikiparser-node@browser/extensions/dist/base.js"></script>
+```
+
+This script will add a global variable `wikiparse`, and its methods are documented [here](./wikiparse-%28EN%29).
+
+## Highlight
+
+This extension adds a [`highlight`](./wikiparse-%28EN%29#highlight) method to the global variable `wikiparse`, which can be used to highlight static code. You can download the code through CDN:
+
+```html
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/highlight.min.js"></script>
+```
+
+## Editor
+
+This extension adds an [`edit`](./wikiparse-%28EN%29#edit) method to the global variable `wikiparse`, which can be used to highlight text boxes. You can download the code through CDN:
+
+```html
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/editor.min.js"></script>
+```
