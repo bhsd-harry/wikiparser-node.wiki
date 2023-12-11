@@ -1,0 +1,115 @@
+- [简介](#简介)
+- [Methods](#methods)
+	- [setI18N](#seti18n)
+	- [setConfig](#setconfig)
+	- [getConfig](#getconfig)
+	- [lint](#lint)
+	- [highlight](#highlight)
+	- [edit](#edit)
+
+# Other Languages
+
+- [English](./wikiparse-%28EN%29)
+
+# 简介
+
+这是浏览器端的[插件](./Browser#base)添加的全局变量，可以执行高亮静态代码或文本框、报告潜在的语法错误等多种操作。
+
+# Methods
+
+## setI18N
+
+<details>
+    <summary>展开</summary>
+
+**param**: `Record<string, string>`  
+设置语言。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
+
+```javascript
+const i18n = await (await fetch('https://bhsd-harry.github.io/wikiparser-node/i18n/zh-hans.json')).json();
+wikiparse.setI18N(i18n);
+```
+
+</details>
+
+## setConfig
+
+<details>
+    <summary>展开</summary>
+
+**param**: `Config`  
+添加解析设置。预设的解析设置包含[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](../blob/main/config/.schema.json) 填入相关内容。
+
+```javascript
+const config = await (await fetch('https://bhsd-harry.github.io/wikiparser-node/config/zhwiki.json')).json();
+wikiparse.setConfig(config);
+```
+
+</details>
+
+## getConfig
+
+<details>
+    <summary>展开</summary>
+
+**returns**: `Promise<Config>`  
+获取解析设置。
+
+```javascript
+const config = await wikiparse.getConfig();
+```
+
+</details>
+
+## lint
+
+<details>
+    <summary>展开</summary>
+
+**param**: `string` 维基文本  
+**param**: `boolean` 是否嵌入，默认为 `false`  
+**returns**: `Promise<LintError[]>`  
+报告潜在语法错误。
+
+```javascript
+const errors = await wikiparse.lint('[[a]');
+```
+
+</details>
+
+## highlight
+
+<details>
+    <summary>展开</summary>
+
+需要加载 [Highlight](./Browser#highlight) 插件。
+
+**param**: `HTMLElement` 静态代码所在的网页元素  
+**param**: `boolean` 是否嵌入，默认为 `false`  
+**param**: `boolean` 是否加注行号，默认为 `false`  
+**param**: `number` 行号起始值，可选  
+**returns**: `Promise<void>`  
+高亮静态代码。
+
+```javascript
+wikiparse.highlight(document.getElementsByTagName('pre')[0], false, true);
+```
+
+</details>
+
+## edit
+
+<details>
+    <summary>展开</summary>
+
+需要加载 [Editor](./Browser#editor) 插件。
+
+**param**: `HTMLTextAreaElement` 文本框  
+**param**: `boolean` 是否嵌入，默认为 `false`  
+高亮文本框。
+
+```javascript
+wikiparse.edit(document.getElementsByTagName('textarea')[0]);
+```
+
+</details>
