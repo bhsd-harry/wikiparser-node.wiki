@@ -1,0 +1,35 @@
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [include](#include)
+- [Methods](#methods)
+	- [queue](#queue)
+	- [codemirror](#codemirror)
+
+# Other Languages
+
+- [简体中文](./wikiparse.Linter)
+
+# Introduction
+
+This is a global constructor added by the browser [extension](./Browser-%28EN%29#lint), which can be used to report potential grammar errors and for online editors such as [CodeMirror](https://codemirror.net) ([demo](https://bhsd-harry.github.io/wikiparser-node/index.html#linter)).
+
+# Properties
+
+## include
+
+**type**: `boolean`  
+Whether to be transcluded, default to `false`.
+
+# Methods
+
+## queue
+
+**param**: `string` Wikitext to be analyzed
+**returns**: `Promise<LintError[]>`  
+Report potential grammar errors. The default language is English. To use other preset languages (Simplified Chinese or Traditional Chinese), please refer to [`wikiparse.setI18N`](./wikiparse-%28EN%29#seti18n) method.
+
+## codemirror
+
+**param**: `string` Wikitext to be analyzed
+**returns**: [`Promise<Diagnostic[]>`](https://codemirror.net/docs/ref/#lint.Diagnostic)  
+Similar to [queue](#queue) method, but the result has been converted to the format required by CodeMirror.

@@ -6,6 +6,8 @@
 	- [lint](#lint)
 	- [highlight](#highlight)
 	- [edit](#edit)
+- [Constructors](#constructors)
+	- [Linter](#linter)
 
 # Other Languages
 
@@ -113,3 +115,9 @@ wikiparse.edit(document.getElementsByTagName('textarea')[0]);
 ```
 
 </details>
+
+# Constructors
+
+## Linter
+
+参见 [Linter](./wikiparse.Linter)。

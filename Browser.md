@@ -4,6 +4,7 @@
 	- [Base](#base)
 	- [Highlight](#highlight)
 	- [Editor](#editor)
+	- [Lint](#lint)
 
 # Other Languages
 
@@ -59,8 +60,16 @@
 
 ## Editor
 
-这个插件给全局变量 `wikiparse` 添加了一个 [`edit`](./wikiparse#edit) 方法，可以用来高亮文本框。可以通过 CDN 下载：
+这个插件给全局变量 `wikiparse` 添加了一个 [`edit`](./wikiparse#edit) 方法，可以用来高亮文本框。效果可以在[这里](https://bhsd-harry.github.io/wikiparser-node/index.html#editor)测试。可以通过 CDN 下载：
 
 ```html
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/editor.min.js"></script>
+```
+
+## Lint
+
+这个插件给全局变量 `wikiparse` 添加了一个 [`Linter`](./wikiparse.Linter) 构造器，可以用来报告语法错误。效果可以在[这里](https://bhsd-harry.github.io/wikiparser-node/index.html#lintor)测试。可以通过 CDN 下载：
+
+```html
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lint.min.js"></script>
 ```

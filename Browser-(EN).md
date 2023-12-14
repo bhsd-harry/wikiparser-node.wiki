@@ -4,6 +4,7 @@
 	- [Base](#base)
 	- [Highlight](#highlight)
 	- [Editor](#editor)
+	- [Lint](#lint)
 
 # Other Languages
 
@@ -59,8 +60,16 @@ This extension adds a [`highlight`](./wikiparse-%28EN%29#highlight) method to th
 
 ## Editor
 
-This extension adds an [`edit`](./wikiparse-%28EN%29#edit) method to the global variable `wikiparse`, which can be used to highlight text boxes. You can download the code through CDN:
+This extension adds an [`edit`](./wikiparse-%28EN%29#edit) method to the global variable `wikiparse`, which can be used to highlight text boxes. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/index.html#editor). You can download the code through CDN:
 
 ```html
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/editor.min.js"></script>
+```
+
+## Lint
+
+This extension adds a [`Linter`](./wikiparse.Linter-%28EN%29) constructor to the global variable `wikiparse`, which can be used to report grammar errors. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/index.html#lintor). You can download the code through CDN:
+
+```html
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lint.min.js"></script>
 ```
