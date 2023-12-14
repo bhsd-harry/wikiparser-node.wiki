@@ -24,12 +24,12 @@ Whether to be transcluded, default to `false`.
 
 ## queue
 
-**param**: `string` Wikitext to be analyzed
+**param**: `string` Wikitext to be analyzed  
 **returns**: `Promise<LintError[]>`  
 Report potential grammar errors. The default language is English. To use other preset languages (Simplified Chinese or Traditional Chinese), please refer to [`wikiparse.setI18N`](./wikiparse-%28EN%29#seti18n) method.
 
 ## codemirror
 
-**param**: `string` Wikitext to be analyzed
+**param**: `string` Wikitext to be analyzed  
 **returns**: [`Promise<Diagnostic[]>`](https://codemirror.net/docs/ref/#lint.Diagnostic)  
 Similar to [queue](#queue) method, but the result has been converted to the format required by CodeMirror.
