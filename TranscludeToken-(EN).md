@@ -520,7 +520,7 @@ var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 firstChild.setValue('1', 'c');
 firstChild.setValue('2', 'd');
-assert.equal(firstChild, '{{a|1=c|2=d}}');
+assert.equal(firstChild, '{{a|c|2=d}}');
 ```
 
 </details>

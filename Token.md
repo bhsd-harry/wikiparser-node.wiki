@@ -437,11 +437,14 @@ assert.deepStrictEqual(root.section(1), [b, c]);
 
 ```js
 // findEnclosingHtml
-var {childNodes: [start, link, end]} = Parser.parse('<p>[[a]]</p>');
+var {childNodes: [start, link, end]} = Parser.parse('<p>[[a]]</p>'),
+	range = link.createRange();
 assert.equal(start, '<p>');
 assert.equal(link, '[[a]]');
 assert.equal(end, '</p>');
-assert.deepStrictEqual(link.findEnclosingHtml(), [start, end]);
+range.setStartBefore(start);
+range.setEndAfter(end);
+assert.deepStrictEqual(link.findEnclosingHtml(), range);
 ```
 
 </details>
