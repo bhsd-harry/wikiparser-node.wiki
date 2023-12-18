@@ -10,6 +10,7 @@
 	- [getValue](#getvalue)
 	- [setValue](#setvalue)
 	- [rename](#rename)
+	- [escape](#escape)
 
 # Other Languages
 
@@ -195,6 +196,23 @@ var parameter = Parser.parse('{{a|b=1}}').querySelector('parameter');
 assert.equal(parameter, 'b=1');
 parameter.rename('c');
 assert.equal(parameter, 'c=1');
+```
+
+</details>
+
+## escape
+
+<details>
+	<summary>Expand</summary>
+
+Escape `=` in the value of the parameter.
+
+```js
+// escape
+var parameter = Parser.parse('{{a|1=b=c}}').querySelector('parameter');
+assert.equal(parameter, '1=b=c');
+parameter.escape();
+assert.equal(parameter, '1=b{{=}}c');
 ```
 
 </details>

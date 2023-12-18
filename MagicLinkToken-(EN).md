@@ -11,6 +11,7 @@
 	- [getUrl](#geturl)
 	- [setTarget](#settarget)
 	- [isParamValue](#isparamvalue)
+	- [escape](#escape)
 
 </details>
 
@@ -155,6 +156,23 @@ Whether it is a template or magic word parameter.
 var link = Parser.parse('{{a|http://a}}').querySelector('free-ext-link');
 assert.equal(link, 'http://a');
 assert(link.isParamValue());
+```
+
+</details>
+
+## escape
+
+<details>
+	<summary>Expand</summary>
+
+Escape `=`.
+
+```js
+// escape
+var {firstChild} = Parser.parse('http://a/b?c=');
+assert.equal(firstChild, 'http://a/b?c=');
+firstChild.escape();
+assert.equal(firstChild, 'http://a/b?c{{=}}');
 ```
 
 </details>

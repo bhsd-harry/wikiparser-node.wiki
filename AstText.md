@@ -12,6 +12,7 @@
 	- [insertData](#insertdata)
 	- [substringData](#substringdata)
 	- [splitText](#splittext)
+	- [escape](#escape)
 
 # Other Languages
 
@@ -244,6 +245,22 @@ var {firstChild} = Parser.parse('ab');
 firstChild.splitText(1);
 assert.equal(firstChild, 'a');
 assert.equal(firstChild.nextSibling, 'b');
+```
+
+</details>
+
+## escape
+
+<details>
+	<summary>展开</summary>
+
+转义 `=`。
+
+```js
+// escape
+var root = Parser.parse('a=b=');
+root.firstChild.escape();
+assert.deepStrictEqual(root.childNodes.map(String), ['a', '{{=}}', 'b', '{{=}}']);
 ```
 
 </details>

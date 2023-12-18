@@ -11,6 +11,7 @@
 	- [getUrl](#geturl)
 	- [setTarget](#settarget)
 	- [isParamValue](#isparamvalue)
+	- [escape](#escape)
 
 </details>
 
@@ -155,6 +156,23 @@ assert.equal(firstChild, 'https://b');
 var link = Parser.parse('{{a|http://a}}').querySelector('free-ext-link');
 assert.equal(link, 'http://a');
 assert(link.isParamValue());
+```
+
+</details>
+
+## escape
+
+<details>
+	<summary>展开</summary>
+
+转义 `=`。
+
+```js
+// escape
+var {firstChild} = Parser.parse('http://a/b?c=');
+assert.equal(firstChild, 'http://a/b?c=');
+firstChild.escape();
+assert.equal(firstChild, 'http://a/b?c{{=}}');
 ```
 
 </details>
