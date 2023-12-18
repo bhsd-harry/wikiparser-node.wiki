@@ -6,6 +6,7 @@
 - [Methods](#methods)
 	- [lint](#lint)
 	- [replaceData](#replacedata)
+	- [print](#print)
 	- [cloneNode](#clonenode)
 	- [appendData](#appenddata)
 	- [deleteData](#deletedata)
@@ -141,6 +142,21 @@ Replace the string.
 var {firstChild} = Parser.parse('a');
 firstChild.replaceData('b');
 assert.equal(firstChild, 'b');
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>✅ Expand</summary>
+
+Print the text node in HTML format.
+
+```js
+// print
+var {firstChild} = Parser.parse('&<>');
+assert.equal(firstChild.print(), '&amp;&lt;&gt;');
 ```
 
 </details>

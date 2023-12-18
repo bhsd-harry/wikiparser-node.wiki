@@ -6,6 +6,7 @@
 - [Methods](#methods)
 	- [lint](#lint)
 	- [replaceData](#replacedata)
+	- [print](#print)
 	- [cloneNode](#clonenode)
 	- [appendData](#appenddata)
 	- [deleteData](#deletedata)
@@ -140,6 +141,21 @@ assert.deepStrictEqual(firstChild.lint(), [
 var {firstChild} = Parser.parse('a');
 firstChild.replaceData('b');
 assert.equal(firstChild, 'b');
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>✅ 展开</summary>
+
+以 HTML 格式打印。
+
+```js
+// print
+var {firstChild} = Parser.parse('&<>');
+assert.equal(firstChild.print(), '&amp;&lt;&gt;');
 ```
 
 </details>
