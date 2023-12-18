@@ -82,7 +82,7 @@ Total number of non-text child nodes, read-only.
 ```js
 // children
 var root = Parser.parse('[[a]]b'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
 assert.deepStrictEqual(root.children, [firstChild]);
 ```
@@ -100,7 +100,7 @@ First non-text child node, read-only.
 ```js
 // firstElementChild
 var root = Parser.parse('[[a]]b'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
 assert.strictEqual(root.firstElementChild, firstChild);
 ```
@@ -118,7 +118,7 @@ Last non-text child node, read-only.
 ```js
 // lastElementChild
 var root = Parser.parse('[[a]]b'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
 assert.strictEqual(root.lastElementChild, firstChild);
 ```
@@ -328,7 +328,7 @@ Closest ancestor node.
 ```js
 // closest
 var root = Parser.parse('[[a]]'),
-    {firstChild: link} = root,
+	{firstChild: link} = root,
 	{firstChild} = link;
 assert.equal(link, '[[a]]');
 assert.equal(firstChild, 'a');
@@ -411,8 +411,8 @@ Output in HTML format.
 ```js
 // print
 assert.strictEqual(
-    Parser.parse('[[a]]').print(),
-    '<span class="wpb-root">'
+	Parser.parse('[[a]]').print(),
+	'<span class="wpb-root">'
 		+ '<span class="wpb-link">'
 			+ '[[<span class="wpb-link-target">a</span>]]'
 		+ '</span>'
@@ -433,15 +433,15 @@ Save the syntax tree as JSON. The saved JSON files are in the printed/ path of w
 ```js
 // json
 assert.deepStrictEqual(Parser.parse('[[a]]').json(), {
-    childNodes: [{
-        childNodes: [{
-            childNodes: ['a'],
-            type: 'link-target',
-        }],
-        name: 'A',
-        type: 'link',
-    }],
-    type: 'root',
+	childNodes: [{
+		childNodes: [{
+			childNodes: ['a'],
+			type: 'link-target',
+		}],
+		name: 'A',
+		type: 'link',
+	}],
+	type: 'root',
 });
 ```
 
@@ -484,7 +484,7 @@ First descendant node that matches the selector.
 ```js
 // querySelector
 var root = Parser.parse('<p><i>'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert.equal(firstChild, '<p>');
 assert.strictEqual(root.querySelector('html'), firstChild);
 ```
@@ -503,7 +503,7 @@ Select by token type.
 ```js
 // getElementByTypes
 var root = Parser.parse('[[a]]<i>'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
 assert.strictEqual(root.getElementByTypes('html, link'), firstChild);
 ```
@@ -522,7 +522,7 @@ Select by `id`.
 ```js
 // getElementById
 var root = Parser.parse('<p id=a>'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert.equal(firstChild, '<p id=a>');
 assert.strictEqual(root.getElementById('a'), firstChild);
 ```
@@ -541,7 +541,7 @@ All descendant nodes that match the selector.
 ```js
 // querySelectorAll
 var root = Parser.parse('<p><i>'),
-    {firstChild, lastChild} = root;
+	{firstChild, lastChild} = root;
 assert.equal(firstChild, '<p>');
 assert.equal(lastChild, '<i>');
 assert.deepStrictEqual(root.querySelectorAll('html'), [
@@ -596,7 +596,7 @@ Select by tag name.
 ```js
 // getElementsByTagName
 var root = Parser.parse('<i></i>'),
-    {firstChild, lastChild} = root;
+	{firstChild, lastChild} = root;
 assert.equal(firstChild, '<i>');
 assert.equal(lastChild, '</i>');
 assert.deepStrictEqual(root.getElementsByTagName('i'), [

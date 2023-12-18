@@ -319,7 +319,7 @@ Get the root node.
 ```js
 // getRootNode
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert.strictEqual(firstChild.getRootNode(), root);
 ```
 
@@ -354,7 +354,7 @@ Get the character position relative to the parent node.
 ```js
 // getRelativeIndex
 var {lastChild: link} = Parser.parse('a[[b]]'),
-    {lastChild} = link;
+	{lastChild} = link;
 assert.equal(link, '[[b]]');
 assert.equal(lastChild, 'b');
 assert.strictEqual(link.getRelativeIndex(), 1);
@@ -392,7 +392,7 @@ Whether the node is identical to the other node.
 ```js
 // isEqualNode
 var a = Parser.parse('[[a]]'),
-    b = Parser.parse('[[a]]');
+	b = Parser.parse('[[a]]');
 assert(a.isEqualNode(b));
 ```
 
@@ -409,7 +409,7 @@ Inserts sibling nodes in the back.
 ```js
 // after
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 firstChild.after('b', 'c');
 assert.equal(root, 'abc');
 ```
@@ -427,7 +427,7 @@ Inserts sibling nodes in the front.
 ```js
 // before
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 firstChild.before('b', 'c');
 assert.equal(root, 'bca');
 ```
@@ -444,7 +444,7 @@ Remove the current node.
 ```js
 // remove
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 firstChild.remove();
 assert.equal(root, '');
 ```
@@ -462,7 +462,7 @@ Replaces the current node with new nodes.
 ```js
 // replaceWith
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 firstChild.replaceWith('b', 'c');
 assert.equal(root, 'bc');
 ```
@@ -480,7 +480,7 @@ Whether the node is the same as or an ancestor of the other node.
 ```js
 // contains
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert(root.contains(root));
 assert(root.contains(firstChild));
 assert(!firstChild.contains(root));
@@ -557,8 +557,8 @@ Get all ancestor nodes (from bottom to top).
 ```js
 // getAncestors
 var root = Parser.parse('[[a]]'),
-    {firstChild: link} = root,
-    {firstChild} = link;
+	{firstChild: link} = root,
+	{firstChild} = link;
 assert.equal(link, '[[a]]');
 assert.equal(firstChild, 'a');
 assert.deepStrictEqual(firstChild.getAncestors(), [link, root]);
@@ -578,7 +578,7 @@ Compare the position of the current node with another node.
 ```js
 // compareDocumentPosition
 var root = Parser.parse('[[a]]b'),
-    {firstChild: {firstChild}, lastChild} = root;
+	{firstChild: {firstChild}, lastChild} = root;
 assert.equal(firstChild, 'a');
 assert.equal(lastChild, 'b');
 assert.strictEqual(root.compareDocumentPosition(root), 0);

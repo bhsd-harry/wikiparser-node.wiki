@@ -20,7 +20,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 ## innerText
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Display text of the external link.
@@ -43,7 +43,7 @@ assert.equal(firstChild, '[//a a]');
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -59,7 +59,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## setLinkText
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` display text  
 Set the display text of the external link.

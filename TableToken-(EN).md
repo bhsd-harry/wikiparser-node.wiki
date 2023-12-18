@@ -33,7 +33,7 @@ Table.
 ## closed
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `boolean`  
 Whether the table is closed.
@@ -54,7 +54,7 @@ assert.equal(firstChild, '{|\n!a\n|}');
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -64,28 +64,28 @@ Report potential grammar errors.
 var {firstChild} = Parser.parse('{|\na');
 assert.equal(firstChild, '{|\na');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'error',
-        message: 'content to be moved out from the table',
-        startLine: 1,
-        startCol: 0,
-        startIndex: 3,
-        endLine: 1,
-        endCol: 1,
-        endIndex: 4,
-        excerpt: 'a',
-    },
-    {
-        severity: 'error',
-        message: 'unclosed table',
-        startLine: 0,
-        startCol: 0,
-        startIndex: 0,
-        endLine: 0,
-        endCol: 2,
-        endIndex: 2,
-        excerpt: '\na',
-    },
+	{
+		severity: 'error',
+		message: 'content to be moved out from the table',
+		startLine: 1,
+		startCol: 0,
+		startIndex: 3,
+		endLine: 1,
+		endCol: 1,
+		endIndex: 4,
+		excerpt: 'a',
+	},
+	{
+		severity: 'error',
+		message: 'unclosed table',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 2,
+		endIndex: 2,
+		excerpt: '\na',
+	},
 ]);
 ```
 
@@ -94,7 +94,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ## close
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 Close the table.
 
@@ -111,7 +111,7 @@ assert.equal(firstChild, '{|\n!a\n|}');
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -128,7 +128,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## escape
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Escape table syntax.
 
@@ -145,7 +145,7 @@ assert.equal(firstChild, '{{{!}}\n{{!}}-\n{{!}}a\n{{!}}}');
 ## getRowCount
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `number`  
 Get the number of rows.
@@ -162,7 +162,7 @@ assert.strictEqual(firstChild.getRowCount(), 1); // The first row can be the tab
 ## getColCount
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `number`  
 Get the number of columns. Only for `TableToken` itself when used as a row.
@@ -179,7 +179,7 @@ assert.strictEqual(firstChild.getColCount(), 1);
 ## getNextRow
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: [`TrToken`](./TrToken-%28EN%29)  
 Get the next row (the row directly after the table itself).
@@ -187,7 +187,7 @@ Get the next row (the row directly after the table itself).
 ```js
 // getNextRow
 var {firstChild} = Parser.parse('{|\n|-\n|a\n|}'),
-    tr = firstChild.querySelector('tr');
+	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n|-\n|a\n|}');
 assert.strictEqual(firstChild.getNextRow(), tr);
 ```
@@ -197,7 +197,7 @@ assert.strictEqual(firstChild.getNextRow(), tr);
 ## getNthRow
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `number` Row number  
 **returns**: [`TrToken`](./TrToken-%28EN%29)  
@@ -206,7 +206,7 @@ Get the `n`th row.
 ```js
 // getNthRow
 var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-    tr = firstChild.querySelector('tr');
+	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
 assert.strictEqual(firstChild.getNthRow(0), firstChild);
 assert.strictEqual(firstChild.getNthRow(1), tr);
@@ -217,7 +217,7 @@ assert.strictEqual(firstChild.getNthRow(1), tr);
 ## getNthCol
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `number` Column number  
 **returns**: [`TdToken`](./TdToken-%28EN%29)  
@@ -226,7 +226,7 @@ Get the `n`th column. Only for `TableToken` itself when used as a row.
 ```js
 // getNthCol
 var {firstChild} = Parser.parse('{|\n!a\n|}'),
-    td = firstChild.querySelector('td');
+	td = firstChild.querySelector('td');
 assert.equal(firstChild, '{|\n!a\n|}');
 assert.strictEqual(firstChild.getNthCol(0), td);
 ```
@@ -236,7 +236,7 @@ assert.strictEqual(firstChild.getNthCol(0), td);
 ## getAllRows
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `TdToken[]`  
 Get all rows.
@@ -244,7 +244,7 @@ Get all rows.
 ```js
 // getAllRows
 var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-    tr = firstChild.querySelector('tr');
+	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
 assert.deepStrictEqual(firstChild.getAllRows(), [firstChild, tr]);
 ```

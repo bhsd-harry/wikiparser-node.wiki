@@ -32,7 +32,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 ## variant
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 The language variant.
@@ -50,7 +50,7 @@ assert.equal(rule, '繁體=>zh-hant:繁体');
 ## unidirectional
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `boolean`  
 Whether it is a unidirectional conversion.
@@ -68,7 +68,7 @@ assert.equal(rule, 'zh-hans:繁体');
 ## bidirectional
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `boolean`  
 Whether it is a bidirectional conversion.
@@ -88,7 +88,7 @@ assert.equal(rule, 'zh-hans:繁体');
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -104,7 +104,7 @@ assert.deepStrictEqual(rule.cloneNode(), rule);
 ## noConvert
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 修改为不转换。
 
@@ -120,7 +120,7 @@ assert.equal(rule, '繁體');
 ## setTo
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` target of conversion  
 Set the target of conversion.
@@ -137,7 +137,7 @@ assert.equal(rule, '繁體=>zh-hans:繁体');
 ## setVariant
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` language variant  
 Set the language variant.
@@ -154,7 +154,7 @@ assert.equal(rule, '繁體=>zh-cn:繁體');
 ## setFrom
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` source of conversion  
 Set the source of conversion.
@@ -171,7 +171,7 @@ assert.equal(rule, '正體=>zh-hans:繁体');
 ## makeUnidirectional
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string`  
 Alias for [setFrom](#setfrom) method.
@@ -180,7 +180,7 @@ Alias for [setFrom](#setfrom) method.
 ## makeBidirectional
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Change to bidirectional conversion.
 

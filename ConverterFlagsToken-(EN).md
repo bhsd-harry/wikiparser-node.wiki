@@ -35,7 +35,7 @@ Flags of language conversion.
 ## flags
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `Set<string>`  
 All conversion flags.
@@ -55,7 +55,7 @@ assert.equal(flags, 'R');
 ## getUnknownFlags
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `Set<string>`  
 Get unknown conversion flags.
@@ -71,7 +71,7 @@ assert.deepStrictEqual(flags.getUnknownFlags(), new Set(['{{{a}}}']));
 ## getVariantFlags
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `Set<string>`  
 Get conversion flags of language variants.
@@ -87,7 +87,7 @@ assert.deepStrictEqual(flags.getVariantFlags(), new Set(['zh-cn']));
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -96,17 +96,17 @@ Report potential grammar errors.
 // lint
 var flags = Parser.parse('-{h|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.lint(), [
-    {
-        severity: 'error',
-        message: 'invalid conversion flag',
-        startLine: 0,
-        startCol: 2,
-        startIndex: 2,
-        endLine: 0,
-        endCol: 3,
-        endIndex: 3,
-        excerpt: 'h',
-    },
+	{
+		severity: 'error',
+		message: 'invalid conversion flag',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 3,
+		endIndex: 3,
+		excerpt: 'h',
+	},
 ]);
 ```
 
@@ -115,7 +115,7 @@ assert.deepStrictEqual(flags.lint(), [
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -131,7 +131,7 @@ assert.deepStrictEqual(flags.cloneNode(), flags);
 ## getAllFlags
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `Set<string>`  
 Get all conversion flags.
@@ -147,7 +147,7 @@ assert.deepStrictEqual(flags.getAllFlags(), new Set(['A']));
 ## getFlagTokens
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` conversion flag  
 **returns**: `Token[]`  
@@ -164,7 +164,7 @@ assert.deepStrictEqual(flags.getFlagTokens('A'), [flags.firstChild]);
 ## getEffectiveFlags
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `Set<string>`  
 Get effective conversion flags.
@@ -180,7 +180,7 @@ assert.deepStrictEqual(flags.getEffectiveFlags(), new Set(['S']));
 ## hasFlag
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` conversion flag  
 **returns**: `boolean`  
@@ -197,7 +197,7 @@ assert(flags.hasFlag('R'));
 ## hasEffectiveFlag
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` conversion flag  
 **returns**: `boolean`  
@@ -214,7 +214,7 @@ assert(flags.hasEffectiveFlag('S'));
 ## removeFlag
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` conversion flag  
 Remove a specific conversion flag.
@@ -231,7 +231,7 @@ assert.equal(flags, '');
 ## setFlag
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` conversion flag  
 Add a specific conversion flag.
@@ -248,7 +248,7 @@ assert.equal(flags, 'R');
 ## toggleFlag
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` conversion flag  
 Toggle a specific conversion flag.

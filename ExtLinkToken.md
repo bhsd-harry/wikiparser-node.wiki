@@ -20,7 +20,7 @@
 ## innerText
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 链接显示文字。
@@ -43,7 +43,7 @@ assert.equal(firstChild, '[//a a]');
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -59,7 +59,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## setLinkText
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 链接显示文字  
 设置链接显示文字。

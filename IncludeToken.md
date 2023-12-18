@@ -125,7 +125,7 @@ assert.equal(firstChild, '<includeonly>b</includeonly>');
 ```js
 // cloneNode
 var {
-    childNodes: [closed, selfClosing, open]
+	childNodes: [closed, selfClosing, open]
 } = Parser.parse('<includeonly>a</includeonly><includeonly/><includeonly>b');
 assert.equal(closed, '<includeonly>a</includeonly>');
 assert.equal(selfClosing, '<includeonly/>');

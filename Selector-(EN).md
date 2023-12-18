@@ -19,7 +19,7 @@ The design of [Token](./Token-%28EN%29) selector is inspired by [CSS](https://de
 # type
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 Similar to CSS tag name selector.
 
@@ -34,7 +34,7 @@ assert(root.matches('root'));
 # name
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Similar to CSS id selector.
 
@@ -49,15 +49,15 @@ assert(firstChild.matches('#ref'));
 # attribute
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Similar to CSS attribute selector.
 
 ```js
 // attribute
 var root = Parser.parse('<!-- --><p id="ab-c" class="class1 class2"/>'),
-    {firstChild} = root,
-    attr = root.querySelector('html-attrs');
+	{firstChild} = root,
+	attr = root.querySelector('html-attrs');
 assert(firstChild.matches('[closed]'));
 assert(attr.matches('[id^=a]'));
 assert(attr.matches('[id$=c]'));
@@ -73,7 +73,7 @@ assert(attr.matches('[class~=class1]'));
 # combinator
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Similar to CSS combinator.
 
@@ -88,16 +88,16 @@ assert(param.matches(':root gallery-image:first-child ~ [link=Category:D] > #lin
 # pseudo selector
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Similar to CSS and jQuery pseudo selector.
 
 ```js
 // pseudo
 var root = Parser.parse('=text=\n<poem lang="zh">\n<!---->\n</poem>\n[[file:image|link=#hash]]'),
-    {children: [header, poem, file]} = root,
-    {lastChild} = poem,
-    {firstElementChild} = lastChild;
+	{children: [header, poem, file]} = root,
+	{lastChild} = poem,
+	{firstElementChild} = lastChild;
 assert(root.matches(':root'));
 assert(root.matches(':is(root)'));
 assert(header.matches(':not(root)'));
@@ -125,7 +125,7 @@ assert(file.matches(':local-link'));
 # regex selector
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 The format is similar to pseudo selector.
 

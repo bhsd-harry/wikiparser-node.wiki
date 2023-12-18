@@ -27,7 +27,7 @@ Parameters of a template or magic word.
 ## name
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `string`  
 Name of the parameter, read-only.
@@ -46,7 +46,7 @@ assert.strictEqual(named.name, 'c');
 ## anon
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `boolean`  
 Whether the parameter is anonymous.
@@ -67,7 +67,7 @@ assert.equal(anonymous, '1=b');
 ## value
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 See [`getValue`](#getvalue) and [`setValue`](#setvalue) methods.
@@ -76,7 +76,7 @@ See [`getValue`](#getvalue) and [`setValue`](#setvalue) methods.
 ## duplicated
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `boolean`  
 Whether the parameter is duplicated.
@@ -84,7 +84,7 @@ Whether the parameter is duplicated.
 ```js
 // duplicated
 var root = Parser.parse('{{a|b|1=}}'),
-    [anonymous, named] = root.querySelectorAll('parameter');
+	[anonymous, named] = root.querySelectorAll('parameter');
 assert.equal(anonymous, 'b');
 assert.equal(named, '1=');
 assert(anonymous.duplicated);
@@ -110,17 +110,17 @@ Report potential grammar errors.
 var parameter = Parser.parse('{{a|http://a.com/index.php?a=1}}').querySelector('parameter');
 assert.equal(parameter, 'http://a.com/index.php?a=1');
 assert.deepStrictEqual(parameter.lint(), [
-    {
-        severity: 'error',
-        message: 'unescaped query string in an anonymous parameter',
-        startLine: 0,
-        startCol: 28,
-        startIndex: 28,
-        endLine: 0,
-        endCol: 29,
-        endIndex: 29,
-        excerpt: 'http://a.com/index.php?a=1',
-    },
+	{
+		severity: 'error',
+		message: 'unescaped query string in an anonymous parameter',
+		startLine: 0,
+		startCol: 28,
+		startIndex: 28,
+		endLine: 0,
+		endCol: 29,
+		endIndex: 29,
+		excerpt: 'http://a.com/index.php?a=1',
+	},
 ]);
 ```
 
@@ -148,7 +148,7 @@ assert.deepStrictEqual(named.cloneNode(), named);
 ## getValue
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `string`  
 Get the value of the parameter.
@@ -167,7 +167,7 @@ assert.strictEqual(named.getValue(), '1'); // 模板的命名参数不保留首�
 ## setValue
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` new value  
 Set the value of the parameter.
@@ -185,7 +185,7 @@ assert.equal(parameter, 'b= 2 '); // setValue方法总是保留空白字符，�
 ## rename
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` new name  
 Rename the parameter.

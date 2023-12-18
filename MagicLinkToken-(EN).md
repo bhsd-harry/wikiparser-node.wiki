@@ -30,7 +30,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 ## protocol
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Protocol of the external link.
@@ -48,7 +48,7 @@ assert.equal(firstChild, 'https://a');
 ## link
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 The external link.
@@ -68,7 +68,7 @@ assert.equal(firstChild, 'https://b');
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -78,17 +78,17 @@ Report potential grammar errors.
 var {firstChild} = Parser.parse('http://a。b');
 assert.equal(firstChild, 'http://a。b');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'warning',
-        message: 'full-width punctuation in URL',
-        startLine: 0,
-        startCol: 8,
-        startIndex: 8,
-        endLine: 0,
-        endCol: 9,
-        endIndex: 9,
-        excerpt: 'http://a。b',
-    },
+	{
+		severity: 'warning',
+		message: 'full-width punctuation in URL',
+		startLine: 0,
+		startCol: 8,
+		startIndex: 8,
+		endLine: 0,
+		endCol: 9,
+		endIndex: 9,
+		excerpt: 'http://a。b',
+	},
 ]);
 ```
 
@@ -97,7 +97,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -113,7 +113,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## getUrl
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `URL`  
 Get the URL object.
@@ -129,7 +129,7 @@ assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
 ## setTarget
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string | URL` URL, contains the protocol  
 Set the target of the external link.
@@ -146,7 +146,7 @@ assert.equal(firstChild, 'https://b');
 ## isParamValue
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `boolean`  
 Whether it is a template or magic word parameter.

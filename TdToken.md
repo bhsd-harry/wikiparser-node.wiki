@@ -24,7 +24,7 @@
 ## subtype
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `'td' | 'th' | 'caption'`  
 单元格类型。
@@ -47,7 +47,7 @@ assert.equal(th, '\n|');
 ## rowspan
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `number`  
 
@@ -65,7 +65,7 @@ assert.equal(td, '\n|rowspan="2"|');
 ## colspan
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `number`  
 
@@ -83,7 +83,7 @@ assert.equal(td, '\n|colspan="2"|');
 ## innerText
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 内部wikitext。
@@ -104,7 +104,7 @@ assert.equal(td, '\n|a');
 ## lint
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `LintError[]`  
 报告潜在语法错误。
@@ -114,17 +114,17 @@ assert.equal(td, '\n|a');
 var td = Parser.parse('{|\n|rowspan=2|a|b\n|}').querySelector('td');
 assert.equal(td, '\n|rowspan=2|a|b');
 assert.deepEqual(td.lint(), [
-    {
-        severity: 'warning',
-        message: 'additional "|" in a table cell',
-        startLine: 1,
-        startCol: 11,
-        startIndex: 14,
-        endLine: 1,
-        endCol: 14,
-        endIndex: 17,
-        excerpt: 'a|b',
-    },
+	{
+		severity: 'warning',
+		message: 'additional "|" in a table cell',
+		startLine: 1,
+		startCol: 11,
+		startIndex: 14,
+		endLine: 1,
+		endCol: 14,
+		endIndex: 17,
+		excerpt: 'a|b',
+	},
 ]);
 ```
 
@@ -133,7 +133,7 @@ assert.deepEqual(td.lint(), [
 ## isIndependent
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `boolean`  
 是否位于行首。
@@ -152,7 +152,7 @@ assert(!b.isIndependent());
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。

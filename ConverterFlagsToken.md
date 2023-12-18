@@ -35,7 +35,7 @@
 ## flags
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `Set<string>`  
 所有转换类型标记。
@@ -55,7 +55,7 @@ assert.equal(flags, 'R');
 ## getUnknownFlags
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `Set<string>`  
 获取未知的转换类型标记。
@@ -71,7 +71,7 @@ assert.deepStrictEqual(flags.getUnknownFlags(), new Set(['{{{a}}}']));
 ## getVariantFlags
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `Set<string>`  
 获取指定语言变体的转换标记。
@@ -87,7 +87,7 @@ assert.deepStrictEqual(flags.getVariantFlags(), new Set(['zh-cn']));
 ## lint
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `LintError[]`  
 报告潜在语法错误。
@@ -96,17 +96,17 @@ assert.deepStrictEqual(flags.getVariantFlags(), new Set(['zh-cn']));
 // lint
 var flags = Parser.parse('-{h|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.lint(), [
-    {
-        severity: 'error',
-        message: 'invalid conversion flag',
-        startLine: 0,
-        startCol: 2,
-        startIndex: 2,
-        endLine: 0,
-        endCol: 3,
-        endIndex: 3,
-        excerpt: 'h',
-    },
+	{
+		severity: 'error',
+		message: 'invalid conversion flag',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 3,
+		endIndex: 3,
+		excerpt: 'h',
+	},
 ]);
 ```
 
@@ -115,7 +115,7 @@ assert.deepStrictEqual(flags.lint(), [
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -131,7 +131,7 @@ assert.deepStrictEqual(flags.cloneNode(), flags);
 ## getAllFlags
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `Set<string>`  
 获取所有转换类型标记。
@@ -147,7 +147,7 @@ assert.deepStrictEqual(flags.getAllFlags(), new Set(['A']));
 ## getFlagTokens
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 转换类型标记  
 **returns**: `Token[]`  
@@ -164,7 +164,7 @@ assert.deepStrictEqual(flags.getFlagTokens('A'), [flags.firstChild]);
 ## getEffectiveFlags
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `Set<string>`  
 获取有效的转换类型标记。
@@ -180,7 +180,7 @@ assert.deepStrictEqual(flags.getEffectiveFlags(), new Set(['S']));
 ## hasFlag
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 转换类型标记  
 **returns**: `boolean`  
@@ -197,7 +197,7 @@ assert(flags.hasFlag('R'));
 ## hasEffectiveFlag
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 转换类型标记  
 **returns**: `boolean`  
@@ -214,7 +214,7 @@ assert(flags.hasEffectiveFlag('S'));
 ## removeFlag
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 转换类型标记  
 移除某转换类型标记。
@@ -231,7 +231,7 @@ assert.equal(flags, '');
 ## setFlag
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 转换类型标记  
 添加转换类型标记。
@@ -248,7 +248,7 @@ assert.equal(flags, 'R');
 ## toggleFlag
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 转换类型标记  
 开关转换类型标记。

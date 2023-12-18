@@ -32,7 +32,7 @@
 ## name
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string`  
 参数名。
@@ -49,7 +49,7 @@ assert.strictEqual(param.name, 'caption');
 ## link
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string | Title`  
 图片链接。
@@ -68,7 +68,7 @@ assert.equal(param, 'link=c');
 ## value
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string | true`  
 见 [`getValue`](#getvalue) 和 [`setValue`](#setvalue) 方法。
@@ -87,7 +87,7 @@ assert.strictEqual(param.parentNode, undefined);
 ## size
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `{width: string, height: string}`  
 图片大小。
@@ -106,7 +106,7 @@ assert.equal(param, 'x2px');
 ## width
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `number`  
 图片宽度。
@@ -125,7 +125,7 @@ assert.equal(param, 'x1px');
 ## height
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `number`  
 图片高度。
@@ -146,7 +146,7 @@ assert.equal(param, '1px');
 ## lint
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `LintError[]`  
 报告潜在语法错误。
@@ -156,17 +156,17 @@ assert.equal(param, '1px');
 var param = Parser.parse('[[file:a|link=%25]]').querySelector('image-parameter');
 assert.equal(param, 'link=%25');
 assert.deepStrictEqual(param.lint(), [
-    {
-        severity: 'error',
-        message: 'unnecessary URL encoding in an internal link',
-        startLine: 0,
-        startCol: 9,
-        startIndex: 9,
-        endLine: 0,
-        endCol: 17,
-        endIndex: 17,
-        excerpt: 'link=%25',
-    },
+	{
+		severity: 'error',
+		message: 'unnecessary URL encoding in an internal link',
+		startLine: 0,
+		startCol: 9,
+		startIndex: 9,
+		endLine: 0,
+		endCol: 17,
+		endIndex: 17,
+		excerpt: 'link=%25',
+	},
 ]);
 ```
 
@@ -175,7 +175,7 @@ assert.deepStrictEqual(param.lint(), [
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -192,7 +192,7 @@ assert.deepStrictEqual(param.cloneNode(), param);
 ## getValue
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `string | true`  
 获取参数值。
@@ -211,7 +211,7 @@ assert.strictEqual(width.getValue(), '100');
 ## setValue
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string | true` 参数值  
 设置参数值。

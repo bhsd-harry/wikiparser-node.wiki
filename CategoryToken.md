@@ -24,7 +24,7 @@
 ## name
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 分类名，只读。
@@ -40,7 +40,7 @@ assert.strictEqual(firstChild.name, 'Category:A');
 ## link
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 完整链接。
@@ -49,10 +49,10 @@ assert.strictEqual(firstChild.name, 'Category:A');
 // link
 var {firstChild} = Parser.parse('[[category:a]]');
 assert.deepStrictEqual({...firstChild.link}, {
-    valid: true,
-    ns: 14,
-    fragment: undefined,
-    interwiki: '',
+	valid: true,
+	ns: 14,
+	fragment: undefined,
+	interwiki: '',
 });
 firstChild.link = 'category:b';
 assert.equal(firstChild, '[[category:b]]');
@@ -63,7 +63,7 @@ assert.equal(firstChild, '[[category:b]]');
 ## sortkey
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 分类关键字。
@@ -83,7 +83,7 @@ assert.equal(firstChild, '[[category:a|b]]');
 ## lint
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `LintError[]`  
 报告潜在语法错误。
@@ -92,17 +92,17 @@ assert.equal(firstChild, '[[category:a|b]]');
 // lint
 var {firstChild} = Parser.parse('[[category:a#]]');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'error',
-        message: 'useless fragment',
-        startLine: 0,
-        startCol: 2,
-        startIndex: 2,
-        endLine: 0,
-        endCol: 13,
-        endIndex: 13,
-        excerpt: 'category:a#',
-    }
+	{
+		severity: 'error',
+		message: 'useless fragment',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 13,
+		endIndex: 13,
+		excerpt: 'category:a#',
+	}
 ]);
 ```
 
@@ -111,7 +111,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -127,7 +127,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## setTarget
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 分类目标  
 设置分类目标。
@@ -144,7 +144,7 @@ assert.equal(firstChild, '[[category:b]]');
 ## setSortkey
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 排序关键字  
 设置排序关键字。

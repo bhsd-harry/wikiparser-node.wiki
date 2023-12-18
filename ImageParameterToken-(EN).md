@@ -32,7 +32,7 @@ Image parameter.
 ## name
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `string`  
 Parameter name.
@@ -49,7 +49,7 @@ assert.strictEqual(param.name, 'caption');
 ## link
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `string | Title`  
 Image link.
@@ -68,7 +68,7 @@ assert.equal(param, 'link=c');
 ## value
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string | true`  
 See [`getValue`](#getvalue) and [`setValue`](#setvalue) methods.
@@ -87,7 +87,7 @@ assert.strictEqual(param.parentNode, undefined);
 ## size
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `{width: string, height: string}`  
 Image size.
@@ -106,7 +106,7 @@ assert.equal(param, 'x2px');
 ## width
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `number`  
 Image width.
@@ -125,7 +125,7 @@ assert.equal(param, 'x1px');
 ## height
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `number`  
 Image height.
@@ -146,7 +146,7 @@ assert.equal(param, '1px');
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -156,17 +156,17 @@ Report potential grammar errors.
 var param = Parser.parse('[[file:a|link=%25]]').querySelector('image-parameter');
 assert.equal(param, 'link=%25');
 assert.deepStrictEqual(param.lint(), [
-    {
-        severity: 'error',
-        message: 'unnecessary URL encoding in an internal link',
-        startLine: 0,
-        startCol: 9,
-        startIndex: 9,
-        endLine: 0,
-        endCol: 17,
-        endIndex: 17,
-        excerpt: 'link=%25',
-    },
+	{
+		severity: 'error',
+		message: 'unnecessary URL encoding in an internal link',
+		startLine: 0,
+		startCol: 9,
+		startIndex: 9,
+		endLine: 0,
+		endCol: 17,
+		endIndex: 17,
+		excerpt: 'link=%25',
+	},
 ]);
 ```
 
@@ -175,7 +175,7 @@ assert.deepStrictEqual(param.lint(), [
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -192,7 +192,7 @@ assert.deepStrictEqual(param.cloneNode(), param);
 ## getValue
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `string | true`  
 Get the parameter value.
@@ -211,7 +211,7 @@ assert.strictEqual(width.getValue(), '100');
 ## setValue
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string | true` parameter value  
 Set the parameter value.

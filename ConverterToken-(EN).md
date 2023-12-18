@@ -19,7 +19,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 ## noConvert
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `boolean`  
 Whether it is not converted, read-only.
@@ -37,7 +37,7 @@ assert(firstChild.noConvert);
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.

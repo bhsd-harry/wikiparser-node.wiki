@@ -32,7 +32,7 @@
 ## variant
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 语言变体。
@@ -50,7 +50,7 @@ assert.equal(rule, '繁體=>zh-hant:繁体');
 ## unidirectional
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `boolean`  
 是否是单向转换。
@@ -68,7 +68,7 @@ assert.equal(rule, 'zh-hans:繁体');
 ## bidirectional
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `boolean`  
 是否是双向转换。
@@ -88,7 +88,7 @@ assert.equal(rule, 'zh-hans:繁体');
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -104,7 +104,7 @@ assert.deepStrictEqual(rule.cloneNode(), rule);
 ## noConvert
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 修改为不转换。
 
@@ -120,7 +120,7 @@ assert.equal(rule, '繁體');
 ## setTo
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 转换目标  
 设置转换目标。
@@ -137,7 +137,7 @@ assert.equal(rule, '繁體=>zh-hans:繁体');
 ## setVariant
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 语言变体  
 设置语言变体。
@@ -154,7 +154,7 @@ assert.equal(rule, '繁體=>zh-cn:繁體');
 ## setFrom
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 转换原文  
 设置转换原文。
@@ -171,7 +171,7 @@ assert.equal(rule, '正體=>zh-hans:繁体');
 ## makeUnidirectional
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string`  
 [setFrom](#setfrom) 方法的別名。
@@ -180,7 +180,7 @@ assert.equal(rule, '正體=>zh-hans:繁体');
 ## makeBidirectional
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 修改为双向转换。
 

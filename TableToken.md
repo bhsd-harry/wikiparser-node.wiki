@@ -33,7 +33,7 @@
 ## closed
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `boolean`  
 表格是否闭合。
@@ -54,7 +54,7 @@ assert.equal(firstChild, '{|\n!a\n|}');
 ## lint
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `LintError[]`  
 报告潜在语法错误。
@@ -64,28 +64,28 @@ assert.equal(firstChild, '{|\n!a\n|}');
 var {firstChild} = Parser.parse('{|\na');
 assert.equal(firstChild, '{|\na');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'error',
-        message: 'content to be moved out from the table',
-        startLine: 1,
-        startCol: 0,
-        startIndex: 3,
-        endLine: 1,
-        endCol: 1,
-        endIndex: 4,
-        excerpt: 'a',
-    },
-    {
-        severity: 'error',
-        message: 'unclosed table',
-        startLine: 0,
-        startCol: 0,
-        startIndex: 0,
-        endLine: 0,
-        endCol: 2,
-        endIndex: 2,
-        excerpt: '\na',
-    },
+	{
+		severity: 'error',
+		message: 'content to be moved out from the table',
+		startLine: 1,
+		startCol: 0,
+		startIndex: 3,
+		endLine: 1,
+		endCol: 1,
+		endIndex: 4,
+		excerpt: 'a',
+	},
+	{
+		severity: 'error',
+		message: 'unclosed table',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 2,
+		endIndex: 2,
+		excerpt: '\na',
+	},
 ]);
 ```
 
@@ -94,7 +94,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ## close
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 闭合表格语法。
 
@@ -111,7 +111,7 @@ assert.equal(firstChild, '{|\n!a\n|}');
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -128,7 +128,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## escape
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 转义表格语法。
 
@@ -145,7 +145,7 @@ assert.equal(firstChild, '{{{!}}\n{{!}}-\n{{!}}a\n{{!}}}');
 ## getRowCount
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `number`  
 获取行数。
@@ -162,7 +162,7 @@ assert.strictEqual(firstChild.getRowCount(), 1); // 表格首行可以直接写�
 ## getColCount
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `number`  
 获取列数。仅用于直接写在 `TableToken` 下的表格首行。
@@ -179,7 +179,7 @@ assert.strictEqual(firstChild.getColCount(), 1);
 ## getNextRow
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: [`TrToken`](./TrToken)  
 获取下一行（直接写在 TableToken 下的表格首行之后的下一行）。
@@ -187,7 +187,7 @@ assert.strictEqual(firstChild.getColCount(), 1);
 ```js
 // getNextRow
 var {firstChild} = Parser.parse('{|\n|-\n|a\n|}'),
-    tr = firstChild.querySelector('tr');
+	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n|-\n|a\n|}');
 assert.strictEqual(firstChild.getNextRow(), tr);
 ```
@@ -197,7 +197,7 @@ assert.strictEqual(firstChild.getNextRow(), tr);
 ## getNthRow
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `number` 行号  
 **returns**: [`TrToken`](./TrToken)  
@@ -206,7 +206,7 @@ assert.strictEqual(firstChild.getNextRow(), tr);
 ```js
 // getNthRow
 var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-    tr = firstChild.querySelector('tr');
+	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
 assert.strictEqual(firstChild.getNthRow(0), firstChild);
 assert.strictEqual(firstChild.getNthRow(1), tr);
@@ -217,7 +217,7 @@ assert.strictEqual(firstChild.getNthRow(1), tr);
 ## getNthCol
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `number` 列号  
 **returns**: [`TdToken`](./TdToken)  
@@ -226,7 +226,7 @@ assert.strictEqual(firstChild.getNthRow(1), tr);
 ```js
 // getNthCol
 var {firstChild} = Parser.parse('{|\n!a\n|}'),
-    td = firstChild.querySelector('td');
+	td = firstChild.querySelector('td');
 assert.equal(firstChild, '{|\n!a\n|}');
 assert.strictEqual(firstChild.getNthCol(0), td);
 ```
@@ -236,7 +236,7 @@ assert.strictEqual(firstChild.getNthCol(0), td);
 ## getAllRows
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `TdToken[]`  
 获取所有行。
@@ -244,7 +244,7 @@ assert.strictEqual(firstChild.getNthCol(0), td);
 ```js
 // getAllRows
 var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-    tr = firstChild.querySelector('tr');
+	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
 assert.deepStrictEqual(firstChild.getAllRows(), [firstChild, tr]);
 ```

@@ -22,7 +22,7 @@ This is a global variable added by the browser [extension](./Browser#base), whic
 ## setI18N
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `Record<string, string>`  
 Set the language. The default language is English, and other preset languages include [Simplified Chinese](../blob/main/i18n/zh-hans.json) and [Traditional Chinese](../blob/main/i18n/zh-hant.json).
@@ -37,7 +37,7 @@ wikiparse.setI18N(i18n);
 ## setConfig
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `Config`  
 Set the parsing configuration. Preset configurations include [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](../blob/main/config/.schema.json) for the relevant content.
@@ -52,7 +52,7 @@ wikiparse.setConfig(config);
 ## getConfig
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `Promise<Config>`  
 Get the parsing configuration.
@@ -66,7 +66,7 @@ const config = await wikiparse.getConfig();
 ## lint
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` Wikitext  
 **param**: `boolean` Whether to be transcluded, default to `false`  
@@ -82,7 +82,7 @@ const errors = await wikiparse.lint('[[a]');
 ## highlight
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Requires [Highlight](./Browser-%28EN%29#highlight) extension.
 
@@ -102,7 +102,7 @@ wikiparse.highlight(document.getElementsByTagName('pre')[0], false, true);
 ## edit
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Requires [Editor](./Browser-%28EN%29#editor) extension.
 

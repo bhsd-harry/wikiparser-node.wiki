@@ -19,7 +19,7 @@
 # type
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 类比 CSS 元素选择器。
 
@@ -34,7 +34,7 @@ assert(root.matches('root'));
 # name
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 类比 CSS id 选择器。
 
@@ -49,15 +49,15 @@ assert(firstChild.matches('#ref'));
 # 属性
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 类比 CSS 属性选择器。
 
 ```js
 // attribute
 var root = Parser.parse('<!-- --><p id="ab-c" class="class1 class2"/>'),
-    {firstChild} = root,
-    attr = root.querySelector('html-attrs');
+	{firstChild} = root,
+	attr = root.querySelector('html-attrs');
 assert(firstChild.matches('[closed]'));
 assert(attr.matches('[id^=a]'));
 assert(attr.matches('[id$=c]'));
@@ -73,7 +73,7 @@ assert(attr.matches('[class~=class1]'));
 # 组合器
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 类比 CSS 组合器。
 
@@ -88,16 +88,16 @@ assert(param.matches(':root gallery-image:first-child ~ [link=Category:D] > #lin
 # 伪选择器
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 类比 CSS 和 jQuery 伪选择器。
 
 ```js
 // pseudo
 var root = Parser.parse('=text=\n<poem lang="zh">\n<!---->\n</poem>\n[[file:image|link=#hash]]'),
-    {children: [header, poem, file]} = root,
-    {lastChild} = poem,
-    {firstElementChild} = lastChild;
+	{children: [header, poem, file]} = root,
+	{lastChild} = poem,
+	{firstElementChild} = lastChild;
 assert(root.matches(':root'));
 assert(root.matches(':is(root)'));
 assert(header.matches(':not(root)'));
@@ -125,7 +125,7 @@ assert(file.matches(':local-link'));
 # 正则选择器
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 格式类似伪选择器。
 

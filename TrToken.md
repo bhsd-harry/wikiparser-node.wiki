@@ -23,7 +23,7 @@
 ## lint
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `LintError[]`  
 报告潜在语法错误。
@@ -33,17 +33,17 @@
 var tr = Parser.parse('{|\n|-\na\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\na');
 assert.deepStrictEqual(tr.lint(), [
-    {
-        severity: 'error',
-        message: 'content to be moved out from the table',
-        startLine: 2,
-        startCol: 0,
-        startIndex: 6,
-        endLine: 2,
-        endCol: 1,
-        endIndex: 7,
-        excerpt: 'a',
-    },
+	{
+		severity: 'error',
+		message: 'content to be moved out from the table',
+		startLine: 2,
+		startCol: 0,
+		startIndex: 6,
+		endLine: 2,
+		endCol: 1,
+		endIndex: 7,
+		excerpt: 'a',
+	},
 ]);
 ```
 
@@ -52,7 +52,7 @@ assert.deepStrictEqual(tr.lint(), [
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -69,7 +69,7 @@ assert.deepStrictEqual(tr.cloneNode(), tr);
 ## getColCount
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `number`  
 获取列数。
@@ -86,7 +86,7 @@ assert.strictEqual(tr.getColCount(), 1);
 ## getNextRow
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 获取下一行。
@@ -104,7 +104,7 @@ assert.strictEqual(a.getNextRow(), b);
 ## getPreviousRow
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 获取下一行。
@@ -122,7 +122,7 @@ assert.strictEqual(b.getPreviousRow(), a);
 ## getNthCol
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `number` 列号  
 **returns**: [`TdToken`](./TdToken)  
@@ -131,7 +131,7 @@ assert.strictEqual(b.getPreviousRow(), a);
 ```js
 // getNthCol
 var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr'),
-    {lastChild} = tr;
+	{lastChild} = tr;
 assert.equal(tr, '\n|-\n|a');
 assert.deepStrictEqual(tr.getNthCol(0), lastChild);
 ```
@@ -141,7 +141,7 @@ assert.deepStrictEqual(tr.getNthCol(0), lastChild);
 ## insertTableCell
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 单元格内部wikitext  
 **param**: `{column: number}` 单元格坐标  
@@ -153,7 +153,7 @@ assert.deepStrictEqual(tr.getNthCol(0), lastChild);
 ```js
 // insertTableCell
 var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr'),
-    {lastChild} = tr;
+	{lastChild} = tr;
 assert.equal(tr, '\n|-\n|a');
 tr.insertTableCell('b', {column: 1}, 'th', {rowspan: 2});
 assert.equal(tr.toString(), '\n|-\n|a\n!rowspan="2"|b');

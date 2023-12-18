@@ -85,20 +85,20 @@ Report potential grammar errors.
 ```js
 // lint
 var root = Parser.parse('<b title="a<ref>aa</ref>">aaa</b>'),
-    ref = root.querySelector('ext#ref');
+	ref = root.querySelector('ext#ref');
 assert.equal(ref, '<ref>aa</ref>');
 assert.deepStrictEqual(ref.lint(), [
-    {
-        severity: 'error',
-        message: 'extension tag in HTML tag attributes',
-        startLine: 0,
-        startCol: 11,
-        startIndex: 11,
-        endLine: 0,
-        endCol: 24,
-        endIndex: 24,
-        excerpt: '<b title="a<ref>aa</ref>">aaa</b>',
-    },
+	{
+		severity: 'error',
+		message: 'extension tag in HTML tag attributes',
+		startLine: 0,
+		startCol: 11,
+		startIndex: 11,
+		endLine: 0,
+		endCol: 24,
+		endIndex: 24,
+		excerpt: '<b title="a<ref>aa</ref>">aaa</b>',
+	},
 ]);
 ```
 
@@ -115,8 +115,8 @@ Deep clone the node.
 ```js
 // cloneNode
 var {firstChild, lastChild} = Parser.parse('<ref name="a">a</ref><ref name="a"/>'),
-    closed = firstChild.cloneNode(),
-    selfClosing = lastChild.cloneNode();
+	closed = firstChild.cloneNode(),
+	selfClosing = lastChild.cloneNode();
 assert.equal(firstChild, '<ref name="a">a</ref>');
 assert.equal(closed, '<ref name="a">a</ref>');
 assert.equal(lastChild, '<ref name="a"/>');

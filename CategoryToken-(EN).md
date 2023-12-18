@@ -24,7 +24,7 @@ Category.
 ## name
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Name of the category, read-only.
@@ -40,7 +40,7 @@ assert.strictEqual(firstChild.name, 'Category:A');
 ## link
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Full link.
@@ -49,10 +49,10 @@ Full link.
 // link
 var {firstChild} = Parser.parse('[[category:a]]');
 assert.deepStrictEqual({...firstChild.link}, {
-    valid: true,
-    ns: 14,
-    fragment: undefined,
-    interwiki: '',
+	valid: true,
+	ns: 14,
+	fragment: undefined,
+	interwiki: '',
 });
 firstChild.link = 'category:b';
 assert.equal(firstChild, '[[category:b]]');
@@ -63,7 +63,7 @@ assert.equal(firstChild, '[[category:b]]');
 ## sortkey
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Sort key.
@@ -83,7 +83,7 @@ assert.equal(firstChild, '[[category:a|b]]');
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -92,17 +92,17 @@ Report potential grammar errors.
 // lint
 var {firstChild} = Parser.parse('[[category:a#]]');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'error',
-        message: 'useless fragment',
-        startLine: 0,
-        startCol: 2,
-        startIndex: 2,
-        endLine: 0,
-        endCol: 13,
-        endIndex: 13,
-        excerpt: 'category:a#',
-    }
+	{
+		severity: 'error',
+		message: 'useless fragment',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 13,
+		endIndex: 13,
+		excerpt: 'category:a#',
+	}
 ]);
 ```
 
@@ -111,7 +111,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -127,7 +127,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## setTarget
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` category target  
 Set the category target.
@@ -144,7 +144,7 @@ assert.equal(firstChild, '[[category:b]]');
 ## setSortkey
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` sort key  
 Set the sort key.

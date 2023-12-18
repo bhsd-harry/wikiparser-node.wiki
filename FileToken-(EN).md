@@ -42,7 +42,7 @@ File。
 ## name
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 File name，read-only.
@@ -58,7 +58,7 @@ assert.strictEqual(firstChild.name, 'File:A');
 ## link
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string | Title`  
 File link.
@@ -79,7 +79,7 @@ assert.equal(firstChild, '[[file:a|link=//c]]');
 ## size
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `{width: string, height: string}`  
 Image size.
@@ -97,7 +97,7 @@ assert.equal(firstChild, '[[file:a|1x1px]]');
 ## width
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `number`  
 Image width.
@@ -115,7 +115,7 @@ assert.equal(firstChild, '[[file:a|x1px]]');
 ## height
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `number`  
 Image height.
@@ -135,7 +135,7 @@ assert.equal(firstChild, '[[file:a|1px]]');
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -144,94 +144,94 @@ Report potential grammar errors.
 // lint
 var {firstChild} = Parser.parse('[[file:a|frameless|framed|left|none|sub|top|b|c]]');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'error',
-        message: 'duplicated image caption parameter',
-        startLine: 0,
-        startCol: 44,
-        startIndex: 44,
-        endLine: 0,
-        endCol: 45,
-        endIndex: 45,
-        excerpt: 'b',
-    },
-    {
-        severity: 'error',
-        message: 'duplicated image caption parameter',
-        startLine: 0,
-        startCol: 46,
-        startIndex: 46,
-        endLine: 0,
-        endCol: 47,
-        endIndex: 47,
-        excerpt: 'c',
-    },
-    {
-        severity: 'error',
-        message: 'conflicting image frame parameter',
-        startLine: 0,
-        startCol: 9,
-        startIndex: 9,
-        endLine: 0,
-        endCol: 18,
-        endIndex: 18,
-        excerpt: 'frameless',
-    },
-    {
-        severity: 'error',
-        message: 'conflicting image frame parameter',
-        startLine: 0,
-        startCol: 19,
-        startIndex: 19,
-        endLine: 0,
-        endCol: 25,
-        endIndex: 25,
-        excerpt: 'framed',
-    },
-    {
-        severity: 'error',
-        message: 'conflicting image horizontal-alignment parameter',
-        startLine: 0,
-        startCol: 26,
-        startIndex: 26,
-        endLine: 0,
-        endCol: 30,
-        endIndex: 30,
-        excerpt: 'left',
-    },
-    {
-        severity: 'error',
-        message: 'conflicting image horizontal-alignment parameter',
-        startLine: 0,
-        startCol: 31,
-        startIndex: 31,
-        endLine: 0,
-        endCol: 35,
-        endIndex: 35,
-        excerpt: 'none',
-    },
-    {
-        severity: 'error',
-        message: 'conflicting image vertical-alignment parameter',
-        startLine: 0,
-        startCol: 36,
-        startIndex: 36,
-        endLine: 0,
-        endCol: 39,
-        endIndex: 39,
-        excerpt: 'sub',
-    },
-    {
-        severity: 'error',
-        message: 'conflicting image vertical-alignment parameter',
-        startLine: 0,
-        startCol: 40,
-        startIndex: 40,
-        endLine: 0,
-        endCol: 43,
-        endIndex: 43,
-        excerpt: 'top',
-    },
+	{
+		severity: 'error',
+		message: 'duplicated image caption parameter',
+		startLine: 0,
+		startCol: 44,
+		startIndex: 44,
+		endLine: 0,
+		endCol: 45,
+		endIndex: 45,
+		excerpt: 'b',
+	},
+	{
+		severity: 'error',
+		message: 'duplicated image caption parameter',
+		startLine: 0,
+		startCol: 46,
+		startIndex: 46,
+		endLine: 0,
+		endCol: 47,
+		endIndex: 47,
+		excerpt: 'c',
+	},
+	{
+		severity: 'error',
+		message: 'conflicting image frame parameter',
+		startLine: 0,
+		startCol: 9,
+		startIndex: 9,
+		endLine: 0,
+		endCol: 18,
+		endIndex: 18,
+		excerpt: 'frameless',
+	},
+	{
+		severity: 'error',
+		message: 'conflicting image frame parameter',
+		startLine: 0,
+		startCol: 19,
+		startIndex: 19,
+		endLine: 0,
+		endCol: 25,
+		endIndex: 25,
+		excerpt: 'framed',
+	},
+	{
+		severity: 'error',
+		message: 'conflicting image horizontal-alignment parameter',
+		startLine: 0,
+		startCol: 26,
+		startIndex: 26,
+		endLine: 0,
+		endCol: 30,
+		endIndex: 30,
+		excerpt: 'left',
+	},
+	{
+		severity: 'error',
+		message: 'conflicting image horizontal-alignment parameter',
+		startLine: 0,
+		startCol: 31,
+		startIndex: 31,
+		endLine: 0,
+		endCol: 35,
+		endIndex: 35,
+		excerpt: 'none',
+	},
+	{
+		severity: 'error',
+		message: 'conflicting image vertical-alignment parameter',
+		startLine: 0,
+		startCol: 36,
+		startIndex: 36,
+		endLine: 0,
+		endCol: 39,
+		endIndex: 39,
+		excerpt: 'sub',
+	},
+	{
+		severity: 'error',
+		message: 'conflicting image vertical-alignment parameter',
+		startLine: 0,
+		startCol: 40,
+		startIndex: 40,
+		endLine: 0,
+		endCol: 43,
+		endIndex: 43,
+		excerpt: 'top',
+	},
 ])
 ```
 
@@ -240,7 +240,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ## getAllArgs
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `ImageParameterToken[]`  
 Get all image parameter nodes.
@@ -256,7 +256,7 @@ assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
 ## getArgs
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **param**: `string` parameter name  
 **returns**  `ImageParameterToken[]`  
@@ -273,7 +273,7 @@ assert.deepStrictEqual(firstChild.getArgs('link'), firstChild.children.slice(1))
 ## getFrameArgs
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `ImageParameterToken[]`  
 Get image frame parameter nodes.
@@ -289,7 +289,7 @@ assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
 ## getHorizAlignArgs
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `ImageParameterToken[]`  
 Get image horizontal alignment parameter nodes.
@@ -305,7 +305,7 @@ assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
 ## getVertAlignArgs
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `ImageParameterToken[]`  
 Get image vertical alignment parameter nodes.
@@ -321,7 +321,7 @@ assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -337,7 +337,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## setTarget
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` target file name  
 Set target file.
@@ -354,7 +354,7 @@ assert.equal(firstChild, '[[file:b]]');
 ## getArg
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` parameter name  
 **returns**: [`ImageParameterToken`](./ImageParameterToken-%28EN%29)  
@@ -371,7 +371,7 @@ assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ## hasArg
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` parameter name  
 **returns**: `boolean`  
@@ -388,7 +388,7 @@ assert(firstChild.hasArg('caption'));
 ## removeArg
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` parameter name  
 Remove the specified image parameter.
@@ -405,7 +405,7 @@ assert.equal(firstChild, '[[file:a]]');
 ## getKeys
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**(): `Set<string>`  
 Get image parameter names.
@@ -421,7 +421,7 @@ assert.deepStrictEqual(firstChild.getKeys(), new Set(['thumbnail', 'width', 'lin
 ## getValues
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` parameter name  
 **returns**: `(string | true)[]`  
@@ -438,7 +438,7 @@ assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
 ## getValue
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` parameter name  
 **returns**: `string | true`  
@@ -455,7 +455,7 @@ assert.strictEqual(firstChild.getValue('caption'), 'c');
 ## setValue
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` parameter name  
 **param**: `string | boolean` parameter value  

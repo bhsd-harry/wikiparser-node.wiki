@@ -24,7 +24,7 @@
 ## default
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string | false`  
 预设值。
@@ -43,7 +43,7 @@ assert.equal(firstChild, '{{{a|b}}}');
 ## name
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 参数名，只读。
@@ -62,7 +62,7 @@ assert.strictEqual(firstChild.name, 'a');
 ## lint
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `LintError[]`  
 报告潜在语法错误。
@@ -72,32 +72,32 @@ assert.strictEqual(firstChild.name, 'a');
 var noinclude = Parser.parse('{{{a}}}').firstChild;
 assert.equal(noinclude, '{{{a}}}');
 assert.deepEqual(noinclude.lint(), [
-    {
-        severity: 'error',
-        message: 'unexpected template argument',
-        startLine: 0,
-        startCol: 0,
-        startIndex: 0,
-        endLine: 0,
-        endCol: 7,
-        endIndex: 7,
-        excerpt: '{{{a}}}',
-    },
+	{
+		severity: 'error',
+		message: 'unexpected template argument',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 7,
+		endIndex: 7,
+		excerpt: '{{{a}}}',
+	},
 ]);
 var include = Parser.parse('{{{a|b|c}}}', true).firstChild;
 assert.equal(include, '{{{a|b|c}}}');
 assert.deepEqual(include.lint(), [
-    {
-        severity: 'error',
-        message: 'invisible content inside triple braces',
-        startLine: 0,
-        startCol: 6,
-        startIndex: 6,
-        endLine: 0,
-        endCol: 8,
-        endIndex: 8,
-        excerpt: '|c',
-    },
+	{
+		severity: 'error',
+		message: 'invisible content inside triple braces',
+		startLine: 0,
+		startCol: 6,
+		startIndex: 6,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+		excerpt: '|c',
+	},
 ]);
 ```
 
@@ -106,7 +106,7 @@ assert.deepEqual(include.lint(), [
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -123,7 +123,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## removeRedundant
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 移除无效部分。
 
@@ -140,7 +140,7 @@ assert.equal(firstChild, '{{{a|b}}}');
 ## setName
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 新参数名  
 设置参数名。
@@ -158,7 +158,7 @@ assert.equal(firstChild, '{{{b}}}');
 ## setDefault
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string`  
 设置预设值预设值。

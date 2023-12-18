@@ -24,7 +24,7 @@ Template arguments wrapped in `{{{}}}`.
 ## default
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `string | false`  
 Default value.
@@ -43,7 +43,7 @@ assert.equal(firstChild, '{{{a|b}}}');
 ## name
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Name of the argument, read-only.
@@ -62,7 +62,7 @@ assert.strictEqual(firstChild.name, 'a');
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -72,32 +72,32 @@ Report potential grammar errors.
 var noinclude = Parser.parse('{{{a}}}').firstChild;
 assert.equal(noinclude, '{{{a}}}');
 assert.deepEqual(noinclude.lint(), [
-    {
-        severity: 'error',
-        message: 'unexpected template argument',
-        startLine: 0,
-        startCol: 0,
-        startIndex: 0,
-        endLine: 0,
-        endCol: 7,
-        endIndex: 7,
-        excerpt: '{{{a}}}',
-    },
+	{
+		severity: 'error',
+		message: 'unexpected template argument',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 7,
+		endIndex: 7,
+		excerpt: '{{{a}}}',
+	},
 ]);
 var include = Parser.parse('{{{a|b|c}}}', true).firstChild;
 assert.equal(include, '{{{a|b|c}}}');
 assert.deepEqual(include.lint(), [
-    {
-        severity: 'error',
-        message: 'invisible content inside triple braces',
-        startLine: 0,
-        startCol: 6,
-        startIndex: 6,
-        endLine: 0,
-        endCol: 8,
-        endIndex: 8,
-        excerpt: '|c',
-    },
+	{
+		severity: 'error',
+		message: 'invisible content inside triple braces',
+		startLine: 0,
+		startCol: 6,
+		startIndex: 6,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+		excerpt: '|c',
+	},
 ]);
 ```
 
@@ -106,7 +106,7 @@ assert.deepEqual(include.lint(), [
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -123,7 +123,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## removeRedundant
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Remove redundant parts.
 
@@ -140,7 +140,7 @@ assert.equal(firstChild, '{{{a|b}}}');
 ## setName
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` new argument name  
 Set the argument name.
@@ -158,7 +158,7 @@ assert.equal(firstChild, '{{{b}}}');
 ## setDefault
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string`  
 Set the default value.

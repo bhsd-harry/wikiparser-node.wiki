@@ -25,7 +25,7 @@ HTML标签，未进行匹配。这个类同时混合了 [AttributesToken](./Attr
 ## name
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string`  
 小写的标签名。
@@ -42,7 +42,7 @@ assert.strictEqual(firstChild.name, 'b');
 ## closing
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `boolean`  
 是否是闭合标签。
@@ -61,7 +61,7 @@ assert.equal(firstChild, '</b>');
 ## selfClosing
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `boolean`  
 是否自封闭。
@@ -95,67 +95,67 @@ assert.equal(br, '</br/>');
 assert.equal(i, '<i>');
 assert.equal(b, '</b>');
 assert.deepStrictEqual(h1.lint(), [
-    {
-        severity: 'error',
-        message: '<h1>',
-        startLine: 0,
-        startCol: 0,
-        startIndex: 0,
-        endLine: 0,
-        endCol: 5,
-        endIndex: 5,
-        excerpt: '<h1/></br/><i></b>',
-    },
-    {
-        severity: 'error',
-        message: 'invalid self-closing tag',
-        startLine: 0,
-        startCol: 0,
-        startIndex: 0,
-        endLine: 0,
-        endCol: 5,
-        endIndex: 5,
-        excerpt: '<h1/>',
-    },
+	{
+		severity: 'error',
+		message: '<h1>',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 5,
+		endIndex: 5,
+		excerpt: '<h1/></br/><i></b>',
+	},
+	{
+		severity: 'error',
+		message: 'invalid self-closing tag',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 5,
+		endIndex: 5,
+		excerpt: '<h1/>',
+	},
 ]);
 assert.deepStrictEqual(br.lint(), [
-    {
-        severity: 'error',
-        message: 'tag that is both closing and self-closing',
-        startLine: 0,
-        startCol: 5,
-        startIndex: 5,
-        endLine: 0,
-        endCol: 11,
-        endIndex: 11,
-        excerpt: '</br/>',
-    },
+	{
+		severity: 'error',
+		message: 'tag that is both closing and self-closing',
+		startLine: 0,
+		startCol: 5,
+		startIndex: 5,
+		endLine: 0,
+		endCol: 11,
+		endIndex: 11,
+		excerpt: '</br/>',
+	},
 ]);
 assert.deepStrictEqual(i.lint(), [
-    {
-        severity: 'warning',
-        message: 'unclosed tag',
-        startLine: 0,
-        startCol: 11,
-        startIndex: 11,
-        endLine: 0,
-        endCol: 14,
-        endIndex: 14,
-        excerpt: '<i></b>',
-    },
+	{
+		severity: 'warning',
+		message: 'unclosed tag',
+		startLine: 0,
+		startCol: 11,
+		startIndex: 11,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+		excerpt: '<i></b>',
+	},
 ]);
 assert.deepStrictEqual(b.lint(), [
-    {
-        severity: 'error',
-        message: 'unmatched closing tag',
-        startLine: 0,
-        startCol: 14,
-        startIndex: 14,
-        endLine: 0,
-        endCol: 18,
-        endIndex: 18,
-        excerpt: '<h1/></br/><i></b>',
-    },
+	{
+		severity: 'error',
+		message: 'unmatched closing tag',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 18,
+		endIndex: 18,
+		excerpt: '<h1/></br/><i></b>',
+	},
 ]);
 ```
 

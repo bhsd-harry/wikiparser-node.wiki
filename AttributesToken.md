@@ -149,7 +149,7 @@ assert(!attrs.sanitized);
 ```js
 // getAttrTokens
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs'),
-    attr = attrs.querySelector('html-attr');
+	attr = attrs.querySelector('html-attr');
 assert.equal(attrs, ' id=a');
 assert.equal(attr, 'id=a');
 assert.deepStrictEqual(attrs.getAttrTokens('id'), [attr]);
@@ -169,7 +169,7 @@ assert.deepStrictEqual(attrs.getAttrTokens('id'), [attr]);
 ```js
 // getAttrToken
 var attrs = Parser.parse('<p id=a id=b>').querySelector('html-attrs'),
-    [, attr] = attrs.querySelectorAll('html-attr');
+	[, attr] = attrs.querySelectorAll('html-attr');
 assert.equal(attrs, ' id=a id=b');
 assert.equal(attr, 'id=b');
 assert.deepStrictEqual(attrs.getAttrToken('id'), attr);
@@ -189,7 +189,7 @@ assert.deepStrictEqual(attrs.getAttrToken('id'), attr);
 ```js
 // getAttr
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
-    .querySelector('ext-attrs');
+	.querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');
 assert.strictEqual(attrs.getAttr('mode'), 'slideshow');
 assert.strictEqual(attrs.getAttr('showthumbnails'), true);
@@ -210,50 +210,50 @@ assert.strictEqual(attrs.getAttr('showthumbnails'), true);
 var attrs = Parser.parse('</p id=a / id=b>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a / id=b');
 assert.deepStrictEqual(attrs.lint(), [
-    {
-        severity: 'error',
-        message: 'attributes of a closing tag',
-        startLine: 0,
-        startCol: 3,
-        startIndex: 3,
-        endLine: 0,
-        endCol: 15,
-        endIndex: 15,
-        excerpt: ' id=a / id=b',
-    },
-    {
-        severity: 'error',
-        message: 'containing invalid attribute',
-        startLine: 0,
-        startCol: 8,
-        startIndex: 8,
-        endLine: 0,
-        endCol: 11,
-        endIndex: 11,
-        excerpt: ' / id=b',
-    },
-    {
-        severity: 'error',
-        message: 'duplicated id attribute',
-        startLine: 0,
-        startCol: 4,
-        startIndex: 4,
-        endLine: 0,
-        endCol: 8,
-        endIndex: 8,
-        excerpt: 'id=a',
-    },
-    {
-        severity: 'error',
-        message: 'duplicated id attribute',
-        startLine: 0,
-        startCol: 11,
-        startIndex: 11,
-        endLine: 0,
-        endCol: 15,
-        endIndex: 15,
-        excerpt: 'id=b',
-    },
+	{
+		severity: 'error',
+		message: 'attributes of a closing tag',
+		startLine: 0,
+		startCol: 3,
+		startIndex: 3,
+		endLine: 0,
+		endCol: 15,
+		endIndex: 15,
+		excerpt: ' id=a / id=b',
+	},
+	{
+		severity: 'error',
+		message: 'containing invalid attribute',
+		startLine: 0,
+		startCol: 8,
+		startIndex: 8,
+		endLine: 0,
+		endCol: 11,
+		endIndex: 11,
+		excerpt: ' / id=b',
+	},
+	{
+		severity: 'error',
+		message: 'duplicated id attribute',
+		startLine: 0,
+		startCol: 4,
+		startIndex: 4,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+		excerpt: 'id=a',
+	},
+	{
+		severity: 'error',
+		message: 'duplicated id attribute',
+		startLine: 0,
+		startCol: 11,
+		startIndex: 11,
+		endLine: 0,
+		endCol: 15,
+		endIndex: 15,
+		excerpt: 'id=b',
+	},
 ]);
 ```
 
@@ -287,7 +287,7 @@ assert.equal(attrs, ' id=a');
 ```js
 // cloneNode
 var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
-    .querySelectorAll('ext-attrs, html-attrs, table-attrs');
+	.querySelectorAll('ext-attrs, html-attrs, table-attrs');
 assert.equal(ext, ' name=a');
 assert.equal(html, ' id=b');
 assert.equal(table, 'id=c');
@@ -365,11 +365,11 @@ assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'title']));
 ```js
 // getAttrs
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
-    .querySelector('ext-attrs');
+	.querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');
 assert.deepStrictEqual(attrs.getAttrs(), {
-    mode: 'slideshow',
-    showthumbnails: true,
+	mode: 'slideshow',
+	showthumbnails: true,
 });
 ```
 
@@ -404,7 +404,7 @@ assert.equal(attrs, ' ');
 ```js
 // toggleAttr
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
-    .querySelector('ext-attrs');
+	.querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');
 attrs.toggleAttr('showthumbnails');
 assert.equal(attrs, ' mode="slideshow" ');

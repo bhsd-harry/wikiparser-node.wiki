@@ -89,17 +89,17 @@ Report potential grammar errors.
 var {firstChild} = Parser.parse('<!--');
 assert.equal(firstChild, '<!--');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'error',
-        message: 'unclosed HTML comment',
-        startLine: 0,
-        startCol: 0,
-        startIndex: 0,
-        endLine: 0,
-        endCol: 4,
-        endIndex: 4,
-        excerpt: '<!--',
-    },
+	{
+		severity: 'error',
+		message: 'unclosed HTML comment',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 4,
+		endIndex: 4,
+		excerpt: '<!--',
+	},
 ]);
 ```
 
@@ -116,8 +116,8 @@ Deep clone the node.
 ```js
 // cloneNode
 var {firstChild, lastChild} = Parser.parse('<!--a--><!--b'),
-    closed = firstChild.cloneNode(),
-    open = lastChild.cloneNode();
+	closed = firstChild.cloneNode(),
+	open = lastChild.cloneNode();
 assert.equal(firstChild, '<!--a-->');
 assert.equal(closed, '<!--a-->');
 assert.equal(lastChild, '<!--b');

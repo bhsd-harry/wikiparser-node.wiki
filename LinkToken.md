@@ -36,7 +36,7 @@
 ## name
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 规范化的目标页面名称，只读。
@@ -52,7 +52,7 @@ assert.strictEqual(firstChild.name, 'A');
 ## link
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: [`Title`](./Title)  
 完整链接。
@@ -61,10 +61,10 @@ assert.strictEqual(firstChild.name, 'A');
 // name
 var {firstChild} = Parser.parse('[[a]]');
 assert.deepStrictEqual({...firstChild.link}, {
-    valid: true,
-    ns: 0,
-    fragment: undefined,
-    interwiki: '',
+	valid: true,
+	ns: 0,
+	fragment: undefined,
+	interwiki: '',
 });
 firstChild.link = 'b';
 assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
@@ -75,7 +75,7 @@ assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
 ## fragment
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 
@@ -92,7 +92,7 @@ assert.equal(firstChild, '[[#a]]');
 ## innerText
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 链接显示文字。
@@ -113,7 +113,7 @@ assert.equal(firstChild, '[[a|b]]');
 ## selfLink
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `boolean`  
 是否链接到自身。
@@ -131,7 +131,7 @@ assert.equal(firstChild, '[[#a]]');
 ## interwiki
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 跨维基前缀。
@@ -152,7 +152,7 @@ assert.equal(firstChild, '[[:enwp:A]]');
 ## lint
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `LintError[]`  
 报告潜在语法错误。
@@ -161,39 +161,39 @@ assert.equal(firstChild, '[[:enwp:A]]');
 // lint
 var {firstChild} = Parser.parse('[[%61{{lj|b}}|c|]]');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'warning',
-        message: 'template in an internal link target',
-        startLine: 0,
-        startCol: 2,
-        startIndex: 2,
-        endLine: 0,
-        endCol: 13,
-        endIndex: 13,
-        excerpt: '%61{{lj|b}}',
-    },
-    {
-        severity: 'error',
-        message: 'unnecessary URL encoding in an internal link',
-        startLine: 0,
-        startCol: 2,
-        startIndex: 2,
-        endLine: 0,
-        endCol: 13,
-        endIndex: 13,
-        excerpt: '%61{{lj|b}}',
-    },
-    {
-        severity: 'warning',
-        message: 'additional "|" in the link text',
-        startLine: 0,
-        startCol: 14,
-        startIndex: 14,
-        endLine: 0,
-        endCol: 16,
-        endIndex: 16,
-        excerpt: 'c|',
-    },
+	{
+		severity: 'warning',
+		message: 'template in an internal link target',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 13,
+		endIndex: 13,
+		excerpt: '%61{{lj|b}}',
+	},
+	{
+		severity: 'error',
+		message: 'unnecessary URL encoding in an internal link',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 13,
+		endIndex: 13,
+		excerpt: '%61{{lj|b}}',
+	},
+	{
+		severity: 'warning',
+		message: 'additional "|" in the link text',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 16,
+		endIndex: 16,
+		excerpt: 'c|',
+	},
 ]);
 ```
 
@@ -202,7 +202,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -218,7 +218,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## setTarget
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string`  
 设置链接目标。
@@ -235,7 +235,7 @@ assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
 ## setLinkText
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string`  
 设置链接显示文字。
@@ -254,7 +254,7 @@ assert.equal(firstChild, '[[a|c]]');
 ## setLangLink
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string`  
 **param**: `string`  
@@ -273,7 +273,7 @@ assert.equal(firstChild, '[[en:b]]'); // 与setTarget方法不同，开头没有
 ## setFragment
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string`  
 设置fragment。
@@ -290,7 +290,7 @@ assert.equal(firstChild, '[[:A#b]]'); // 这个方法会同时规范化页面名
 ## asSelfLink
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string`  
 修改为到自身的链接。
@@ -307,7 +307,7 @@ assert.equal(firstChild, '[[#b]]');
 ## pipeTrick
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 自动生成管道符后的链接文字。
 

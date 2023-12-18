@@ -319,7 +319,7 @@ assert.deepStrictEqual(lastChild.style, {
 ```js
 // getRootNode
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert.strictEqual(firstChild.getRootNode(), root);
 ```
 
@@ -354,7 +354,7 @@ assert.strictEqual(root.posFromIndex(4), undefined);
 ```js
 // getRelativeIndex
 var {lastChild: link} = Parser.parse('a[[b]]'),
-    {lastChild} = link;
+	{lastChild} = link;
 assert.equal(link, '[[b]]');
 assert.equal(lastChild, 'b');
 assert.strictEqual(link.getRelativeIndex(), 1);
@@ -392,7 +392,7 @@ assert.strictEqual(lastChild.getAbsoluteIndex(), 3);
 ```js
 // isEqualNode
 var a = Parser.parse('[[a]]'),
-    b = Parser.parse('[[a]]');
+	b = Parser.parse('[[a]]');
 assert(a.isEqualNode(b));
 ```
 
@@ -409,7 +409,7 @@ assert(a.isEqualNode(b));
 ```js
 // after
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 firstChild.after('b', 'c');
 assert.equal(root, 'abc');
 ```
@@ -427,7 +427,7 @@ assert.equal(root, 'abc');
 ```js
 // before
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 firstChild.before('b', 'c');
 assert.equal(root, 'bca');
 ```
@@ -444,7 +444,7 @@ assert.equal(root, 'bca');
 ```js
 // remove
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 firstChild.remove();
 assert.equal(root, '');
 ```
@@ -462,7 +462,7 @@ assert.equal(root, '');
 ```js
 // replaceWith
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 firstChild.replaceWith('b', 'c');
 assert.equal(root, 'bc');
 ```
@@ -480,7 +480,7 @@ assert.equal(root, 'bc');
 ```js
 // contains
 var root = Parser.parse('a'),
-    {firstChild} = root;
+	{firstChild} = root;
 assert(root.contains(root));
 assert(root.contains(firstChild));
 assert(!firstChild.contains(root));
@@ -557,8 +557,8 @@ assert.strictEqual(listeners[0].name, 'linkListener'); // 解析器预置的监�
 ```js
 // getAncestors
 var root = Parser.parse('[[a]]'),
-    {firstChild: link} = root,
-    {firstChild} = link;
+	{firstChild: link} = root,
+	{firstChild} = link;
 assert.equal(link, '[[a]]');
 assert.equal(firstChild, 'a');
 assert.deepStrictEqual(firstChild.getAncestors(), [link, root]);
@@ -578,7 +578,7 @@ assert.deepStrictEqual(firstChild.getAncestors(), [link, root]);
 ```js
 // compareDocumentPosition
 var root = Parser.parse('[[a]]b'),
-    {firstChild: {firstChild}, lastChild} = root;
+	{firstChild: {firstChild}, lastChild} = root;
 assert.equal(firstChild, 'a');
 assert.equal(lastChild, 'b');
 assert.strictEqual(root.compareDocumentPosition(root), 0);

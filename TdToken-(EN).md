@@ -24,7 +24,7 @@ Table cell.
 ## subtype
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `'td' | 'th' | 'caption'`  
 Subtype of the cell.
@@ -47,7 +47,7 @@ assert.equal(th, '\n|');
 ## rowspan
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `number`  
 
@@ -65,7 +65,7 @@ assert.equal(td, '\n|rowspan="2"|');
 ## colspan
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `number`  
 
@@ -83,7 +83,7 @@ assert.equal(td, '\n|colspan="2"|');
 ## innerText
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Text content of the cell.
@@ -104,7 +104,7 @@ assert.equal(td, '\n|a');
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -114,17 +114,17 @@ Report potential grammar errors.
 var td = Parser.parse('{|\n|rowspan=2|a|b\n|}').querySelector('td');
 assert.equal(td, '\n|rowspan=2|a|b');
 assert.deepEqual(td.lint(), [
-    {
-        severity: 'warning',
-        message: 'additional "|" in a table cell',
-        startLine: 1,
-        startCol: 11,
-        startIndex: 14,
-        endLine: 1,
-        endCol: 14,
-        endIndex: 17,
-        excerpt: 'a|b',
-    },
+	{
+		severity: 'warning',
+		message: 'additional "|" in a table cell',
+		startLine: 1,
+		startCol: 11,
+		startIndex: 14,
+		endLine: 1,
+		endCol: 14,
+		endIndex: 17,
+		excerpt: 'a|b',
+	},
 ]);
 ```
 
@@ -133,7 +133,7 @@ assert.deepEqual(td.lint(), [
 ## isIndependent
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `boolean`  
 Whether the cell is at the start of a line.
@@ -152,7 +152,7 @@ assert(!b.isIndependent());
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.

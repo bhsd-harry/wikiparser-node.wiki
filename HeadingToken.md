@@ -22,7 +22,7 @@
 ## level
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `number`  
 标题层级，只读。
@@ -39,7 +39,7 @@ assert.strictEqual(firstChild.level, 2);
 ## innerText
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 内部文本。
@@ -72,39 +72,39 @@ var header = Parser.parse(`<p
 >`).querySelector('heading');
 assert.equal(header, '=a==');
 assert.deepStrictEqual(header.lint(), [
-    {
-        severity: 'error',
-        message: '<h1>',
-        startLine: 1,
-        startCol: 1,
-        startIndex: 4,
-        endLine: 1,
-        endCol: 3,
-        endIndex: 6,
-        excerpt: '=a==',
-    },
-    {
-        severity: 'error',
-        message: 'unbalanced "=" in a section header',
-        startLine: 1,
-        startCol: 1,
-        startIndex: 4,
-        endLine: 1,
-        endCol: 3,
-        endIndex: 6,
-        excerpt: '=a==',
-    },
-    {
-        severity: 'error',
-        message: 'section header in a HTML tag',
-        startLine: 1,
-        startCol: 0,
-        startIndex: 3,
-        endLine: 1,
-        endCol: 4,
-        endIndex: 7,
-        excerpt: '=a==',
-    },
+	{
+		severity: 'error',
+		message: '<h1>',
+		startLine: 1,
+		startCol: 1,
+		startIndex: 4,
+		endLine: 1,
+		endCol: 3,
+		endIndex: 6,
+		excerpt: '=a==',
+	},
+	{
+		severity: 'error',
+		message: 'unbalanced "=" in a section header',
+		startLine: 1,
+		startCol: 1,
+		startIndex: 4,
+		endLine: 1,
+		endCol: 3,
+		endIndex: 6,
+		excerpt: '=a==',
+	},
+	{
+		severity: 'error',
+		message: 'section header in a HTML tag',
+		startLine: 1,
+		startCol: 0,
+		startIndex: 3,
+		endLine: 1,
+		endCol: 4,
+		endIndex: 7,
+		excerpt: '=a==',
+	},
 ])
 ```
 

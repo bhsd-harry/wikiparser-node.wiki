@@ -30,7 +30,7 @@
 ## protocol
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 外链协议。
@@ -48,7 +48,7 @@ assert.equal(firstChild, 'https://a');
 ## link
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 外链。
@@ -68,7 +68,7 @@ assert.equal(firstChild, 'https://b');
 ## lint
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **returns**: `LintError[]`  
 报告潜在语法错误。
@@ -78,17 +78,17 @@ assert.equal(firstChild, 'https://b');
 var {firstChild} = Parser.parse('http://a。b');
 assert.equal(firstChild, 'http://a。b');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'warning',
-        message: 'full-width punctuation in URL',
-        startLine: 0,
-        startCol: 8,
-        startIndex: 8,
-        endLine: 0,
-        endCol: 9,
-        endIndex: 9,
-        excerpt: 'http://a。b',
-    },
+	{
+		severity: 'warning',
+		message: 'full-width punctuation in URL',
+		startLine: 0,
+		startCol: 8,
+		startIndex: 8,
+		endLine: 0,
+		endCol: 9,
+		endIndex: 9,
+		excerpt: 'http://a。b',
+	},
 ]);
 ```
 
@@ -97,7 +97,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -113,7 +113,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## getUrl
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `URL`  
 获取网址。
@@ -129,7 +129,7 @@ assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
 ## setTarget
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string | URL` 含协议的网址  
 设置外链目标。
@@ -146,7 +146,7 @@ assert.equal(firstChild, 'https://b');
 ## isParamValue
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `boolean`  
 是否是模板或魔术字参数。

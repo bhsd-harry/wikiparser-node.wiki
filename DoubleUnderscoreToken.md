@@ -19,7 +19,7 @@
 ## name
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 小写的状态开关名，只读。
@@ -38,7 +38,7 @@ assert.strictEqual(firstChild.name, 'notoc');
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。

@@ -36,7 +36,7 @@ Internal link, including interwiki link.
 ## name
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Normalized target page name, read-only.
@@ -52,7 +52,7 @@ assert.strictEqual(firstChild.name, 'A');
 ## link
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: [`Title`](./Title-%28EN%29)  
 Full link target.
@@ -61,10 +61,10 @@ Full link target.
 // name
 var {firstChild} = Parser.parse('[[a]]');
 assert.deepStrictEqual({...firstChild.link}, {
-    valid: true,
-    ns: 0,
-    fragment: undefined,
-    interwiki: '',
+	valid: true,
+	ns: 0,
+	fragment: undefined,
+	interwiki: '',
 });
 firstChild.link = 'b';
 assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
@@ -75,7 +75,7 @@ assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
 ## fragment
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 
@@ -92,7 +92,7 @@ assert.equal(firstChild, '[[#a]]');
 ## innerText
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Displayed link text.
@@ -113,7 +113,7 @@ assert.equal(firstChild, '[[a|b]]');
 ## selfLink
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `boolean`  
 Whether the link is a self-link.
@@ -131,7 +131,7 @@ assert.equal(firstChild, '[[#a]]');
 ## interwiki
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Interwiki prefix.
@@ -152,7 +152,7 @@ assert.equal(firstChild, '[[:enwp:A]]');
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -161,39 +161,39 @@ Report potential grammar errors.
 // lint
 var {firstChild} = Parser.parse('[[%61{{lj|b}}|c|]]');
 assert.deepStrictEqual(firstChild.lint(), [
-    {
-        severity: 'warning',
-        message: 'template in an internal link target',
-        startLine: 0,
-        startCol: 2,
-        startIndex: 2,
-        endLine: 0,
-        endCol: 13,
-        endIndex: 13,
-        excerpt: '%61{{lj|b}}',
-    },
-    {
-        severity: 'error',
-        message: 'unnecessary URL encoding in an internal link',
-        startLine: 0,
-        startCol: 2,
-        startIndex: 2,
-        endLine: 0,
-        endCol: 13,
-        endIndex: 13,
-        excerpt: '%61{{lj|b}}',
-    },
-    {
-        severity: 'warning',
-        message: 'additional "|" in the link text',
-        startLine: 0,
-        startCol: 14,
-        startIndex: 14,
-        endLine: 0,
-        endCol: 16,
-        endIndex: 16,
-        excerpt: 'c|',
-    },
+	{
+		severity: 'warning',
+		message: 'template in an internal link target',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 13,
+		endIndex: 13,
+		excerpt: '%61{{lj|b}}',
+	},
+	{
+		severity: 'error',
+		message: 'unnecessary URL encoding in an internal link',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 13,
+		endIndex: 13,
+		excerpt: '%61{{lj|b}}',
+	},
+	{
+		severity: 'warning',
+		message: 'additional "|" in the link text',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 16,
+		endIndex: 16,
+		excerpt: 'c|',
+	},
 ]);
 ```
 
@@ -202,7 +202,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -218,7 +218,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ## setTarget
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string`  
 Set the target page name.
@@ -235,7 +235,7 @@ assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
 ## setLinkText
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string`  
 Set the displayed link text.
@@ -254,7 +254,7 @@ assert.equal(firstChild, '[[a|c]]');
 ## setLangLink
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string`  
 **param**: `string`  
@@ -273,7 +273,7 @@ assert.equal(firstChild, '[[en:b]]'); // unlike `setTarget`, this method will no
 ## setFragment
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string`  
 Set fragment.
@@ -290,7 +290,7 @@ assert.equal(firstChild, '[[:A#b]]'); // this method will normalize the target p
 ## asSelfLink
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string`  
 Convert the link to a self-link.
@@ -307,7 +307,7 @@ assert.equal(firstChild, '[[#b]]');
 ## pipeTrick
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 Automatically generate the link text after the pipe.
 

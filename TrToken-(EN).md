@@ -23,7 +23,7 @@ Table row.
 ## lint
 
 <details>
-    <summary>✅ Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: `LintError[]`  
 Report potential grammar errors.
@@ -33,17 +33,17 @@ Report potential grammar errors.
 var tr = Parser.parse('{|\n|-\na\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\na');
 assert.deepStrictEqual(tr.lint(), [
-    {
-        severity: 'error',
-        message: 'content to be moved out from the table',
-        startLine: 2,
-        startCol: 0,
-        startIndex: 6,
-        endLine: 2,
-        endCol: 1,
-        endIndex: 7,
-        excerpt: 'a',
-    },
+	{
+		severity: 'error',
+		message: 'content to be moved out from the table',
+		startLine: 2,
+		startCol: 0,
+		startIndex: 6,
+		endLine: 2,
+		endCol: 1,
+		endIndex: 7,
+		excerpt: 'a',
+	},
 ]);
 ```
 
@@ -52,7 +52,7 @@ assert.deepStrictEqual(tr.lint(), [
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -69,7 +69,7 @@ assert.deepStrictEqual(tr.cloneNode(), tr);
 ## getColCount
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `number`  
 Get the number of columns.
@@ -86,7 +86,7 @@ assert.strictEqual(tr.getColCount(), 1);
 ## getNextRow
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Get the next row.
@@ -104,7 +104,7 @@ assert.strictEqual(a.getNextRow(), b);
 ## getPreviousRow
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Get the previous row.
@@ -122,7 +122,7 @@ assert.strictEqual(b.getPreviousRow(), a);
 ## getNthCol
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `number` Column index  
 **returns**: [`TdToken`](./TdToken-%28EN%29)  
@@ -131,7 +131,7 @@ Get the `n`th column.
 ```js
 // getNthCol
 var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr'),
-    {lastChild} = tr;
+	{lastChild} = tr;
 assert.equal(tr, '\n|-\n|a');
 assert.deepStrictEqual(tr.getNthCol(0), lastChild);
 ```
@@ -141,7 +141,7 @@ assert.deepStrictEqual(tr.getNthCol(0), lastChild);
 ## insertTableCell
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `string` Text content of the new cell  
 **param**: `{column: number}` Coordinates of the new cell  
@@ -153,7 +153,7 @@ Insert a new cell.
 ```js
 // insertTableCell
 var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr'),
-    {lastChild} = tr;
+	{lastChild} = tr;
 assert.equal(tr, '\n|-\n|a');
 tr.insertTableCell('b', {column: 1}, 'th', {rowspan: 2});
 assert.equal(tr.toString(), '\n|-\n|a\n!rowspan="2"|b');

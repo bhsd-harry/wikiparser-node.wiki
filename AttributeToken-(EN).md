@@ -106,59 +106,59 @@ Report potential grammar errors.
 ```js
 // lint
 var [lang, tabindex, style] = Parser.parse('<p xml:lang=zh tabindex=1 style="filter:blur(5px)>')
-    .querySelectorAll('html-attr');
+	.querySelectorAll('html-attr');
 assert.equal(lang, 'xml:lang=zh');
 assert.equal(tabindex, 'tabindex=1');
 assert.equal(style, 'style="filter:blur(5px)');
 assert.deepStrictEqual(lang.lint(), [
-    {
-        severity: 'error',
-        message: 'illegal attribute name',
-        startLine: 0,
-        startCol: 3,
-        startIndex: 3,
-        endLine: 0,
-        endCol: 11,
-        endIndex: 11,
-        excerpt: 'xml:lang',
-    },
+	{
+		severity: 'error',
+		message: 'illegal attribute name',
+		startLine: 0,
+		startCol: 3,
+		startIndex: 3,
+		endLine: 0,
+		endCol: 11,
+		endIndex: 11,
+		excerpt: 'xml:lang',
+	},
 ]);
 assert.deepStrictEqual(tabindex.lint(), [
-    {
-        severity: 'error',
-        message: 'nonzero tabindex',
-        startLine: 0,
-        startCol: 24,
-        startIndex: 24,
-        endLine: 0,
-        endCol: 25,
-        endIndex: 25,
-        excerpt: '1',
-    },
+	{
+		severity: 'error',
+		message: 'nonzero tabindex',
+		startLine: 0,
+		startCol: 24,
+		startIndex: 24,
+		endLine: 0,
+		endCol: 25,
+		endIndex: 25,
+		excerpt: '1',
+	},
 ]);
 assert.deepStrictEqual(style.lint(), [
-    {
-        severity: 'warning',
-        message: 'unclosed quotes',
-        startLine: 0,
-        startCol: 32,
-        startIndex: 32,
-        endLine: 0,
-        endCol: 49,
-        endIndex: 49,
-        excerpt: '"filter:blur(5px)>',
-    },
-    {
-        severity: 'error',
-        message: 'insecure style',
-        startLine: 0,
-        startCol: 33,
-        startIndex: 33,
-        endLine: 0,
-        endCol: 49,
-        endIndex: 49,
-        excerpt: 'filter:blur(5px)',
-    },
+	{
+		severity: 'warning',
+		message: 'unclosed quotes',
+		startLine: 0,
+		startCol: 32,
+		startIndex: 32,
+		endLine: 0,
+		endCol: 49,
+		endIndex: 49,
+		excerpt: '"filter:blur(5px)>',
+	},
+	{
+		severity: 'error',
+		message: 'insecure style',
+		startLine: 0,
+		startCol: 33,
+		startIndex: 33,
+		endLine: 0,
+		endCol: 49,
+		endIndex: 49,
+		excerpt: 'filter:blur(5px)',
+	},
 ]);
 ```
 
@@ -192,7 +192,7 @@ Deep clone the node.
 ```js
 // cloneNode
 var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
-    .querySelectorAll('ext-attr, html-attr, table-attr');
+	.querySelectorAll('ext-attr, html-attr, table-attr');
 assert.equal(ext, 'name=a');
 assert.equal(html, 'id=b');
 assert.equal(table, 'id=c');

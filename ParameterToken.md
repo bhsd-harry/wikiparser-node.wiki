@@ -27,7 +27,7 @@
 ## name
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string`  
 参数名，只读。
@@ -46,7 +46,7 @@ assert.strictEqual(named.name, 'c');
 ## anon
 
 <details>
-    <summary>✅ 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `boolean`  
 是否是匿名参数。
@@ -67,7 +67,7 @@ assert.equal(anonymous, '1=b');
 ## value
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `string`  
 参见 [`getValue`](#getvalue) 和 [`setValue`](#setvalue) 方法。
@@ -76,7 +76,7 @@ assert.equal(anonymous, '1=b');
 ## duplicated
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `boolean`  
 是否是重复参数。
@@ -84,7 +84,7 @@ assert.equal(anonymous, '1=b');
 ```js
 // duplicated
 var root = Parser.parse('{{a|b|1=}}'),
-    [anonymous, named] = root.querySelectorAll('parameter');
+	[anonymous, named] = root.querySelectorAll('parameter');
 assert.equal(anonymous, 'b');
 assert.equal(named, '1=');
 assert(anonymous.duplicated);
@@ -110,17 +110,17 @@ assert.equal(root, '{{a|b}}');
 var parameter = Parser.parse('{{a|http://a.com/index.php?a=1}}').querySelector('parameter');
 assert.equal(parameter, 'http://a.com/index.php?a=1');
 assert.deepStrictEqual(parameter.lint(), [
-    {
-        severity: 'error',
-        message: 'unescaped query string in an anonymous parameter',
-        startLine: 0,
-        startCol: 28,
-        startIndex: 28,
-        endLine: 0,
-        endCol: 29,
-        endIndex: 29,
-        excerpt: 'http://a.com/index.php?a=1',
-    },
+	{
+		severity: 'error',
+		message: 'unescaped query string in an anonymous parameter',
+		startLine: 0,
+		startCol: 28,
+		startIndex: 28,
+		endLine: 0,
+		endCol: 29,
+		endIndex: 29,
+		excerpt: 'http://a.com/index.php?a=1',
+	},
 ]);
 ```
 
@@ -148,7 +148,7 @@ assert.deepStrictEqual(named.cloneNode(), named);
 ## getValue
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `string`  
 获取参数值。
@@ -167,7 +167,7 @@ assert.strictEqual(named.getValue(), '1'); // 模板的命名参数不保留首�
 ## setValue
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 参数值  
 设置参数值。
@@ -185,7 +185,7 @@ assert.equal(parameter, 'b= 2 '); // setValue方法总是保留空白字符，�
 ## rename
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **param**: `string` 新参数名  
 修改参数名。

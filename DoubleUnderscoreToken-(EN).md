@@ -19,7 +19,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 ## name
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **type**: `string`  
 Lowercase name of the behavior switch, read-only.
@@ -38,7 +38,7 @@ assert.strictEqual(firstChild.name, 'notoc');
 ## cloneNode
 
 <details>
-    <summary>Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.

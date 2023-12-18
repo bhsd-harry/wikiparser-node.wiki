@@ -19,7 +19,7 @@
 ## noConvert
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **type**: `boolean`  
 是否不转换，只读。
@@ -37,7 +37,7 @@ assert(firstChild.noConvert);
 ## cloneNode
 
 <details>
-    <summary>展开</summary>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
