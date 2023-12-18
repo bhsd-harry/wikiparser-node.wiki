@@ -205,6 +205,8 @@ assert.equal(parameter, 'c=1');
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.1.4*
+
 Escape `=` in the value of the parameter.
 
 ```js

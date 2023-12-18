@@ -165,6 +165,8 @@ assert(link.isParamValue());
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.1.4*
+
 Escape `=`.
 
 ```js

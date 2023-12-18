@@ -271,6 +271,8 @@ assert.equal(firstChild.nextSibling, 'b');
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.1.4*
+
 Escape the `=` sign in the text node.
 
 ```js
