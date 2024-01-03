@@ -551,7 +551,7 @@ assert.strictEqual(listeners[0].name, 'linkListener'); // 解析器预置的监�
 <details>
 	<summary>展开</summary>
 
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token)  
 获取所有祖先节点（自下而上）。
 
 ```js

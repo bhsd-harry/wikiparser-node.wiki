@@ -143,7 +143,7 @@ assert(!attrs.sanitized);
 	<summary>✅ Expand</summary>
 
 **param**: `string` Attribute name  
-**returns**: `AttributeToken[]`  
+**returns**: [`AttributeToken[]`](./AttributeToken-%28EN%29)  
 All AttributeTokens with the specified attribute name.
 
 ```js
@@ -202,7 +202,7 @@ assert.strictEqual(attrs.getAttr('showthumbnails'), true);
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 
 Report potential grammar errors.
 

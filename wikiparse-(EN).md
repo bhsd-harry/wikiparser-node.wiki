@@ -39,7 +39,7 @@ wikiparse.setI18N(i18n);
 <details>
 	<summary>Expand</summary>
 
-**param**: `Config`  
+**param**: [`Config`](./types-%28EN%29#config)  
 Set the parsing configuration. Preset configurations include [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](../blob/main/config/.schema.json) for the relevant content.
 
 ```javascript
@@ -54,7 +54,7 @@ wikiparse.setConfig(config);
 <details>
 	<summary>Expand</summary>
 
-**returns**: `Promise<Config>`  
+**returns**: [`Promise<Config>`](./types-%28EN%29#config)  
 Get the parsing configuration.
 
 ```javascript
@@ -70,7 +70,7 @@ const config = await wikiparse.getConfig();
 
 **param**: `string` Wikitext  
 **param**: `boolean` Whether to be transcluded, default to `false`  
-**returns**: `Promise<LintError[]>`  
+**returns**: [`Promise<LintError[]>`](./types-%28EN%29#linterror)  
 Report potential grammar errors.
 
 ```javascript

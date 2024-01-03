@@ -146,7 +146,7 @@ assert(!lastChild.isTemplate());
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types#linterror)  
 报告潜在语法错误。
 
 ```js
@@ -239,7 +239,7 @@ assert.deepEqual(c.lint(), [
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `ParameterToken[]`  
+**returns**: [`ParameterToken[]`](./ParameterToken)  
 获取所有参数。
 
 ```js
@@ -256,7 +256,7 @@ assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.querySelectorAll('par
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `ParameterToken[]`  
+**returns**: [`ParameterToken[]`](./ParameterToken)  
 获取所有匿名参数。
 
 ```js
@@ -311,7 +311,7 @@ assert.deepStrictEqual(firstChild.getDuplicatedArgs(), [['1', firstChild.querySe
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token)  
 对特定魔术字获取可能的取值。
 
 ```js

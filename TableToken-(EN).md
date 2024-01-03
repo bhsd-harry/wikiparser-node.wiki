@@ -56,7 +56,7 @@ assert.equal(firstChild, '{|\n!a\n|}');
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 Report potential grammar errors.
 
 ```js
@@ -238,7 +238,7 @@ assert.strictEqual(firstChild.getNthCol(0), td);
 <details>
 	<summary>Expand</summary>
 
-**returns**: `TdToken[]`  
+**returns**: [`TdToken[]`](./TdToken-%28EN%29)  
 Get all rows.
 
 ```js

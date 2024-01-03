@@ -25,7 +25,7 @@ Table row.
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 Report potential grammar errors.
 
 ```js

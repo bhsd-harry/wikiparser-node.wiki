@@ -148,7 +148,7 @@ assert.equal(param, '1px');
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 Report potential grammar errors.
 
 ```js

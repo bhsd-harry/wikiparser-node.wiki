@@ -76,7 +76,7 @@ assert.strictEqual(Parser.parse('[[a]]b').length, 2);
 <details>
 	<summary>Expand</summary>
 
-**type**: `Token[]`  
+**type**: [`Token[]`](./Token-%28EN%29)  
 Total number of non-text child nodes, read-only.
 
 ```js
@@ -94,7 +94,7 @@ assert.deepStrictEqual(root.children, [firstChild]);
 <details>
 	<summary>Expand</summary>
 
-**type**: `Token`  
+**type**: [`Token`](./Token-%28EN%29)  
 First non-text child node, read-only.
 
 ```js
@@ -112,7 +112,7 @@ assert.strictEqual(root.firstElementChild, firstChild);
 <details>
 	<summary>Expand</summary>
 
-**type**: `Token`  
+**type**: [`Token`](./Token-%28EN%29)  
 Last non-text child node, read-only.
 
 ```js
@@ -145,7 +145,7 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 <details>
 	<summary>Expand</summary>
 
-**type**: `Token`  
+**type**: [`Token`](./Token-%28EN%29)  
 Parent node, alias of the [`parentNode`](./AstNode-%28EN%29#parentnode) property, read-only.
 </details>
 
@@ -305,7 +305,7 @@ assert.equal(root, 'b');
 
 **param**: `AstNode | string` Child node to be inserted  
 **param**: `number` Position of the child node to be inserted  
-**returns**: `AstNode`  
+**returns**: [`AstNode`](./AstNode-%28EN%29)  
 Insert a child node at the specified position.
 
 ```js
@@ -396,7 +396,7 @@ assert.equal(root, '[[a]]c');
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 Report potential grammar errors, see the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
 </details>
 
@@ -478,7 +478,7 @@ assert(firstChild.matches('root > :is(#br[selfClosing])'));
 	<summary>Expand</summary>
 
 **param**: `string` Selector  
-**returns**: `Token`  
+**returns**: [`Token`](./Token-%28EN%29)  
 First descendant node that matches the selector.
 
 ```js
@@ -497,7 +497,7 @@ assert.strictEqual(root.querySelector('html'), firstChild);
 	<summary>Expand</summary>
 
 **param**: `string` [Token types](./Tokens-%28EN%29) delimited by `,`  
-**returns**: `Token`  
+**returns**: [`Token`](./Token-%28EN%29)  
 Select by token type.
 
 ```js
@@ -516,7 +516,7 @@ assert.strictEqual(root.getElementByTypes('html, link'), firstChild);
 	<summary>Expand</summary>
 
 **param**: `string` id  
-**returns**: `Token`  
+**returns**: [`Token`](./Token-%28EN%29)  
 Select by `id`.
 
 ```js
@@ -535,7 +535,7 @@ assert.strictEqual(root.getElementById('a'), firstChild);
 	<summary>Expand</summary>
 
 **param**: `string` Selector  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token-%28EN%29)  
 All descendant nodes that match the selector.
 
 ```js
@@ -558,7 +558,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 	<summary>Expand</summary>
 
 **param**: `string` Class name  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token-%28EN%29)  
 Select by class name.
 
 ```js
@@ -590,7 +590,7 @@ assert.deepStrictEqual(root.getElementsByClassName('a'), [
 	<summary>Expand</summary>
 
 **param**: `string` Tag name  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token-%28EN%29)  
 Select by tag name.
 
 ```js
@@ -645,7 +645,7 @@ assert.equal(root, 'bca');
 <details>
 	<summary>Expand</summary>
 
-**param**: `AstNode` Child node to be removed  
+**param**: [`AstNode`](./AstNode-%28EN%29) Child node to be removed  
 Remove a child node.
 
 ```js
@@ -662,8 +662,8 @@ assert.equal(root, '');
 <details>
 	<summary>Expand</summary>
 
-**param**: `AstNode` Child node to be inserted  
-**param**: `AstNode` Reference node  
+**param**: [`AstNode`](./AstNode-%28EN%29) Child node to be inserted  
+**param**: [`AstNode`](./AstNode-%28EN%29) Reference node  
 Insert a child node before the specified position.
 
 ```js

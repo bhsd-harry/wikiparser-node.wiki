@@ -549,7 +549,7 @@ assert.equal(range, 'b[[c]]');
 <details>
 	<summary>展开</summary>
 
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode)  
 在满足条件时获取范围内的全部节点。
 
 ```js
@@ -576,7 +576,7 @@ assert.equal(range, 'b[[c]]');
 <details>
 	<summary>展开</summary>
 
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode)  
 在满足条件时拷贝范围内的全部节点。
 
 ```js

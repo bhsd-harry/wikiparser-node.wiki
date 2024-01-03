@@ -334,7 +334,7 @@ assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 	<summary>Expand</summary>
 
 **param**: `number` Character position  
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode-%28EN%29)  
 Find all nodes at the given position.
 
 ```js
@@ -354,7 +354,7 @@ assert.deepStrictEqual(root.elementsFromIndex(1), [root, firstChild]);
 
 **param**: `number` Character column  
 **param**: `number` Character row  
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode-%28EN%29)  
 Find all nodes at the given position.
 
 ```js
@@ -391,7 +391,7 @@ Deep clone the node. Different types of nodes use different algorithms.
 <details>
 	<summary>Expand</summary>
 
-**returns**: `AstNode[][]`  
+**returns**: [`AstNode[][]`](./AstNode-%28EN%29)  
 Get all sections (including the prelude), each of which is an array. Only available for root nodes.
 
 ```js
@@ -412,7 +412,7 @@ assert.deepStrictEqual(root.sections(), [[a], [b, c]]);
 	<summary>Expand</summary>
 
 **param**: `number` Number of the section  
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode-%28EN%29)  
 Get the specified section. Only available for root nodes.
 
 ```js

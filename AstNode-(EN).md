@@ -551,7 +551,7 @@ Trigger an event.
 <details>
 	<summary>Expand</summary>
 
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token-%28EN%29)  
 Get all ancestor nodes (from bottom to top).
 
 ```js

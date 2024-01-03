@@ -89,7 +89,7 @@ assert.deepStrictEqual(flags.getVariantFlags(), new Set(['zh-cn']));
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types#linterror)  
 报告潜在语法错误。
 
 ```js
@@ -150,7 +150,7 @@ assert.deepStrictEqual(flags.getAllFlags(), new Set(['A']));
 	<summary>展开</summary>
 
 **param**: `string` 转换类型标记  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token)  
 获取转换类型标记节点。
 
 ```js

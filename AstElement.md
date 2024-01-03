@@ -76,7 +76,7 @@ assert.strictEqual(Parser.parse('[[a]]b').length, 2);
 <details>
 	<summary>展开</summary>
 
-**type**: `Token[]`  
+**type**: [`Token[]`](./Token)  
 全部非文本子节点，只读。
 
 ```js
@@ -94,7 +94,7 @@ assert.deepStrictEqual(root.children, [firstChild]);
 <details>
 	<summary>展开</summary>
 
-**type**: `Token`  
+**type**: [`Token`](./Token)  
 首位非文本子节点，只读。
 
 ```js
@@ -112,7 +112,7 @@ assert.strictEqual(root.firstElementChild, firstChild);
 <details>
 	<summary>展开</summary>
 
-**type**: `Token`  
+**type**: [`Token`](./Token)  
 末位非文本子节点，只读。
 
 ```js
@@ -145,7 +145,7 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 <details>
 	<summary>展开</summary>
 
-**type**: `Token`  
+**type**: [`Token`](./Token)  
 父节点，即 [`parentNode`](./AstNode#parentnode) 属性的别名，只读。
 </details>
 
@@ -305,7 +305,7 @@ assert.equal(root, 'b');
 
 **param**: `AstNode | string` 待插入的子节点  
 **param**: `number` 插入位置  
-**returns**: `AstNode`  
+**returns**: [`AstNode`](./AstNode)  
 插入子节点。
 
 ```js
@@ -396,7 +396,7 @@ assert.equal(root, '[[a]]c');
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types#linterror)  
 报告潜在语法错误，详见各类型[节点](./Tokens)的文档。
 </details>
 
@@ -478,7 +478,7 @@ assert(firstChild.matches('root > :is(#br[selfClosing])'));
 	<summary>展开</summary>
 
 **param**: `string` 选择器  
-**returns**: `Token`  
+**returns**: [`Token`](./Token)  
 符合选择器的第一个后代节点。
 
 ```js
@@ -497,7 +497,7 @@ assert.strictEqual(root.querySelector('html'), firstChild);
 	<summary>展开</summary>
 
 **param**: `string` 以`,`分隔的[节点类型](./Tokens)  
-**returns**: `Token`  
+**returns**: [`Token`](./Token)  
 类型选择器。
 
 ```js
@@ -516,7 +516,7 @@ assert.strictEqual(root.getElementByTypes('html, link'), firstChild);
 	<summary>展开</summary>
 
 **param**: `string` id 名  
-**returns**: `Token`  
+**returns**: [`Token`](./Token)  
 `id` 选择器。
 
 ```js
@@ -535,7 +535,7 @@ assert.strictEqual(root.getElementById('a'), firstChild);
 	<summary>展开</summary>
 
 **param**: `string` 选择器  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token)  
 符合选择器的所有后代节点。
 
 ```js
@@ -558,7 +558,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 	<summary>展开</summary>
 
 **param**: `string` 类名之一  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token)  
 类选择器。
 
 ```js
@@ -590,7 +590,7 @@ assert.deepStrictEqual(root.getElementsByClassName('a'), [
 	<summary>展开</summary>
 
 **param**: `string` 标签名  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token)  
 标签名选择器。  
 
 ```js
@@ -645,7 +645,7 @@ assert.equal(root, 'bca');
 <details>
 	<summary>展开</summary>
 
-**param**: `AstNode` 子节点  
+**param**: [`AstNode`](./AstNode) 子节点  
 移除子节点。
 
 ```js
@@ -662,8 +662,8 @@ assert.equal(root, '');
 <details>
 	<summary>展开</summary>
 
-**param**: `AstNode` 插入节点  
-**param**: `AstNode` 指定位置处的子节点  
+**param**: [`AstNode`](./AstNode) 插入节点  
+**param**: [`AstNode`](./AstNode) 指定位置处的子节点  
 在指定位置前插入子节点。
 
 ```js

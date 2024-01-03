@@ -25,7 +25,7 @@
 ## queue
 
 **param**: `string` 待分析的维基文本  
-**returns**: `Promise<LintError[]>`  
+**returns**: [`Promise<LintError[]>`](./types#linterror)  
 报告潜在的语法错误。默认使用英文，如需使用其他预设的语言（简体中文或繁体中文）请参考 [`wikiparse.setI18N`](./wikiparse#seti18n) 方法。
 
 ## codemirror

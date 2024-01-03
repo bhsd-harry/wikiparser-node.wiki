@@ -143,7 +143,7 @@ assert(!attrs.sanitized);
 	<summary>✅ 展开</summary>
 
 **param**: `string` 属性名  
-**returns**: `AttributeToken[]`  
+**returns**: [`AttributeToken[]`](./AttributeToken)  
 所有指定属性名的 AttributeToken。
 
 ```js
@@ -202,7 +202,7 @@ assert.strictEqual(attrs.getAttr('showthumbnails'), true);
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types#linterror)  
 报告潜在语法错误。
 
 ```js

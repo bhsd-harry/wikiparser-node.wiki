@@ -137,7 +137,7 @@ assert.equal(firstChild, '[[file:a|1px]]');
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 Report potential grammar errors.
 
 ```js
@@ -242,7 +242,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
 Get all image parameter nodes.
 
 ```js
@@ -259,7 +259,7 @@ assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
 	<summary>✅ Expand</summary>
 
 **param**: `string` parameter name  
-**returns**  `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
 Get specified image parameter nodes.
 
 ```js
@@ -275,7 +275,7 @@ assert.deepStrictEqual(firstChild.getArgs('link'), firstChild.children.slice(1))
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
 Get image frame parameter nodes.
 
 ```js
@@ -291,7 +291,7 @@ assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
 Get image horizontal alignment parameter nodes.
 
 ```js
@@ -307,7 +307,7 @@ assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
 Get image vertical alignment parameter nodes.
 
 ```js

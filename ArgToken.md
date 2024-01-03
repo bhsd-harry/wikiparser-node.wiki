@@ -64,7 +64,7 @@ assert.strictEqual(firstChild.name, 'a');
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types#linterror)  
 报告潜在语法错误。
 
 ```js

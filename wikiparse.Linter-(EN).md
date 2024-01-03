@@ -25,7 +25,7 @@ Whether to be transcluded, default to `false`.
 ## queue
 
 **param**: `string` Wikitext to be analyzed  
-**returns**: `Promise<LintError[]>`  
+**returns**: [`Promise<LintError[]>`](./types-%28EN%29#linterror)  
 Report potential grammar errors. The default language is English. To use other preset languages (Simplified Chinese or Traditional Chinese), please refer to [`wikiparse.setI18N`](./wikiparse-%28EN%29#seti18n) method.
 
 ## codemirror

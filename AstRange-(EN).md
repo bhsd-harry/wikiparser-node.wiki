@@ -545,7 +545,7 @@ assert.equal(range, 'b[[c]]');
 <details>
 	<summary>Expand</summary>
 
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode-%28EN%29)  
 Get all the nodes in the Range when possible.
 
 ```js
@@ -572,7 +572,7 @@ assert.equal(range, 'b[[c]]');
 <details>
 	<summary>Expand</summary>
 
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode-%28EN%29)  
 Clone all the nodes in the Range when possible.
 
 ```js

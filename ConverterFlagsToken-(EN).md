@@ -89,7 +89,7 @@ assert.deepStrictEqual(flags.getVariantFlags(), new Set(['zh-cn']));
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 Report potential grammar errors.
 
 ```js
@@ -150,7 +150,7 @@ assert.deepStrictEqual(flags.getAllFlags(), new Set(['A']));
 	<summary>Expand</summary>
 
 **param**: `string` conversion flag  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token-%28EN%29)  
 Get conversion flag tokens.
 
 ```js

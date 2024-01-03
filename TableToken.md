@@ -56,7 +56,7 @@ assert.equal(firstChild, '{|\n!a\n|}');
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types#linterror)  
 报告潜在语法错误。
 
 ```js
@@ -238,7 +238,7 @@ assert.strictEqual(firstChild.getNthCol(0), td);
 <details>
 	<summary>展开</summary>
 
-**returns**: `TdToken[]`  
+**returns**: [`TdToken[]`](./TdToken)  
 获取所有行。
 
 ```js

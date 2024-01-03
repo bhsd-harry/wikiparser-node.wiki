@@ -146,7 +146,7 @@ assert(!lastChild.isTemplate());
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 Report potential grammar errors.
 
 ```js
@@ -239,7 +239,7 @@ assert.deepEqual(c.lint(), [
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `ParameterToken[]`  
+**returns**: [`ParameterToken[]`](./ParameterToken-%28EN%29)  
 Get all parameters.
 
 ```js
@@ -256,7 +256,7 @@ assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.querySelectorAll('par
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `ParameterToken[]`  
+**returns**: [`ParameterToken[]`](./ParameterToken-%28EN%29)  
 Get all anonymous parameters.
 
 ```js
@@ -311,7 +311,7 @@ assert.deepStrictEqual(firstChild.getDuplicatedArgs(), [['1', firstChild.querySe
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token-%28EN%29)  
 Get possible values for specific magic word.
 
 ```js

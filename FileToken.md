@@ -137,7 +137,7 @@ assert.equal(firstChild, '[[file:a|1px]]');
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `LintError[]`  
+**returns**: [`LintError[]`](./types#linterror)  
 报告潜在语法错误。
 
 ```js
@@ -242,7 +242,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
 获取所有图片参数节点。
 
 ```js
@@ -259,7 +259,7 @@ assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
 	<summary>✅ 展开</summary>
 
 **param**: `string` 参数名  
-**returns**  `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
 获取指定图片参数。
 
 ```js
@@ -275,7 +275,7 @@ assert.deepStrictEqual(firstChild.getArgs('link'), firstChild.children.slice(1))
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
 获取图片框架属性参数节点。
 
 ```js
@@ -291,7 +291,7 @@ assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
 获取图片水平对齐参数节点。
 
 ```js
@@ -307,7 +307,7 @@ assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `ImageParameterToken[]`  
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
 获取图片垂直对齐参数节点。
 
 ```js

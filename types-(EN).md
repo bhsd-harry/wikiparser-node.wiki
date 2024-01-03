@@ -1,0 +1,90 @@
+- [Interfaces](#interfaces)
+	- [Config](#config)
+	- [LintError](#linterror)
+
+# Other Languages
+
+- [简体中文](./types)
+
+# Interfaces
+
+## Config
+
+<details>
+	<summary>✅ Expand</summary>
+
+Parse configuration.
+
+**property**: `ext` extension tags  
+**type**: `string[]`  
+
+**property**: `html` HTML tags  
+**type**: `[string[], string[], string[]]`  
+
+**property**: `namespaces` namespaces  
+**type**: `Record<string, string>`  
+
+**property**: `nsid` namespace IDs  
+**type**: `Record<string, number>`  
+
+**property**: `parserFunction` parser functions  
+**type**: `[Record<string, string>, string[], string[], string[]]`  
+
+**property**: `doubleUnderscore` behavior switches  
+**type**: `[string[], string[]]`  
+
+**property**: `protocol` external link protocol  
+**type**: `string`  
+
+**property**: `img` image parameters  
+**type**: `Record<string, string>`  
+
+**property**: `variants` language variants  
+**type**: `string[]`  
+
+**property**: `interwiki` interwiki prefixes  
+**type**: `string[]`  
+
+**property**: `conversionTable` unidirectional conversion table, optional  
+**type**: `[string, string][]`  
+
+**property**: `redirects` redirects, optional  
+**type**: `[string, string][]`  
+
+</details>
+
+## LintError
+
+<details>
+	<summary>✅ Expand</summary>
+
+Grammar error.
+
+**property**: `message` error type  
+**type**: `string`  
+
+**property**: `severity` error severity  
+**type**: `'error' | 'warning'`  
+
+**property**: `startIndex` start position  
+**type**: `number`  
+
+**property**: `endIndex` end position  
+**type**: `number`  
+
+**property**: `startLine` start line  
+**type**: `number`  
+
+**property**: `startCol` start column  
+**type**: `number`  
+
+**property**: `endLine` end line  
+**type**: `number`  
+
+**property**: `endCol` end column  
+**type**: `number`  
+
+**property**: `excerpt` error excerpt  
+**type**: `string`  
+
+</details>

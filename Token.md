@@ -334,7 +334,7 @@ assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 	<summary>展开</summary>
 
 **param**: `number` 字符位置  
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode)  
 找到给定位置所在的所有节点。
 
 ```js
@@ -354,7 +354,7 @@ assert.deepStrictEqual(root.elementsFromIndex(1), [root, firstChild]);
 
 **param**: `number` 字符行  
 **param**: `number` 字符列  
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode)  
 找到给定位置所在的所有节点。
 
 ```js
@@ -391,7 +391,7 @@ assert.deepStrictEqual(root.elementsFromPoint(1, 0), [root, firstChild]);
 <details>
 	<summary>展开</summary>
 
-**returns**: `AstNode[][]`  
+**returns**: [`AstNode[][]`](./AstNode)  
 获取全部章节（含序言），每个章节均是一个数组。只可用于根节点。
 
 ```js
@@ -412,7 +412,7 @@ assert.deepStrictEqual(root.sections(), [[a], [b, c]]);
 	<summary>展开</summary>
 
 **param**: `number` 章节序号  
-**returns**: `AstNode[]`  
+**returns**: [`AstNode[]`](./AstNode)  
 获取指定章节。只可用于根节点。
 
 ```js
