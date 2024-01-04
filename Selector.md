@@ -94,30 +94,41 @@ assert(param.matches(':root gallery-image:first-child ~ [link=Category:D] > #lin
 
 ```js
 // pseudo
-var root = Parser.parse('=text=\n<poem lang="zh">\n<!---->\n</poem>\n[[file:image|link=#hash]]'),
-	{children: [header, poem, file]} = root,
+var root = Parser.parse('=text=\n<poem lang="zh">\n<!---->\n</poem><gallery>\nfile:image|thumb\n</gallery>\n[[file:image|link=#hash]]'),
+	{children: [header, poem, ext, file]} = root,
 	{lastChild} = poem,
-	{firstElementChild} = lastChild;
+	{firstElementChild: comment} = lastChild,
+	{lastChild: gallery} = ext,
+	{firstElementChild: galleryImage} = gallery,
+	parameter = galleryImage.querySelector('image-parameter');
 assert(root.matches(':root'));
-assert(root.matches(':is(root)'));
-assert(header.matches(':not(root)'));
-assert(poem.matches(':nth-child(2)'));
-assert(header.matches(':nth-last-of-type(1)'));
-assert(lastChild.matches(':last-child'));
+assert(header.matches(':first-child'));
 assert(poem.matches(':first-of-type'));
-assert(firstElementChild.matches(':only-child'));
+assert(file.matches(':last-child'));
+assert(ext.matches(':last-of-type'));
+assert(comment.matches(':only-child'));
 assert(header.matches(':only-of-type'));
-assert(header.matches(':contains("ex")'));
-assert(root.matches(':has(comment)'));
-assert(poem.matches(':parent'));
-assert(firstElementChild.matches(':empty')); // childNodes仅包含空字符串也视为':empty'
-assert(firstElementChild.matches(':hidden'));
-assert(poem.matches(':visible'));
+assert(comment.matches(':empty')); // childNodes仅包含空字符串也视为':empty'
+assert(ext.matches(':parent'));
 assert(header.matches(':header'));
-assert(firstElementChild.matches(':lang(zh)'));
-assert(lastChild.matches(':only-whitespace')) // 忽略所有不可见节点
+assert(comment.matches(':hidden'));
+assert(ext.matches(':visible'));
+assert(lastChild.matches(':only-whitespace')); // 忽略所有不可见节点
 assert(file.matches(':any-link'));
 assert(file.matches(':local-link'));
+assert(parameter.matches(':invalid'));
+assert(lastChild.matches(':required'));
+assert(header.matches(':optional'));
+assert(root.matches(':is(root)'));
+assert(header.matches(':not(root)'));
+assert(ext.matches(':nth-child(3)'));
+assert(ext.matches(':nth-last-child(2)'));
+assert(ext.matches(':nth-of-type(2)'));
+assert(header.matches(':nth-last-of-type(1)'));
+assert(header.matches(':contains("ex")'));
+assert(root.matches(':has(comment)'));
+assert(poem.matches(':lang(zh)'));
+assert(file.matches(':regex("name, /file:+/i")'));
 ```
 
 </details>
