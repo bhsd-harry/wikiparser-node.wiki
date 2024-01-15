@@ -81,7 +81,6 @@ assert.deepStrictEqual(header.lint(), [
 		endLine: 1,
 		endCol: 3,
 		endIndex: 6,
-		excerpt: '=a==',
 	},
 	{
 		severity: 'error',
@@ -92,7 +91,6 @@ assert.deepStrictEqual(header.lint(), [
 		endLine: 1,
 		endCol: 3,
 		endIndex: 6,
-		excerpt: '=a==',
 	},
 	{
 		severity: 'error',
@@ -103,7 +101,6 @@ assert.deepStrictEqual(header.lint(), [
 		endLine: 1,
 		endCol: 4,
 		endIndex: 7,
-		excerpt: '=a==',
 	},
 ])
 ```

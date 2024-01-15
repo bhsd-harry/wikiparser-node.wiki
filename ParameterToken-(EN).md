@@ -119,7 +119,6 @@ assert.deepStrictEqual(parameter.lint(), [
 		endLine: 0,
 		endCol: 29,
 		endIndex: 29,
-		excerpt: 'http://a.com/index.php?a=1',
 	},
 ]);
 ```

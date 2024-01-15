@@ -84,7 +84,4 @@ Grammar error.
 **property**: `endCol` end column  
 **type**: `number`  
 
-**property**: `excerpt` error excerpt  
-**type**: `string`  
-
 </details>

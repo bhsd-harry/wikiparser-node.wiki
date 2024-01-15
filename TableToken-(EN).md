@@ -73,7 +73,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 1,
 		endCol: 1,
 		endIndex: 4,
-		excerpt: 'a',
 	},
 	{
 		severity: 'error',
@@ -84,7 +83,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 2,
 		endIndex: 2,
-		excerpt: '\na',
 	},
 ]);
 ```

@@ -165,7 +165,6 @@ assert.deepStrictEqual(param.lint(), [
 		endLine: 0,
 		endCol: 17,
 		endIndex: 17,
-		excerpt: 'link=%25',
 	},
 ]);
 ```

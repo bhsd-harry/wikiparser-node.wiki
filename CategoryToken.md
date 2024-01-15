@@ -101,7 +101,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 13,
 		endIndex: 13,
-		excerpt: 'category:a#',
 	}
 ]);
 ```

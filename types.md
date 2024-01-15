@@ -84,7 +84,4 @@
 **property**: `endCol` 结束列  
 **type**: `number`  
 
-**property**: `excerpt` 错误片段  
-**type**: `string`  
-
 </details>

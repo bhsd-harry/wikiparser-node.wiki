@@ -120,7 +120,6 @@ assert.deepStrictEqual(lang.lint(), [
 		endLine: 0,
 		endCol: 11,
 		endIndex: 11,
-		excerpt: 'xml:lang',
 	},
 ]);
 assert.deepStrictEqual(tabindex.lint(), [
@@ -133,7 +132,6 @@ assert.deepStrictEqual(tabindex.lint(), [
 		endLine: 0,
 		endCol: 25,
 		endIndex: 25,
-		excerpt: '1',
 	},
 ]);
 assert.deepStrictEqual(style.lint(), [
@@ -146,7 +144,6 @@ assert.deepStrictEqual(style.lint(), [
 		endLine: 0,
 		endCol: 49,
 		endIndex: 49,
-		excerpt: '"filter:blur(5px)>',
 	},
 	{
 		severity: 'error',
@@ -157,7 +154,6 @@ assert.deepStrictEqual(style.lint(), [
 		endLine: 0,
 		endCol: 49,
 		endIndex: 49,
-		excerpt: 'filter:blur(5px)',
 	},
 ]);
 ```

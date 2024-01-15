@@ -104,7 +104,6 @@ assert.deepStrictEqual(h1.lint(), [
 		endLine: 0,
 		endCol: 5,
 		endIndex: 5,
-		excerpt: '<h1/></br/><i></b>',
 	},
 	{
 		severity: 'error',
@@ -115,7 +114,6 @@ assert.deepStrictEqual(h1.lint(), [
 		endLine: 0,
 		endCol: 5,
 		endIndex: 5,
-		excerpt: '<h1/>',
 	},
 ]);
 assert.deepStrictEqual(br.lint(), [
@@ -128,7 +126,6 @@ assert.deepStrictEqual(br.lint(), [
 		endLine: 0,
 		endCol: 11,
 		endIndex: 11,
-		excerpt: '</br/>',
 	},
 ]);
 assert.deepStrictEqual(i.lint(), [
@@ -141,7 +138,6 @@ assert.deepStrictEqual(i.lint(), [
 		endLine: 0,
 		endCol: 14,
 		endIndex: 14,
-		excerpt: '<i></b>',
 	},
 ]);
 assert.deepStrictEqual(b.lint(), [
@@ -154,7 +150,6 @@ assert.deepStrictEqual(b.lint(), [
 		endLine: 0,
 		endCol: 18,
 		endIndex: 18,
-		excerpt: '<h1/></br/><i></b>',
 	},
 ]);
 ```

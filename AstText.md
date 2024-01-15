@@ -99,7 +99,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 2,
 		endIndex: 2,
-		excerpt: '{{[[<div',
 	},
 	{
 		severity: 'error',
@@ -110,7 +109,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 4,
 		endIndex: 4,
-		excerpt: '{[[<div',
 	},
 	{
 		severity: 'warning',
@@ -121,7 +119,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 8,
 		endIndex: 8,
-		excerpt: '[<div',
 	},
 ])
 ```

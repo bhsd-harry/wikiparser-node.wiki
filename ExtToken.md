@@ -97,7 +97,6 @@ assert.deepStrictEqual(ref.lint(), [
 		endLine: 0,
 		endCol: 24,
 		endIndex: 24,
-		excerpt: '<b title="a<ref>aa</ref>">aaa</b>',
 	},
 ]);
 ```

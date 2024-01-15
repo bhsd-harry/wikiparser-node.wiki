@@ -168,7 +168,6 @@ assert.deepEqual(a.lint(), [
 		endLine: 0,
 		endCol: 11,
 		endIndex: 11,
-		excerpt: '{{#invoke}}',
 	},
 ]);
 assert.deepEqual(b.lint(), [
@@ -181,7 +180,6 @@ assert.deepEqual(b.lint(), [
 		endLine: 1,
 		endCol: 15,
 		endIndex: 27,
-		excerpt: '[b]#b',
 	},
 	{
 		severity: 'error',
@@ -192,7 +190,6 @@ assert.deepEqual(b.lint(), [
 		endLine: 1,
 		endCol: 15,
 		endIndex: 27,
-		excerpt: '[b]#b',
 	},
 	{
 		severity: 'error',
@@ -203,7 +200,6 @@ assert.deepEqual(b.lint(), [
 		endLine: 1,
 		endCol: 17,
 		endIndex: 29,
-		excerpt: '{{#invoke:[b]#b}}',
 	},
 ]);
 assert.deepEqual(c.lint(), [
@@ -216,7 +212,6 @@ assert.deepEqual(c.lint(), [
 		endLine: 2,
 		endCol: 17,
 		endIndex: 47,
-		excerpt: 'c=1',
 	},
 	{
 		severity: 'error',
@@ -227,7 +222,6 @@ assert.deepEqual(c.lint(), [
 		endLine: 2,
 		endCol: 21,
 		endIndex: 51,
-		excerpt: 'c=2',
 	},
 ]);
 ```

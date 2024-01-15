@@ -170,7 +170,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 13,
 		endIndex: 13,
-		excerpt: '%61{{lj|b}}',
 	},
 	{
 		severity: 'error',
@@ -181,7 +180,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 13,
 		endIndex: 13,
-		excerpt: '%61{{lj|b}}',
 	},
 	{
 		severity: 'warning',
@@ -192,7 +190,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 16,
 		endIndex: 16,
-		excerpt: 'c|',
 	},
 ]);
 ```

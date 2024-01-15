@@ -87,7 +87,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 9,
 		endIndex: 9,
-		excerpt: 'http://a。b',
 	},
 ]);
 ```

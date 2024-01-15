@@ -98,7 +98,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 4,
 		endIndex: 4,
-		excerpt: '<!--',
 	},
 ]);
 ```

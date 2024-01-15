@@ -42,7 +42,6 @@ assert.deepStrictEqual(tr.lint(), [
 		endLine: 2,
 		endCol: 1,
 		endIndex: 7,
-		excerpt: 'a',
 	},
 ]);
 ```

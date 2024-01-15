@@ -123,7 +123,6 @@ assert.deepEqual(td.lint(), [
 		endLine: 1,
 		endCol: 14,
 		endIndex: 17,
-		excerpt: 'a|b',
 	},
 ]);
 ```

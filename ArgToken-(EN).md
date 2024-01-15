@@ -81,7 +81,6 @@ assert.deepEqual(noinclude.lint(), [
 		endLine: 0,
 		endCol: 7,
 		endIndex: 7,
-		excerpt: '{{{a}}}',
 	},
 ]);
 var include = Parser.parse('{{{a|b|c}}}', true).firstChild;
@@ -96,7 +95,6 @@ assert.deepEqual(include.lint(), [
 		endLine: 0,
 		endCol: 8,
 		endIndex: 8,
-		excerpt: '|c',
 	},
 ]);
 ```

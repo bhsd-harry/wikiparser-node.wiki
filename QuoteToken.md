@@ -37,7 +37,6 @@ assert.deepStrictEqual(lastChild.lint(), [
 		endLine: 0,
 		endCol: 1,
 		endIndex: 1,
-		excerpt: "''''",
 	},
 ])
 ```

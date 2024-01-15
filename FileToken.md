@@ -153,7 +153,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 45,
 		endIndex: 45,
-		excerpt: 'b',
 	},
 	{
 		severity: 'error',
@@ -164,7 +163,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 47,
 		endIndex: 47,
-		excerpt: 'c',
 	},
 	{
 		severity: 'error',
@@ -175,7 +173,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 18,
 		endIndex: 18,
-		excerpt: 'frameless',
 	},
 	{
 		severity: 'error',
@@ -186,7 +183,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 25,
 		endIndex: 25,
-		excerpt: 'framed',
 	},
 	{
 		severity: 'error',
@@ -197,7 +193,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 30,
 		endIndex: 30,
-		excerpt: 'left',
 	},
 	{
 		severity: 'error',
@@ -208,7 +203,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 35,
 		endIndex: 35,
-		excerpt: 'none',
 	},
 	{
 		severity: 'error',
@@ -219,7 +213,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 39,
 		endIndex: 39,
-		excerpt: 'sub',
 	},
 	{
 		severity: 'error',
@@ -230,7 +223,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 43,
 		endIndex: 43,
-		excerpt: 'top',
 	},
 ])
 ```

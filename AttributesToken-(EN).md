@@ -220,7 +220,6 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 15,
 		endIndex: 15,
-		excerpt: ' id=a / id=b',
 	},
 	{
 		severity: 'error',
@@ -231,7 +230,6 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 11,
 		endIndex: 11,
-		excerpt: ' / id=b',
 	},
 	{
 		severity: 'error',
@@ -242,7 +240,6 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 8,
 		endIndex: 8,
-		excerpt: 'id=a',
 	},
 	{
 		severity: 'error',
@@ -253,7 +250,6 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 15,
 		endIndex: 15,
-		excerpt: 'id=b',
 	},
 ]);
 ```
