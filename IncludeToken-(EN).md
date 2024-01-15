@@ -6,6 +6,7 @@
 	- [selfClosing](#selfclosing)
 	- [innerText](#innertext)
 - [Methods](#methods)
+	- [lint](#lint)
 	- [cloneNode](#clonenode)
 	- [removeAttr](#removeattr)
 
@@ -113,6 +114,34 @@ assert.equal(firstChild, '<includeonly>b</includeonly>');
 </details>
 
 # Methods
+
+## lint
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.3.2*
+
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
+Report potential grammar errors.
+
+```js
+// lint
+var include = Parser.parse('<includeonly>a');
+assert.equal(include, '<includeonly>a');
+assert.deepEqual(include.lint(), [
+	{
+		severity: 'error',
+		message: 'unclosed <includeonly>',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+	},
+]);
+```
 
 ## cloneNode
 

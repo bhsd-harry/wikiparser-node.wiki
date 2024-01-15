@@ -6,6 +6,7 @@
 	- [selfClosing](#selfclosing)
 	- [innerText](#innertext)
 - [Methods](#methods)
+	- [lint](#lint)
 	- [cloneNode](#clonenode)
 	- [removeAttr](#removeattr)
 
@@ -113,6 +114,34 @@ assert.equal(firstChild, '<includeonly>b</includeonly>');
 </details>
 
 # Methods
+
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本: 1.3.2*
+
+**returns**: [`LintError[]`](./types#linterror)  
+报告潜在语法错误。
+
+```js
+// lint
+var include = Parser.parse('<includeonly>a');
+assert.equal(include, '<includeonly>a');
+assert.deepEqual(include.lint(), [
+	{
+		severity: 'error',
+		message: 'unclosed <includeonly>',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+	},
+]);
+```
 
 ## cloneNode
 
