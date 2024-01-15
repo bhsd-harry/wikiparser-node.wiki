@@ -143,6 +143,8 @@ assert.deepEqual(include.lint(), [
 ]);
 ```
 
+</details>
+
 ## cloneNode
 
 <details>
