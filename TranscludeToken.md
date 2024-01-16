@@ -151,77 +151,62 @@ assert(!lastChild.isTemplate());
 
 ```js
 // lint
-var [a, b, c] = Parser.parse(`{{#invoke}}
-{{#invoke:[b]#b}}
-{{#invoke:c|c|c=1|c=2}}`)
+var [a, b] = Parser.parse(`{{#invoke:[a]#a}}{{#invoke:b|b|b=1|b=2}}`)
 	.querySelectorAll('magic-word');
-assert.equal(a, '{{#invoke}}');
-assert.equal(b, '{{#invoke:[b]#b}}');
-assert.equal(c, '{{#invoke:c|c|c=1|c=2}}');
+assert.equal(a, '{{#invoke:[a]#a}}');
+assert.equal(b, '{{#invoke:b|b|b=1|b=2}}');
 assert.deepEqual(a.lint(), [
 	{
 		severity: 'error',
-		message: 'missing module name',
+		message: 'useless fragment',
+		startLine: 0,
+		startCol: 10,
+		startIndex: 10,
+		endLine: 0,
+		endCol: 15,
+		endIndex: 15,
+	},
+	{
+		severity: 'error',
+		message: 'illegal module name',
+		startLine: 0,
+		startCol: 10,
+		startIndex: 10,
+		endLine: 0,
+		endCol: 15,
+		endIndex: 15,
+	},
+	{
+		severity: 'error',
+		message: 'missing module function',
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
 		endLine: 0,
-		endCol: 11,
-		endIndex: 11,
+		endCol: 17,
+		endIndex: 17,
 	},
 ]);
 assert.deepEqual(b.lint(), [
 	{
 		severity: 'error',
-		message: 'useless fragment',
-		startLine: 1,
-		startCol: 10,
-		startIndex: 22,
-		endLine: 1,
-		endCol: 15,
-		endIndex: 27,
-	},
-	{
-		severity: 'error',
-		message: 'illegal module name',
-		startLine: 1,
-		startCol: 10,
-		startIndex: 22,
-		endLine: 1,
-		endCol: 15,
-		endIndex: 27,
-	},
-	{
-		severity: 'error',
-		message: 'missing module function',
-		startLine: 1,
-		startCol: 0,
-		startIndex: 12,
-		endLine: 1,
-		endCol: 17,
-		endIndex: 29,
-	},
-]);
-assert.deepEqual(c.lint(), [
-	{
-		severity: 'error',
 		message: 'duplicated parameter',
-		startLine: 2,
-		startCol: 14,
-		startIndex: 44,
-		endLine: 2,
-		endCol: 17,
-		endIndex: 47,
+		startLine: 0,
+		startCol: 31,
+		startIndex: 31,
+		endLine: 0,
+		endCol: 34,
+		endIndex: 34,
 	},
 	{
 		severity: 'error',
 		message: 'duplicated parameter',
-		startLine: 2,
-		startCol: 18,
-		startIndex: 48,
-		endLine: 2,
-		endCol: 21,
-		endIndex: 51,
+		startLine: 0,
+		startCol: 35,
+		startIndex: 35,
+		endLine: 0,
+		endCol: 38,
+		endIndex: 38,
 	},
 ]);
 ```
