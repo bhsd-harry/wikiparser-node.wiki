@@ -141,7 +141,7 @@ Similar to [`Parser.normalizeTitle`](./Parser-%28EN%29#normalizetitle), but usin
 	<summary>Expand</summary>
 
 **param**: `this` New node  
-Some nodes with special syntax can only be replaced by nodes of the same type. Note that the use of this method generally requires the use of the [`AstElement.destroy`](./AstElement-%28EN%29#destroy) method.
+Some nodes with special syntax can only be replaced by nodes of the same type. Note that the use of this method generally requires the use of the [`AstElement.prototype.destroy`](./AstElement-%28EN%29#destroy) method.
 
 ```js
 // safeReplaceWith

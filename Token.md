@@ -141,7 +141,7 @@ assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
 	<summary>展开</summary>
 
 **param**: `this` 待替换的节点  
-一些具有特殊语法作用的节点只能使用这个方法替换为同类节点。注意需要使用这个方法的场合一般也需要搭配 [`AstElement.destroy`](./AstElement#destroy) 方法。
+一些具有特殊语法作用的节点只能使用这个方法替换为同类节点。注意需要使用这个方法的场合一般也需要搭配 [`AstElement.prototype.destroy`](./AstElement#destroy) 方法。
 
 ```js
 // safeReplaceWith
