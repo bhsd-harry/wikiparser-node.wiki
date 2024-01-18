@@ -299,7 +299,7 @@ assert.deepStrictEqual(table.cloneNode(), table);
 <details>
 	<summary>展开</summary>
 
-**param**: `string` 属性键  
+**param**: `string | Record<string, string | boolean>` 属性键或属性对象  
 **param**: `string | boolean` 属性值  
 设置指定属性。
 
@@ -310,6 +310,8 @@ assert.equal(attrs, ' id=a');
 attrs.setAttr('title', 'b');
 attrs.setAttr('id', false);
 assert.equal(attrs, '  title="b"');
+attrs.setAttr({title: false, id: 'a'});
+assert.equal(attrs, '  id="a"');
 ```
 
 </details>

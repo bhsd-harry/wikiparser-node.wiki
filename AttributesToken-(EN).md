@@ -300,7 +300,7 @@ assert.deepStrictEqual(table.cloneNode(), table);
 <details>
 	<summary>Expand</summary>
 
-**param**: `string` Attribute name  
+**param**: `string | Record<string, string | boolean>` Attribute name or attributes  
 **param**: `string | boolean` Attribute value  
 Set the specified attribute.
 
@@ -311,6 +311,8 @@ assert.equal(attrs, ' id=a');
 attrs.setAttr('title', 'b');
 attrs.setAttr('id', false);
 assert.equal(attrs, '  title="b"');
+attrs.setAttr({title: false, id: 'a'});
+assert.equal(attrs, '  id="a"');
 ```
 
 </details>
