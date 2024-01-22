@@ -15,14 +15,14 @@
 	- [getFrameArgs](#getframeargs)
 	- [getHorizAlignArgs](#gethorizalignargs)
 	- [getVertAlignArgs](#getvertalignargs)
+	- [getArg](#getarg)
+	- [getValue](#getvalue)
 	- [cloneNode](#clonenode)
 	- [setTarget](#settarget)
-	- [getArg](#getarg)
 	- [hasArg](#hasarg)
 	- [removeArg](#removearg)
 	- [getKeys](#getkeys)
 	- [getValues](#getvalues)
-	- [getValue](#getvalue)
 	- [setValue](#setvalue)
 
 </details>
@@ -310,6 +310,40 @@ assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 
 </details>
 
+## getArg
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` parameter name  
+**returns**: [`ImageParameterToken`](./ImageParameterToken-%28EN%29)  
+Get effective node of the specified image parameter.
+
+```js
+// getArg
+var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
+assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
+```
+
+</details>
+
+## getValue
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` parameter name  
+**returns**: `string | true`  
+Get effective value of the specified image parameter.
+
+```js
+// getValue
+var {firstChild} = Parser.parse('[[file:a|b|c]]');
+assert.strictEqual(firstChild.getValue('caption'), 'c');
+```
+
+</details>
+
 ## cloneNode
 
 <details>
@@ -339,23 +373,6 @@ Set target file.
 var {firstChild} = Parser.parse('[[file:a]]');
 firstChild.setTarget('file:b');
 assert.equal(firstChild, '[[file:b]]');
-```
-
-</details>
-
-## getArg
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` parameter name  
-**returns**: [`ImageParameterToken`](./ImageParameterToken-%28EN%29)  
-Get effective node of the specified image parameter.
-
-```js
-// getArg
-var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
-assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ```
 
 </details>
@@ -423,23 +440,6 @@ Get specified image parameter values.
 // getValues
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
-```
-
-</details>
-
-## getValue
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` parameter name  
-**returns**: `string | true`  
-Get effective value of the specified image parameter.
-
-```js
-// getValue
-var {firstChild} = Parser.parse('[[file:a|b|c]]');
-assert.strictEqual(firstChild.getValue('caption'), 'c');
 ```
 
 </details>

@@ -1,8 +1,8 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [closed](#closed)
-	- [hidden](#hidden)
 	- [innerText](#innertext)
+	- [hidden](#hidden)
 - [Methods](#methods)
 	- [lint](#lint)
 	- [cloneNode](#clonenode)
@@ -38,6 +38,25 @@ assert.equal(firstChild, '<!---->');
 
 </details>
 
+## innerText
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string`  
+内部 wikitext。
+
+```js
+// innerText
+var {firstChild} = Parser.parse('<!--a-->');
+assert.equal(firstChild, '<!--a-->');
+assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = 'b';
+assert.equal(firstChild, '<!--b-->');
+```
+
+</details>
+
 ## hidden
 
 <details>
@@ -51,25 +70,6 @@ CommentToken 不可见，只读。
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
-```
-
-</details>
-
-## innerText
-
-<details>
-	<summary>展开</summary>
-
-**type**: `string`  
-内部 wikitext。
-
-```js
-// innerText
-var {firstChild} = Parser.parse('<!--a-->');
-assert.equal(firstChild, '<!--a-->');
-assert.strictEqual(firstChild.innerText, 'a');
-firstChild.innerText = 'b';
-assert.equal(firstChild, '<!--b-->');
 ```
 
 </details>

@@ -15,14 +15,14 @@
 	- [getFrameArgs](#getframeargs)
 	- [getHorizAlignArgs](#gethorizalignargs)
 	- [getVertAlignArgs](#getvertalignargs)
+	- [getArg](#getarg)
+	- [getValue](#getvalue)
 	- [cloneNode](#clonenode)
 	- [setTarget](#settarget)
-	- [getArg](#getarg)
 	- [hasArg](#hasarg)
 	- [removeArg](#removearg)
 	- [getKeys](#getkeys)
 	- [getValues](#getvalues)
-	- [getValue](#getvalue)
 	- [setValue](#setvalue)
 
 </details>
@@ -310,6 +310,40 @@ assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 
 </details>
 
+## getArg
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `string` 参数名  
+**returns**: [`ImageParameterToken`](./ImageParameterToken)  
+获取生效的指定图片参数。
+
+```js
+// getArg
+var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
+assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
+```
+
+</details>
+
+## getValue
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `string` 参数名  
+**returns**: `string | true`  
+获取生效的指定图片参数值。
+
+```js
+// getValue
+var {firstChild} = Parser.parse('[[file:a|b|c]]');
+assert.strictEqual(firstChild.getValue('caption'), 'c');
+```
+
+</details>
+
 ## cloneNode
 
 <details>
@@ -339,23 +373,6 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 var {firstChild} = Parser.parse('[[file:a]]');
 firstChild.setTarget('file:b');
 assert.equal(firstChild, '[[file:b]]');
-```
-
-</details>
-
-## getArg
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` 参数名  
-**returns**: [`ImageParameterToken`](./ImageParameterToken)  
-获取生效的指定图片参数。
-
-```js
-// getArg
-var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
-assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ```
 
 </details>
@@ -423,23 +440,6 @@ assert.deepStrictEqual(firstChild.getKeys(), new Set(['thumbnail', 'width', 'lin
 // getValues
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
-```
-
-</details>
-
-## getValue
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` 参数名  
-**returns**: `string | true`  
-获取生效的指定图片参数值。
-
-```js
-// getValue
-var {firstChild} = Parser.parse('[[file:a|b|c]]');
-assert.strictEqual(firstChild.getValue('caption'), 'c');
 ```
 
 </details>

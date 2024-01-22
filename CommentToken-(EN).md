@@ -1,8 +1,8 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [closed](#closed)
-	- [hidden](#hidden)
 	- [innerText](#innertext)
+	- [hidden](#hidden)
 - [Methods](#methods)
 	- [lint](#lint)
 	- [cloneNode](#clonenode)
@@ -38,6 +38,25 @@ assert.equal(firstChild, '<!---->');
 
 </details>
 
+## innerText
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `string`  
+The text content of the comment.
+
+```js
+// innerText
+var {firstChild} = Parser.parse('<!--a-->');
+assert.equal(firstChild, '<!--a-->');
+assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = 'b';
+assert.equal(firstChild, '<!--b-->');
+```
+
+</details>
+
 ## hidden
 
 <details>
@@ -51,25 +70,6 @@ CommentToken is invisible, read-only.
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
-```
-
-</details>
-
-## innerText
-
-<details>
-	<summary>Expand</summary>
-
-**type**: `string`  
-The text content of the comment.
-
-```js
-// innerText
-var {firstChild} = Parser.parse('<!--a-->');
-assert.equal(firstChild, '<!--a-->');
-assert.strictEqual(firstChild.innerText, 'a');
-firstChild.innerText = 'b';
-assert.equal(firstChild, '<!--b-->');
 ```
 
 </details>

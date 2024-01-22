@@ -2,8 +2,8 @@
 - [Properties](#properties)
 	- [name](#name)
 	- [closed](#closed)
-	- [hidden](#hidden)
 	- [selfClosing](#selfclosing)
+	- [hidden](#hidden)
 	- [innerText](#innertext)
 - [Methods](#methods)
 	- [lint](#lint)
@@ -58,6 +58,25 @@ assert.equal(firstChild, '<includeonly>a</includeonly>');
 
 </details>
 
+## selfClosing
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `boolean`  
+是否自封闭。
+
+```js
+// selfClosing
+var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
+assert.equal(firstChild, '<includeonly>a</includeonly>');
+assert(!firstChild.selfClosing);
+firstChild.selfClosing = true;
+assert.equal(firstChild, '<includeonly/>');
+```
+
+</details>
+
 ## hidden
 
 <details>
@@ -71,25 +90,6 @@ IncludeToken 不可见，只读。
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert(firstChild.hidden);
-```
-
-</details>
-
-## selfClosing
-
-<details>
-	<summary>展开</summary>
-
-**type**: `boolean`  
-是否自封闭。
-
-```js
-// selfClosing
-var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
-assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert(!firstChild.selfClosing);
-firstChild.selfClosing = true;
-assert.equal(firstChild, '<includeonly/>');
 ```
 
 </details>

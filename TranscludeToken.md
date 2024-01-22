@@ -3,8 +3,8 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [name](#name)
 	- [modifier](#modifier)
+	- [name](#name)
 	- [duplication](#duplication)
 - [Methods](#methods)
 	- [setModifier](#setmodifier)
@@ -48,25 +48,6 @@
 
 # Properties
 
-## name
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `string`  
-模板名（含名字空间）或魔术字，只读。
-
-```js
-// name
-var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
-assert.equal(firstChild, '{{a}}');
-assert.equal(lastChild, '{{!}}');
-assert.strictEqual(firstChild.name, 'Template:A');
-assert.strictEqual(lastChild.name, '!');
-```
-
-</details>
-
 ## modifier
 
 <details>
@@ -81,6 +62,25 @@ var magicWord = Parser.parse('<includeonly>{{subst:REVISIONUSER}}</includeonly>'
 	.querySelector('magic-word');
 assert.equal(magicWord, '{{subst:REVISIONUSER}}');
 assert.strictEqual(magicWord.modifier, 'subst:');
+```
+
+</details>
+
+## name
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+模板名（含名字空间）或魔术字，只读。
+
+```js
+// name
+var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
+assert.equal(firstChild, '{{a}}');
+assert.equal(lastChild, '{{!}}');
+assert.strictEqual(firstChild.name, 'Template:A');
+assert.strictEqual(lastChild.name, '!');
 ```
 
 </details>

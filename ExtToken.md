@@ -39,7 +39,7 @@ assert.strictEqual(firstChild.name, 'pre');
 ## selfClosing
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `boolean`  
 是否自封闭。

@@ -3,8 +3,8 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [name](#name)
 	- [modifier](#modifier)
+	- [name](#name)
 	- [duplication](#duplication)
 - [Methods](#methods)
 	- [setModifier](#setmodifier)
@@ -48,25 +48,6 @@ Template or magic word.
 
 # Properties
 
-## name
-
-<details>
-	<summary>✅ Expand</summary>
-
-**type**: `string`  
-Name of template (with namespace) or magic word, read-only.
-
-```js
-// name
-var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
-assert.equal(firstChild, '{{a}}');
-assert.equal(lastChild, '{{!}}');
-assert.strictEqual(firstChild.name, 'Template:A');
-assert.strictEqual(lastChild.name, '!');
-```
-
-</details>
-
 ## modifier
 
 <details>
@@ -81,6 +62,25 @@ var magicWord = Parser.parse('<includeonly>{{subst:REVISIONUSER}}</includeonly>'
 	.querySelector('magic-word');
 assert.equal(magicWord, '{{subst:REVISIONUSER}}');
 assert.strictEqual(magicWord.modifier, 'subst:');
+```
+
+</details>
+
+## name
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string`  
+Name of template (with namespace) or magic word, read-only.
+
+```js
+// name
+var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
+assert.equal(firstChild, '{{a}}');
+assert.equal(lastChild, '{{!}}');
+assert.strictEqual(firstChild.name, 'Template:A');
+assert.strictEqual(lastChild.name, '!');
 ```
 
 </details>

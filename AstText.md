@@ -23,7 +23,8 @@
 
 纯文本节点，继承了 [AstNode](./AstNode) 的属性和方法。仿照 [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) 类设计，属性和方法也和 Text 类非常相似。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -145,7 +146,7 @@ assert.equal(firstChild, 'b');
 ## print
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>🌐 展开</summary>
 
 以 HTML 格式打印。
 

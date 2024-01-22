@@ -23,7 +23,8 @@
 
 Text nodes that inherit the properties and methods of [AstNode](./AstNode-%28EN%29). Modeled after the [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) class, the properties and methods are also very similar to the Text class.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -146,7 +147,7 @@ assert.equal(firstChild, 'b');
 ## print
 
 <details>
-	<summary>✅ Expand</summary>
+	<summary>🌐 Expand</summary>
 
 Print the text node in HTML format.
 

@@ -11,8 +11,8 @@
 	- [height](#height)
 - [Methods](#methods)
 	- [lint](#lint)
-	- [cloneNode](#clonenode)
 	- [getValue](#getvalue)
+	- [cloneNode](#clonenode)
 	- [setValue](#setvalue)
 
 </details>
@@ -171,6 +171,25 @@ assert.deepStrictEqual(param.lint(), [
 
 </details>
 
+## getValue
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: `string | true`  
+Get the parameter value.
+
+```js
+// getValue
+var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]').querySelectorAll('image-parameter');
+assert.equal(thumbnail, 'thumb');
+assert.equal(width, '100px');
+assert(thumbnail.getValue());
+assert.strictEqual(width.getValue(), '100');
+```
+
+</details>
+
 ## cloneNode
 
 <details>
@@ -184,25 +203,6 @@ Deep clone the node.
 var param = Parser.parse('[[file:a|link=b]]').querySelector('image-parameter');
 assert.equal(param, 'link=b');
 assert.deepStrictEqual(param.cloneNode(), param);
-```
-
-</details>
-
-## getValue
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `string | true`  
-Get the parameter value.
-
-```js
-// getValue
-var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]').querySelectorAll('image-parameter');
-assert.equal(thumbnail, 'thumb');
-assert.equal(width, '100px');
-assert(thumbnail.getValue());
-assert.strictEqual(width.getValue(), '100');
 ```
 
 </details>
