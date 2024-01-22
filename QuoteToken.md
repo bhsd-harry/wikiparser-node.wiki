@@ -1,4 +1,7 @@
 - [简介](#简介)
+- [Properties](#properties)
+	- [bold](#bold)
+	- [italic](#italic)
 - [Methods](#methods)
 	- [lint](#lint)
 	- [cloneNode](#clonenode)
@@ -12,6 +15,44 @@
 单引号（斜体或粗体）。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+
+# Properties
+
+## bold
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.3.9*
+
+**type**: `boolean`  
+是否粗体。
+
+```js
+// bold
+var {firstChild} = Parser.parse("'''");
+assert(firstChild.bold);
+```
+
+</details>
+
+## italic
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.3.9*
+
+**type**: `boolean`  
+是否斜体。
+
+```js
+// italic
+var {firstChild} = Parser.parse("''");
+assert(firstChild.italic);
+```
+
+</details>
 
 # Methods
 

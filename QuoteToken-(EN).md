@@ -1,4 +1,7 @@
 - [Introduction](#introduction)
+- [Properties](#properties)
+	- [bold](#bold)
+	- [italic](#italic)
 - [Methods](#methods)
 	- [lint](#lint)
 	- [cloneNode](#clonenode)
@@ -12,6 +15,44 @@
 Single quotes (italic or bold).
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+
+# Properties
+
+## bold
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added：1.3.9*
+
+**type**: `boolean`  
+Whether it is bold.
+
+```js
+// bold
+var {firstChild} = Parser.parse("'''");
+assert(firstChild.bold);
+```
+
+</details>
+
+## italic
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added：1.3.9*
+
+**type**: `boolean`  
+Whether it is italic.
+
+```js
+// italic
+var {firstChild} = Parser.parse("''");
+assert(firstChild.italic);
+```
+
+</details>
 
 # Methods
 
