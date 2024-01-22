@@ -130,7 +130,7 @@ assert.deepStrictEqual(br.lint(), [
 ]);
 assert.deepStrictEqual(i.lint(), [
 	{
-		severity: 'warning',
+		severity: 'error',
 		message: 'unclosed tag',
 		startLine: 0,
 		startCol: 11,
