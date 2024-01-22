@@ -89,11 +89,11 @@ assert.equal(firstChild, '<br>');
 
 ```js
 // lint
-var {childNodes: [h1, br, i, b]} = Parser.parse(`<h1/></br/><i></b>`);
+var {childNodes: [h1, br, i, big]} = Parser.parse(`<h1/></br/><i></big>`);
 assert.equal(h1, '<h1/>');
 assert.equal(br, '</br/>');
 assert.equal(i, '<i>');
-assert.equal(b, '</b>');
+assert.equal(big, '</big>');
 assert.deepStrictEqual(h1.lint(), [
 	{
 		severity: 'error',
@@ -140,7 +140,7 @@ assert.deepStrictEqual(i.lint(), [
 		endIndex: 14,
 	},
 ]);
-assert.deepStrictEqual(b.lint(), [
+assert.deepStrictEqual(big.lint(), [
 	{
 		severity: 'error',
 		message: 'unmatched closing tag',
@@ -148,8 +148,18 @@ assert.deepStrictEqual(b.lint(), [
 		startCol: 14,
 		startIndex: 14,
 		endLine: 0,
-		endCol: 18,
-		endIndex: 18,
+		endCol: 20,
+		endIndex: 20,
+	},
+	{
+		severity: 'warning',
+		message: 'obsolete HTML tag',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 20,
+		endIndex: 20,
 	},
 ]);
 ```

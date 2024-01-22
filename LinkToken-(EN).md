@@ -159,37 +159,48 @@ Report potential grammar errors.
 
 ```js
 // lint
-var {firstChild} = Parser.parse('[[%61{{lj|b}}|c|]]');
-assert.deepStrictEqual(firstChild.lint(), [
+var {firstChild: {lastChild}} = Parser.parse('[//a [[%61{{lj|b}}|c|]]]');
+assert.equal(lastChild, '[[%61{{lj|b}}|c|]]');
+assert.deepStrictEqual(lastChild.lint(), [
 	{
 		severity: 'warning',
 		message: 'template in an internal link target',
 		startLine: 0,
-		startCol: 2,
-		startIndex: 2,
+		startCol: 7,
+		startIndex: 7,
 		endLine: 0,
-		endCol: 13,
-		endIndex: 13,
+		endCol: 18,
+		endIndex: 18,
 	},
 	{
 		severity: 'error',
 		message: 'unnecessary URL encoding in an internal link',
 		startLine: 0,
-		startCol: 2,
-		startIndex: 2,
+		startCol: 7,
+		startIndex: 7,
 		endLine: 0,
-		endCol: 13,
-		endIndex: 13,
+		endCol: 18,
+		endIndex: 18,
 	},
 	{
 		severity: 'warning',
 		message: 'additional "|" in the link text',
 		startLine: 0,
-		startCol: 14,
-		startIndex: 14,
+		startCol: 19,
+		startIndex: 19,
 		endLine: 0,
-		endCol: 16,
-		endIndex: 16,
+		endCol: 21,
+		endIndex: 21,
+	},
+	{
+		severity: 'error',
+		message: 'internal link in an external link',
+		startLine: 0,
+		startCol: 5,
+		startIndex: 5,
+		endLine: 0,
+		endCol: 23,
+		endIndex: 23,
 	},
 ]);
 ```

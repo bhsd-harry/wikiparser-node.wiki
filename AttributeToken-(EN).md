@@ -105,10 +105,11 @@ Report potential grammar errors.
 
 ```js
 // lint
-var [lang, tabindex, style] = Parser.parse('<p xml:lang=zh tabindex=1 style="filter:blur(5px)>')
+var [lang, tabindex, align, style] = Parser.parse('<p xml:lang=zh tabindex=1 align=center style="filter:blur(5px)>')
 	.querySelectorAll('html-attr');
 assert.equal(lang, 'xml:lang=zh');
 assert.equal(tabindex, 'tabindex=1');
+assert.equal(align, 'align=center');
 assert.equal(style, 'style="filter:blur(5px)');
 assert.deepStrictEqual(lang.lint(), [
 	{
@@ -134,26 +135,38 @@ assert.deepStrictEqual(tabindex.lint(), [
 		endIndex: 25,
 	},
 ]);
+assert.deepStrictEqual(align.lint(), [
+	{
+		severity: 'warning',
+		message: 'obsolete attribute',
+		startLine: 0,
+		startCol: 26,
+		startIndex: 26,
+		endLine: 0,
+		endCol: 31,
+		endIndex: 31,
+	},
+]);
 assert.deepStrictEqual(style.lint(), [
 	{
 		severity: 'warning',
 		message: 'unclosed quotes',
 		startLine: 0,
-		startCol: 32,
-		startIndex: 32,
+		startCol: 45,
+		startIndex: 45,
 		endLine: 0,
-		endCol: 49,
-		endIndex: 49,
+		endCol: 62,
+		endIndex: 62,
 	},
 	{
 		severity: 'error',
 		message: 'insecure style',
 		startLine: 0,
-		startCol: 33,
-		startIndex: 33,
+		startCol: 46,
+		startIndex: 46,
 		endLine: 0,
-		endCol: 49,
-		endIndex: 49,
+		endCol: 62,
+		endIndex: 62,
 	},
 ]);
 ```

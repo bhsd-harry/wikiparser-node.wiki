@@ -111,18 +111,18 @@ assert.equal(td, '\n|a');
 
 ```js
 // lint
-var td = Parser.parse('{|\n|rowspan=2|a|b\n|}').querySelector('td');
-assert.equal(td, '\n|rowspan=2|a|b');
+var td = Parser.parse('{|\n|\na||b\n|}').querySelector('td');
+assert.equal(td, '\n|\na||b');
 assert.deepEqual(td.lint(), [
 	{
-		severity: 'warning',
+		severity: 'error',
 		message: 'additional "|" in a table cell',
 		startLine: 1,
-		startCol: 11,
-		startIndex: 14,
-		endLine: 1,
-		endCol: 14,
-		endIndex: 17,
+		startCol: 1,
+		startIndex: 4,
+		endLine: 2,
+		endCol: 4,
+		endIndex: 9,
 	},
 ]);
 ```

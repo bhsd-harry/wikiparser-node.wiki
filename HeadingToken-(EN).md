@@ -68,9 +68,9 @@ Report potential grammar errors.
 ```js
 // lint
 var header = Parser.parse(`<p
-=a==
+=a''==
 >`).querySelector('heading');
-assert.equal(header, '=a==');
+assert.equal(header, "=a''==");
 assert.deepStrictEqual(header.lint(), [
 	{
 		severity: 'error',
@@ -79,8 +79,8 @@ assert.deepStrictEqual(header.lint(), [
 		startCol: 1,
 		startIndex: 4,
 		endLine: 1,
-		endCol: 3,
-		endIndex: 6,
+		endCol: 5,
+		endIndex: 8,
 	},
 	{
 		severity: 'error',
@@ -89,8 +89,8 @@ assert.deepStrictEqual(header.lint(), [
 		startCol: 1,
 		startIndex: 4,
 		endLine: 1,
-		endCol: 3,
-		endIndex: 6,
+		endCol: 5,
+		endIndex: 8,
 	},
 	{
 		severity: 'error',
@@ -99,10 +99,20 @@ assert.deepStrictEqual(header.lint(), [
 		startCol: 0,
 		startIndex: 3,
 		endLine: 1,
-		endCol: 4,
-		endIndex: 7,
+		endCol: 6,
+		endIndex: 9,
 	},
-])
+	{
+		severity: 'error',
+		message: 'unbalanced italic apostrophes in a section header',
+		startLine: 1,
+		startCol: 1,
+		startIndex: 4,
+		endLine: 1,
+		endCol: 3,
+		endIndex: 6,
+	},
+]);
 ```
 
 </details>
