@@ -425,22 +425,187 @@ assert.strictEqual(
 ## json
 
 <details>
-	<summary>展开</summary>
+	<summary>🌐 展开</summary>
 
 **param**: `string` 文件名  
 将语法树保存为 JSON。保存的 JSON 文件都在 wikiparser-node 的 printed/ 路径下。
 
 ```js
 // json
-assert.deepStrictEqual(Parser.parse('[[a]]').json(), {
-	childNodes: [{
-		childNodes: [{
-			childNodes: ['a'],
-			type: 'link-target',
-		}],
-		name: 'A',
-		type: 'link',
-	}],
+assert.deepStrictEqual(Parser.parse('==a==').json(), {
+	childNodes: [
+		{
+			childNodes: [
+				{
+					childNodes: [
+						{
+							data: 'a',
+						},
+					],
+					type: 'heading-title',
+				},
+				{
+					childNodes: [
+						{
+							data: '',
+						},
+					],
+					type: 'heading-trail',
+				},
+			],
+			type: 'heading',
+			level: 2,
+		},
+	],
+	type: 'root',
+});
+assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
+	childNodes: [
+		{
+			childNodes: [
+				{
+					childNodes: [
+						{
+							data: 'b',
+						},
+					],
+					type: 'arg-name',
+				},
+				{
+					childNodes: [
+						{
+							data: 'B',
+						},
+					],
+					type: 'arg-default',
+				},
+			],
+			name: 'b',
+			type: 'arg',
+			default: 'B',
+		},
+	],
+	type: 'root',
+});
+assert.deepStrictEqual(Parser.parse('<br/>').json(), {
+	childNodes: [
+		{
+			childNodes: [
+				{
+					childNodes: [],
+					name: 'br',
+					type: 'html-attrs',
+				},
+			],
+			name: 'br',
+			type: 'html',
+			closing: false,
+			selfClosing: true,
+		},
+	],
+	type: 'root',
+});
+assert.deepStrictEqual(Parser.parse('<!--c').json(), {
+	childNodes: [
+		{
+			childNodes: [
+				{
+					data: 'c',
+				},
+			],
+			type: 'comment',
+			closed: false,
+		},
+	],
+	type: 'root',
+});
+assert.deepStrictEqual(Parser.parse('{{lc:d}}').json(), {
+	childNodes: [
+		{
+			childNodes: [
+				{
+					childNodes: [
+						{
+							data: 'lc',
+						},
+					],
+					type: 'magic-word-name',
+				},
+				{
+					childNodes: [
+						{
+							childNodes: [],
+							type: 'parameter-key',
+						},
+						{
+							childNodes: [
+								{
+									data: 'd',
+								},
+							],
+							type: 'parameter-value',
+						},
+					],
+					name: '1',
+					type: 'parameter',
+					anon: true,
+				},
+			],
+			name: 'lc',
+			type: 'magic-word',
+		},
+	],
+	type: 'root',
+});
+assert.deepStrictEqual(Parser.parse('{|\n!e').json(), {
+	childNodes: [
+		{
+			childNodes: [
+				{
+					childNodes: [
+						{
+							data: '{|',
+						},
+					],
+					type: 'table-syntax',
+				},
+				{
+					childNodes: [],
+					name: 'table',
+					type: 'table-attrs',
+				},
+				{
+					childNodes: [
+						{
+							childNodes: [
+								{
+									data: '\n!',
+								},
+							],
+							type: 'table-syntax',
+						},
+						{
+							childNodes: [],
+							name: 'td',
+							type: 'table-attrs',
+						},
+						{
+							childNodes: [
+								{
+									data: 'e',
+								},
+							],
+							type: 'td-inner',
+						},
+					],
+					type: 'td',
+					subtype: 'th',
+				},
+			],
+			type: 'table',
+			closed: false,
+		},
+	],
 	type: 'root',
 });
 ```
