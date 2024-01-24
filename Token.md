@@ -479,17 +479,18 @@ assert.deepStrictEqual(
 
 ```js
 // redoQuotes
-var root = Parser.parse("''a'''");
+var root = Parser.parse("''[[a]]'''");
 assert.deepStrictEqual(root.childNodes.map(String), [
 	"''",
-	"a'",
+	"[[a]]",
+	"'",
 	"''",
 ]);
 root.append("b''");
 root.redoQuotes();
 assert.deepStrictEqual(root.childNodes.map(String), [
 	"''",
-	'a',
+	'[[a]]',
 	"'''",
 	'b',
 	"''",

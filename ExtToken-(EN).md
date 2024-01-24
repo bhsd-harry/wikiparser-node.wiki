@@ -58,7 +58,7 @@ assert.equal(firstChild, '<ref></ref>');
 ## innerText
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `string`  
 The text content of the tag, read-only.

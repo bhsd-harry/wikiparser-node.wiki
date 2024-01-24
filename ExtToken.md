@@ -58,7 +58,7 @@ assert.equal(firstChild, '<ref></ref>');
 ## innerText
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string`  
 内部 wikitext，只读。

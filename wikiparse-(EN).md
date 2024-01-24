@@ -40,7 +40,7 @@ wikiparse.setI18N(i18n);
 	<summary>Expand</summary>
 
 **param**: [`Config`](./types-%28EN%29#config)  
-Set the parsing configuration. Preset configurations include [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](../blob/main/config/.schema.json) for the relevant content.
+Set the parsing configuration. Preset configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](../blob/main/config/.schema.json) for the relevant content.
 
 ```javascript
 const config = await (await fetch('https://bhsd-harry.github.io/wikiparser-node/config/zhwiki.json')).json();

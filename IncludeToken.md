@@ -3,8 +3,8 @@
 	- [name](#name)
 	- [closed](#closed)
 	- [selfClosing](#selfclosing)
-	- [hidden](#hidden)
 	- [innerText](#innertext)
+	- [hidden](#hidden)
 - [Methods](#methods)
 	- [lint](#lint)
 	- [cloneNode](#clonenode)
@@ -77,6 +77,25 @@ assert.equal(firstChild, '<includeonly/>');
 
 </details>
 
+## innerText
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string`  
+内部 wikitext。
+
+```js
+// innerText
+var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
+assert.equal(firstChild, '<includeonly>a</includeonly>');
+assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = 'b';
+assert.equal(firstChild, '<includeonly>b</includeonly>');
+```
+
+</details>
+
 ## hidden
 
 <details>
@@ -90,25 +109,6 @@ IncludeToken 不可见，只读。
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert(firstChild.hidden);
-```
-
-</details>
-
-## innerText
-
-<details>
-	<summary>展开</summary>
-
-**type**: `string`  
-内部 wikitext。
-
-```js
-// innerText
-var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
-assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert.strictEqual(firstChild.innerText, 'a');
-firstChild.innerText = 'b';
-assert.equal(firstChild, '<includeonly>b</includeonly>');
 ```
 
 </details>
