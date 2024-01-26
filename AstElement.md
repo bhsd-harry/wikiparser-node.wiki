@@ -21,6 +21,7 @@
 	- [removeAt](#removeat)
 	- [insertAt](#insertat)
 	- [closest](#closest)
+	- [querySelectorAll](#queryselectorall)
 	- [append](#append)
 	- [replaceChildren](#replacechildren)
 	- [setText](#settext)
@@ -32,7 +33,6 @@
 	- [querySelector](#queryselector)
 	- [getElementByTypes](#getelementbytypes)
 	- [getElementById](#getelementbyid)
-	- [querySelectorAll](#queryselectorall)
 	- [getElementsByClassName](#getelementsbyclassname)
 	- [getElementsByTagName](#getelementsbytagname)
 	- [getLine](#getline)
@@ -334,6 +334,29 @@ assert.equal(link, '[[a]]');
 assert.equal(firstChild, 'a');
 assert.strictEqual(firstChild.closest('root'), root);
 assert.strictEqual(firstChild.closest('link'), link);
+```
+
+</details>
+
+## querySelectorAll
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `string` 选择器  
+**returns**: [`Token[]`](./Token)  
+符合选择器的所有后代节点。
+
+```js
+// querySelectorAll
+var root = Parser.parse('<p><i>'),
+	{firstChild, lastChild} = root;
+assert.equal(firstChild, '<p>');
+assert.equal(lastChild, '<i>');
+assert.deepStrictEqual(root.querySelectorAll('html'), [
+	firstChild,
+	lastChild,
+]);
 ```
 
 </details>
@@ -690,29 +713,6 @@ var root = Parser.parse('<p id=a>'),
 	{firstChild} = root;
 assert.equal(firstChild, '<p id=a>');
 assert.strictEqual(root.getElementById('a'), firstChild);
-```
-
-</details>
-
-## querySelectorAll
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` 选择器  
-**returns**: [`Token[]`](./Token)  
-符合选择器的所有后代节点。
-
-```js
-// querySelectorAll
-var root = Parser.parse('<p><i>'),
-	{firstChild, lastChild} = root;
-assert.equal(firstChild, '<p>');
-assert.equal(lastChild, '<i>');
-assert.deepStrictEqual(root.querySelectorAll('html'), [
-	firstChild,
-	lastChild,
-]);
 ```
 
 </details>
