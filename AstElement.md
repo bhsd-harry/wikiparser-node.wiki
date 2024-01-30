@@ -433,20 +433,26 @@ assert.strictEqual(
 ```js
 // json
 assert.deepStrictEqual(Parser.parse('==a==').json(), {
+	range: [0, 5],
 	childNodes: [
 		{
+			range: [0, 5],
 			childNodes: [
 				{
+					range: [2, 3],
 					childNodes: [
 						{
+							range: [2, 3],
 							data: 'a',
 						},
 					],
 					type: 'heading-title',
 				},
 				{
+					range: [5, 5],
 					childNodes: [
 						{
+							range: [5, 5],
 							data: '',
 						},
 					],
@@ -460,20 +466,26 @@ assert.deepStrictEqual(Parser.parse('==a==').json(), {
 	type: 'root',
 });
 assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
+	range: [0, 9],
 	childNodes: [
 		{
+			range: [0, 9],
 			childNodes: [
 				{
+					range: [3, 4],
 					childNodes: [
 						{
+							range: [3, 4],
 							data: 'b',
 						},
 					],
 					type: 'arg-name',
 				},
 				{
+					range: [5, 6],
 					childNodes: [
 						{
+							range: [5, 6],
 							data: 'B',
 						},
 					],
@@ -488,10 +500,13 @@ assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
 	type: 'root',
 });
 assert.deepStrictEqual(Parser.parse('<br/>').json(), {
+	range: [0, 5],
 	childNodes: [
 		{
+			range: [0, 5],
 			childNodes: [
 				{
+					range: [3, 3],
 					childNodes: [],
 					name: 'br',
 					type: 'html-attrs',
@@ -506,10 +521,13 @@ assert.deepStrictEqual(Parser.parse('<br/>').json(), {
 	type: 'root',
 });
 assert.deepStrictEqual(Parser.parse('<!--c').json(), {
+	range: [0, 5],
 	childNodes: [
 		{
+			range: [0, 5],
 			childNodes: [
 				{
+					range: [4, 5],
 					data: 'c',
 				},
 			],
@@ -520,26 +538,34 @@ assert.deepStrictEqual(Parser.parse('<!--c').json(), {
 	type: 'root',
 });
 assert.deepStrictEqual(Parser.parse('{{lc:d}}').json(), {
+	range: [0, 8],
 	childNodes: [
 		{
+			range: [0, 8],
 			childNodes: [
 				{
+					range: [2, 4],
 					childNodes: [
 						{
+							range: [2, 4],
 							data: 'lc',
 						},
 					],
 					type: 'magic-word-name',
 				},
 				{
+					range: [5, 6],
 					childNodes: [
 						{
+							range: [5, 5],
 							childNodes: [],
 							type: 'parameter-key',
 						},
 						{
+							range: [5, 6],
 							childNodes: [
 								{
+									range: [5, 6],
 									data: 'd',
 								},
 							],
@@ -558,40 +584,51 @@ assert.deepStrictEqual(Parser.parse('{{lc:d}}').json(), {
 	type: 'root',
 });
 assert.deepStrictEqual(Parser.parse('{|\n!e').json(), {
+	range: [0, 5],
 	childNodes: [
 		{
+			range: [0, 5],
 			childNodes: [
 				{
+					range: [0, 2],
 					childNodes: [
 						{
+							range: [0, 2],
 							data: '{|',
 						},
 					],
 					type: 'table-syntax',
 				},
 				{
+					range: [2, 2],
 					childNodes: [],
 					name: 'table',
 					type: 'table-attrs',
 				},
 				{
+					range: [2, 5],
 					childNodes: [
 						{
+							range: [2, 4],
 							childNodes: [
 								{
+									range: [2, 4],
 									data: '\n!',
 								},
 							],
 							type: 'table-syntax',
 						},
 						{
+							range: [4, 4],
 							childNodes: [],
 							name: 'td',
 							type: 'table-attrs',
 						},
 						{
+							range: [4, 5],
 							childNodes: [
 								{
+									range: [4, 5],
 									data: 'e',
 								},
 							],
