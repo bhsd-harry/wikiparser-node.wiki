@@ -11,7 +11,7 @@
 
 # 简介
 
-这是浏览器端的[插件](./Browser#lint)添加的全局构造器，可以用于报告潜在的语法错误，并用于 [CodeMirror](https://codemirror.net) 等网页编辑器（[示例](https://bhsd-harry.github.io/wikiparser-node/index.html#linter)）。
+这是浏览器端的[插件](./Browser#lint)添加的全局构造器，可以用于报告潜在的语法错误，并用于 [CodeMirror](https://codemirror.net) 等网页编辑器（[示例](https://bhsd-harry.github.io/wikiparser-node/#linter)）。
 
 # Properties
 

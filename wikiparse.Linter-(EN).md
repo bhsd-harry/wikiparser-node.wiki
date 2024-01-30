@@ -11,7 +11,7 @@
 
 # Introduction
 
-This is a global constructor added by the browser [extension](./Browser-%28EN%29#lint), which can be used to report potential grammar errors and for online editors such as [CodeMirror](https://codemirror.net) ([demo](https://bhsd-harry.github.io/wikiparser-node/index.html#linter)).
+This is a global constructor added by the browser [extension](./Browser-%28EN%29#lint), which can be used to report potential grammar errors and for online editors such as [CodeMirror](https://codemirror.net) ([demo](https://bhsd-harry.github.io/wikiparser-node/#linter)).
 
 # Properties
 
