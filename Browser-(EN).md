@@ -21,13 +21,13 @@ If you are using wikiparser-node through [extensions](#extensions), skip this se
 You can download the code through CDN, such as:
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser"></script>
 ```
 
 or
 
 ```html
-<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.min.js"></script>
+<script src="//unpkg.com/wikiparser-node@browser"></script>
 ```
 
 This script will add a global variable [`Parser`](./Parser-%28EN%29).
