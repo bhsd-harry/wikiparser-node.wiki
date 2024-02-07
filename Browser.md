@@ -21,13 +21,13 @@
 可以通过 CDN 下载代码，如：
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser"></script>
 ```
 
 或
 
 ```html
-<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.min.js"></script>
+<script src="//unpkg.com/wikiparser-node@browser"></script>
 ```
 
 这段脚本会添加一个全局变量 [`Parser`](./Parser)。
