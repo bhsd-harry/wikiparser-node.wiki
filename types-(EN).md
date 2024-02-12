@@ -60,6 +60,9 @@ Parse configuration.
 
 Grammar error.
 
+**property**: `rule` rule name  
+**type**: `string`  
+
 **property**: `message` error type  
 **type**: `string`  
 

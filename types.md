@@ -60,6 +60,9 @@
 
 语法错误。
 
+**property**: `rule` 规则名  
+**type**: `string`  
+
 **property**: `message` 错误类型  
 **type**: `string`  
 
