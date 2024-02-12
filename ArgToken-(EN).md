@@ -73,6 +73,7 @@ var noinclude = Parser.parse('{{{a}}}').firstChild;
 assert.equal(noinclude, '{{{a}}}');
 assert.deepEqual(noinclude.lint(), [
 	{
+		rule: 'no-arg',
 		severity: 'error',
 		message: 'unexpected template argument',
 		startLine: 0,
@@ -87,6 +88,7 @@ var include = Parser.parse('{{{a|b|c}}}', true).firstChild;
 assert.equal(include, '{{{a|b|c}}}');
 assert.deepEqual(include.lint(), [
 	{
+		rule: 'no-ignored',
 		severity: 'error',
 		message: 'invisible content inside triple braces',
 		startLine: 0,

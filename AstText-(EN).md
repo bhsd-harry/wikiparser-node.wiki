@@ -93,6 +93,7 @@ var {firstChild} = Parser.parse('{{[[<div');
 assert.equal(firstChild, '{{[[<div');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
+		rule: 'lonely-bracket',
 		severity: 'error',
 		message: 'lonely "{"',
 		startLine: 0,
@@ -103,6 +104,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 2,
 	},
 	{
+		rule: 'lonely-bracket',
 		severity: 'error',
 		message: 'lonely "["',
 		startLine: 0,
@@ -113,6 +115,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 4,
 	},
 	{
+		rule: 'tag-like',
 		severity: 'warning',
 		message: 'lonely "<"',
 		startLine: 0,

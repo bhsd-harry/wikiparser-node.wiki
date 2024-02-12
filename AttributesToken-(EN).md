@@ -212,6 +212,7 @@ var attrs = Parser.parse('</p id=a / id=b>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a / id=b');
 assert.deepStrictEqual(attrs.lint(), [
 	{
+		rule: 'no-ignored',
 		severity: 'error',
 		message: 'attributes of a closing tag',
 		startLine: 0,
@@ -222,6 +223,7 @@ assert.deepStrictEqual(attrs.lint(), [
 		endIndex: 15,
 	},
 	{
+		rule: 'no-ignored',
 		severity: 'error',
 		message: 'containing invalid attribute',
 		startLine: 0,
@@ -232,6 +234,7 @@ assert.deepStrictEqual(attrs.lint(), [
 		endIndex: 11,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'duplicated id attribute',
 		startLine: 0,
@@ -242,6 +245,7 @@ assert.deepStrictEqual(attrs.lint(), [
 		endIndex: 8,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'duplicated id attribute',
 		startLine: 0,

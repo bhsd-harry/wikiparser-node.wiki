@@ -65,6 +65,7 @@ var {firstChild} = Parser.parse('{|\na');
 assert.equal(firstChild, '{|\na');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
+		rule: 'fostered-content',
 		severity: 'error',
 		message: 'content to be moved out from the table',
 		startLine: 1,
@@ -75,6 +76,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 4,
 	},
 	{
+		rule: 'unclosed-table',
 		severity: 'error',
 		message: 'unclosed table',
 		startLine: 0,

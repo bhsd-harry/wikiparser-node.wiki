@@ -90,6 +90,7 @@ var {firstChild} = Parser.parse('<!--');
 assert.equal(firstChild, '<!--');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
+		rule: 'unclosed-comment',
 		severity: 'error',
 		message: 'unclosed HTML comment',
 		startLine: 0,

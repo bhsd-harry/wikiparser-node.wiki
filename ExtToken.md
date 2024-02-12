@@ -89,6 +89,7 @@ var root = Parser.parse('<b title="a<ref>aa</ref>">aaa</b>'),
 assert.equal(ref, '<ref>aa</ref>');
 assert.deepStrictEqual(ref.lint(), [
 	{
+		rule: 'parsing-order',
 		severity: 'error',
 		message: 'extension tag in HTML tag attributes',
 		startLine: 0,

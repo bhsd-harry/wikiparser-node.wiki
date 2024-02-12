@@ -115,6 +115,7 @@ var td = Parser.parse('{|\n|\na||b\n|}').querySelector('td');
 assert.equal(td, '\n|\na||b');
 assert.deepEqual(td.lint(), [
 	{
+		rule: 'pipe-like',
 		severity: 'error',
 		message: 'additional "|" in a table cell',
 		startLine: 1,

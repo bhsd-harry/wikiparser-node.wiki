@@ -93,6 +93,7 @@ Report potential grammar errors.
 var {firstChild} = Parser.parse('[[category:a#]]');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
+		rule: 'no-ignored',
 		severity: 'error',
 		message: 'useless fragment',
 		startLine: 0,

@@ -145,6 +145,7 @@ Report potential grammar errors.
 var {firstChild} = Parser.parse('[[file:a|frameless|framed|left|none|sub|top|b|c]]');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'duplicated image caption parameter',
 		startLine: 0,
@@ -155,6 +156,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 45,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'duplicated image caption parameter',
 		startLine: 0,
@@ -165,6 +167,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 47,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'conflicting image frame parameter',
 		startLine: 0,
@@ -175,6 +178,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 18,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'conflicting image frame parameter',
 		startLine: 0,
@@ -185,6 +189,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 25,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'conflicting image horizontal-alignment parameter',
 		startLine: 0,
@@ -195,6 +200,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 30,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'conflicting image horizontal-alignment parameter',
 		startLine: 0,
@@ -205,6 +211,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 35,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'conflicting image vertical-alignment parameter',
 		startLine: 0,
@@ -215,6 +222,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 39,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'conflicting image vertical-alignment parameter',
 		startLine: 0,

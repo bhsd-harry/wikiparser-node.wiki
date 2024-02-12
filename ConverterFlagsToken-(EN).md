@@ -97,6 +97,7 @@ Report potential grammar errors.
 var flags = Parser.parse('-{h|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.lint(), [
 	{
+		rule: 'no-ignored',
 		severity: 'error',
 		message: 'invalid conversion flag',
 		startLine: 0,

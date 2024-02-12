@@ -70,6 +70,7 @@ var {lastChild} = Parser.parse("''''");
 assert.equal(lastChild, "'''");
 assert.deepStrictEqual(lastChild.lint(), [
 	{
+		rule: 'lonely-apos',
 		severity: 'error',
 		message: `lonely "'"`,
 		startLine: 0,

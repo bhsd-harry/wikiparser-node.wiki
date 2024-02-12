@@ -131,6 +131,7 @@ var include = Parser.parse('<includeonly>a');
 assert.equal(include, '<includeonly>a');
 assert.deepEqual(include.lint(), [
 	{
+		rule: 'unclosed-comment',
 		severity: 'error',
 		message: 'unclosed <includeonly>',
 		startLine: 0,

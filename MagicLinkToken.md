@@ -79,6 +79,7 @@ var {firstChild} = Parser.parse('http://a。b');
 assert.equal(firstChild, 'http://a。b');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
+		rule: 'unterminated-url',
 		severity: 'warning',
 		message: 'full-width punctuation in URL',
 		startLine: 0,

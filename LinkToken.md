@@ -163,6 +163,7 @@ var {firstChild: {lastChild}} = Parser.parse('[//a [[%61{{lj|b}}|c|]]]');
 assert.equal(lastChild, '[[%61{{lj|b}}|c|]]');
 assert.deepStrictEqual(lastChild.lint(), [
 	{
+		rule: 'unknown-page',
 		severity: 'warning',
 		message: 'template in an internal link target',
 		startLine: 0,
@@ -173,6 +174,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 		endIndex: 18,
 	},
 	{
+		rule: 'url-encoding',
 		severity: 'error',
 		message: 'unnecessary URL encoding in an internal link',
 		startLine: 0,
@@ -183,6 +185,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 		endIndex: 18,
 	},
 	{
+		rule: 'pipe-like',
 		severity: 'warning',
 		message: 'additional "|" in the link text',
 		startLine: 0,
@@ -193,6 +196,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 		endIndex: 21,
 	},
 	{
+		rule: 'nested-link',
 		severity: 'error',
 		message: 'internal link in an external link',
 		startLine: 0,

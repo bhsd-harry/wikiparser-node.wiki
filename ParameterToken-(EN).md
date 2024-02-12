@@ -111,6 +111,7 @@ var parameter = Parser.parse('{{a|http://a.com/index.php?a=1}}').querySelector('
 assert.equal(parameter, 'http://a.com/index.php?a=1');
 assert.deepStrictEqual(parameter.lint(), [
 	{
+		rule: 'unescaped',
 		severity: 'error',
 		message: 'unescaped query string in an anonymous parameter',
 		startLine: 0,

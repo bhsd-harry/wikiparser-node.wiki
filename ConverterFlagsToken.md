@@ -97,6 +97,7 @@ assert.deepStrictEqual(flags.getVariantFlags(), new Set(['zh-cn']));
 var flags = Parser.parse('-{h|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.lint(), [
 	{
+		rule: 'no-ignored',
 		severity: 'error',
 		message: 'invalid conversion flag',
 		startLine: 0,

@@ -113,6 +113,7 @@ assert.equal(align, 'align=center');
 assert.equal(style, 'style="filter:blur(5px)');
 assert.deepStrictEqual(lang.lint(), [
 	{
+		rule: 'illegal-attr',
 		severity: 'error',
 		message: 'illegal attribute name',
 		startLine: 0,
@@ -125,6 +126,7 @@ assert.deepStrictEqual(lang.lint(), [
 ]);
 assert.deepStrictEqual(tabindex.lint(), [
 	{
+		rule: 'illegal-attr',
 		severity: 'error',
 		message: 'nonzero tabindex',
 		startLine: 0,
@@ -137,6 +139,7 @@ assert.deepStrictEqual(tabindex.lint(), [
 ]);
 assert.deepStrictEqual(align.lint(), [
 	{
+		rule: 'obsolete-attr',
 		severity: 'warning',
 		message: 'obsolete attribute',
 		startLine: 0,
@@ -149,6 +152,7 @@ assert.deepStrictEqual(align.lint(), [
 ]);
 assert.deepStrictEqual(style.lint(), [
 	{
+		rule: 'unclosed-quote',
 		severity: 'warning',
 		message: 'unclosed quotes',
 		startLine: 0,
@@ -159,6 +163,7 @@ assert.deepStrictEqual(style.lint(), [
 		endIndex: 62,
 	},
 	{
+		rule: 'insecure-style',
 		severity: 'error',
 		message: 'insecure style',
 		startLine: 0,

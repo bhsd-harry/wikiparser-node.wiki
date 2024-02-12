@@ -157,6 +157,7 @@ var param = Parser.parse('[[file:a|link=%25]]').querySelector('image-parameter')
 assert.equal(param, 'link=%25');
 assert.deepStrictEqual(param.lint(), [
 	{
+		rule: 'url-encoding',
 		severity: 'error',
 		message: 'unnecessary URL encoding in an internal link',
 		startLine: 0,

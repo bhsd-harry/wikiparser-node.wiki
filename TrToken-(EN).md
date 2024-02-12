@@ -34,6 +34,7 @@ var tr = Parser.parse('{|\n|-\na\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\na');
 assert.deepStrictEqual(tr.lint(), [
 	{
+		rule: 'fostered-content',
 		severity: 'error',
 		message: 'content to be moved out from the table',
 		startLine: 2,

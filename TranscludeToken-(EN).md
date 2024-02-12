@@ -157,6 +157,7 @@ assert.equal(a, '{{#invoke:[a]#a}}');
 assert.equal(b, '{{#invoke:b|b|b=1|b=2}}');
 assert.deepEqual(a.lint(), [
 	{
+		rule: 'no-ignored',
 		severity: 'error',
 		message: 'useless fragment',
 		startLine: 0,
@@ -167,6 +168,7 @@ assert.deepEqual(a.lint(), [
 		endIndex: 15,
 	},
 	{
+		rule: 'invalid-invoke',
 		severity: 'error',
 		message: 'illegal module name',
 		startLine: 0,
@@ -177,6 +179,7 @@ assert.deepEqual(a.lint(), [
 		endIndex: 15,
 	},
 	{
+		rule: 'invalid-invoke',
 		severity: 'error',
 		message: 'missing module function',
 		startLine: 0,
@@ -189,6 +192,7 @@ assert.deepEqual(a.lint(), [
 ]);
 assert.deepEqual(b.lint(), [
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'duplicated parameter',
 		startLine: 0,
@@ -199,6 +203,7 @@ assert.deepEqual(b.lint(), [
 		endIndex: 34,
 	},
 	{
+		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'duplicated parameter',
 		startLine: 0,

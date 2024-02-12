@@ -73,6 +73,7 @@ var header = Parser.parse(`<p
 assert.equal(header, "=a''==");
 assert.deepStrictEqual(header.lint(), [
 	{
+		rule: 'h1',
 		severity: 'error',
 		message: '<h1>',
 		startLine: 1,
@@ -83,6 +84,7 @@ assert.deepStrictEqual(header.lint(), [
 		endIndex: 8,
 	},
 	{
+		rule: 'unbalanced-header',
 		severity: 'error',
 		message: 'unbalanced "=" in a section header',
 		startLine: 1,
@@ -93,6 +95,7 @@ assert.deepStrictEqual(header.lint(), [
 		endIndex: 8,
 	},
 	{
+		rule: 'parsing-order',
 		severity: 'error',
 		message: 'section header in a HTML tag',
 		startLine: 1,
@@ -103,6 +106,7 @@ assert.deepStrictEqual(header.lint(), [
 		endIndex: 9,
 	},
 	{
+		rule: 'format-leakage',
 		severity: 'error',
 		message: 'unbalanced italic apostrophes in a section header',
 		startLine: 1,
