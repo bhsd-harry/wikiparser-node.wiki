@@ -16,7 +16,7 @@ A simplified API is provided for browsers, which does not support modifying the 
 
 # Direct use
 
-If you are using wikiparser-node through [extensions](#extensions), skip this section.
+If you are using WikiParser-Node through [extensions](#extensions), skip this section.
 
 You can download the code through CDN, such as:
 

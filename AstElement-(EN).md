@@ -428,7 +428,7 @@ assert.strictEqual(
 	<summary>🌐 Expand</summary>
 
 **param**: `string` file name  
-Save the syntax tree as JSON. The saved JSON files are in the printed/ path of wikiparser-node.
+Save the syntax tree as JSON. The saved JSON files are in the printed/ path of WikiParser-Node.
 
 ```js
 // json

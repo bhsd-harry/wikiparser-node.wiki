@@ -44,7 +44,7 @@ import Parser from 'wikiparser-node'; // ES module
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-指定解析设置的绝对路径或相对于 wikiparser-node 的路径。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](../blob/main/config/.schema.json) 填入相关内容。
+指定解析设置的绝对路径或相对于 WikiParser-Node 的路径。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](../blob/main/config/.schema.json) 填入相关内容。
 
 ```js
 // config
@@ -64,7 +64,7 @@ assert.strictEqual(firstChild.type, 'text'); // 中文维基百科未启用<img>
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-指定语法错误信息需要用到的语言文件的绝对路径或相对于 wikiparser-node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
+指定语法错误信息需要用到的语言文件的绝对路径或相对于 WikiParser-Node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
 
 ```js
 // i18n

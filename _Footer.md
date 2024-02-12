@@ -1,6 +1,6 @@
 ## 相关 NPM 包
 
-[**wikilint**](https://npmjs.com/package/wikilint)
+[**WikiLint**](https://npmjs.com/package/wikilint)
 
 对维基文本批量执行语法检查的命令行工具
 
@@ -10,7 +10,7 @@
 
 ## Related NPM Packages
 
-[**wikilint**](https://npmjs.com/package/wikilint)
+[**WikiLint**](https://npmjs.com/package/wikilint)
 
 A command-line tool that performs linting on Wikitext in bulk
 

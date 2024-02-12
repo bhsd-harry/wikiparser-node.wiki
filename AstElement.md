@@ -428,7 +428,7 @@ assert.strictEqual(
 	<summary>🌐 展开</summary>
 
 **param**: `string` 文件名  
-将语法树保存为 JSON。保存的 JSON 文件都在 wikiparser-node 的 printed/ 路径下。
+将语法树保存为 JSON。保存的 JSON 文件都在 WikiParser-Node 的 printed/ 路径下。
 
 ```js
 // json
