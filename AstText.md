@@ -123,6 +123,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 8,
 		endIndex: 8,
+		suggestions: [
+			{
+				desc: 'escape',
+				range: [4, 5],
+				text: '&lt;',
+			},
+		],
 	},
 ])
 ```

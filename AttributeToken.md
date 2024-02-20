@@ -135,6 +135,18 @@ assert.deepStrictEqual(tabindex.lint(), [
 		endLine: 0,
 		endCol: 25,
 		endIndex: 25,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [15, 25],
+				text: '',
+			},
+			{
+				desc: '0 tabindex',
+				range: [24, 25],
+				text: '0',
+			}
+		],
 	},
 ]);
 assert.deepStrictEqual(align.lint(), [
@@ -161,6 +173,10 @@ assert.deepStrictEqual(style.lint(), [
 		endLine: 0,
 		endCol: 62,
 		endIndex: 62,
+		fix: {
+			range: [62, 62],
+			text: '"',
+		},
 	},
 	{
 		rule: 'insecure-style',

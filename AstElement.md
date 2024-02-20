@@ -39,7 +39,6 @@
 	- [prepend](#prepend)
 	- [removeChild](#removechild)
 	- [insertBefore](#insertbefore)
-	- [echo](#echo)
 
 </details>
 
@@ -873,21 +872,6 @@ assert.equal(root, '');
 var root = Parser.parse('a');
 root.insertBefore('b', root.firstChild);
 assert.equal(root, 'ba');
-```
-
-</details>
-
-## echo
-
-<details>
-	<summary>展开</summary>
-
-在命令行界面上以 XML 格式彩色打印语法树。
-
-```js
-// echo
-var root = Parser.parse('[[a]]');
-root.echo(); // 请自行运行 Node.js 测试效果
 ```
 
 </details>

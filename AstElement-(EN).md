@@ -39,7 +39,6 @@
 	- [prepend](#prepend)
 	- [removeChild](#removechild)
 	- [insertBefore](#insertbefore)
-	- [echo](#echo)
 
 </details>
 
@@ -873,21 +872,6 @@ Insert a child node before the specified position.
 var root = Parser.parse('a');
 root.insertBefore('b', root.firstChild);
 assert.equal(root, 'ba');
-```
-
-</details>
-
-## echo
-
-<details>
-	<summary>Expand</summary>
-
-Print the syntax tree in XML format on the command line.
-
-```js
-// echo
-var root = Parser.parse('[[a]]');
-root.echo(); // Please run in a Node.js shell to see the output
 ```
 
 </details>

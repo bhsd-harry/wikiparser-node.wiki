@@ -97,6 +97,18 @@ assert.deepEqual(include.lint(), [
 		endLine: 0,
 		endCol: 8,
 		endIndex: 8,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [6, 8],
+				text: '',
+			},
+			{
+				desc: 'escape',
+				range: [6, 7],
+				text: '{{!}}',
+			},
+		],
 	},
 ]);
 ```
