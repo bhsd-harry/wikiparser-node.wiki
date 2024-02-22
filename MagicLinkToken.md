@@ -88,6 +88,18 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 9,
 		endIndex: 9,
+		suggestions: [
+			{
+				desc: 'whitespace',
+				range: [8, 8],
+				text: ' ',
+			},
+			{
+				desc: 'escape',
+				range: [8, 9],
+				text: '%E3%80%82',
+			}
+		],
 	},
 ]);
 ```

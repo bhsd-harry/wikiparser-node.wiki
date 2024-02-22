@@ -106,6 +106,10 @@ assert.deepStrictEqual(flags.lint(), [
 		endLine: 0,
 		endCol: 3,
 		endIndex: 3,
+		fix: {
+			range: [2, 3],
+			text: 'H',
+		},
 	},
 ]);
 ```

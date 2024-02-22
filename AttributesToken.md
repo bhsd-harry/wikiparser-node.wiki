@@ -220,6 +220,10 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 15,
 		endIndex: 15,
+		fix: {
+			range: [3, 15],
+			text: '',
+		},
 	},
 	{
 		rule: 'no-ignored',
@@ -231,6 +235,13 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 11,
 		endIndex: 11,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [8, 11],
+				text: ' ',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',

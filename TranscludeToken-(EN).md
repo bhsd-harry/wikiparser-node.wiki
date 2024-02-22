@@ -166,6 +166,10 @@ assert.deepEqual(a.lint(), [
 		endLine: 0,
 		endCol: 15,
 		endIndex: 15,
+		fix: {
+			range: [13, 15],
+			text: '',
+		},
 	},
 	{
 		rule: 'invalid-invoke',

@@ -194,6 +194,13 @@ assert.deepStrictEqual(lastChild.lint(), [
 		endLine: 0,
 		endCol: 21,
 		endIndex: 21,
+		suggestions: [
+			{
+				desc: 'escape',
+				range: [19, 21],
+				text: 'c&#124;'
+			},
+		],
 	},
 	{
 		rule: 'nested-link',

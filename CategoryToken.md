@@ -102,6 +102,10 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 13,
 		endIndex: 13,
+		fix: {
+			range: [12, 13],
+			text: '',
+		},
 	}
 ]);
 ```

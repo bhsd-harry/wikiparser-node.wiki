@@ -120,6 +120,10 @@ assert.deepStrictEqual(parameter.lint(), [
 		endLine: 0,
 		endCol: 29,
 		endIndex: 29,
+		fix: {
+			range: [28, 29],
+			text: '{{=}}',
+		},
 	},
 ]);
 ```

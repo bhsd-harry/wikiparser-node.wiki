@@ -129,6 +129,10 @@ assert.deepStrictEqual(br.lint(), [
 		endLine: 0,
 		endCol: 11,
 		endIndex: 11,
+		fix: {
+			range: [6, 7],
+			text: '',
+		},
 	},
 ]);
 assert.deepStrictEqual(i.lint(), [
@@ -155,6 +159,13 @@ assert.deepStrictEqual(big.lint(), [
 		endLine: 0,
 		endCol: 20,
 		endIndex: 20,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [14, 20],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'obsolete-tag',
