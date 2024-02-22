@@ -1,6 +1,7 @@
 - [Interfaces](#interfaces)
 	- [Config](#config)
 	- [LintError](#linterror)
+	- [LintError.Fix](#linterrorfix)
 
 # Other Languages
 
@@ -61,7 +62,7 @@
 语法错误。
 
 **property**: `rule` 规则名  
-**type**: `string`  
+**type**: `LintError.Rule`  
 
 **property**: `message` 错误类型  
 **type**: `string`  
@@ -86,5 +87,26 @@
 
 **property**: `endCol` 结束列  
 **type**: `number`  
+
+**property**: `fix` 自动修复，可选  
+**type**: [`LintError.Fix`](#linterrorfix)  
+
+**property**: `suggestions` 修复建议，可选  
+**type**: [`LintError.Fix[]`](#linterrorfix)  
+
+</details>
+
+## LintError.Fix
+
+<details>
+	<summary>✅ 展开</summary>
+
+语法错误的修复建议。
+
+**property**: `range` 起始和结束位置  
+**type**: `[number, number]`  
+
+**property**: `text` 替换文本  
+**type**: `string`  
 
 </details>

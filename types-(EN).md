@@ -1,6 +1,7 @@
 - [Interfaces](#interfaces)
 	- [Config](#config)
 	- [LintError](#linterror)
+	- [LintError.Fix](#linterrorfix)
 
 # Other Languages
 
@@ -61,7 +62,7 @@ Parse configuration.
 Grammar error.
 
 **property**: `rule` rule name  
-**type**: `string`  
+**type**: `LintError.Rule`  
 
 **property**: `message` error type  
 **type**: `string`  
@@ -86,5 +87,26 @@ Grammar error.
 
 **property**: `endCol` end column  
 **type**: `number`  
+
+**property**: `fix` auto-fix, optional  
+**type**: [`LintError.Fix`](#linterrorfix)  
+
+**property**: `suggestions` suggestions, optional  
+**type**: [`LintError.Fix[]`](#linterrorfix)  
+
+</details>
+
+## LintError.Fix
+
+<details>
+	<summary>✅ Expand</summary>
+
+Fix suggestion for grammar error.
+
+**property**: `range` start and end positions  
+**type**: `[number, number]`  
+
+**property**: `text` replacement text  
+**type**: `string`  
 
 </details>

@@ -5,6 +5,7 @@
 - [Properties](#properties)
 	- [config](#config)
 	- [i18n](#i18n)
+	- [rules](#rules)
 	- [conversionTable](#conversiontable)
 	- [redirects](#redirects)
 	- [warning](#warning)
@@ -73,6 +74,17 @@ var [{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 ```
 
+</details>
+
+## rules
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.5.1*
+
+**type**: [`LintError.Rule[]`](./types#linterror)  
+全部语法检查规则。
 </details>
 
 ## conversionTable
