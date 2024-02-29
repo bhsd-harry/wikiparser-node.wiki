@@ -140,10 +140,13 @@ assert.deepEqual(include.lint(), [
 		endLine: 0,
 		endCol: 14,
 		endIndex: 14,
-		fix: {
-			range: [14, 14],
-			text: '</includeonly>',
-		},
+		suggestions: [
+			{
+				desc: 'close',
+				range: [14, 14],
+				text: '</includeonly>',
+			},
+		],
 	},
 ]);
 ```

@@ -105,12 +105,12 @@ Report potential grammar errors.
 
 ```js
 // lint
-var [lang, tabindex, align, style] = Parser.parse('<p xml:lang=zh tabindex=1 align=center style="filter:blur(5px)>')
+var [lang, tabindex, align, style] = Parser.parse(`<p xml:lang=zh tabindex=1 align=center style="cursor:url('cursor.png')>`)
 	.querySelectorAll('html-attr');
 assert.equal(lang, 'xml:lang=zh');
 assert.equal(tabindex, 'tabindex=1');
 assert.equal(align, 'align=center');
-assert.equal(style, 'style="filter:blur(5px)');
+assert.equal(style, `style="cursor:url('cursor.png')`);
 assert.deepStrictEqual(lang.lint(), [
 	{
 		rule: 'illegal-attr',
@@ -171,10 +171,10 @@ assert.deepStrictEqual(style.lint(), [
 		startCol: 45,
 		startIndex: 45,
 		endLine: 0,
-		endCol: 62,
-		endIndex: 62,
+		endCol: 70,
+		endIndex: 70,
 		fix: {
-			range: [62, 62],
+			range: [70, 70],
 			text: '"',
 		},
 	},
@@ -186,8 +186,8 @@ assert.deepStrictEqual(style.lint(), [
 		startCol: 46,
 		startIndex: 46,
 		endLine: 0,
-		endCol: 62,
-		endIndex: 62,
+		endCol: 70,
+		endIndex: 70,
 	},
 ]);
 ```
