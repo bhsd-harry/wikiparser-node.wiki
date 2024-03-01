@@ -3,6 +3,7 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [extension](#extension)
 	- [name](#name)
 	- [link](#link)
 	- [size](#size)
@@ -38,6 +39,24 @@ File。
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
+
+## extension
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.5.2*
+
+**type**: `string`  
+File extension, read-only.
+
+```js
+// extension
+var {firstChild} = Parser.parse('[[file:a.jpg]]');
+assert.strictEqual(firstChild.extension, 'jpg');
+```
+
+</details>
 
 ## name
 

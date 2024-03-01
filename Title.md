@@ -6,11 +6,11 @@
 	- [valid](#valid)
 	- [ns](#ns)
 	- [fragment](#fragment)
-	- [interwiki](#interwiki)
 	- [main](#main)
+	- [extension](#extension)
+	- [interwiki](#interwiki)
 	- [prefix](#prefix)
 	- [title](#title)
-	- [extension](#extension)
 - [Methods](#methods)
 	- [autoConvert](#autoconvert)
 	- [toSubjectPage](#tosubjectpage)
@@ -88,6 +88,44 @@ assert.equal(title, 'Wikitext#Notes');
 
 </details>
 
+## main
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string`  
+不含命名空间的标题主体部分。注意首字母将大写且下划线被替换为空格。
+
+```js
+// main
+var title = Parser.normalizeTitle('template:birth_date');
+assert.strictEqual(title.main, 'Birth date');
+title.main = 'birth_month';
+assert.strictEqual(title.main, 'Birth month');
+```
+
+</details>
+
+## extension
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本: 1.1.0*
+
+**type**: `string | undefined`  
+小写的扩展名。
+
+```js
+// extension
+var title = Parser.normalizeTitle('A.CSS');
+assert.strictEqual(title.extension, 'css');
+title.extension = 'js';
+assert.equal(title, 'A.js');
+```
+
+</details>
+
 ## interwiki
 
 <details>
@@ -103,24 +141,6 @@ var title = Parser.normalizeTitle('mw:Main Page');
 assert.strictEqual(title.interwiki, 'mw');
 title.interwiki = 'metawiki';
 assert.equal(title, 'metawiki:Main_Page');
-```
-
-</details>
-
-## main
-
-<details>
-	<summary>展开</summary>
-
-**type**: `string`  
-不含命名空间的标题主体部分。注意首字母将大写且下划线被替换为空格。
-
-```js
-// main
-var title = Parser.normalizeTitle('template:birth_date');
-assert.strictEqual(title.main, 'Birth date');
-title.main = 'birth_month';
-assert.strictEqual(title.main, 'Birth month');
 ```
 
 </details>
@@ -154,26 +174,6 @@ assert.strictEqual(
 	Parser.normalizeTitle('template:birth date').title,
 	'Template:Birth_date',
 );
-```
-
-</details>
-
-## extension
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本: 1.1.0*
-
-**type**: `string | undefined`  
-小写的扩展名。
-
-```js
-// extension
-var title = Parser.normalizeTitle('A.CSS');
-assert.strictEqual(title.extension, 'css');
-title.extension = 'js';
-assert.equal(title, 'A.js');
 ```
 
 </details>

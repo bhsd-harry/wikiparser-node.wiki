@@ -3,6 +3,7 @@
 
 - [简介](#简介)
 - [Properties](#properties)
+	- [extension](#extension)
 	- [name](#name)
 	- [link](#link)
 	- [size](#size)
@@ -38,6 +39,24 @@
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
+
+## extension
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.5.2*
+
+**type**: `string`  
+文件扩展名，只读。
+
+```js
+// extension
+var {firstChild} = Parser.parse('[[file:a.jpg]]');
+assert.strictEqual(firstChild.extension, 'jpg');
+```
+
+</details>
 
 ## name
 

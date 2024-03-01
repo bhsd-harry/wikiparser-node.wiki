@@ -61,7 +61,7 @@ assert.equal(firstChild, '</b>');
 ## selfClosing
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `boolean`  
 Whether the tag is self-closing.
