@@ -81,7 +81,7 @@ assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
 
 ```js
 // fragment
-var {firstChild} = Parser.parse('[[#.7B.7D]]'); // 兼容 MediaWiki 式的 fragment 编码
+var {firstChild} = Parser.parse('[[#%7B%7D]]');
 assert.strictEqual(firstChild.fragment, '{}');
 firstChild.fragment = 'a';
 assert.equal(firstChild, '[[#a]]');

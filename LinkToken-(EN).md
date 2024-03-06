@@ -81,7 +81,7 @@ assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
 
 ```js
 // fragment
-var {firstChild} = Parser.parse('[[#.7B.7D]]'); // compatible with MediaWiki-style fragment encoding
+var {firstChild} = Parser.parse('[[#%7B%7D]]');
 assert.strictEqual(firstChild.fragment, '{}');
 firstChild.fragment = 'a';
 assert.equal(firstChild, '[[#a]]');

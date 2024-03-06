@@ -45,7 +45,7 @@
 <details>
 	<summary>✅ 展开</summary>
 
-*加入的版本：1.5.2*
+*加入的版本：1.5.3*
 
 **type**: `string`  
 文件扩展名，只读。

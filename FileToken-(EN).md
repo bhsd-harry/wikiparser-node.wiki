@@ -45,7 +45,7 @@ File。
 <details>
 	<summary>✅ Expand</summary>
 
-*version added: 1.5.2*
+*version added: 1.5.3*
 
 **type**: `string`  
 File extension, read-only.
