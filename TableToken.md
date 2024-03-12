@@ -7,14 +7,14 @@
 - [Methods](#methods)
 	- [lint](#lint)
 	- [close](#close)
+	- [getAllRows](#getallrows)
+	- [getNthRow](#getnthrow)
+	- [getRowCount](#getrowcount)
+	- [getNthCol](#getnthcol)
 	- [cloneNode](#clonenode)
 	- [escape](#escape)
-	- [getRowCount](#getrowcount)
 	- [getColCount](#getcolcount)
 	- [getNextRow](#getnextrow)
-	- [getNthRow](#getnthrow)
-	- [getNthCol](#getnthcol)
-	- [getAllRows](#getallrows)
 
 </details>
 
@@ -108,6 +108,80 @@ assert.equal(firstChild, '{|\n!a\n|}');
 
 </details>
 
+## getAllRows
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: [`TdToken[]`](./TdToken)  
+获取所有行。
+
+```js
+// getAllRows
+var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
+	tr = firstChild.querySelector('tr');
+assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
+assert.deepStrictEqual(firstChild.getAllRows(), [firstChild, tr]);
+```
+
+</details>
+
+## getNthRow
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 行号  
+**returns**: [`TrToken`](./TrToken)  
+获取第 `n` 行。
+
+```js
+// getNthRow
+var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
+	tr = firstChild.querySelector('tr');
+assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
+assert.strictEqual(firstChild.getNthRow(0), firstChild);
+assert.strictEqual(firstChild.getNthRow(1), tr);
+```
+
+</details>
+
+## getRowCount
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: `number`  
+获取行数。
+
+```js
+// getRowCount
+var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
+assert.equal(firstChild, '{|\n|a\n|-\n|}');
+assert.strictEqual(firstChild.getRowCount(), 1); // 表格首行可以直接写在 TableToken 下，没有内容的表格行是无效行。
+```
+
+</details>
+
+## getNthCol
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 列号  
+**returns**: [`TdToken`](./TdToken)  
+获取第 `n` 列。仅用于直接写在 `TableToken` 下的表格首行。
+
+```js
+// getNthCol
+var {firstChild} = Parser.parse('{|\n!a\n|}'),
+	td = firstChild.querySelector('td');
+assert.equal(firstChild, '{|\n!a\n|}');
+assert.strictEqual(firstChild.getNthCol(0), td);
+```
+
+</details>
+
 ## cloneNode
 
 <details>
@@ -138,23 +212,6 @@ var {firstChild} = Parser.parse('{|\n|-\n|a\n|}');
 assert.equal(firstChild, '{|\n|-\n|a\n|}');
 firstChild.escape();
 assert.equal(firstChild, '{{{!}}\n{{!}}-\n{{!}}a\n{{!}}}');
-```
-
-</details>
-
-## getRowCount
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `number`  
-获取行数。
-
-```js
-// getRowCount
-var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
-assert.equal(firstChild, '{|\n|a\n|-\n|}');
-assert.strictEqual(firstChild.getRowCount(), 1); // 表格首行可以直接写在 TableToken 下，没有内容的表格行是无效行。
 ```
 
 </details>
@@ -190,63 +247,6 @@ var {firstChild} = Parser.parse('{|\n|-\n|a\n|}'),
 	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n|-\n|a\n|}');
 assert.strictEqual(firstChild.getNextRow(), tr);
-```
-
-</details>
-
-## getNthRow
-
-<details>
-	<summary>展开</summary>
-
-**param**: `number` 行号  
-**returns**: [`TrToken`](./TrToken)  
-获取第 `n` 行。
-
-```js
-// getNthRow
-var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-	tr = firstChild.querySelector('tr');
-assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
-assert.strictEqual(firstChild.getNthRow(0), firstChild);
-assert.strictEqual(firstChild.getNthRow(1), tr);
-```
-
-</details>
-
-## getNthCol
-
-<details>
-	<summary>展开</summary>
-
-**param**: `number` 列号  
-**returns**: [`TdToken`](./TdToken)  
-获取第 `n` 列。仅用于直接写在 `TableToken` 下的表格首行。
-
-```js
-// getNthCol
-var {firstChild} = Parser.parse('{|\n!a\n|}'),
-	td = firstChild.querySelector('td');
-assert.equal(firstChild, '{|\n!a\n|}');
-assert.strictEqual(firstChild.getNthCol(0), td);
-```
-
-</details>
-
-## getAllRows
-
-<details>
-	<summary>展开</summary>
-
-**returns**: [`TdToken[]`](./TdToken)  
-获取所有行。
-
-```js
-// getAllRows
-var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-	tr = firstChild.querySelector('tr');
-assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
-assert.deepStrictEqual(firstChild.getAllRows(), [firstChild, tr]);
 ```
 
 </details>

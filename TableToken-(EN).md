@@ -7,14 +7,14 @@
 - [Methods](#methods)
 	- [lint](#lint)
 	- [close](#close)
+	- [getAllRows](#getallrows)
+	- [getNthRow](#getnthrow)
+	- [getRowCount](#getrowcount)
+	- [getNthCol](#getnthcol)
 	- [cloneNode](#clonenode)
 	- [escape](#escape)
-	- [getRowCount](#getrowcount)
 	- [getColCount](#getcolcount)
 	- [getNextRow](#getnextrow)
-	- [getNthRow](#getnthrow)
-	- [getNthCol](#getnthcol)
-	- [getAllRows](#getallrows)
 
 </details>
 
@@ -108,6 +108,80 @@ assert.equal(firstChild, '{|\n!a\n|}');
 
 </details>
 
+## getAllRows
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: [`TdToken[]`](./TdToken-%28EN%29)  
+Get all rows.
+
+```js
+// getAllRows
+var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
+	tr = firstChild.querySelector('tr');
+assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
+assert.deepStrictEqual(firstChild.getAllRows(), [firstChild, tr]);
+```
+
+</details>
+
+## getNthRow
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `number` Row number  
+**returns**: [`TrToken`](./TrToken-%28EN%29)  
+Get the `n`th row.
+
+```js
+// getNthRow
+var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
+	tr = firstChild.querySelector('tr');
+assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
+assert.strictEqual(firstChild.getNthRow(0), firstChild);
+assert.strictEqual(firstChild.getNthRow(1), tr);
+```
+
+</details>
+
+## getRowCount
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: `number`  
+Get the number of rows.
+
+```js
+// getRowCount
+var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
+assert.equal(firstChild, '{|\n|a\n|-\n|}');
+assert.strictEqual(firstChild.getRowCount(), 1); // The first row can be the table itself. Empty rows are not counted.
+```
+
+</details>
+
+## getNthCol
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `number` Column number  
+**returns**: [`TdToken`](./TdToken-%28EN%29)  
+Get the `n`th column. Only for `TableToken` itself when used as a row.
+
+```js
+// getNthCol
+var {firstChild} = Parser.parse('{|\n!a\n|}'),
+	td = firstChild.querySelector('td');
+assert.equal(firstChild, '{|\n!a\n|}');
+assert.strictEqual(firstChild.getNthCol(0), td);
+```
+
+</details>
+
 ## cloneNode
 
 <details>
@@ -138,23 +212,6 @@ var {firstChild} = Parser.parse('{|\n|-\n|a\n|}');
 assert.equal(firstChild, '{|\n|-\n|a\n|}');
 firstChild.escape();
 assert.equal(firstChild, '{{{!}}\n{{!}}-\n{{!}}a\n{{!}}}');
-```
-
-</details>
-
-## getRowCount
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `number`  
-Get the number of rows.
-
-```js
-// getRowCount
-var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
-assert.equal(firstChild, '{|\n|a\n|-\n|}');
-assert.strictEqual(firstChild.getRowCount(), 1); // The first row can be the table itself. Empty rows are not counted.
 ```
 
 </details>
@@ -190,63 +247,6 @@ var {firstChild} = Parser.parse('{|\n|-\n|a\n|}'),
 	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n|-\n|a\n|}');
 assert.strictEqual(firstChild.getNextRow(), tr);
-```
-
-</details>
-
-## getNthRow
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Row number  
-**returns**: [`TrToken`](./TrToken-%28EN%29)  
-Get the `n`th row.
-
-```js
-// getNthRow
-var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-	tr = firstChild.querySelector('tr');
-assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
-assert.strictEqual(firstChild.getNthRow(0), firstChild);
-assert.strictEqual(firstChild.getNthRow(1), tr);
-```
-
-</details>
-
-## getNthCol
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Column number  
-**returns**: [`TdToken`](./TdToken-%28EN%29)  
-Get the `n`th column. Only for `TableToken` itself when used as a row.
-
-```js
-// getNthCol
-var {firstChild} = Parser.parse('{|\n!a\n|}'),
-	td = firstChild.querySelector('td');
-assert.equal(firstChild, '{|\n!a\n|}');
-assert.strictEqual(firstChild.getNthCol(0), td);
-```
-
-</details>
-
-## getAllRows
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: [`TdToken[]`](./TdToken-%28EN%29)  
-Get all rows.
-
-```js
-// getAllRows
-var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-	tr = firstChild.querySelector('tr');
-assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
-assert.deepStrictEqual(firstChild.getAllRows(), [firstChild, tr]);
 ```
 
 </details>

@@ -47,7 +47,7 @@ assert.equal(th, '\n|');
 ## rowspan
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `number`  
 
@@ -65,7 +65,7 @@ assert.equal(td, '\n|rowspan="2"|');
 ## colspan
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `number`  
 
