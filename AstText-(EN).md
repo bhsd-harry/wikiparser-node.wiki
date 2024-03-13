@@ -207,7 +207,7 @@ assert.equal(firstChild, 'ab');
 <details>
 	<summary>Expand</summary>
 
-**param**: `number` Starting position  
+**param**: `number` Start position  
 **param**: `number` Number of characters to delete  
 Delete part of the string.
 
@@ -243,7 +243,7 @@ assert.equal(firstChild, 'acb');
 <details>
 	<summary>Expand</summary>
 
-**param**: `number` Starting position  
+**param**: `number` Start position  
 **param**: `number` Number of characters to extract  
 **returns**: `string`  
 Extract a substring.

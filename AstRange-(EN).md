@@ -40,7 +40,7 @@
 
 # Introduction
 
-Modeled after the [Range](https://developer.mozilla.org/en-US/docs/Web/API/Range) class, the properties and methods are also very similar to the Range class. The main difference is that the starting and ending points of AstRange must be consecutive child nodes of the same node.
+Modeled after the [Range](https://developer.mozilla.org/en-US/docs/Web/API/Range) class, the properties and methods are also very similar to the Range class. The main difference is that the start and end points of AstRange must be consecutive child nodes of the same node.
 
 All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
@@ -52,7 +52,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 	<summary>Expand</summary>
 
 **type**: [`AstNode`](./AstNode-%28EN%29)  
-The container of the starting point, read-only.
+The container of the start point, read-only.
 
 ```js
 // startContainer
@@ -70,7 +70,7 @@ assert.strictEqual(range.startContainer, root);
 	<summary>Expand</summary>
 
 **type**: `number`  
-The position of the starting point, read-only.
+The position of the start point, read-only.
 
 ```js
 // startOffset
@@ -88,7 +88,7 @@ assert.strictEqual(range.startOffset, 0);
 	<summary>Expand</summary>
 
 **type**: `number`  
-The absolute position of the starting point, read-only.
+The absolute position of the start point, read-only.
 
 ```js
 // startIndex
@@ -106,7 +106,7 @@ assert.strictEqual(range.startIndex, 5);
 	<summary>Expand</summary>
 
 **type**: `{top: number, left: number}`  
-The row and column position of the starting point, read-only.
+The row and column position of the start point, read-only.
 
 ```js
 // startPos
@@ -196,7 +196,7 @@ assert.deepStrictEqual(range.endPos, {top: 0, left: 5});
 	<summary>Expand</summary>
 
 **type**: `boolean`  
-Whether the starting and ending positions are coincident, read-only.
+Whether the start and end points are coincident, read-only.
 
 ```js
 // collapsed
@@ -217,7 +217,7 @@ assert(!range.collapsed);
 	<summary>Expand</summary>
 
 **type**: [`AstNode`](./AstNode-%28EN%29)  
-The closest common ancestor of the starting and ending points, read-only.
+The closest common ancestor of the start and end points, read-only.
 
 ```js
 // commonAncestorContainer
@@ -240,9 +240,9 @@ assert.strictEqual(range.commonAncestorContainer, root);
 <details>
 	<summary>Expand</summary>
 
-**param**: [`AstNode`](./AstNode-%28EN%29) Container of the starting point  
-**param**: `number` Position of the starting point  
-Set the starting point.
+**param**: [`AstNode`](./AstNode-%28EN%29) Container of the start point  
+**param**: `number` Position of the start point  
+Set the start point.
 </details>
 
 ## setEnd
@@ -261,7 +261,7 @@ Set the end point.
 	<summary>Expand</summary>
 
 **param**: [`AstNode`](./AstNode-%28EN%29) Node  
-Set the starting point after the node.
+Set the start point after the node.
 
 ```js
 // setStartAfter
@@ -301,7 +301,7 @@ assert.strictEqual(range.endOffset, 1);
 	<summary>Expand</summary>
 
 **param**: [`AstNode`](./AstNode-%28EN%29) Node  
-Set the starting point before the node.
+Set the start point before the node.
 
 ```js
 // setStartBefore
@@ -523,7 +523,7 @@ assert.deepStrictEqual(range.getBoundingClientRect(), {
 	<summary>Expand</summary>
 
 **param**: `AstNode | string` Node or text to insert  
-Insert a node or text at the starting point.
+Insert a node or text at the start point.
 
 ```js
 // insertNode
