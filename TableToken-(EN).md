@@ -61,8 +61,8 @@ Report potential grammar errors.
 
 ```js
 // lint
-var {firstChild} = Parser.parse('{|\na');
-assert.equal(firstChild, '{|\na');
+var {firstChild} = Parser.parse('{|\na\n|a\n|-\n|b||c');
+assert.equal(firstChild, '{|\na\n|a\n|-\n|b||c');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
 		rule: 'fostered-content',
@@ -85,6 +85,17 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 2,
 		endIndex: 2,
+	},
+	{
+		rule: 'table-layout',
+		severity: 'warning',
+		message: 'inconsistent table layout',
+		startLine: 3,
+		startCol: 0,
+		startIndex: 8,
+		endLine: 4,
+		endCol: 5,
+		endIndex: 16,
 	},
 ]);
 ```
