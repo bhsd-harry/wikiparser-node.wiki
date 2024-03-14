@@ -50,11 +50,9 @@ import Parser from 'wikiparser-node'; // ES module
 ```js
 // config
 Parser.config = 'zhwiki'; // 使用中文维基百科的设置
+var config = Parser.getConfig();
 Parser.config = './config/zhwiki'; // 使用相对路径也是等效的
-assert.strictEqual(Parser.normalizeTitle('WP:Main Page').ns, 4); // WP是Project空间的别名
-var {firstChild} = Parser.parse('<img>');
-assert.equal(firstChild, '<img>');
-assert.strictEqual(firstChild.type, 'text'); // 中文维基百科未启用<img>标签
+assert.deepStrictEqual(Parser.getConfig(), config);
 ```
 
 </details>
@@ -69,7 +67,10 @@ assert.strictEqual(firstChild.type, 'text'); // 中文维基百科未启用<img>
 
 ```js
 // i18n
-Parser.i18n = './i18n/zh-hans';
+Parser.i18n = 'zh-hans';
+var [{message}] = Parser.parse('<!--').lint();
+assert.strictEqual(message, '未闭合的HTML注释');
+Parser.i18n = './i18n/zh-hans'; // 使用相对路径也是等效的
 var [{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 ```
@@ -96,7 +97,7 @@ assert.strictEqual(message, '未闭合的HTML注释');
 用于设置单向[语言变体转换](https://zh.wikipedia.org/wiki/Help:AC)。
 
 ```js
-// conversionTable
+// conversionTable (main)
 Parser.conversionTable.set('頁', '页');
 assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 ```
@@ -112,7 +113,7 @@ assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 用于设置[重定向](https://www.mediawiki.org/wiki/Help:Redirects)。注意页面名称必须首字母大写且空格需替换为下划线。
 
 ```js
-// redirects
+// redirects (main)
 Parser.redirects.set('Main_page', '首页');
 assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 ```
@@ -151,7 +152,27 @@ assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 
 ```js
 // normalizeTitle
-Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
+var title = Parser.normalizeTitle('lang#參考資料', 10);
+assert.deepStrictEqual({...title}, {
+		ns: 10,
+		interwiki: '',
+		fragment: '參考資料',
+		valid: true,
+	},
+);
+title = Parser.normalizeTitle('File:<');
+assert.deepStrictEqual({...title}, {
+		ns: 6,
+		interwiki: '',
+		fragment: undefined,
+		valid: false,
+	},
+);
+```
+
+```js
+// normalizeTitle (main)
+Parser.config = require('wikiparser-node/config/moegirl'); // 跨维基前缀依赖每个MediaWiki站点具体的设定
 var title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
 assert.deepStrictEqual({...title}, {
 		ns: 10,
@@ -161,16 +182,6 @@ assert.deepStrictEqual({...title}, {
 	},
 );
 assert.equal(title, 'zhwp:Template:Lang#參考資料');
-
-title = Parser.normalizeTitle('lang', 10);
-assert.deepStrictEqual({...title}, {
-		ns: 10,
-		interwiki: '',
-		fragment: undefined,
-		valid: true,
-	},
-);
-assert.equal(title, 'Template:Lang');
 ```
 
 </details>
@@ -204,15 +215,15 @@ assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 是否是[跨维基链接](https://www.mediawiki.org/wiki/Manual:Interwiki)。注意使用默认的解析设置时不会包含任何跨维基的信息。
 
 ```js
-// isInterwiki
+// isInterwiki (main)
 Parser.config = 'zhwiki'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 assert.deepStrictEqual(
-	Parser.isInterwiki('mw:Main Page'),
-	Object.assign(['mw:', 'mw'], {
+	Parser.isInterwiki('mw :Main Page'),
+	Object.assign(['mw :', 'mw'], {
 		index: 0,
-		input: 'mw:Main Page',
+		input: 'mw :Main Page',
 		groups: undefined,
-		indices: Object.assign([[0, 3], [0, 2]], {groups: undefined}),
+		indices: Object.assign([[0, 4], [0, 2]], {groups: undefined}),
 	}),
 );
 ```

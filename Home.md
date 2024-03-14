@@ -6,6 +6,7 @@
 	- [Node.js](#nodejs)
 	- [浏览器](#浏览器)
 - [使用方法](#使用方法)
+- [测试](#测试)
 
 # Other Languages
 
@@ -62,3 +63,7 @@ npm i wikilint
 # 使用方法
 
 请查阅[主入口](./Parser)文档和各类 Token 对应的文档。
+
+# 测试
+
+一份基于 [MediaWiki PHP 解析器](https://github.com/wikimedia/mediawiki/blob/master/tests/parser/parserTests.txt)的完整测试列表请见[这里](http://bhsd-harry.github.io/wikiparser-node/tests.html)。

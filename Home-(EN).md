@@ -6,6 +6,7 @@
 	- [Node.js](#nodejs)
 	- [Browser](#browser-compatible)
 - [Usage](#usage)
+- [Tests](#tests)
 
 # Other Languages
 
@@ -62,3 +63,7 @@ For more browser extensions, please refer to the corresponding [documentation](.
 # Usage
 
 Please refer to the document of the [main entry](./Parser-%28EN%29) and the corresponding documents of each type of Token.
+
+# Tests
+
+A complete test list based on the [MediaWiki PHP parser](https://github.com/wikimedia/mediawiki/blob/master/tests/parser/parserTests.txt) is available [here](http://bhsd-harry.github.io/wikiparser-node/tests.html).

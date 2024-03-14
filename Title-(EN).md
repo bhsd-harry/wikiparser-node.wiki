@@ -7,10 +7,10 @@
 	- [ns](#ns)
 	- [fragment](#fragment)
 	- [main](#main)
-	- [extension](#extension)
-	- [interwiki](#interwiki)
 	- [prefix](#prefix)
 	- [title](#title)
+	- [extension](#extension)
+	- [interwiki](#interwiki)
 - [Methods](#methods)
 	- [autoConvert](#autoconvert)
 	- [toSubjectPage](#tosubjectpage)
@@ -43,10 +43,12 @@ Whether the title is valid according to the [MediaWiki rules](https://www.mediaw
 
 ```js
 // valid
-Parser.config = 'zhwiki';
+assert(!Parser.normalizeTitle('').valid);
 assert(!Parser.normalizeTitle('<').valid);
+assert(!Parser.normalizeTitle('&#60;').valid);
+assert(!Parser.normalizeTitle('%3C').valid);
 assert(!Parser.normalizeTitle('#a').valid);
-assert(Parser.normalizeTitle('mw:').valid);
+assert(Parser.normalizeTitle('a#a<').valid);
 ```
 
 </details>
@@ -61,11 +63,19 @@ assert(Parser.normalizeTitle('mw:').valid);
 
 ```js
 // ns
+assert.strictEqual(Parser.normalizeTitle(':File:a').ns, 6);
+assert.strictEqual(Parser.normalizeTitle('File:a', 10).ns, 6);
 var title = Parser.normalizeTitle('A', 10);
-assert.equal(title, 'Template:A');
 assert.strictEqual(title.ns, 10);
 title.ns = 0;
 assert.equal(title, 'A');
+```
+
+```js
+// ns (main)
+Parser.config = 'zhwiki';
+assert.strictEqual(Parser.normalizeTitle('mw:File:a').ns, 6);
+assert.strictEqual(Parser.normalizeTitle('mw:a', 6).ns, 6);
 ```
 
 </details>
@@ -80,10 +90,11 @@ assert.equal(title, 'A');
 
 ```js
 // fragment
-var title = Parser.normalizeTitle('Wikitext');
-assert.strictEqual(title.fragment, undefined);
+assert.strictEqual(Parser.normalizeTitle('Wikitext').fragment, undefined);
+var title = Parser.normalizeTitle('#%3C');
+assert.strictEqual(title.fragment, '<');
 title.fragment = 'Notes';
-assert.equal(title, 'Wikitext#Notes');
+assert.equal(title, '#Notes');
 ```
 
 </details>
@@ -106,6 +117,39 @@ assert.strictEqual(title.main, 'Birth month');
 
 </details>
 
+## prefix
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `string`  
+Standard namespace prefix of the title, read-only.
+
+```js
+// prefix
+assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
+```
+
+</details>
+
+## title
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `string`  
+Normalized title with namespace prefix, read-only. Note that the first letter will be capitalized and spaces will be replaced with underscores.
+
+```js
+// title
+assert.strictEqual(
+	Parser.normalizeTitle('template:birth date').title,
+	'Template:Birth_date',
+);
+```
+
+</details>
+
 ## extension
 
 <details>
@@ -120,6 +164,11 @@ Extension in lowercase.
 // extension
 var title = Parser.normalizeTitle('A.CSS');
 assert.strictEqual(title.extension, 'css');
+```
+
+```js
+// extension (main)
+var title = Parser.normalizeTitle('A.CSS');
 title.extension = 'js';
 assert.equal(title, 'A.js');
 ```
@@ -135,45 +184,13 @@ assert.equal(title, 'A.js');
 Interwiki prefix of the title. Note that it does not contain `:` and will be empty when using the default parsing configurations.
 
 ```js
-// interwiki
+// interwiki (main)
+assert.strictEqual(Parser.normalizeTitle('mw:Main Page', 0).interwiki, '');
 Parser.config = 'zhwiki';
 var title = Parser.normalizeTitle('mw:Main Page');
 assert.strictEqual(title.interwiki, 'mw');
 title.interwiki = 'metawiki';
 assert.equal(title, 'metawiki:Main_Page');
-```
-
-</details>
-
-## prefix
-
-<details>
-	<summary>Expand</summary>
-
-**type**: `string`  
-Standard namespace prefix of the title, read-only.
-
-```js
-// prefix
-assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
-```
-
-</details>
-
-## title
-
-<details>
-	<summary>Expand</summary>
-
-**type**: `string`  
-Normalized title with namespace prefix, read-only. Note that the first letter will be capitalized and spaces will be replaced with underscores.
-
-```js
-// title
-assert.strictEqual(
-	Parser.normalizeTitle('template:birth date').title,
-	'Template:Birth_date',
-);
 ```
 
 </details>
@@ -188,12 +205,12 @@ assert.strictEqual(
 Perform unidirectional conversion. This will modify the [`main`](#main) property.
 
 ```js
-// autoConvert
+// autoConvert (main)
 Parser.conversionTable.set('頁', '页');
+Parser.conversionTable.set('首頁', 'Main page');
 var title = Parser.normalizeTitle('首頁');
-assert.strictEqual(title.main, '首頁');
 title.autoConvert();
-assert.strictEqual(title.main, '首页');
+assert.strictEqual(title.main, 'Main page');
 ```
 
 </details>
@@ -208,7 +225,7 @@ assert.strictEqual(title.main, '首页');
 Switch to the subject page.
 
 ```js
-// toSubjectPage
+// toSubjectPage (main)
 var title = Parser.normalizeTitle('file talk:a.jpg');
 title.toSubjectPage();
 assert.equal(title, 'File:A.jpg');
@@ -226,7 +243,7 @@ assert.equal(title, 'File:A.jpg');
 Switch to the talk page.
 
 ```js
-// toTalkPage
+// toTalkPage (main)
 var title = Parser.normalizeTitle('file:a.jpg');
 title.toTalkPage();
 assert.equal(title, 'File_talk:A.jpg');
@@ -244,7 +261,7 @@ assert.equal(title, 'File_talk:A.jpg');
 Whether it is a talk page.
 
 ```js
-// isTalkPage
+// isTalkPage (main)
 var title = Parser.normalizeTitle('file talk:a.jpg');
 assert(title.isTalkPage());
 ```
@@ -261,7 +278,7 @@ assert(title.isTalkPage());
 Switch to the base page.
 
 ```js
-// toBasePage
+// toBasePage (main)
 var title = Parser.normalizeTitle('A/AA/AAA');
 title.toBasePage();
 assert.equal(title, 'A/AA');
@@ -281,7 +298,7 @@ assert.equal(title, 'A');
 Switch to the root page.
 
 ```js
-// toRootPage
+// toRootPage (main)
 var title = Parser.normalizeTitle('A/AA/AAA');
 title.toRootPage();
 assert.equal(title, 'A');

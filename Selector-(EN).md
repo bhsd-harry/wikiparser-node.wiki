@@ -25,8 +25,8 @@ Similar to CSS tag name selector.
 
 ```js
 // type
-var root = Parser.parse('');
-assert(root.matches('root'));
+var root = Parser.parse('[[a]]{{{b}}}');
+assert.strictEqual(root.querySelectorAll('link, arg').length, 2);
 ```
 
 </details>
@@ -39,9 +39,9 @@ assert(root.matches('root'));
 Similar to CSS id selector.
 
 ```js
-// name
+// name (main)
 var {firstChild} = Parser.parse('<ref/>');
-assert(firstChild.matches('#ref'));
+assert(firstChild.matches('ext#ref'));
 ```
 
 </details>
@@ -54,18 +54,16 @@ assert(firstChild.matches('#ref'));
 Similar to CSS attribute selector.
 
 ```js
-// attribute
+// attribute (main)
 var root = Parser.parse('<!-- --><p id="ab-c" class="class1 class2"/>'),
 	{firstChild} = root,
 	attr = root.querySelector('html-attrs');
+assert.equal(firstChild, '<!-- -->');
+assert.equal(attr, ' id="ab-c" class="class1 class2"');
 assert(firstChild.matches('[closed]'));
-assert(attr.matches('[id^=a]'));
-assert(attr.matches('[id$=c]'));
-assert(attr.matches('[id*=b]'));
-assert(attr.matches('[id!=x]'));
-assert(attr.matches('[id=ab-c]'));
-assert(attr.matches('[id|=ab]'));
-assert(attr.matches('[class~=class1]'));
+assert(attr.matches(
+	'[id^=A i][id$=C i][id*=B i][id!=x i][id=AB-C i][id|=AB i][class~=CLASS1 i]',
+));
 ```
 
 </details>
@@ -78,9 +76,11 @@ assert(attr.matches('[class~=class1]'));
 Similar to CSS combinator.
 
 ```js
-// combinator
-var param = Parser.parse('<gallery>a.jpg\nb.png\nc.gif|link=category:d</gallery>').querySelector('image-parameter');
-assert(param.matches(':root gallery-image:first-child ~ [link=Category:D] > #link'));
+// combinator (main)
+var param = Parser.parse('<gallery>a\nb\nc|link=d</gallery>')
+	.querySelector('image-parameter');
+assert.equal(param, 'link=d');
+assert(param.matches(':root gallery-image + * ~ [link=D] > #link'));
 ```
 
 </details>
@@ -93,42 +93,35 @@ assert(param.matches(':root gallery-image:first-child ~ [link=Category:D] > #lin
 Similar to CSS and jQuery pseudo selector.
 
 ```js
-// pseudo
-var root = Parser.parse('=text=\n<poem lang="zh">\n<!---->\n</poem><gallery>\nfile:image|thumb\n</gallery>\n[[file:image|link=#hash]]'),
-	{children: [header, poem, ext, file]} = root,
-	{lastChild} = poem,
-	{firstElementChild: comment} = lastChild,
-	{lastChild: gallery} = ext,
-	{firstElementChild: galleryImage} = gallery,
-	parameter = galleryImage.querySelector('image-parameter');
-assert(root.matches(':root'));
-assert(header.matches(':first-child'));
-assert(poem.matches(':first-of-type'));
-assert(file.matches(':last-child'));
-assert(ext.matches(':last-of-type'));
-assert(comment.matches(':only-child'));
-assert(header.matches(':only-of-type'));
-assert(comment.matches(':empty')); // regarded as empty if it only contains whitespace
-assert(ext.matches(':parent'));
-assert(header.matches(':header'));
-assert(comment.matches(':hidden'));
-assert(ext.matches(':visible'));
-assert(lastChild.matches(':only-whitespace')); // ignore all invisible childNodes
-assert(file.matches(':any-link'));
-assert(file.matches(':local-link'));
-assert(parameter.matches(':invalid'));
-assert(lastChild.matches(':required'));
-assert(header.matches(':optional'));
-assert(root.matches(':is(root)'));
-assert(header.matches(':not(root)'));
-assert(ext.matches(':nth-child(3)'));
-assert(ext.matches(':nth-last-child(2)'));
-assert(ext.matches(':nth-of-type(2)'));
-assert(header.matches(':nth-last-of-type(1)'));
-assert(header.matches(':contains("ex")'));
-assert(root.matches(':has(comment)'));
-assert(poem.matches(':lang(zh)'));
-assert(file.matches(':regex("name, /file:+/i")'));
+// pseudo (main)
+var wikitext = `=text=
+<poem lang="zh">
+<!---->
+</poem>
+<gallery>
+file:image|thumb
+</gallery>
+[[#hash]]`;
+var root = Parser.parse(wikitext),
+	{children: [header, poem, gallery, link]} = root,
+	{lastChild: extInner} = poem,
+	{firstElementChild: comment} = extInner,
+	parameter = gallery.querySelector('image-parameter');
+assert.equal(header, '=text=');
+assert.equal(poem, '<poem lang="zh">\n<!---->\n</poem>');
+assert.equal(gallery, '<gallery>\nfile:image|thumb\n</gallery>');
+assert.equal(link, '[[#hash]]');
+assert.equal(extInner, '\n<!---->\n');
+assert.equal(comment, '<!---->');
+assert.equal(parameter, 'thumb');
+assert(root.matches(':root:is(root):has(comment)'));
+assert(header.matches(':first-child:only-of-type:header:optional:not(root)'));
+assert(poem.matches(':first-of-type:lang(zh):nth-of-type(1::2)'));
+assert(link.matches(':last-child:any-link:local-link:nth-child(3, 4)'));
+assert(gallery.matches(':last-of-type:parent:visible:nth-last-child(-2n + 2)'));
+assert(comment.matches(':only-child:empty:hidden')); // regarded as empty if it only contains whitespace
+assert(extInner.matches(':only-whitespace:required')); // ignore all invisible childNodes
+assert(parameter.matches(':invalid:contains("th"):nth-last-of-type(odd)'));
 ```
 
 </details>
@@ -141,9 +134,9 @@ assert(file.matches(':regex("name, /file:+/i")'));
 The format is similar to pseudo selector.
 
 ```js
-// regex
+// regex (main)
 var {firstChild} = Parser.parse('[[aa]]');
-assert(firstChild.matches(':regex("name, /a+/")'));
+assert(firstChild.matches('link:regex("name, /^A+$/i")#Aa'));
 ```
 
 </details>
