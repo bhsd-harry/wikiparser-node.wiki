@@ -482,7 +482,7 @@ Re-parse single quotes.
 var root = Parser.parse("''[[a]]'''");
 assert.deepStrictEqual(root.childNodes.map(String), [
 	"''",
-	"[[a]]",
+	'[[a]]',
 	"'",
 	"''",
 ]);

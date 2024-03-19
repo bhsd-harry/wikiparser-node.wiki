@@ -98,7 +98,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 				desc: 'escape',
 				range: [8, 9],
 				text: '%E3%80%82',
-			}
+			},
 		],
 	},
 ]);

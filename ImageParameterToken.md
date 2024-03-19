@@ -56,7 +56,8 @@ assert.strictEqual(param.name, 'caption');
 
 ```js
 // link
-var param = Parser.parse('[[file:a|link=//b]]').querySelector('image-parameter');
+var param = Parser.parse('[[file:a|link=//b]]')
+	.querySelector('image-parameter');
 assert.equal(param, 'link=//b');
 assert.strictEqual(param.link, '//b');
 param.link = 'c';
@@ -153,7 +154,8 @@ assert.equal(param, '1px');
 
 ```js
 // lint
-var param = Parser.parse('[[file:a|link=%25]]').querySelector('image-parameter');
+var param = Parser.parse('[[file:a|link=%25]]')
+	.querySelector('image-parameter');
 assert.equal(param, 'link=%25');
 assert.deepStrictEqual(param.lint(), [
 	{
@@ -182,7 +184,8 @@ assert.deepStrictEqual(param.lint(), [
 
 ```js
 // getValue
-var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]').querySelectorAll('image-parameter');
+var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]')
+	.querySelectorAll('image-parameter');
 assert.equal(thumbnail, 'thumb');
 assert.equal(width, '100px');
 assert(thumbnail.getValue());
@@ -218,7 +221,8 @@ assert.deepStrictEqual(param.cloneNode(), param);
 
 ```js
 // setValue
-var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]').querySelectorAll('image-parameter');
+var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]')
+	.querySelectorAll('image-parameter');
 assert.equal(thumbnail, 'thumb');
 assert.equal(width, '100px');
 thumbnail.setValue(false);

@@ -482,7 +482,7 @@ assert.deepStrictEqual(
 var root = Parser.parse("''[[a]]'''");
 assert.deepStrictEqual(root.childNodes.map(String), [
 	"''",
-	"[[a]]",
+	'[[a]]',
 	"'",
 	"''",
 ]);

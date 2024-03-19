@@ -1,5 +1,5 @@
 - [Introduction](#introduction)
-- [type](#type)
+- [type ✅](#type)
 - [name](#name)
 - [attribute](#attribute)
 - [combinator](#combinator)
@@ -62,6 +62,7 @@ assert.equal(firstChild, '<!-- -->');
 assert.equal(attr, ' id="ab-c" class="class1 class2"');
 assert(firstChild.matches('[closed]'));
 assert(attr.matches(
+	// eslint-disable-next-line @stylistic/max-len
 	'[id^=A i][id$=C i][id*=B i][id!=x i][id=AB-C i][id|=AB i][class~=CLASS1 i]',
 ));
 ```
@@ -119,8 +120,10 @@ assert(header.matches(':first-child:only-of-type:header:optional:not(root)'));
 assert(poem.matches(':first-of-type:lang(zh):nth-of-type(1::2)'));
 assert(link.matches(':last-child:any-link:local-link:nth-child(3, 4)'));
 assert(gallery.matches(':last-of-type:parent:visible:nth-last-child(-2n + 2)'));
-assert(comment.matches(':only-child:empty:hidden')); // regarded as empty if it only contains whitespace
-assert(extInner.matches(':only-whitespace:required')); // ignore all invisible childNodes
+// regarded as empty if it only contains whitespace
+assert(comment.matches(':only-child:empty:hidden'));
+// ignore all invisible childNodes
+assert(extInner.matches(':only-whitespace:required'));
 assert(parameter.matches(':invalid:contains("th"):nth-last-of-type(odd)'));
 ```
 

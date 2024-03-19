@@ -1,5 +1,5 @@
 - [简介](#简介)
-- [type](#type)
+- [type ✅](#type)
 - [name](#name)
 - [属性](#属性)
 - [组合器](#组合器)
@@ -62,6 +62,7 @@ assert.equal(firstChild, '<!-- -->');
 assert.equal(attr, ' id="ab-c" class="class1 class2"');
 assert(firstChild.matches('[closed]'));
 assert(attr.matches(
+	// eslint-disable-next-line @stylistic/max-len
 	'[id^=A i][id$=C i][id*=B i][id!=x i][id=AB-C i][id|=AB i][class~=CLASS1 i]',
 ));
 ```
@@ -119,8 +120,10 @@ assert(header.matches(':first-child:only-of-type:header:optional:not(root)'));
 assert(poem.matches(':first-of-type:lang(zh):nth-of-type(1::2)'));
 assert(link.matches(':last-child:any-link:local-link:nth-child(3, 4)'));
 assert(gallery.matches(':last-of-type:parent:visible:nth-last-child(-2n + 2)'));
-assert(comment.matches(':only-child:empty:hidden')); // childNodes仅包含空字符串也视为':empty'
-assert(extInner.matches(':only-whitespace:required')); // 忽略所有不可见节点
+// childNodes仅包含空字符串也视为':empty'
+assert(comment.matches(':only-child:empty:hidden'));
+// 忽略所有不可见节点
+assert(extInner.matches(':only-whitespace:required'));
 assert(parameter.matches(':invalid:contains("th"):nth-last-of-type(odd)'));
 ```
 

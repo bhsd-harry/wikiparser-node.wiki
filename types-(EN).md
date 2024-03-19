@@ -40,6 +40,9 @@ Parse configuration.
 **property**: `img` image parameters  
 **type**: `Record<string, string>`  
 
+**property**: `redirection` magic words for redirection  
+**type**: `string[]`  
+
 **property**: `variants` language variants  
 **type**: `string[]`  
 
@@ -79,10 +82,10 @@ Grammar error.
 **property**: `startLine` start line  
 **type**: `number`  
 
-**property**: `startCol` start column  
+**property**: `endLine` end line  
 **type**: `number`  
 
-**property**: `endLine` end line  
+**property**: `startCol` start column  
 **type**: `number`  
 
 **property**: `endCol` end column  

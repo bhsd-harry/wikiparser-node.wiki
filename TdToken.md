@@ -126,7 +126,7 @@ assert.deepEqual(td.lint(), [
 		endIndex: 9,
 		fix: {
 			range: [4, 9],
-			text: '\na\n|b'
+			text: '\na\n|b',
 		},
 	},
 ]);

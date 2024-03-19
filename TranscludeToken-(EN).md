@@ -58,7 +58,8 @@ Modifier of magic word, such as `subst` and `safesubst`, containing `:`, read-on
 
 ```js
 // modifier
-var magicWord = Parser.parse('<includeonly>{{subst:REVISIONUSER}}</includeonly>', true)
+var magicWord = Parser
+	.parse('<includeonly>{{subst:REVISIONUSER}}</includeonly>', true)
 	.querySelector('magic-word');
 assert.equal(magicWord, '{{subst:REVISIONUSER}}');
 assert.strictEqual(magicWord.modifier, 'subst:');
@@ -234,7 +235,10 @@ Get all parameters.
 // getAllArgs
 var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
-assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.querySelectorAll('parameter'));
+assert.deepStrictEqual(
+	firstChild.getAllArgs(),
+	firstChild.querySelectorAll('parameter'),
+);
 ```
 
 </details>
@@ -251,7 +255,10 @@ Get all anonymous parameters.
 // getAnonArgs
 var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
-assert.deepStrictEqual(firstChild.getAnonArgs(), [firstChild.querySelector('parameter')]);
+assert.deepStrictEqual(
+	firstChild.getAnonArgs(),
+	[firstChild.querySelector('parameter')],
+);
 ```
 
 </details>
@@ -289,7 +296,10 @@ Get duplicated parameters.
 // getDuplicatedArgs
 var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
-assert.deepStrictEqual(firstChild.getDuplicatedArgs(), [['1', firstChild.querySelectorAll('parameter')]]);
+assert.deepStrictEqual(
+	firstChild.getDuplicatedArgs(),
+	[['1', firstChild.querySelectorAll('parameter')]],
+);
 ```
 
 </details>
@@ -310,7 +320,10 @@ assert.equal(firstChild, '{{#if:a|b|c}}');
 assert.equal(a, 'a');
 assert.equal(b, 'b');
 assert.equal(c, 'c');
-assert.deepStrictEqual(firstChild.getPossibleValues(), [b.lastChild, c.lastChild]);
+assert.deepStrictEqual(
+	firstChild.getPossibleValues(),
+	[b.lastChild, c.lastChild],
+);
 ```
 
 </details>
@@ -541,7 +554,7 @@ Rename template.
 ```js
 // replaceTemplate
 var {firstChild} = Parser.parse('{{a}}');
-assert.equal(firstChild, '{{a}}')
+assert.equal(firstChild, '{{a}}');
 firstChild.replaceTemplate('b');
 assert.equal(firstChild, '{{b}}');
 ```
@@ -633,7 +646,10 @@ var root = Parser.parse('{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}'),
 	{firstChild} = root;
 assert.equal(firstChild, '{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}');
 firstChild.escapeTables();
-assert.equal(root.toString(), '{{a|b=c\n{{{!}}\n{{!}}-\n{{!}}rowspan=2{{!}}d\n{{!}}}\n}}');
+assert.equal(
+	root.toString(),
+	'{{a|b=c\n{{{!}}\n{{!}}-\n{{!}}rowspan=2{{!}}d\n{{!}}}\n}}',
+);
 ```
 
 </details>

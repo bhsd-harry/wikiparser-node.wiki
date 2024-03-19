@@ -169,7 +169,8 @@ assert.strictEqual(firstChild.getNthRow(1), tr);
 // getRowCount
 var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
 assert.equal(firstChild, '{|\n|a\n|-\n|}');
-assert.strictEqual(firstChild.getRowCount(), 1); // 表格首行可以直接写在 TableToken 下，没有内容的表格行是无效行。
+// 表格首行可以直接写在 TableToken 下，没有内容的表格行是无效行。
+assert.strictEqual(firstChild.getRowCount(), 1);
 ```
 
 </details>

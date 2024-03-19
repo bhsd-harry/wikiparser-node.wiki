@@ -132,7 +132,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 			},
 		],
 	},
-])
+]);
 ```
 
 </details>
@@ -287,7 +287,10 @@ Escape the `=` sign in the text node.
 // escape
 var root = Parser.parse('a=b=');
 root.firstChild.escape();
-assert.deepStrictEqual(root.childNodes.map(String), ['a', '{{=}}', 'b', '{{=}}']);
+assert.deepStrictEqual(
+	root.childNodes.map(String),
+	['a', '{{=}}', 'b', '{{=}}'],
+);
 ```
 
 </details>

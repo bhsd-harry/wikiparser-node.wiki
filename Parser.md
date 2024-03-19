@@ -3,16 +3,16 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [config](#config)
-	- [i18n](#i18n)
-	- [rules](#rules)
+	- [config ✅](#config)
+	- [i18n ✅](#i18n)
+	- [rules ✅](#rules)
 	- [conversionTable](#conversiontable)
 	- [redirects](#redirects)
 	- [warning](#warning)
 	- [debugging](#debugging)
 - [Methods](#methods)
-	- [normalizeTitle](#normalizetitle)
-	- [parse](#parse)
+	- [normalizeTitle ✅](#normalizetitle)
+	- [parse ✅](#parse)
 	- [isInterwiki](#isinterwiki)
 
 </details>
@@ -49,8 +49,9 @@ import Parser from 'wikiparser-node'; // ES module
 
 ```js
 // config
+var config;
 Parser.config = 'zhwiki'; // 使用中文维基百科的设置
-var config = Parser.getConfig();
+config = Parser.getConfig();
 Parser.config = './config/zhwiki'; // 使用相对路径也是等效的
 assert.deepStrictEqual(Parser.getConfig(), config);
 ```
@@ -67,11 +68,12 @@ assert.deepStrictEqual(Parser.getConfig(), config);
 
 ```js
 // i18n
+var message;
 Parser.i18n = 'zh-hans';
-var [{message}] = Parser.parse('<!--').lint();
+[{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 Parser.i18n = './i18n/zh-hans'; // 使用相对路径也是等效的
-var [{message}] = Parser.parse('<!--').lint();
+[{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 ```
 
@@ -154,33 +156,32 @@ assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 // normalizeTitle
 var title = Parser.normalizeTitle('lang#參考資料', 10);
 assert.deepStrictEqual({...title}, {
-		ns: 10,
-		interwiki: '',
-		fragment: '參考資料',
-		valid: true,
-	},
-);
+	ns: 10,
+	interwiki: '',
+	fragment: '參考資料',
+	valid: true,
+});
 title = Parser.normalizeTitle('File:<');
 assert.deepStrictEqual({...title}, {
-		ns: 6,
-		interwiki: '',
-		fragment: undefined,
-		valid: false,
-	},
-);
+	ns: 6,
+	interwiki: '',
+	fragment: undefined,
+	valid: false,
+});
 ```
 
 ```js
 // normalizeTitle (main)
-Parser.config = require('wikiparser-node/config/moegirl'); // 跨维基前缀依赖每个MediaWiki站点具体的设定
-var title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
+var title;
+// 跨维基前缀依赖每个MediaWiki站点具体的设定
+Parser.config = require('wikiparser-node/config/moegirl');
+title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
 assert.deepStrictEqual({...title}, {
-		ns: 10,
-		interwiki: 'zhwp',
-		fragment: '參考資料',
-		valid: true,
-	},
-);
+	ns: 10,
+	interwiki: 'zhwp',
+	fragment: '參考資料',
+	valid: true,
+});
 assert.equal(title, 'zhwp:Template:Lang#參考資料');
 ```
 

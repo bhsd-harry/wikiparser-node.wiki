@@ -114,7 +114,8 @@ Deep clone the node.
 
 ```js
 // cloneNode
-var {firstChild, lastChild} = Parser.parse('<ref name="a">a</ref><ref name="a"/>'),
+var {firstChild, lastChild} = Parser
+		.parse('<ref name="a">a</ref><ref name="a"/>'),
 	closed = firstChild.cloneNode(),
 	selfClosing = lastChild.cloneNode();
 assert.equal(firstChild, '<ref name="a">a</ref>');

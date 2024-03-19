@@ -40,6 +40,9 @@
 **property**: `img` 图片参数  
 **type**: `Record<string, string>`  
 
+**property**: `redirection` 重定向魔术字  
+**type**: `string[]`  
+
 **property**: `variants` 语言变体  
 **type**: `string[]`  
 
@@ -79,10 +82,10 @@
 **property**: `startLine` 起始行  
 **type**: `number`  
 
-**property**: `startCol` 起始列  
+**property**: `endLine` 结束行  
 **type**: `number`  
 
-**property**: `endLine` 结束行  
+**property**: `startCol` 起始列  
 **type**: `number`  
 
 **property**: `endCol` 结束列  

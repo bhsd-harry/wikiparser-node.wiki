@@ -83,11 +83,11 @@ assert.deepStrictEqual(lastChild.lint(), [
 			{
 				desc: 'escape',
 				range: [0, 1],
-				text: "&apos;"
+				text: '&apos;',
 			},
 		],
 	},
-])
+]);
 ```
 
 </details>

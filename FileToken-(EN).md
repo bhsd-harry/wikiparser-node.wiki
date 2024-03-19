@@ -161,7 +161,8 @@ Report potential grammar errors.
 
 ```js
 // lint
-var {firstChild} = Parser.parse('[[file:a|frameless|framed|left|none|sub|top|b|c]]');
+var {firstChild} = Parser
+	.parse('[[file:a|frameless|framed|left|none|sub|top|b|c]]');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
 		rule: 'no-duplicate',
@@ -251,7 +252,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endCol: 43,
 		endIndex: 43,
 	},
-])
+]);
 ```
 
 </details>
@@ -284,7 +285,10 @@ Get specified image parameter nodes.
 ```js
 // getArgs
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
-assert.deepStrictEqual(firstChild.getArgs('link'), firstChild.children.slice(1));
+assert.deepStrictEqual(
+	firstChild.getArgs('link'),
+	firstChild.children.slice(1),
+);
 ```
 
 </details>
@@ -449,7 +453,10 @@ Get image parameter names.
 ```js
 // getKeys
 var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
-assert.deepStrictEqual(firstChild.getKeys(), new Set(['thumbnail', 'width', 'link', 'alt', 'caption']));
+assert.deepStrictEqual(
+	firstChild.getKeys(),
+	new Set(['thumbnail', 'width', 'link', 'alt', 'caption']),
+);
 ```
 
 </details>

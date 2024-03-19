@@ -3,13 +3,13 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [valid](#valid)
-	- [ns](#ns)
-	- [fragment](#fragment)
-	- [main](#main)
-	- [prefix](#prefix)
-	- [title](#title)
-	- [extension](#extension)
+	- [valid ✅](#valid)
+	- [ns ✅](#ns)
+	- [fragment ✅](#fragment)
+	- [main ✅](#main)
+	- [prefix ✅](#prefix)
+	- [title ✅](#title)
+	- [extension ✅](#extension)
 	- [interwiki](#interwiki)
 - [Methods](#methods)
 	- [autoConvert](#autoconvert)
@@ -63,9 +63,10 @@ assert(Parser.normalizeTitle('a#a<').valid);
 
 ```js
 // ns
+var title;
 assert.strictEqual(Parser.normalizeTitle(':File:a').ns, 6);
 assert.strictEqual(Parser.normalizeTitle('File:a', 10).ns, 6);
-var title = Parser.normalizeTitle('A', 10);
+title = Parser.normalizeTitle('A', 10);
 assert.strictEqual(title.ns, 10);
 title.ns = 0;
 assert.equal(title, 'A');
@@ -90,8 +91,9 @@ assert.strictEqual(Parser.normalizeTitle('mw:a', 6).ns, 6);
 
 ```js
 // fragment
+var title;
 assert.strictEqual(Parser.normalizeTitle('Wikitext').fragment, undefined);
-var title = Parser.normalizeTitle('#%3C');
+title = Parser.normalizeTitle('#%3C');
 assert.strictEqual(title.fragment, '<');
 title.fragment = 'Notes';
 assert.equal(title, '#Notes');
@@ -171,6 +173,10 @@ assert.strictEqual(title.extension, 'css');
 var title = Parser.normalizeTitle('A.CSS');
 title.extension = 'js';
 assert.equal(title, 'A.js');
+title.extension = undefined;
+assert.equal(title, 'A');
+title.extension = 'json';
+assert.equal(title, 'A.json');
 ```
 
 </details>
@@ -185,9 +191,10 @@ assert.equal(title, 'A.js');
 
 ```js
 // interwiki (main)
+var title;
 assert.strictEqual(Parser.normalizeTitle('mw:Main Page', 0).interwiki, '');
 Parser.config = 'zhwiki';
-var title = Parser.normalizeTitle('mw:Main Page');
+title = Parser.normalizeTitle('mw:Main Page');
 assert.strictEqual(title.interwiki, 'mw');
 title.interwiki = 'metawiki';
 assert.equal(title, 'metawiki:Main_Page');
@@ -206,9 +213,10 @@ assert.equal(title, 'metawiki:Main_Page');
 
 ```js
 // autoConvert (main)
+var title;
 Parser.conversionTable.set('頁', '页');
 Parser.conversionTable.set('首頁', 'Main page');
-var title = Parser.normalizeTitle('首頁');
+title = Parser.normalizeTitle('首頁');
 title.autoConvert();
 assert.strictEqual(title.main, 'Main page');
 ```

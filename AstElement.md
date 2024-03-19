@@ -371,7 +371,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 ```js
 // append
 var root = Parser.parse('a');
-root.append('b','c');
+root.append('b', 'c');
 assert.equal(root, 'abc');
 ```
 
@@ -432,6 +432,7 @@ assert.equal(root, '[[a]]c');
 
 ```js
 // print
+/* eslint-disable @stylistic/indent-binary-ops */
 assert.strictEqual(
 	Parser.parse('[[a]]').print(),
 	'<span class="wpb-root">'
@@ -835,7 +836,7 @@ assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
 ```js
 // prepend
 var root = Parser.parse('a');
-root.prepend('b','c');
+root.prepend('b', 'c');
 assert.equal(root, 'bca');
 ```
 

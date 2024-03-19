@@ -69,7 +69,8 @@ assert.strictEqual(firstChild.name, 'a');
 
 ```js
 // lint
-var noinclude = Parser.parse('{{{a}}}').firstChild;
+var noinclude = Parser.parse('{{{a}}}').firstChild,
+	include = Parser.parse('{{{a|b|c}}}', true).firstChild;
 assert.equal(noinclude, '{{{a}}}');
 assert.deepEqual(noinclude.lint(), [
 	{
@@ -84,7 +85,6 @@ assert.deepEqual(noinclude.lint(), [
 		endIndex: 7,
 	},
 ]);
-var include = Parser.parse('{{{a|b|c}}}', true).firstChild;
 assert.equal(include, '{{{a|b|c}}}');
 assert.deepEqual(include.lint(), [
 	{

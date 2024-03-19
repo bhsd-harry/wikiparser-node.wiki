@@ -34,7 +34,8 @@ Name of the parameter, read-only.
 
 ```js
 // name
-var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter');
+var [anonymous, named] = Parser.parse('{{a|b|c=}}')
+	.querySelectorAll('parameter');
 assert.equal(anonymous, 'b');
 assert.equal(named, 'c=');
 assert.strictEqual(anonymous.name, '1');
@@ -53,7 +54,8 @@ Whether the parameter is anonymous.
 
 ```js
 // anon
-var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter');
+var [anonymous, named] = Parser.parse('{{a|b|c=}}')
+	.querySelectorAll('parameter');
 assert.equal(anonymous, 'b');
 assert.equal(named, 'c=');
 assert(anonymous.anon);
@@ -107,7 +109,8 @@ Report potential grammar errors.
 
 ```js
 // lint
-var parameter = Parser.parse('{{a|http://a.com/index.php?a=1}}').querySelector('parameter');
+var parameter = Parser.parse('{{a|http://a.com/index.php?a=1}}')
+	.querySelector('parameter');
 assert.equal(parameter, 'http://a.com/index.php?a=1');
 assert.deepStrictEqual(parameter.lint(), [
 	{
@@ -140,7 +143,8 @@ Deep clone the node.
 
 ```js
 // cloneNode
-var [anonymous, named] = Parser.parse('{{a|b|c=}}').querySelectorAll('parameter');
+var [anonymous, named] = Parser.parse('{{a|b|c=}}')
+	.querySelectorAll('parameter');
 assert.equal(anonymous, 'b');
 assert.equal(named, 'c=');
 assert.deepStrictEqual(anonymous.cloneNode(), anonymous);
@@ -159,9 +163,10 @@ Get the value of the parameter.
 
 ```js
 // getValue
-var [anonymous, named] = Parser.parse('{{a| b | c = 1 }}').querySelectorAll('parameter');
+var [anonymous, named] = Parser.parse('{{a| b | c = 1 }}')
+	.querySelectorAll('parameter');
 assert.equal(anonymous, ' b ');
-assert.equal(named, ' c = 1 ')
+assert.equal(named, ' c = 1 ');
 assert.strictEqual(anonymous.getValue(), ' b '); // 模板的匿名参数保留首尾的空白字符
 assert.strictEqual(named.getValue(), '1'); // 模板的命名参数不保留首尾的空白字符
 ```

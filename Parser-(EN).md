@@ -3,16 +3,16 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [config](#config)
-	- [i18n](#i18n)
-	- [rules](#rules)
+	- [config ✅](#config)
+	- [i18n ✅](#i18n)
+	- [rules ✅](#rules)
 	- [conversionTable](#conversiontable)
 	- [redirects](#redirects)
 	- [warning](#warning)
 	- [debugging](#debugging)
 - [Methods](#methods)
-	- [normalizeTitle](#normalizetitle)
-	- [parse](#parse)
+	- [normalizeTitle ✅](#normalizetitle)
+	- [parse ✅](#parse)
 	- [isInterwiki](#isinterwiki)
 
 </details>
@@ -49,9 +49,12 @@ The absolute path or relative path to the parsing configurations. The default co
 
 ```js
 // config
-Parser.config = 'zhwiki'; // Use the default configuration of Chinese Wikipedia
-var config = Parser.getConfig();
-Parser.config = './config/zhwiki'; // Equivalent to the above using relative paths
+var config;
+// Use the default configuration of Chinese Wikipedia
+Parser.config = 'zhwiki';
+config = Parser.getConfig();
+// Equivalent to the above using relative paths
+Parser.config = './config/zhwiki';
 assert.deepStrictEqual(Parser.getConfig(), config);
 ```
 
@@ -67,11 +70,12 @@ The absolute path or relative path to the language file used to specify the lint
 
 ```js
 // i18n
+var message;
 Parser.i18n = 'zh-hans';
-var [{message}] = Parser.parse('<!--').lint();
+[{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 Parser.i18n = './i18n/zh-hans'; // Equivalent to the above using relative paths
-var [{message}] = Parser.parse('<!--').lint();
+[{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 ```
 
@@ -154,33 +158,32 @@ Normalize the page title. Note that when using the default parsing configuration
 // normalizeTitle
 var title = Parser.normalizeTitle('lang#參考資料', 10);
 assert.deepStrictEqual({...title}, {
-		ns: 10,
-		interwiki: '',
-		fragment: '參考資料',
-		valid: true,
-	},
-);
+	ns: 10,
+	interwiki: '',
+	fragment: '參考資料',
+	valid: true,
+});
 title = Parser.normalizeTitle('File:<');
 assert.deepStrictEqual({...title}, {
-		ns: 6,
-		interwiki: '',
-		fragment: undefined,
-		valid: false,
-	},
-);
+	ns: 6,
+	interwiki: '',
+	fragment: undefined,
+	valid: false,
+});
 ```
 
 ```js
 // normalizeTitle (main)
-Parser.config = require('wikiparser-node/config/moegirl'); // Interwiki prefixes depend on the specific settings of each MediaWiki site
-var title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
+var title;
+// Interwiki prefixes depend on the specific settings of each MediaWiki site
+Parser.config = require('wikiparser-node/config/moegirl');
+title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
 assert.deepStrictEqual({...title}, {
-		ns: 10,
-		interwiki: 'zhwp',
-		fragment: '參考資料',
-		valid: true,
-	},
-);
+	ns: 10,
+	interwiki: 'zhwp',
+	fragment: '參考資料',
+	valid: true,
+});
 assert.equal(title, 'zhwp:Template:Lang#參考資料');
 ```
 
@@ -216,7 +219,8 @@ Determine whether it is an [interwiki link](https://www.mediawiki.org/wiki/Manua
 
 ```js
 // isInterwiki (main)
-Parser.config = 'moegirl'; // Interwiki prefixes depend on the specific settings of each MediaWiki site
+// Interwiki prefixes depend on the specific settings of each MediaWiki site
+Parser.config = 'moegirl';
 assert.deepStrictEqual(
 	Parser.isInterwiki('mw :Main Page'),
 	Object.assign(['mw :', 'mw'], {

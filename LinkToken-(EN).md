@@ -138,8 +138,10 @@ Interwiki prefix.
 
 ```js
 // interwiki
-Parser.config = 'moegirl'; // Interwiki prefixes depend on the specific settings of each MediaWiki site
-var {firstChild} = Parser.parse('[[zhwp:a]]');
+var firstChild;
+// Interwiki prefixes depend on the specific settings of each MediaWiki site
+Parser.config = 'moegirl';
+({firstChild} = Parser.parse('[[zhwp:a]]'));
 assert.strictEqual(firstChild.interwiki, 'zhwp');
 firstChild.interwiki = 'enwp';
 assert.equal(firstChild, '[[:enwp:A]]');
@@ -198,7 +200,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 			{
 				desc: 'escape',
 				range: [19, 21],
-				text: 'c&#124;'
+				text: 'c&#124;',
 			},
 		],
 	},
@@ -281,10 +283,13 @@ Set inter-language link.
 
 ```js
 // setLangLink
-Parser.config = 'moegirl'; // Interwiki prefixes depend on the specific settings of each MediaWiki site
-var {firstChild} = Parser.parse('[[a]]');
+var firstChild;
+// Interwiki prefixes depend on the specific settings of each MediaWiki site
+Parser.config = 'moegirl';
+({firstChild} = Parser.parse('[[a]]'));
 firstChild.setLangLink('en', 'b');
-assert.equal(firstChild, '[[en:b]]'); // unlike `setTarget`, this method will not automatically add ':'
+// unlike `setTarget`, this method will not automatically add ':'
+assert.equal(firstChild, '[[en:b]]');
 ```
 
 </details>
@@ -301,7 +306,8 @@ Set fragment.
 // setFragment
 var {firstChild} = Parser.parse('[[a]]');
 firstChild.setFragment('b');
-assert.equal(firstChild, '[[:A#b]]'); // this method will normalize the target page name
+// this method will normalize the target page name
+assert.equal(firstChild, '[[:A#b]]');
 ```
 
 </details>
@@ -332,7 +338,7 @@ Automatically generate the link text after the pipe.
 
 ```js
 // pipeTrick
-var {firstChild} = Parser.parse('[[a (b)]]');;
+var {firstChild} = Parser.parse('[[a (b)]]');
 firstChild.pipeTrick();
 assert.equal(firstChild, '[[a (b)|a]]');
 ```

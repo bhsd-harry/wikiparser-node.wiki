@@ -138,8 +138,9 @@ assert.equal(firstChild, '[[#a]]');
 
 ```js
 // interwiki
+var firstChild;
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
-var {firstChild} = Parser.parse('[[zhwp:a]]');
+({firstChild} = Parser.parse('[[zhwp:a]]'));
 assert.strictEqual(firstChild.interwiki, 'zhwp');
 firstChild.interwiki = 'enwp';
 assert.equal(firstChild, '[[:enwp:A]]');
@@ -198,7 +199,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 			{
 				desc: 'escape',
 				range: [19, 21],
-				text: 'c&#124;'
+				text: 'c&#124;',
 			},
 		],
 	},
@@ -281,8 +282,9 @@ assert.equal(firstChild, '[[a|c]]');
 
 ```js
 // setLangLink
+var firstChild;
 Parser.config = 'moegirl'; // 跨语言链接依赖每个MediaWiki站点具体的设定
-var {firstChild} = Parser.parse('[[a]]');
+({firstChild} = Parser.parse('[[a]]'));
 firstChild.setLangLink('en', 'b');
 assert.equal(firstChild, '[[en:b]]'); // 与setTarget方法不同，开头没有':'
 ```
@@ -332,7 +334,7 @@ assert.equal(firstChild, '[[#b]]');
 
 ```js
 // pipeTrick
-var {firstChild} = Parser.parse('[[a (b)]]');;
+var {firstChild} = Parser.parse('[[a (b)]]');
 firstChild.pipeTrick();
 assert.equal(firstChild, '[[a (b)|a]]');
 ```

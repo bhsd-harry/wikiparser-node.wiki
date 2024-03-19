@@ -131,7 +131,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 			},
 		],
 	},
-])
+]);
 ```
 
 </details>
@@ -286,7 +286,10 @@ assert.equal(firstChild.nextSibling, 'b');
 // escape
 var root = Parser.parse('a=b=');
 root.firstChild.escape();
-assert.deepStrictEqual(root.childNodes.map(String), ['a', '{{=}}', 'b', '{{=}}']);
+assert.deepStrictEqual(
+	root.childNodes.map(String),
+	['a', '{{=}}', 'b', '{{=}}'],
+);
 ```
 
 </details>

@@ -169,7 +169,8 @@ Get the number of rows.
 // getRowCount
 var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
 assert.equal(firstChild, '{|\n|a\n|-\n|}');
-assert.strictEqual(firstChild.getRowCount(), 1); // The first row can be the table itself. Empty rows are not counted.
+// The first row can be the table itself. Empty rows are not counted.
+assert.strictEqual(firstChild.getRowCount(), 1);
 ```
 
 </details>

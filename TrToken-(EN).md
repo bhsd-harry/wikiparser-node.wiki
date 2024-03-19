@@ -152,8 +152,7 @@ Insert a new cell.
 
 ```js
 // insertTableCell
-var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr'),
-	{lastChild} = tr;
+var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\n|a');
 tr.insertTableCell('b', {column: 1}, 'th', {rowspan: 2});
 assert.equal(tr.toString(), '\n|-\n|a\n!rowspan="2"|b');
