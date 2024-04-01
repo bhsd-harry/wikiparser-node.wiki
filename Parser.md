@@ -174,7 +174,7 @@ assert.deepStrictEqual({...title}, {
 // normalizeTitle (main)
 var title;
 // 跨维基前缀依赖每个MediaWiki站点具体的设定
-Parser.config = require('wikiparser-node/config/moegirl');
+Parser.config = 'moegirl';
 title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
 assert.deepStrictEqual({...title}, {
 	ns: 10,
