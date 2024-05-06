@@ -21,6 +21,7 @@
 	- [removeAt](#removeat)
 	- [insertAt](#insertat)
 	- [closest](#closest)
+	- [querySelector](#queryselector)
 	- [querySelectorAll](#queryselectorall)
 	- [append](#append)
 	- [replaceChildren](#replacechildren)
@@ -30,7 +31,6 @@
 	- [json](#json)
 	- [destroy](#destroy)
 	- [matches](#matches)
-	- [querySelector](#queryselector)
 	- [getElementByTypes](#getelementbytypes)
 	- [getElementById](#getelementbyid)
 	- [getElementsByClassName](#getelementsbyclassname)
@@ -333,6 +333,25 @@ assert.equal(link, '[[a]]');
 assert.equal(firstChild, 'a');
 assert.strictEqual(firstChild.closest('root'), root);
 assert.strictEqual(firstChild.closest('link'), link);
+```
+
+</details>
+
+## querySelector
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `string` 选择器  
+**returns**: [`Token`](./Token)  
+符合选择器的第一个后代节点。
+
+```js
+// querySelector
+var root = Parser.parse('<p><i>'),
+	{firstChild} = root;
+assert.equal(firstChild, '<p>');
+assert.strictEqual(root.querySelector('html'), firstChild);
 ```
 
 </details>
@@ -693,25 +712,6 @@ assert.deepStrictEqual(Parser.parse('{|\n!e').json(), {
 // matches
 var {firstChild} = Parser.parse('<br/>');
 assert(firstChild.matches('root > :is(#br[selfClosing])'));
-```
-
-</details>
-
-## querySelector
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` 选择器  
-**returns**: [`Token`](./Token)  
-符合选择器的第一个后代节点。
-
-```js
-// querySelector
-var root = Parser.parse('<p><i>'),
-	{firstChild} = root;
-assert.equal(firstChild, '<p>');
-assert.strictEqual(root.querySelector('html'), firstChild);
 ```
 
 </details>

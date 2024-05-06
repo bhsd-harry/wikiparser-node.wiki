@@ -21,6 +21,7 @@
 	- [removeAt](#removeat)
 	- [insertAt](#insertat)
 	- [closest](#closest)
+	- [querySelector](#queryselector)
 	- [querySelectorAll](#queryselectorall)
 	- [append](#append)
 	- [replaceChildren](#replacechildren)
@@ -30,7 +31,6 @@
 	- [json](#json)
 	- [destroy](#destroy)
 	- [matches](#matches)
-	- [querySelector](#queryselector)
 	- [getElementByTypes](#getelementbytypes)
 	- [getElementById](#getelementbyid)
 	- [getElementsByClassName](#getelementsbyclassname)
@@ -333,6 +333,25 @@ assert.equal(link, '[[a]]');
 assert.equal(firstChild, 'a');
 assert.strictEqual(firstChild.closest('root'), root);
 assert.strictEqual(firstChild.closest('link'), link);
+```
+
+</details>
+
+## querySelector
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `string` Selector  
+**returns**: [`Token`](./Token-%28EN%29)  
+First descendant node that matches the selector.
+
+```js
+// querySelector
+var root = Parser.parse('<p><i>'),
+	{firstChild} = root;
+assert.equal(firstChild, '<p>');
+assert.strictEqual(root.querySelector('html'), firstChild);
 ```
 
 </details>
@@ -693,25 +712,6 @@ Check if it matches the [selector](./Selector-%28EN%29).
 // matches
 var {firstChild} = Parser.parse('<br/>');
 assert(firstChild.matches('root > :is(#br[selfClosing])'));
-```
-
-</details>
-
-## querySelector
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` Selector  
-**returns**: [`Token`](./Token-%28EN%29)  
-First descendant node that matches the selector.
-
-```js
-// querySelector
-var root = Parser.parse('<p><i>'),
-	{firstChild} = root;
-assert.equal(firstChild, '<p>');
-assert.strictEqual(root.querySelector('html'), firstChild);
 ```
 
 </details>
