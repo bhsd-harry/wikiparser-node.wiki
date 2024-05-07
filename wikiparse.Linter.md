@@ -4,6 +4,7 @@
 - [Methods](#methods)
 	- [queue](#queue)
 	- [codemirror](#codemirror)
+	- [monaco](#monaco)
 
 # Other Languages
 
@@ -11,7 +12,7 @@
 
 # 简介
 
-这是浏览器端的[插件](./Browser#lint)添加的全局构造器，可以用于报告潜在的语法错误，并用于 [CodeMirror](https://codemirror.net) 等网页编辑器（[示例](https://bhsd-harry.github.io/wikiparser-node/#linter)）。
+这是浏览器端的[插件](./Browser#lint)添加的全局构造器，可以用于报告潜在的语法错误，并用于 [CodeMirror](https://codemirror.net) 和 [Monaco](https://microsoft.github.io/monaco-editor/) 等网页编辑器（[示例](https://bhsd-harry.github.io/wikiparser-node/#linter)）。
 
 # Properties
 
@@ -33,3 +34,9 @@
 **param**: `string` 待分析的维基文本  
 **returns**: [`Promise<Diagnostic[]>`](https://codemirror.net/docs/ref/#lint.Diagnostic)  
 类似 [queue](#queue) 方法，但已将结果转换为 CodeMirror 需要的格式。
+
+## monaco
+
+**param**: `string` 待分析的维基文本  
+**returns**: [`Promise<editor.IMarkerData[]>`](https://microsoft.github.io/monaco-editor/docs.html#interfaces/editor.IMarkerData.html)  
+类似 [queue](#queue) 方法，但已将结果转换为 Monaco 需要的格式。
