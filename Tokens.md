@@ -9,6 +9,7 @@ WikiParser-Node 解析生成的语法树的每个非[纯文本节点](./AstText)
 |type|说明|
 |:-:|-|
 |[root](./Token)|根节点|
+|[redirect](./RedirectToken)|重定向|
 |[onlyinclude](./OnlyincludeToken)|`<onlyinclude>`|
 |[noinclude](./NoincludeToken)|`<noinclude>`|
 |[include](./IncludeToken)|`<includeonly>`|
@@ -33,7 +34,7 @@ WikiParser-Node 解析生成的语法树的每个非[纯文本节点](./AstText)
 |[td-inner](./Token)|表格单元格内的文本|
 |[double-underscore](./DoubleUnderscoreToken)|状态开关|
 |[hr](./HrToken)|水平线|
-|[link](./LinkToken)|内链|
+|[redirect-target<br>link](./LinkToken)|内链|
 |[link-target<br>link-text<br>ext-link-text](./Token)|内链目标和显示文本|
 |[category](./CategoryToken)|分类|
 |[file](./FileToken)|文件内链|

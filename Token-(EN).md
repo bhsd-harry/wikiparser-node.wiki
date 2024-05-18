@@ -27,6 +27,7 @@
 	- [findEnclosingHtml](#findenclosinghtml)
 	- [getCategories](#getcategories)
 	- [redoQuotes](#redoquotes)
+	- [fontStyle](#fontstyle)
 	- [solveConst](#solveconst)
 	- [flatten](#flatten)
 
@@ -391,17 +392,25 @@ Deep clone the node. Different types of nodes use different algorithms.
 <details>
 	<summary>Expand</summary>
 
-**returns**: [`AstNode[][]`](./AstNode-%28EN%29)  
+**returns**: [`AstRange[]`](./AstRange-%28EN%29)  
 Get all sections (including the prelude), each of which is an array. Only available for root nodes.
 
 ```js
 // sections
 var root = Parser.parse('a\n==b==\nc'),
+	[s1, s2] = root.sections(),
 	{childNodes: [a, b, c]} = root;
 assert.equal(a, 'a\n');
 assert.equal(b, '==b==');
 assert.equal(c, '\nc');
-assert.deepStrictEqual(root.sections(), [[a], [b, c]]);
+assert.deepStrictEqual(s1.startContainer, root);
+assert.deepStrictEqual(s1.endContainer, root);
+assert.equal(s1.startOffset, 0);
+assert.equal(s1.endOffset, 1);
+assert.deepStrictEqual(s2.startContainer, root);
+assert.deepStrictEqual(s2.endContainer, root);
+assert.equal(s2.startOffset, 1);
+assert.equal(s2.endOffset, 3);
 ```
 
 </details>
@@ -412,16 +421,20 @@ assert.deepStrictEqual(root.sections(), [[a], [b, c]]);
 	<summary>Expand</summary>
 
 **param**: `number` Number of the section  
-**returns**: [`AstNode[]`](./AstNode-%28EN%29)  
+**returns**: [`AstRange`](./AstRange-%28EN%29)  
 Get the specified section. Only available for root nodes.
 
 ```js
 // section
 var root = Parser.parse('a\n==b==\nc'),
+	section = root.section(1),
 	{childNodes: [, b, c]} = root;
 assert.equal(b, '==b==');
 assert.equal(c, '\nc');
-assert.deepStrictEqual(root.section(1), [b, c]);
+assert.deepStrictEqual(section.startContainer, root);
+assert.deepStrictEqual(section.endContainer, root);
+assert.equal(section.startOffset, 1);
+assert.equal(section.endOffset, 3);
 ```
 
 </details>
@@ -495,6 +508,25 @@ assert.deepStrictEqual(root.childNodes.map(String), [
 	'b',
 	"''",
 ]);
+```
+
+</details>
+
+## fontStyle
+
+<details>
+	<summary>Expand</summary>
+
+Get the font style of the current node.
+
+```js
+// fontStyle
+var {childNodes: [, link]} = Parser.parse("''[[a]]'''");
+assert.equal(link, '[[a]]');
+assert.deepStrictEqual(link.fontStyle(), {
+	italic: true,
+	bold: false,
+});
 ```
 
 </details>

@@ -27,6 +27,7 @@
 	- [findEnclosingHtml](#findenclosinghtml)
 	- [getCategories](#getcategories)
 	- [redoQuotes](#redoquotes)
+	- [fontStyle](#fontstyle)
 	- [solveConst](#solveconst)
 	- [flatten](#flatten)
 
@@ -391,17 +392,25 @@ assert.deepStrictEqual(root.elementsFromPoint(1, 0), [root, firstChild]);
 <details>
 	<summary>展开</summary>
 
-**returns**: [`AstNode[][]`](./AstNode)  
+**returns**: [`AstRange[]`](./AstRange)  
 获取全部章节（含序言），每个章节均是一个数组。只可用于根节点。
 
 ```js
 // sections
 var root = Parser.parse('a\n==b==\nc'),
+	[s1, s2] = root.sections(),
 	{childNodes: [a, b, c]} = root;
 assert.equal(a, 'a\n');
 assert.equal(b, '==b==');
 assert.equal(c, '\nc');
-assert.deepStrictEqual(root.sections(), [[a], [b, c]]);
+assert.deepStrictEqual(s1.startContainer, root);
+assert.deepStrictEqual(s1.endContainer, root);
+assert.equal(s1.startOffset, 0);
+assert.equal(s1.endOffset, 1);
+assert.deepStrictEqual(s2.startContainer, root);
+assert.deepStrictEqual(s2.endContainer, root);
+assert.equal(s2.startOffset, 1);
+assert.equal(s2.endOffset, 3);
 ```
 
 </details>
@@ -412,16 +421,20 @@ assert.deepStrictEqual(root.sections(), [[a], [b, c]]);
 	<summary>展开</summary>
 
 **param**: `number` 章节序号  
-**returns**: [`AstNode[]`](./AstNode)  
+**returns**: [`AstRange`](./AstRange)  
 获取指定章节。只可用于根节点。
 
 ```js
 // section
 var root = Parser.parse('a\n==b==\nc'),
+	section = root.section(1),
 	{childNodes: [, b, c]} = root;
 assert.equal(b, '==b==');
 assert.equal(c, '\nc');
-assert.deepStrictEqual(root.section(1), [b, c]);
+assert.deepStrictEqual(section.startContainer, root);
+assert.deepStrictEqual(section.endContainer, root);
+assert.equal(section.startOffset, 1);
+assert.equal(section.endOffset, 3);
 ```
 
 </details>
@@ -495,6 +508,25 @@ assert.deepStrictEqual(root.childNodes.map(String), [
 	'b',
 	"''",
 ]);
+```
+
+</details>
+
+## fontStyle
+
+<details>
+	<summary>展开</summary>
+
+获取字体样式。
+
+```js
+// fontStyle
+var {childNodes: [, link]} = Parser.parse("''[[a]]'''");
+assert.equal(link, '[[a]]');
+assert.deepStrictEqual(link.fontStyle(), {
+	italic: true,
+	bold: false,
+});
 ```
 
 </details>
