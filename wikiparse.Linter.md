@@ -37,6 +37,8 @@
 
 ## monaco
 
+*加入的版本: 1.7.1*
+
 **param**: `string` 待分析的维基文本  
 **returns**: [`Promise<editor.IMarkerData[]>`](https://microsoft.github.io/monaco-editor/docs.html#interfaces/editor.IMarkerData.html)  
 类似 [queue](#queue) 方法，但已将结果转换为 Monaco 需要的格式。

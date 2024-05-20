@@ -13,11 +13,16 @@
 	- [offsetWidth ✅](#offsetwidth)
 	- [nextElementSibling](#nextelementsibling)
 	- [previousElementSibling](#previouselementsibling)
+	- [nextVisibleSibling](#nextvisiblesibling)
+	- [previousVisibleSibling](#previousvisiblesibling)
 	- [isConnected](#isconnected)
 	- [eof](#eof)
 	- [offsetTop](#offsettop)
 	- [offsetLeft](#offsetleft)
 	- [style](#style)
+	- [font](#font)
+	- [bold](#bold)
+	- [italic](#italic)
 - [Methods](#methods)
 	- [getRootNode ✅](#getrootnode)
 	- [posFromIndex ✅](#posfromindex)
@@ -38,6 +43,8 @@
 	- [compareDocumentPosition](#comparedocumentposition)
 	- [indexFromPos](#indexfrompos)
 	- [getBoundingClientRect](#getboundingclientrect)
+	- [destroy](#destroy)
+	- [getLine](#getline)
 
 </details>
 
@@ -240,6 +247,42 @@ assert.strictEqual(a.previousElementSibling, undefined);
 
 </details>
 
+## nextVisibleSibling
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `AstNode`  
+Next visible sibling node, read-only.
+
+```js
+// nextVisibleSibling
+var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
+assert.equal(firstChild, '[[a]]');
+assert.equal(lastChild, 'c');
+assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
+```
+
+</details>
+
+## previousVisibleSibling
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `AstNode`  
+Previous visible sibling node, read-only.
+
+```js
+// previousVisibleSibling
+var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
+assert.equal(firstChild, 'a');
+assert.equal(lastChild, '{{c}}');
+assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
+```
+
+</details>
+
 ## isConnected
 
 <details>
@@ -360,6 +403,63 @@ assert.deepStrictEqual(lastChild.style, {
 	width: 5,
 	padding: 2, // `[[`
 });
+```
+
+</details>
+
+## font
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.8.0*
+
+Font style.
+
+```js
+// font
+var {childNodes: [, text]} = Parser.parse("''a'''");
+assert.equal(text, "a'");
+assert.deepStrictEqual(text.font, {
+	italic: true,
+	bold: false,
+});
+```
+
+</details>
+
+## bold
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.8.0*
+
+Whether it is bold.
+
+```js
+// bold
+var {childNodes: [, text]} = Parser.parse("''a'''");
+assert.equal(text, "a'");
+assert(text.bold === false);
+```
+
+</details>
+
+## italic
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.8.0*
+
+Whether it is italic.
+
+```js
+// italic
+var {childNodes: [, text]} = Parser.parse("''a'''");
+assert.equal(text, "a'");
+assert(text.italic === true);
 ```
 
 </details>
@@ -809,6 +909,31 @@ assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
 	height: 1,
 	width: 5,
 });
+```
+
+</details>
+
+## destroy
+
+<details>
+	<summary>Expand</summary>
+
+Destroy the node. Will destroy all ancestor nodes in a chain, so please use the [`remove`](#remove) method to detach from the parent node before using it.
+
+</details>
+
+## getLine
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `number` Line number  
+**returns**: `string`  
+Extract the source text of a line.
+
+```js
+// getLine
+assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
 ```
 
 </details>

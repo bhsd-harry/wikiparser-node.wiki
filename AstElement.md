@@ -11,8 +11,6 @@
 	- [parentElement](#parentelement)
 	- [outerText](#outertext)
 	- [hidden](#hidden)
-	- [nextVisibleSibling](#nextvisiblesibling)
-	- [previousVisibleSibling](#previousvisiblesibling)
 	- [clientHeight](#clientheight)
 	- [clientWidth](#clientwidth)
 - [Methods](#methods)
@@ -29,13 +27,11 @@
 	- [lint](#lint)
 	- [print](#print)
 	- [json](#json)
-	- [destroy](#destroy)
 	- [matches](#matches)
 	- [getElementByTypes](#getelementbytypes)
 	- [getElementById](#getelementbyid)
 	- [getElementsByClassName](#getelementsbyclassname)
 	- [getElementsByTagName](#getelementsbytagname)
-	- [getLine](#getline)
 	- [prepend](#prepend)
 	- [removeChild](#removechild)
 	- [insertBefore](#insertbefore)
@@ -170,42 +166,6 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
-```
-
-</details>
-
-## nextVisibleSibling
-
-<details>
-	<summary>展开</summary>
-
-**type**: [`AstNode`](./AstNode)  
-后一个可见的兄弟节点，只读。
-
-```js
-// nextVisibleSibling
-var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
-assert.equal(firstChild, '[[a]]');
-assert.equal(lastChild, 'c');
-assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
-```
-
-</details>
-
-## previousVisibleSibling
-
-<details>
-	<summary>展开</summary>
-
-**type**: [`AstNode`](./AstNode)  
-前一个可见的兄弟节点，只读。
-
-```js
-// previousVisibleSibling
-var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
-assert.equal(firstChild, 'a');
-assert.equal(lastChild, '{{c}}');
-assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
 ```
 
 </details>
@@ -691,14 +651,6 @@ assert.deepStrictEqual(Parser.parse('{|\n!e').json(), {
 
 </details>
 
-## destroy
-
-<details>
-	<summary>展开</summary>
-
-销毁节点。会连锁销毁所有祖先节点，所以使用前请先使用 [`remove`](./AstNode#remove) 方法从父节点上剥离。
-</details>
-
 ## matches
 
 <details>
@@ -805,22 +757,6 @@ assert.deepStrictEqual(root.getElementsByTagName('i'), [
 	firstChild,
 	lastChild,
 ]);
-```
-
-</details>
-
-## getLine
-
-<details>
-	<summary>展开</summary>
-
-**param**: `number` 行号  
-**returns**: `string`  
-获取某一行的源文本。
-
-```js
-// getLine
-assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
 ```
 
 </details>

@@ -27,7 +27,6 @@
 	- [findEnclosingHtml](#findenclosinghtml)
 	- [getCategories](#getcategories)
 	- [redoQuotes](#redoquotes)
-	- [fontStyle](#fontstyle)
 	- [solveConst](#solveconst)
 	- [flatten](#flatten)
 
@@ -508,25 +507,6 @@ assert.deepStrictEqual(root.childNodes.map(String), [
 	'b',
 	"''",
 ]);
-```
-
-</details>
-
-## fontStyle
-
-<details>
-	<summary>展开</summary>
-
-获取字体样式。
-
-```js
-// fontStyle
-var {childNodes: [, link]} = Parser.parse("''[[a]]'''");
-assert.equal(link, '[[a]]');
-assert.deepStrictEqual(link.fontStyle(), {
-	italic: true,
-	bold: false,
-});
 ```
 
 </details>

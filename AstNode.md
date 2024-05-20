@@ -13,11 +13,16 @@
 	- [offsetWidth ✅](#offsetwidth)
 	- [nextElementSibling](#nextelementsibling)
 	- [previousElementSibling](#previouselementsibling)
+	- [nextVisibleSibling](#nextvisiblesibling)
+	- [previousVisibleSibling](#previousvisiblesibling)
 	- [isConnected](#isconnected)
 	- [eof](#eof)
 	- [offsetTop](#offsettop)
 	- [offsetLeft](#offsetleft)
 	- [style](#style)
+	- [font](#font)
+	- [bold](#bold)
+	- [italic](#italic)
 - [Methods](#methods)
 	- [getRootNode ✅](#getrootnode)
 	- [posFromIndex ✅](#posfromindex)
@@ -38,6 +43,8 @@
 	- [compareDocumentPosition](#comparedocumentposition)
 	- [indexFromPos](#indexfrompos)
 	- [getBoundingClientRect](#getboundingclientrect)
+	- [destroy](#destroy)
+	- [getLine](#getline)
 
 </details>
 
@@ -240,6 +247,42 @@ assert.strictEqual(a.previousElementSibling, undefined);
 
 </details>
 
+## nextVisibleSibling
+
+<details>
+	<summary>展开</summary>
+
+**type**: `AstNode`  
+后一个可见的兄弟节点，只读。
+
+```js
+// nextVisibleSibling
+var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
+assert.equal(firstChild, '[[a]]');
+assert.equal(lastChild, 'c');
+assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
+```
+
+</details>
+
+## previousVisibleSibling
+
+<details>
+	<summary>展开</summary>
+
+**type**: `AstNode`  
+前一个可见的兄弟节点，只读。
+
+```js
+// previousVisibleSibling
+var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
+assert.equal(firstChild, 'a');
+assert.equal(lastChild, '{{c}}');
+assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
+```
+
+</details>
+
 ## isConnected
 
 <details>
@@ -360,6 +403,63 @@ assert.deepStrictEqual(lastChild.style, {
 	width: 5,
 	padding: 2, // `[[`
 });
+```
+
+</details>
+
+## font
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.8.0*
+
+字体样式。
+
+```js
+// font
+var {childNodes: [, text]} = Parser.parse("''a'''");
+assert.equal(text, "a'");
+assert.deepStrictEqual(text.font, {
+	italic: true,
+	bold: false,
+});
+```
+
+</details>
+
+## bold
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.8.0*
+
+是否粗体。
+
+```js
+// bold
+var {childNodes: [, text]} = Parser.parse("''a'''");
+assert.equal(text, "a'");
+assert(text.bold === false);
+```
+
+</details>
+
+## italic
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.8.0*
+
+是否斜体。
+
+```js
+// italic
+var {childNodes: [, text]} = Parser.parse("''a'''");
+assert.equal(text, "a'");
+assert(text.italic === true);
 ```
 
 </details>
@@ -807,6 +907,31 @@ assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
 	height: 1,
 	width: 5,
 });
+```
+
+</details>
+
+## destroy
+
+<details>
+	<summary>展开</summary>
+
+销毁节点。会连锁销毁所有祖先节点，所以使用前请先使用 [`remove`](#remove) 方法从父节点上剥离。
+
+</details>
+
+## getLine
+
+<details>
+	<summary>展开</summary>
+
+**param**: `number` 行号  
+**returns**: `string`  
+获取某一行的源文本。
+
+```js
+// getLine
+assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
 ```
 
 </details>

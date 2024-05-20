@@ -37,6 +37,8 @@ Similar to [queue](#queue) method, but the result has been converted to the form
 
 ## monaco
 
+*version added: 1.7.1*
+
 **param**: `string` Wikitext to be analyzed  
 **returns**: [`Promise<editor.IMarkerData[]>`](https://microsoft.github.io/monaco-editor/docs.html#interfaces/editor.IMarkerData.html)  
 Similar to [queue](#queue) method, but the result has been converted to the format required by Monaco.

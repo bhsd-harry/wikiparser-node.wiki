@@ -11,8 +11,6 @@
 	- [parentElement](#parentelement)
 	- [outerText](#outertext)
 	- [hidden](#hidden)
-	- [nextVisibleSibling](#nextvisiblesibling)
-	- [previousVisibleSibling](#previousvisiblesibling)
 	- [clientHeight](#clientheight)
 	- [clientWidth](#clientwidth)
 - [Methods](#methods)
@@ -29,13 +27,11 @@
 	- [lint](#lint)
 	- [print](#print)
 	- [json](#json)
-	- [destroy](#destroy)
 	- [matches](#matches)
 	- [getElementByTypes](#getelementbytypes)
 	- [getElementById](#getelementbyid)
 	- [getElementsByClassName](#getelementsbyclassname)
 	- [getElementsByTagName](#getelementsbytagname)
-	- [getLine](#getline)
 	- [prepend](#prepend)
 	- [removeChild](#removechild)
 	- [insertBefore](#insertbefore)
@@ -170,42 +166,6 @@ Whether the node is invisible, read-only.
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
-```
-
-</details>
-
-## nextVisibleSibling
-
-<details>
-	<summary>Expand</summary>
-
-**type**: [`AstNode`](./AstNode-%28EN%29)  
-Next visible sibling node, read-only.
-
-```js
-// nextVisibleSibling
-var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
-assert.equal(firstChild, '[[a]]');
-assert.equal(lastChild, 'c');
-assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
-```
-
-</details>
-
-## previousVisibleSibling
-
-<details>
-	<summary>Expand</summary>
-
-**type**: [`AstNode`](./AstNode-%28EN%29)  
-Previous visible sibling node, read-only.
-
-```js
-// previousVisibleSibling
-var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
-assert.equal(firstChild, 'a');
-assert.equal(lastChild, '{{c}}');
-assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
 ```
 
 </details>
@@ -691,14 +651,6 @@ assert.deepStrictEqual(Parser.parse('{|\n!e').json(), {
 
 </details>
 
-## destroy
-
-<details>
-	<summary>Expand</summary>
-
-Destroy the node. Will destroy all ancestor nodes in a chain, so please use the [`remove`](./AstNode-%28EN%29#remove) method to detach from the parent node before using it.
-</details>
-
 ## matches
 
 <details>
@@ -805,22 +757,6 @@ assert.deepStrictEqual(root.getElementsByTagName('i'), [
 	firstChild,
 	lastChild,
 ]);
-```
-
-</details>
-
-## getLine
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Line number  
-**returns**: `string`  
-Extract the source text of a line.
-
-```js
-// getLine
-assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
 ```
 
 </details>
