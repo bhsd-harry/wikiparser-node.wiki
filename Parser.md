@@ -37,6 +37,12 @@ const Parser = require('wikiparser-node'); // CommonJS
 import Parser from 'wikiparser-node'; // ES module
 ```
 
+或
+
+```typescript
+import Parser = require('wikiparser-node'); // TypeScript
+```
+
 # Properties
 
 ## config

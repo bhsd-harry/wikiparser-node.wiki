@@ -37,6 +37,12 @@ or
 import Parser from 'wikiparser-node'; // ES module
 ```
 
+or
+
+```typescript
+import Parser = require('wikiparser-node'); // TypeScript
+```
+
 # Properties
 
 ## config
