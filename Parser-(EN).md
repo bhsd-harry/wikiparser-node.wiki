@@ -8,6 +8,7 @@
 	- [rules ✅](#rules)
 	- [conversionTable](#conversiontable)
 	- [redirects](#redirects)
+	- [viewOnly](#viewonly)
 	- [warning](#warning)
 	- [debugging](#debugging)
 - [Methods](#methods)
@@ -128,6 +129,17 @@ Parser.redirects.set('Main_page', '首页');
 assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 ```
 
+</details>
+
+## viewOnly
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.9.0*
+
+**type**: `boolean`  
+Whether to parse the content without changing, defaults to `false`. When set to `true`, the parser's performance will be improved.
 </details>
 
 ## warning

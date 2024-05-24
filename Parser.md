@@ -8,6 +8,7 @@
 	- [rules ✅](#rules)
 	- [conversionTable](#conversiontable)
 	- [redirects](#redirects)
+	- [viewOnly](#viewonly)
 	- [warning](#warning)
 	- [debugging](#debugging)
 - [Methods](#methods)
@@ -126,6 +127,17 @@ Parser.redirects.set('Main_page', '首页');
 assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
 ```
 
+</details>
+
+## viewOnly
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.9.0*
+
+**type**: `boolean`  
+是否只解析而不修改，默认为 `false`。当设置为 `true` 时，解析器的性能会有所提升。
 </details>
 
 ## warning
