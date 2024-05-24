@@ -39,7 +39,7 @@ import Parser from 'wikiparser-node'; // ES module
 
 或
 
-```typescript
+```javascript
 import Parser = require('wikiparser-node'); // TypeScript
 ```
 
