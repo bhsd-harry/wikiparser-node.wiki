@@ -18,34 +18,24 @@
 
 ## noConvert
 
-<details>
-	<summary>展开</summary>
-
 **type**: `boolean`  
 是否不转换，只读。
 
 ```js
-// noConvert
+// noConvert (main)
 var {firstChild} = Parser.parse('-{x}-');
 assert(firstChild.noConvert);
 ```
-
-</details>
 
 # Methods
 
 ## cloneNode
 
-<details>
-	<summary>展开</summary>
-
 **returns**: `this`  
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('-{}-');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
-
-</details>

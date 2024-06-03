@@ -1,9 +1,9 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [bold](#bold)
-	- [italic](#italic)
+	- [bold ✅](#bold)
+	- [italic ✅](#italic)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 
 # Other Languages
@@ -101,7 +101,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse("''");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```

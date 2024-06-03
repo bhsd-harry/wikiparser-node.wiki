@@ -3,19 +3,19 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [extension](#extension)
+	- [extension ✅](#extension)
 	- [name](#name)
 	- [link](#link)
 	- [size](#size)
 	- [width](#width)
 	- [height](#height)
 - [Methods](#methods)
-	- [lint](#lint)
-	- [getAllArgs](#getallargs)
-	- [getArgs](#getargs)
-	- [getFrameArgs](#getframeargs)
-	- [getHorizAlignArgs](#gethorizalignargs)
-	- [getVertAlignArgs](#getvertalignargs)
+	- [lint ✅](#lint)
+	- [getAllArgs ✅](#getallargs)
+	- [getArgs ✅](#getargs)
+	- [getFrameArgs ✅](#getframeargs)
+	- [getHorizAlignArgs ✅](#gethorizalignargs)
+	- [getVertAlignArgs ✅](#getvertalignargs)
 	- [getArg](#getarg)
 	- [getValue](#getvalue)
 	- [cloneNode](#clonenode)
@@ -67,7 +67,7 @@ assert.strictEqual(firstChild.extension, 'jpg');
 File name，read-only.
 
 ```js
-// name
+// name (main)
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.strictEqual(firstChild.name, 'File:A');
 ```
@@ -83,7 +83,7 @@ assert.strictEqual(firstChild.name, 'File:A');
 File link.
 
 ```js
-// link
+// link (main)
 var {firstChild, lastChild} = Parser.parse('[[file:a]][[file:b|link=c]]');
 assert.equal(firstChild, '[[file:a]]');
 assert.equal(lastChild, '[[file:b|link=c]]');
@@ -104,7 +104,7 @@ assert.equal(firstChild, '[[file:a|link=//c]]');
 Image size.
 
 ```js
-// size
+// size (main)
 var {firstChild} = Parser.parse('[[file:a|x1px]]');
 assert.deepStrictEqual(firstChild.size, {width: '', height: '1'});
 firstChild.size = {width: '1', height: '1'};
@@ -122,7 +122,7 @@ assert.equal(firstChild, '[[file:a|1x1px]]');
 Image width.
 
 ```js
-// width
+// width (main)
 var {firstChild} = Parser.parse('[[file:a|1x1px]]');
 assert.strictEqual(firstChild.width, '1');
 firstChild.width = undefined;
@@ -140,7 +140,7 @@ assert.equal(firstChild, '[[file:a|x1px]]');
 Image height.
 
 ```js
-// height
+// height (main)
 var {firstChild} = Parser.parse('[[file:a|1x1px]]');
 assert.strictEqual(firstChild.height, '1');
 firstChild.height = undefined;
@@ -268,7 +268,7 @@ Get all image parameter nodes.
 ```js
 // getAllArgs
 var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
-assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
+assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.childNodes.slice(1));
 ```
 
 </details>
@@ -287,7 +287,7 @@ Get specified image parameter nodes.
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.deepStrictEqual(
 	firstChild.getArgs('link'),
-	firstChild.children.slice(1),
+	firstChild.childNodes.slice(1),
 );
 ```
 
@@ -351,7 +351,7 @@ assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 Get effective node of the specified image parameter.
 
 ```js
-// getArg
+// getArg (main)
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ```
@@ -368,7 +368,7 @@ assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 Get effective value of the specified image parameter.
 
 ```js
-// getValue
+// getValue (main)
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.strictEqual(firstChild.getValue('caption'), 'c');
 ```
@@ -384,7 +384,7 @@ assert.strictEqual(firstChild.getValue('caption'), 'c');
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -400,7 +400,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 Set target file.
 
 ```js
-// setTarget
+// setTarget (main)
 var {firstChild} = Parser.parse('[[file:a]]');
 firstChild.setTarget('file:b');
 assert.equal(firstChild, '[[file:b]]');
@@ -418,7 +418,7 @@ assert.equal(firstChild, '[[file:b]]');
 Whether the image has the specified parameter.
 
 ```js
-// hasArg
+// hasArg (main)
 var {firstChild} = Parser.parse('[[file:a|b]]');
 assert(firstChild.hasArg('caption'));
 ```
@@ -434,7 +434,7 @@ assert(firstChild.hasArg('caption'));
 Remove the specified image parameter.
 
 ```js
-// removeArg
+// removeArg (main)
 var {firstChild} = Parser.parse('[[file:a|link=b]]');
 firstChild.removeArg('link');
 assert.equal(firstChild, '[[file:a]]');
@@ -451,7 +451,7 @@ assert.equal(firstChild, '[[file:a]]');
 Get image parameter names.
 
 ```js
-// getKeys
+// getKeys (main)
 var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
 assert.deepStrictEqual(
 	firstChild.getKeys(),
@@ -471,7 +471,7 @@ assert.deepStrictEqual(
 Get specified image parameter values.
 
 ```js
-// getValues
+// getValues (main)
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
 ```
@@ -488,7 +488,7 @@ assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
 Set the specified image parameter.
 
 ```js
-// setValue
+// setValue (main)
 var {firstChild} = Parser.parse('[[file:a|thumb]]');
 firstChild.setValue('thumbnail', false);
 firstChild.setValue('width', '100');

@@ -3,12 +3,12 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [name](#name)
-	- [tag](#tag)
-	- [balanced](#balanced)
+	- [name ✅](#name)
+	- [tag ✅](#tag)
+	- [balanced ✅](#balanced)
 	- [value](#value)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [getValue](#getvalue)
 	- [cloneNode](#clonenode)
 	- [escape](#escape)
@@ -77,6 +77,11 @@ assert.strictEqual(attr.tag, 'ref');
 var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 assert.equal(attr, 'id="a');
 assert(!attr.balanced);
+```
+
+```js
+// balanced (main)
+var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 attr.balanced = true;
 assert.equal(attr, 'id="a"');
 ```
@@ -207,7 +212,7 @@ assert.deepStrictEqual(style.lint(), [
 获取属性值。
 
 ```js
-// getValue
+// getValue (main)
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 assert.strictEqual(attr.getValue(), 'a');
@@ -224,7 +229,7 @@ assert.strictEqual(attr.getValue(), 'a');
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
 	.querySelectorAll('ext-attr, html-attr, table-attr');
 assert.equal(ext, 'name=a');
@@ -245,7 +250,7 @@ assert.deepStrictEqual(table.cloneNode(), table);
 转义等号。用于模板内。
 
 ```js
-// escape
+// escape (main)
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.escape();
@@ -262,7 +267,7 @@ assert.equal(attr, 'id{{=}}a');
 闭合引号。
 
 ```js
-// close
+// close (main)
 var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 assert.equal(attr, 'id="a');
 attr.close();
@@ -280,7 +285,7 @@ assert.equal(attr, 'id="a"');
 设置属性值。
 
 ```js
-// setValue
+// setValue (main)
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.setValue('b');
@@ -300,7 +305,7 @@ assert.strictEqual(attr.parentNode, undefined);
 修改属性名。
 
 ```js
-// rename
+// rename (main)
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.rename('class');

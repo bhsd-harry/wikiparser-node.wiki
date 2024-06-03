@@ -1,13 +1,18 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Properties](#properties)
-	- [subtype](#subtype)
-	- [rowspan](#rowspan)
-	- [colspan](#colspan)
+	- [subtype ✅](#subtype)
+	- [rowspan ✅](#rowspan)
+	- [colspan ✅](#colspan)
 	- [innerText](#innertext)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [isIndependent](#isindependent)
 	- [cloneNode](#clonenode)
+
+</details>
 
 # Other Languages
 
@@ -38,6 +43,11 @@ assert.equal(td, '\n|');
 assert.strictEqual(caption.subtype, 'caption');
 assert.strictEqual(th.subtype, 'th');
 assert.strictEqual(td.subtype, 'td');
+```
+
+```js
+// subtype (main)
+var [, th] = Parser.parse('{|\n|+\n!\n|\n|}').querySelectorAll('td');
 th.subtype = 'td';
 assert.equal(th, '\n|');
 ```
@@ -56,6 +66,11 @@ assert.equal(th, '\n|');
 var td = Parser.parse('{|\n|\n|}').querySelector('td');
 assert.equal(td, '\n|');
 assert.strictEqual(td.rowspan, 1);
+```
+
+```js
+// rowspan (main)
+var td = Parser.parse('{|\n|\n|}').querySelector('td');
 td.rowspan = 2;
 assert.equal(td, '\n|rowspan="2"|');
 ```
@@ -74,6 +89,11 @@ assert.equal(td, '\n|rowspan="2"|');
 var td = Parser.parse('{|\n|\n|}').querySelector('td');
 assert.equal(td, '\n|');
 assert.strictEqual(td.colspan, 1);
+```
+
+```js
+// colspan (main)
+var td = Parser.parse('{|\n|\n|}').querySelector('td');
 td.colspan = 2;
 assert.equal(td, '\n|colspan="2"|');
 ```
@@ -89,7 +109,7 @@ assert.equal(td, '\n|colspan="2"|');
 内部wikitext。
 
 ```js
-// innerText
+// innerText (main)
 var td = Parser.parse('{|\n|\n|}').querySelector('td');
 assert.equal(td, '\n|');
 assert.strictEqual(td.innerText, '');
@@ -143,7 +163,7 @@ assert.deepEqual(td.lint(), [
 是否位于行首。
 
 ```js
-// isIndependent
+// isIndependent (main)
 var [a, b] = Parser.parse('{|\n!a||b\n|}').querySelectorAll('td');
 assert.equal(a, '\n!a');
 assert.equal(b, '||b');
@@ -162,7 +182,7 @@ assert(!b.isIndependent());
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var th = Parser.parse('{|\n!a\n|}').querySelector('td');
 assert.equal(th, '\n!a');
 assert.deepStrictEqual(th.cloneNode(), th);

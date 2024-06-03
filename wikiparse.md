@@ -1,3 +1,6 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Methods](#methods)
 	- [setI18N](#seti18n)
@@ -8,6 +11,8 @@
 	- [edit](#edit)
 - [Constructors](#constructors)
 	- [Linter](#linter)
+
+</details>
 
 # Other Languages
 

@@ -1,6 +1,6 @@
 - [Introduction](#introduction)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [getColCount](#getcolcount)
 	- [getNextRow](#getnextrow)
@@ -58,7 +58,7 @@ assert.deepStrictEqual(tr.lint(), [
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\n|a');
 assert.deepStrictEqual(tr.cloneNode(), tr);
@@ -75,7 +75,7 @@ assert.deepStrictEqual(tr.cloneNode(), tr);
 Get the number of columns.
 
 ```js
-// getColCount
+// getColCount (main)
 var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\n|a');
 assert.strictEqual(tr.getColCount(), 1);
@@ -92,7 +92,7 @@ assert.strictEqual(tr.getColCount(), 1);
 Get the next row.
 
 ```js
-// getNextRow
+// getNextRow (main)
 var [a, b] = Parser.parse('{|\n|-\n|a\n|-\n!b\n|}').querySelectorAll('tr');
 assert.equal(a, '\n|-\n|a');
 assert.equal(b, '\n|-\n!b');
@@ -110,7 +110,7 @@ assert.strictEqual(a.getNextRow(), b);
 Get the previous row.
 
 ```js
-// getPreviousRow
+// getPreviousRow (main)
 var [a, b] = Parser.parse('{|\n|-\n|a\n|-\n!b\n|}').querySelectorAll('tr');
 assert.equal(a, '\n|-\n|a');
 assert.equal(b, '\n|-\n!b');
@@ -129,7 +129,7 @@ assert.strictEqual(b.getPreviousRow(), a);
 Get the `n`th column.
 
 ```js
-// getNthCol
+// getNthCol (main)
 var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr'),
 	{lastChild} = tr;
 assert.equal(tr, '\n|-\n|a');
@@ -151,7 +151,7 @@ assert.deepStrictEqual(tr.getNthCol(0), lastChild);
 Insert a new cell.
 
 ```js
-// insertTableCell
+// insertTableCell (main)
 var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\n|a');
 tr.insertTableCell('b', {column: 1}, 'th', {rowspan: 2});

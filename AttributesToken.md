@@ -3,17 +3,17 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [name](#name)
+	- [name ✅](#name)
 	- [attributes](#attributes)
 	- [className](#classname)
 	- [classList](#classlist)
 	- [id](#id)
 	- [sanitized](#sanitized)
 - [Methods](#methods)
-	- [getAttrTokens](#getattrtokens)
-	- [getAttrToken](#getattrtoken)
-	- [getAttr](#getattr)
-	- [lint](#lint)
+	- [getAttrTokens ✅](#getattrtokens)
+	- [getAttrToken ✅](#getattrtoken)
+	- [getAttr ✅](#getattr)
+	- [lint ✅](#lint)
 	- [sanitize](#sanitize)
 	- [cloneNode](#clonenode)
 	- [setAttr](#setattr)
@@ -72,7 +72,7 @@ assert.strictEqual(attrs.name, 'ref');
 以字符串表示的 `class` 属性。
 
 ```js
-// className
+// className (main)
 var attrs = Parser.parse('<p class="a b">').querySelector('html-attrs');
 assert.equal(attrs, ' class="a b"');
 assert.strictEqual(attrs.className, 'a b');
@@ -91,7 +91,7 @@ assert.equal(attrs, ' class="a"');
 以 Set 表示的 `class` 属性，只读。
 
 ```js
-// classList
+// classList (main)
 var attrs = Parser.parse('{|class="a b"\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'class="a b"');
 assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
@@ -108,7 +108,7 @@ assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
 `id` 属性。
 
 ```js
-// id
+// id (main)
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 assert.strictEqual(attrs.id, 'a');
@@ -127,7 +127,7 @@ assert.equal(attrs, ' id="b"');
 是否含有无效属性，只读。
 
 ```js
-// sanitized
+// sanitized (main)
 var attrs = Parser.parse('{|id=a | class=b\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'id=a | class=b');
 assert(!attrs.sanitized);
@@ -278,7 +278,7 @@ assert.deepStrictEqual(attrs.lint(), [
 清理无效属性。
 
 ```js
-// sanitize
+// sanitize (main)
 var attrs = Parser.parse('<p / id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' / id=a');
 attrs.sanitize();
@@ -296,7 +296,7 @@ assert.equal(attrs, ' id=a');
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
 	.querySelectorAll('ext-attrs, html-attrs, table-attrs');
 assert.equal(ext, ' name=a');
@@ -319,7 +319,7 @@ assert.deepStrictEqual(table.cloneNode(), table);
 设置指定属性。
 
 ```js
-// setAttr
+// setAttr (main)
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 attrs.setAttr('title', 'b');
@@ -341,7 +341,7 @@ assert.equal(attrs, '  id="a"');
 标签是否具有某属性。
 
 ```js
-// hasAttr
+// hasAttr (main)
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 assert(attrs.hasAttr('id'));
@@ -359,7 +359,7 @@ assert(!attrs.hasAttr('title'));
 获取全部的属性名。
 
 ```js
-// getAttrNames
+// getAttrNames (main)
 var attrs = Parser.parse('<p id=a title=b>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a title=b');
 assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'title']));
@@ -376,7 +376,7 @@ assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'title']));
 获取全部属性。
 
 ```js
-// getAttrs
+// getAttrs (main)
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
 	.querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');
@@ -397,7 +397,7 @@ assert.deepStrictEqual(attrs.getAttrs(), {
 移除指定属性。
 
 ```js
-// removeAttr
+// removeAttr (main)
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 attrs.removeAttr('id');
@@ -415,7 +415,7 @@ assert.equal(attrs, ' ');
 开关指定属性。
 
 ```js
-// toggleAttr
+// toggleAttr (main)
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
 	.querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');

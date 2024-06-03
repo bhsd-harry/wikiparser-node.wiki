@@ -1,22 +1,27 @@
-- [简介](#简介)
+<details>
+	<summary>Table of Contents</summary>
+
+- [Introduction](#introduction)
 - [Properties](#properties)
-	- [name](#name)
-	- [anon](#anon)
+	- [name ✅](#name)
+	- [anon ✅](#anon)
 	- [value](#value)
 	- [duplicated](#duplicated)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [getValue](#getvalue)
 	- [setValue](#setvalue)
 	- [rename](#rename)
 	- [escape](#escape)
 
+</details>
+
 # Other Languages
 
 - [简体中文](./ParameterToken)
 
-# 简介
+# Introduction
 
 Parameters of a template or magic word.
 
@@ -60,6 +65,11 @@ assert.equal(anonymous, 'b');
 assert.equal(named, 'c=');
 assert(anonymous.anon);
 assert(!named.anon);
+```
+
+```js
+// anon (main)
+var [anonymous] = Parser.parse('{{a|b}}').querySelectorAll('parameter');
 anonymous.anon = false;
 assert.equal(anonymous, '1=b');
 ```
@@ -84,7 +94,7 @@ See [`getValue`](#getvalue) and [`setValue`](#setvalue) methods.
 Whether the parameter is duplicated.
 
 ```js
-// duplicated
+// duplicated (main)
 var root = Parser.parse('{{a|b|1=}}'),
 	[anonymous, named] = root.querySelectorAll('parameter');
 assert.equal(anonymous, 'b');
@@ -142,7 +152,7 @@ assert.deepStrictEqual(parameter.lint(), [
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var [anonymous, named] = Parser.parse('{{a|b|c=}}')
 	.querySelectorAll('parameter');
 assert.equal(anonymous, 'b');
@@ -162,7 +172,7 @@ assert.deepStrictEqual(named.cloneNode(), named);
 Get the value of the parameter.
 
 ```js
-// getValue
+// getValue (main)
 var [anonymous, named] = Parser.parse('{{a| b | c = 1 }}')
 	.querySelectorAll('parameter');
 assert.equal(anonymous, ' b ');
@@ -182,7 +192,7 @@ assert.strictEqual(named.getValue(), '1'); // 模板的命名参数不保留首�
 Set the value of the parameter.
 
 ```js
-// setValue
+// setValue (main)
 var parameter = Parser.parse('{{a|b=1}}').querySelector('parameter');
 assert.equal(parameter, 'b=1');
 parameter.setValue(' 2 ');
@@ -200,7 +210,7 @@ assert.equal(parameter, 'b= 2 '); // setValue方法总是保留空白字符，�
 Rename the parameter.
 
 ```js
-// rename
+// rename (main)
 var parameter = Parser.parse('{{a|b=1}}').querySelector('parameter');
 assert.equal(parameter, 'b=1');
 parameter.rename('c');
@@ -219,7 +229,7 @@ assert.equal(parameter, 'c=1');
 Escape `=` in the value of the parameter.
 
 ```js
-// escape
+// escape (main)
 var parameter = Parser.parse('{{a|1=b=c}}').querySelector('parameter');
 assert.equal(parameter, '1=b=c');
 parameter.escape();

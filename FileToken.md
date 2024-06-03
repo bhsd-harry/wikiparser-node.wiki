@@ -3,19 +3,19 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [extension](#extension)
+	- [extension ✅](#extension)
 	- [name](#name)
 	- [link](#link)
 	- [size](#size)
 	- [width](#width)
 	- [height](#height)
 - [Methods](#methods)
-	- [lint](#lint)
-	- [getAllArgs](#getallargs)
-	- [getArgs](#getargs)
-	- [getFrameArgs](#getframeargs)
-	- [getHorizAlignArgs](#gethorizalignargs)
-	- [getVertAlignArgs](#getvertalignargs)
+	- [lint ✅](#lint)
+	- [getAllArgs ✅](#getallargs)
+	- [getArgs ✅](#getargs)
+	- [getFrameArgs ✅](#getframeargs)
+	- [getHorizAlignArgs ✅](#gethorizalignargs)
+	- [getVertAlignArgs ✅](#getvertalignargs)
 	- [getArg](#getarg)
 	- [getValue](#getvalue)
 	- [cloneNode](#clonenode)
@@ -67,7 +67,7 @@ assert.strictEqual(firstChild.extension, 'jpg');
 文件页面名，只读。
 
 ```js
-// name
+// name (main)
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.strictEqual(firstChild.name, 'File:A');
 ```
@@ -83,7 +83,7 @@ assert.strictEqual(firstChild.name, 'File:A');
 图片链接。
 
 ```js
-// link
+// link (main)
 var {firstChild, lastChild} = Parser.parse('[[file:a]][[file:b|link=c]]');
 assert.equal(firstChild, '[[file:a]]');
 assert.equal(lastChild, '[[file:b|link=c]]');
@@ -104,7 +104,7 @@ assert.equal(firstChild, '[[file:a|link=//c]]');
 图片大小。
 
 ```js
-// size
+// size (main)
 var {firstChild} = Parser.parse('[[file:a|x1px]]');
 assert.deepStrictEqual(firstChild.size, {width: '', height: '1'});
 firstChild.size = {width: '1', height: '1'};
@@ -122,7 +122,7 @@ assert.equal(firstChild, '[[file:a|1x1px]]');
 图片宽度。
 
 ```js
-// width
+// width (main)
 var {firstChild} = Parser.parse('[[file:a|1x1px]]');
 assert.strictEqual(firstChild.width, '1');
 firstChild.width = undefined;
@@ -140,7 +140,7 @@ assert.equal(firstChild, '[[file:a|x1px]]');
 图片高度。
 
 ```js
-// height
+// height (main)
 var {firstChild} = Parser.parse('[[file:a|1x1px]]');
 assert.strictEqual(firstChild.height, '1');
 firstChild.height = undefined;
@@ -268,7 +268,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 ```js
 // getAllArgs
 var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
-assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
+assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.childNodes.slice(1));
 ```
 
 </details>
@@ -287,7 +287,7 @@ assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.children.slice(1));
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.deepStrictEqual(
 	firstChild.getArgs('link'),
-	firstChild.children.slice(1),
+	firstChild.childNodes.slice(1),
 );
 ```
 
@@ -351,7 +351,7 @@ assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 获取生效的指定图片参数。
 
 ```js
-// getArg
+// getArg (main)
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ```
@@ -368,7 +368,7 @@ assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 获取生效的指定图片参数值。
 
 ```js
-// getValue
+// getValue (main)
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.strictEqual(firstChild.getValue('caption'), 'c');
 ```
@@ -384,7 +384,7 @@ assert.strictEqual(firstChild.getValue('caption'), 'c');
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -400,7 +400,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 设置文件目标。
 
 ```js
-// setTarget
+// setTarget (main)
 var {firstChild} = Parser.parse('[[file:a]]');
 firstChild.setTarget('file:b');
 assert.equal(firstChild, '[[file:b]]');
@@ -418,7 +418,7 @@ assert.equal(firstChild, '[[file:b]]');
 是否具有指定图片参数。
 
 ```js
-// hasArg
+// hasArg (main)
 var {firstChild} = Parser.parse('[[file:a|b]]');
 assert(firstChild.hasArg('caption'));
 ```
@@ -434,7 +434,7 @@ assert(firstChild.hasArg('caption'));
 移除指定图片参数。
 
 ```js
-// removeArg
+// removeArg (main)
 var {firstChild} = Parser.parse('[[file:a|link=b]]');
 firstChild.removeArg('link');
 assert.equal(firstChild, '[[file:a]]');
@@ -451,7 +451,7 @@ assert.equal(firstChild, '[[file:a]]');
 获取图片参数名。
 
 ```js
-// getKeys
+// getKeys (main)
 var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
 assert.deepStrictEqual(
 	firstChild.getKeys(),
@@ -471,7 +471,7 @@ assert.deepStrictEqual(
 获取指定的图片参数值。
 
 ```js
-// getValues
+// getValues (main)
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
 ```
@@ -488,7 +488,7 @@ assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
 设置图片参数。
 
 ```js
-// setValue
+// setValue (main)
 var {firstChild} = Parser.parse('[[file:a|thumb]]');
 firstChild.setValue('thumbnail', false);
 firstChild.setValue('width', '100');

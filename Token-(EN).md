@@ -3,7 +3,7 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [type](#type)
+	- [type ✅](#type)
 	- [images](#images)
 	- [links](#links)
 	- [embeds](#embeds)
@@ -67,7 +67,7 @@ assert.strictEqual(Parser.parse('').type, 'root');
 All [image nodes](./FileToken-%28EN%29), read-only.
 
 ```js
-// images
+// images (main)
 var root = Parser.parse('[[file:a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[file:a]]');
@@ -85,7 +85,7 @@ assert.deepStrictEqual(root.images, [firstChild]);
 All [internal links](./LinkToken-%28EN%29), [external links](./ExtLinkToken-%28EN%29), [free external links](./MagicLinkToken-%28EN%29) and [image links](./ImageParameterToken-%28EN%29), read-only.
 
 ```js
-// links
+// links (main)
 var root = Parser.parse('[[a]][//b]http://c[[file:d|link=e]]'),
 	{childNodes: [link, extLink, magicLink, {lastChild}]} = root;
 assert.equal(link, '[[a]]');
@@ -111,7 +111,7 @@ assert.deepStrictEqual(root.links, [
 All embedded [templates and modules](./TranscludeToken-%28EN%29), read-only.
 
 ```js
-// embeds
+// embeds (main)
 var root = Parser.parse('{{a}}{{#invoke:b|c}}'),
 	{firstChild, lastChild} = root;
 assert.equal(firstChild, '{{a}}');
@@ -132,7 +132,7 @@ assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
 Some nodes with special syntax can only be replaced by nodes of the same type. Note that the use of this method generally requires the use of the [`AstElement.prototype.destroy`](./AstElement-%28EN%29#destroy) method.
 
 ```js
-// safeReplaceWith
+// safeReplaceWith (main)
 var {firstChild, lastChild: {lastChild}} = Parser.parse('<p><p lang="zh">'),
 	attrs = lastChild.cloneNode();
 assert.equal(firstChild, '<p>');
@@ -159,7 +159,7 @@ firstChild.lastChild.safeReplaceWith(attrs);
 Create an HTML comment.
 
 ```js
-// createComment
+// createComment (main)
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
@@ -178,7 +178,7 @@ assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
 Create an [HTML tag](./HtmlToken-%28EN%29) or [extension tag](./ExtToken-%28EN%29).
 
 ```js
-// createElement
+// createElement (main)
 var root = Parser.parse('</p><ref/>'),
 	{firstChild, lastChild} = root;
 assert.equal(firstChild, '</p>');
@@ -205,7 +205,7 @@ assert.deepStrictEqual(
 Create a text node.
 
 ```js
-// createTextNode
+// createTextNode (main)
 var root = Parser.parse('text');
 assert.deepStrictEqual(root.createTextNode('text'), root.firstChild);
 ```
@@ -221,7 +221,7 @@ assert.deepStrictEqual(root.createTextNode('text'), root.firstChild);
 Create an `AstRange` object.
 
 ```js
-// createRange
+// createRange (main)
 var root = Parser.parse('text'),
 	{firstChild} = root,
 	range = root.createRange();
@@ -242,7 +242,7 @@ assert.strictEqual(range.toString(), 'ex');
 Find the given position.
 
 ```js
-// caretPositionFromIndex
+// caretPositionFromIndex (main)
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -265,7 +265,7 @@ assert.deepStrictEqual(root.caretPositionFromIndex(1), {
 Find the given position.
 
 ```js
-// caretPositionFromPoint
+// caretPositionFromPoint (main)
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -287,7 +287,7 @@ assert.deepStrictEqual(root.caretPositionFromPoint(1, 0), {
 Find the outermost node at the given position.
 
 ```js
-// elementFromIndex
+// elementFromIndex (main)
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -307,7 +307,7 @@ assert.strictEqual(root.elementFromIndex(1), firstChild);
 Find the outermost node at the given position.
 
 ```js
-// elementFromPoint
+// elementFromPoint (main)
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -326,7 +326,7 @@ assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 Find all nodes at the given position.
 
 ```js
-// elementsFromIndex
+// elementsFromIndex (main)
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -346,7 +346,7 @@ assert.deepStrictEqual(root.elementsFromIndex(1), [root, firstChild]);
 Find all nodes at the given position.
 
 ```js
-// elementsFromPoint
+// elementsFromPoint (main)
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -383,7 +383,7 @@ Deep clone the node. Different types of nodes use different algorithms.
 Get all sections (including the prelude), each of which is an array. Only available for root nodes.
 
 ```js
-// sections
+// sections (main)
 var root = Parser.parse('a\n==b==\nc'),
 	[s1, s2] = root.sections(),
 	{childNodes: [a, b, c]} = root;
@@ -412,7 +412,7 @@ assert.equal(s2.endOffset, 3);
 Get the specified section. Only available for root nodes.
 
 ```js
-// section
+// section (main)
 var root = Parser.parse('a\n==b==\nc'),
 	section = root.section(1),
 	{childNodes: [, b, c]} = root;
@@ -436,7 +436,7 @@ assert.equal(section.endOffset, 3);
 Get the specified outer HTML tag. Note that [text nodes](./AstText-%28EN%29) cannot use this method.
 
 ```js
-// findEnclosingHtml
+// findEnclosingHtml (main)
 var {childNodes: [start, link, end]} = Parser.parse('<p>[[a]]</p>'),
 	range = link.createRange();
 assert.equal(start, '<p>');
@@ -458,7 +458,7 @@ assert.deepStrictEqual(link.findEnclosingHtml(), range);
 Get all categories and their sort keys.
 
 ```js
-// getCategories
+// getCategories (main)
 assert.deepStrictEqual(
 	Parser.parse('[[category:a]][[category:b|c]]').getCategories(),
 	[
@@ -478,7 +478,7 @@ assert.deepStrictEqual(
 Re-parse single quotes.
 
 ```js
-// redoQuotes
+// redoQuotes (main)
 var root = Parser.parse("''[[a]]'''");
 assert.deepStrictEqual(root.childNodes.map(String), [
 	"''",
@@ -507,7 +507,7 @@ assert.deepStrictEqual(root.childNodes.map(String), [
 Parse template parameters and some magic words.
 
 ```js
-// solveConst
+// solveConst (main)
 var root = Parser.parse('{{{|a}}}{{#if:||b}}{{#switch:|#default=c}}');
 root.solveConst();
 assert.equal(root, 'abc');
@@ -523,7 +523,7 @@ assert.equal(root, 'abc');
 Merge the plain child nodes of the current plain node.
 
 ```js
-// flatten
+// flatten (main)
 var root = Parser.parse(''),
 	plain = Parser.parse('a'),
 	{firstChild} = plain;

@@ -5,9 +5,9 @@
 - [Properties](#properties)
 	- [flags](#flags)
 - [Methods](#methods)
-	- [getUnknownFlags](#getunknownflags)
-	- [getVariantFlags](#getvariantflags)
-	- [lint](#lint)
+	- [getUnknownFlags ✅](#getunknownflags)
+	- [getVariantFlags ✅](#getvariantflags)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [getAllFlags](#getallflags)
 	- [getFlagTokens](#getflagtokens)
@@ -41,7 +41,7 @@
 所有转换类型标记。
 
 ```js
-// flags
+// flags (main)
 var flags = Parser.parse('-{H|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.flags, new Set(['H']));
 flags.flags = new Set(['R']);
@@ -125,7 +125,7 @@ assert.deepStrictEqual(flags.lint(), [
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.cloneNode(), flags);
 ```
@@ -141,7 +141,7 @@ assert.deepStrictEqual(flags.cloneNode(), flags);
 获取所有转换类型标记。
 
 ```js
-// getAllFlags
+// getAllFlags (main)
 var flags = Parser.parse('-{A|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getAllFlags(), new Set(['A']));
 ```
@@ -158,7 +158,7 @@ assert.deepStrictEqual(flags.getAllFlags(), new Set(['A']));
 获取转换类型标记节点。
 
 ```js
-// getFlagTokens
+// getFlagTokens (main)
 var flags = Parser.parse('-{A|}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getFlagTokens('A'), [flags.firstChild]);
 ```
@@ -174,7 +174,7 @@ assert.deepStrictEqual(flags.getFlagTokens('A'), [flags.firstChild]);
 获取有效的转换类型标记。
 
 ```js
-// getEffectiveFlags
+// getEffectiveFlags (main)
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 assert.deepStrictEqual(flags.getEffectiveFlags(), new Set(['S']));
 ```
@@ -191,7 +191,7 @@ assert.deepStrictEqual(flags.getEffectiveFlags(), new Set(['S']));
 是否具有某转换类型标记。
 
 ```js
-// hasFlag
+// hasFlag (main)
 var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
 assert(flags.hasFlag('R'));
 ```
@@ -208,7 +208,7 @@ assert(flags.hasFlag('R'));
 是否具有某有效的转换类型标记。
 
 ```js
-// hasEffectiveFlag
+// hasEffectiveFlag (main)
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 assert(flags.hasEffectiveFlag('S'));
 ```
@@ -224,7 +224,7 @@ assert(flags.hasEffectiveFlag('S'));
 移除某转换类型标记。
 
 ```js
-// removeFlag
+// removeFlag (main)
 var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
 flags.removeFlag('R');
 assert.equal(flags, '');
@@ -241,7 +241,7 @@ assert.equal(flags, '');
 添加转换类型标记。
 
 ```js
-// setFlag
+// setFlag (main)
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
 flags.setFlag('R');
 assert.equal(flags, 'R');
@@ -258,7 +258,7 @@ assert.equal(flags, 'R');
 开关转换类型标记。
 
 ```js
-// toggleFlag
+// toggleFlag (main)
 var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
 flags.toggleFlag('R');
 flags.toggleFlag('D');

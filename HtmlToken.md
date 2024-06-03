@@ -1,14 +1,19 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Properties](#properties)
-	- [name](#name)
-	- [closing](#closing)
-	- [selfClosing](#selfclosing)
+	- [name ✅](#name)
+	- [closing ✅](#closing)
+	- [selfClosing ✅](#selfclosing)
 - [Methods](#methods)
-	- [lint](#lint)
-	- [findMatchingTag](#findmatchingtag)
+	- [lint ✅](#lint)
+	- [findMatchingTag ✅](#findmatchingtag)
 	- [cloneNode](#clonenode)
 	- [replaceTag](#replacetag)
 	- [fix](#fix)
+
+</details>
 
 # Other Languages
 
@@ -52,6 +57,11 @@ assert.strictEqual(firstChild.name, 'b');
 var {firstChild} = Parser.parse('<b>');
 assert.equal(firstChild, '<b>');
 assert(!firstChild.closing);
+```
+
+```js
+// closing (main)
+var {firstChild} = Parser.parse('<b>');
 firstChild.closing = true;
 assert.equal(firstChild, '</b>');
 ```
@@ -71,6 +81,11 @@ assert.equal(firstChild, '</b>');
 var {firstChild} = Parser.parse('<br/>');
 assert.equal(firstChild, '<br/>');
 assert(firstChild.selfClosing);
+```
+
+```js
+// selfClosing (main)
+var {firstChild} = Parser.parse('<br/>');
 firstChild.selfClosing = false;
 assert.equal(firstChild, '<br>');
 ```
@@ -211,7 +226,7 @@ assert.strictEqual(lastChild.findMatchingTag(), firstChild);
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('<p>');
 assert.equal(firstChild, '<p>');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
@@ -228,7 +243,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 更换标签名。
 
 ```js
-// replaceTag
+// replaceTag (main)
 var {firstChild} = Parser.parse('<b>');
 assert.equal(firstChild, '<b>');
 firstChild.replaceTag('i');
@@ -245,7 +260,7 @@ assert.equal(firstChild, '<i>');
 修复无效自封闭标签。
 
 ```js
-// fix
+// fix (main)
 var {lastChild} = Parser.parse('<b><b/>');
 assert.equal(lastChild, '<b/>');
 lastChild.fix();

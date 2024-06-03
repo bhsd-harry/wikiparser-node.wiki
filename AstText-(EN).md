@@ -1,12 +1,15 @@
+<details>
+	<summary>Table of Contents</summary>
+
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [type](#type)
-	- [data](#data)
+	- [type ✅](#type)
+	- [data ✅](#data)
 	- [length](#length)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
+	- [print 🌐](#print)
 	- [replaceData](#replacedata)
-	- [print](#print)
 	- [cloneNode](#clonenode)
 	- [appendData](#appenddata)
 	- [deleteData](#deletedata)
@@ -14,6 +17,8 @@
 	- [substringData](#substringdata)
 	- [splitText](#splittext)
 	- [escape](#escape)
+
+</details>
 
 # Other Languages
 
@@ -69,7 +74,7 @@ assert.strictEqual(firstChild.data, 'a');
 The length of the text content, read-only.
 
 ```js
-// length
+// length (main)
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.length, 1);
 ```
@@ -137,6 +142,21 @@ assert.deepStrictEqual(firstChild.lint(), [
 
 </details>
 
+## print
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Print the text node in HTML format.
+
+```js
+// print
+var {firstChild} = Parser.parse('&<>');
+assert.equal(firstChild.print(), '&amp;&lt;&gt;');
+```
+
+</details>
+
 ## replaceData
 
 <details>
@@ -154,21 +174,6 @@ assert.equal(firstChild, 'b');
 
 </details>
 
-## print
-
-<details>
-	<summary>🌐 Expand</summary>
-
-Print the text node in HTML format.
-
-```js
-// print
-var {firstChild} = Parser.parse('&<>');
-assert.equal(firstChild.print(), '&amp;&lt;&gt;');
-```
-
-</details>
-
 ## cloneNode
 
 <details>
@@ -178,7 +183,7 @@ assert.equal(firstChild.print(), '&amp;&lt;&gt;');
 Clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -194,7 +199,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 Append the string to the end.
 
 ```js
-// appendData
+// appendData (main)
 var {firstChild} = Parser.parse('a');
 firstChild.appendData('b');
 assert.equal(firstChild, 'ab');
@@ -212,7 +217,7 @@ assert.equal(firstChild, 'ab');
 Delete part of the string.
 
 ```js
-// deleteData
+// deleteData (main)
 var {firstChild} = Parser.parse('abc');
 firstChild.deleteData(1, 1);
 assert.equal(firstChild, 'ac');
@@ -230,7 +235,7 @@ assert.equal(firstChild, 'ac');
 Insert a string.
 
 ```js
-// insertData
+// insertData (main)
 var {firstChild} = Parser.parse('ab');
 firstChild.insertData(1, 'c');
 assert.equal(firstChild, 'acb');
@@ -249,7 +254,7 @@ assert.equal(firstChild, 'acb');
 Extract a substring.
 
 ```js
-// substringData
+// substringData (main)
 var {firstChild} = Parser.parse('abc');
 assert.strictEqual(firstChild.substringData(1, 1), 'b');
 ```
@@ -265,7 +270,7 @@ assert.strictEqual(firstChild.substringData(1, 1), 'b');
 Split the text node into two parts.
 
 ```js
-// splitText
+// splitText (main)
 var {firstChild} = Parser.parse('ab');
 firstChild.splitText(1);
 assert.equal(firstChild, 'a');
@@ -284,7 +289,7 @@ assert.equal(firstChild.nextSibling, 'b');
 Escape the `=` sign in the text node.
 
 ```js
-// escape
+// escape (main)
 var root = Parser.parse('a=b=');
 root.firstChild.escape();
 assert.deepStrictEqual(

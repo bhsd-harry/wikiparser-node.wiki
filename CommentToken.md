@@ -1,10 +1,10 @@
 - [简介](#简介)
 - [Properties](#properties)
-	- [closed](#closed)
-	- [innerText](#innertext)
+	- [closed ✅](#closed)
+	- [innerText ✅](#innertext)
 	- [hidden](#hidden)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 
 # Other Languages
@@ -51,6 +51,11 @@ assert.equal(firstChild, '<!---->');
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert.strictEqual(firstChild.innerText, 'a');
+```
+
+```js
+// innerText (main)
+var {firstChild} = Parser.parse('<!--a-->');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '<!--b-->');
 ```
@@ -66,7 +71,7 @@ assert.equal(firstChild, '<!--b-->');
 CommentToken 不可见，只读。
 
 ```js
-// hidden
+// hidden (main)
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
 assert(firstChild.hidden);
@@ -118,7 +123,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild, lastChild} = Parser.parse('<!--a--><!--b'),
 	closed = firstChild.cloneNode(),
 	open = lastChild.cloneNode();

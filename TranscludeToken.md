@@ -3,18 +3,18 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [modifier](#modifier)
+	- [modifier ✅](#modifier)
 	- [name](#name)
 	- [duplication](#duplication)
 - [Methods](#methods)
-	- [setModifier](#setmodifier)
-	- [isTemplate](#istemplate)
-	- [lint](#lint)
-	- [getAllArgs](#getallargs)
-	- [getAnonArgs](#getanonargs)
-	- [getArgs](#getargs)
-	- [getDuplicatedArgs](#getduplicatedargs)
-	- [getPossibleValues](#getpossiblevalues)
+	- [setModifier ✅](#setmodifier)
+	- [isTemplate ✅](#istemplate)
+	- [lint ✅](#lint)
+	- [getAllArgs ✅](#getallargs)
+	- [getAnonArgs ✅](#getanonargs)
+	- [getArgs ✅](#getargs)
+	- [getDuplicatedArgs ✅](#getduplicatedargs)
+	- [getPossibleValues ✅](#getpossiblevalues)
 	- [cloneNode](#clonenode)
 	- [subst](#subst)
 	- [safesubst](#safesubst)
@@ -76,7 +76,7 @@ assert.strictEqual(magicWord.modifier, 'subst:');
 模板名（含名字空间）或魔术字，只读。
 
 ```js
-// name
+// name (main)
 var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
 assert.equal(firstChild, '{{a}}');
 assert.equal(lastChild, '{{!}}');
@@ -95,7 +95,7 @@ assert.strictEqual(lastChild.name, '!');
 是否存在重复参数。
 
 ```js
-// duplication
+// duplication (main)
 var {firstChild} = Parser.parse('{{a|b|1=b}}');
 assert.equal(firstChild, '{{a|b|1=b}}');
 assert(firstChild.duplication);
@@ -337,7 +337,7 @@ assert.deepStrictEqual(
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
 assert.equal(firstChild, '{{a}}');
 assert.equal(lastChild, '{{!}}');
@@ -355,7 +355,7 @@ assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 替换引用。
 
 ```js
-// subst
+// subst (main)
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
 firstChild.subst();
@@ -372,7 +372,7 @@ assert.equal(firstChild, '{{subst:a}}');
 安全的替换引用。
 
 ```js
-// safesubst
+// safesubst (main)
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
 firstChild.safesubst();
@@ -391,7 +391,7 @@ assert.equal(firstChild, '{{safesubst:a}}');
 是否具有某参数。
 
 ```js
-// hasArg
+// hasArg (main)
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 assert(firstChild.hasArg(1));
@@ -409,7 +409,7 @@ assert(firstChild.hasArg(1));
 获取生效的指定参数。
 
 ```js
-// getArg
+// getArg (main)
 var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.strictEqual(firstChild.getArg(1), firstChild.lastChild);
@@ -426,7 +426,7 @@ assert.strictEqual(firstChild.getArg(1), firstChild.lastChild);
 移除指定参数。
 
 ```js
-// removeArg
+// removeArg (main)
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 firstChild.removeArg(1);
@@ -444,7 +444,7 @@ assert.equal(firstChild, '{{a}}');
 获取所有参数名。
 
 ```js
-// getKeys
+// getKeys (main)
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 assert.deepStrictEqual(firstChild.getKeys(), ['1']);
@@ -462,7 +462,7 @@ assert.deepStrictEqual(firstChild.getKeys(), ['1']);
 获取参数值。
 
 ```js
-// getValues
+// getValues (main)
 var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getValues(1), ['b', 'c']);
@@ -480,7 +480,7 @@ assert.deepStrictEqual(firstChild.getValues(1), ['b', 'c']);
 获取生效的指定参数值。
 
 ```js
-// getValue
+// getValue (main)
 var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getValue(1), 'c');
@@ -497,7 +497,7 @@ assert.deepStrictEqual(firstChild.getValue(1), 'c');
 插入匿名参数。
 
 ```js
-// newAnonArg
+// newAnonArg (main)
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
 firstChild.newAnonArg('b');
@@ -516,7 +516,7 @@ assert.equal(firstChild, '{{a|b}}');
 设置参数值。
 
 ```js
-// setValue
+// setValue (main)
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 firstChild.setValue('1', 'c');
@@ -534,7 +534,7 @@ assert.equal(firstChild, '{{a|c|2=d}}');
 将匿名参数改写为命名参数。
 
 ```js
-// anonToNamed
+// anonToNamed (main)
 var {firstChild} = Parser.parse('{{a|b|c}}');
 assert.equal(firstChild, '{{a|b|c}}');
 firstChild.anonToNamed();
@@ -552,7 +552,7 @@ assert.equal(firstChild, '{{a|1=b|2=c}}');
 替换模板名。
 
 ```js
-// replaceTemplate
+// replaceTemplate (main)
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
 firstChild.replaceTemplate('b');
@@ -570,7 +570,7 @@ assert.equal(firstChild, '{{b}}');
 替换模块名。
 
 ```js
-// replaceModule
+// replaceModule (main)
 var {firstChild} = Parser.parse('{{#invoke:a|b}}');
 assert.equal(firstChild, '{{#invoke:a|b}}');
 firstChild.replaceModule('c');
@@ -588,7 +588,7 @@ assert.equal(firstChild, '{{#invoke:c|b}}');
 替换模块函数。
 
 ```js
-// replaceFunction
+// replaceFunction (main)
 var {firstChild} = Parser.parse('{{#invoke:a|b}}');
 assert.equal(firstChild, '{{#invoke:a|b}}');
 firstChild.replaceFunction('c');
@@ -606,7 +606,7 @@ assert.equal(firstChild, '{{#invoke:a|c}}');
 重复参数计数。
 
 ```js
-// hasDuplicatedArgs
+// hasDuplicatedArgs (main)
 var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.strictEqual(firstChild.hasDuplicatedArgs(), 1);
@@ -623,7 +623,7 @@ assert.strictEqual(firstChild.hasDuplicatedArgs(), 1);
 修复重名参数。
 
 ```js
-// fixDuplication
+// fixDuplication (main)
 var {firstChild} = Parser.parse('{{a|b|1=b|1=}}');
 assert.equal(firstChild, '{{a|b|1=b|1=}}');
 firstChild.fixDuplication();
@@ -641,7 +641,7 @@ assert.equal(firstChild, '{{a|b}}');
 转义模板内的表格。
 
 ```js
-// escapeTables
+// escapeTables (main)
 var root = Parser.parse('{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}'),
 	{firstChild} = root;
 assert.equal(firstChild, '{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}');

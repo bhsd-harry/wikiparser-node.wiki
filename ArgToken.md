@@ -1,13 +1,18 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Properties](#properties)
-	- [default](#default)
+	- [default ✅](#default)
 	- [name](#name)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [removeRedundant](#removeredundant)
 	- [setName](#setname)
 	- [setDefault](#setdefault)
+
+</details>
 
 # Other Languages
 
@@ -34,6 +39,11 @@
 var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 assert.strictEqual(firstChild.default, false);
+```
+
+```js
+// default (main)
+var {firstChild} = Parser.parse('{{{a}}}');
 firstChild.default = 'b';
 assert.equal(firstChild, '{{{a|b}}}');
 ```
@@ -49,7 +59,7 @@ assert.equal(firstChild, '{{{a|b}}}');
 参数名，只读。
 
 ```js
-// name
+// name (main)
 var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 assert.strictEqual(firstChild.name, 'a');
@@ -124,7 +134,7 @@ assert.deepEqual(include.lint(), [
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
@@ -140,7 +150,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 移除无效部分。
 
 ```js
-// removeRedundant
+// removeRedundant (main)
 var {firstChild} = Parser.parse('{{{a|b|c}}}');
 assert.equal(firstChild, '{{{a|b|c}}}');
 firstChild.removeRedundant();
@@ -158,7 +168,7 @@ assert.equal(firstChild, '{{{a|b}}}');
 设置参数名。
 
 ```js
-// setName
+// setName (main)
 var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 firstChild.setName('b');
@@ -176,7 +186,7 @@ assert.equal(firstChild, '{{{b}}}');
 设置预设值预设值。
 
 ```js
-// setDefault
+// setDefault (main)
 var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 firstChild.setDefault('b');

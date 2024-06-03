@@ -3,17 +3,17 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [name](#name)
+	- [name ✅](#name)
 	- [attributes](#attributes)
 	- [className](#classname)
 	- [classList](#classlist)
 	- [id](#id)
 	- [sanitized](#sanitized)
 - [Methods](#methods)
-	- [getAttrTokens](#getattrtokens)
-	- [getAttrToken](#getattrtoken)
-	- [getAttr](#getattr)
-	- [lint](#lint)
+	- [getAttrTokens ✅](#getattrtokens)
+	- [getAttrToken ✅](#getattrtoken)
+	- [getAttr ✅](#getattr)
+	- [lint ✅](#lint)
 	- [sanitize](#sanitize)
 	- [cloneNode](#clonenode)
 	- [setAttr](#setattr)
@@ -72,7 +72,7 @@ See [`getAttrs`](#getattr) method, read-only.
 The `class` attribute as a string.
 
 ```js
-// className
+// className (main)
 var attrs = Parser.parse('<p class="a b">').querySelector('html-attrs');
 assert.equal(attrs, ' class="a b"');
 assert.strictEqual(attrs.className, 'a b');
@@ -91,7 +91,7 @@ assert.equal(attrs, ' class="a"');
 The `class` attribute as a Set, read-only.
 
 ```js
-// classList
+// classList (main)
 var attrs = Parser.parse('{|class="a b"\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'class="a b"');
 assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
@@ -108,7 +108,7 @@ assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
 The `id` attribute.
 
 ```js
-// id
+// id (main)
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 assert.strictEqual(attrs.id, 'a');
@@ -127,7 +127,7 @@ assert.equal(attrs, ' id="b"');
 Whether the attributes contain invalid characters, read-only.
 
 ```js
-// sanitized
+// sanitized (main)
 var attrs = Parser.parse('{|id=a | class=b\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'id=a | class=b');
 assert(!attrs.sanitized);
@@ -279,7 +279,7 @@ assert.deepStrictEqual(attrs.lint(), [
 Remove invalid attributes.
 
 ```js
-// sanitize
+// sanitize (main)
 var attrs = Parser.parse('<p / id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' / id=a');
 attrs.sanitize();
@@ -297,7 +297,7 @@ assert.equal(attrs, ' id=a');
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
 	.querySelectorAll('ext-attrs, html-attrs, table-attrs');
 assert.equal(ext, ' name=a');
@@ -320,7 +320,7 @@ assert.deepStrictEqual(table.cloneNode(), table);
 Set the specified attribute.
 
 ```js
-// setAttr
+// setAttr (main)
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 attrs.setAttr('title', 'b');
@@ -342,7 +342,7 @@ assert.equal(attrs, '  id="a"');
 Whether the tag has a certain attribute.
 
 ```js
-// hasAttr
+// hasAttr (main)
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 assert(attrs.hasAttr('id'));
@@ -360,7 +360,7 @@ assert(!attrs.hasAttr('title'));
 Get all attribute names.
 
 ```js
-// getAttrNames
+// getAttrNames (main)
 var attrs = Parser.parse('<p id=a title=b>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a title=b');
 assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'title']));
@@ -377,7 +377,7 @@ assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'title']));
 Get all attributes.
 
 ```js
-// getAttrs
+// getAttrs (main)
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
 	.querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');
@@ -398,7 +398,7 @@ assert.deepStrictEqual(attrs.getAttrs(), {
 Remove the specified attribute.
 
 ```js
-// removeAttr
+// removeAttr (main)
 var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
 assert.equal(attrs, ' id=a');
 attrs.removeAttr('id');
@@ -416,7 +416,7 @@ assert.equal(attrs, ' ');
 Toggle the specified attribute.
 
 ```js
-// toggleAttr
+// toggleAttr (main)
 var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
 	.querySelector('ext-attrs');
 assert.equal(attrs, ' mode="slideshow" showthumbnails');

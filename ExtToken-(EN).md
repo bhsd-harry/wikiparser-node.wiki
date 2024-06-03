@@ -1,10 +1,10 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [name](#name)
-	- [selfClosing](#selfclosing)
-	- [innerText](#innertext)
+	- [name ✅](#name)
+	- [selfClosing ✅](#selfclosing)
+	- [innerText ✅](#innertext)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 
 # Other Languages
@@ -85,7 +85,7 @@ Report potential grammar errors.
 ```js
 // lint
 var root = Parser.parse('<b title="a<ref>aa</ref>">aaa</b>'),
-	ref = root.querySelector('ext#ref');
+	ref = root.querySelector('ext');
 assert.equal(ref, '<ref>aa</ref>');
 assert.deepStrictEqual(ref.lint(), [
 	{
@@ -113,7 +113,7 @@ assert.deepStrictEqual(ref.lint(), [
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild, lastChild} = Parser
 		.parse('<ref name="a">a</ref><ref name="a"/>'),
 	closed = firstChild.cloneNode(),

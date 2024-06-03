@@ -18,36 +18,26 @@
 
 ## name
 
-<details>
-	<summary>展开</summary>
-
 **type**: `string`  
 小写的状态开关名，只读。
 
 ```js
-// name
+// name (main)
 var {firstChild} = Parser.parse('__NOTOC__');
 assert.equal(firstChild, '__NOTOC__');
 assert.strictEqual(firstChild.name, 'notoc');
 ```
 
-</details>
-
 # Methods
 
 ## cloneNode
-
-<details>
-	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('__NOTOC__');
 assert.equal(firstChild, '__NOTOC__');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
-
-</details>

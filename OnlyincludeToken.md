@@ -22,7 +22,7 @@
 内部wikitext。
 
 ```js
-// innerText
+// innerText (main)
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
 assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
 assert.strictEqual(firstChild.innerText, 'a');
@@ -39,7 +39,7 @@ assert.strictEqual(firstChild.firstChild.type, 'link');
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true),
 	cloned = firstChild.cloneNode();
 assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');

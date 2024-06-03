@@ -1,9 +1,9 @@
 - [简介](#简介)
 - [Properties](#properties)
-	- [level](#level)
+	- [level ✅](#level)
 	- [innerText](#innertext)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [setLevel](#setlevel)
 
@@ -45,7 +45,7 @@ assert.strictEqual(firstChild.level, 2);
 内部文本。
 
 ```js
-// innerText
+// innerText (main)
 var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.strictEqual(firstChild.innerText, 'a');
@@ -130,7 +130,7 @@ assert.deepStrictEqual(header.lint(), [
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
@@ -147,7 +147,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 设置标题层级。
 
 ```js
-// setLevel
+// setLevel (main)
 var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 firstChild.setLevel(3);

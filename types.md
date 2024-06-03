@@ -1,7 +1,7 @@
 - [Interfaces](#interfaces)
-	- [Config](#config)
-	- [LintError](#linterror)
-	- [LintError.Fix](#linterrorfix)
+	- [Config ✅](#config)
+	- [LintError ✅](#linterror)
+	- [LintError.Fix ✅](#linterrorfix)
 
 # Other Languages
 

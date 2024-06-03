@@ -29,7 +29,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 Whether it contains `:`, read-only.
 
 ```js
-// dd
+// dd (main)
 var {firstChild} = Parser.parse(':');
 assert(firstChild.dd);
 ```
@@ -45,7 +45,7 @@ assert(firstChild.dd);
 Whether it contains `;`, read-only.
 
 ```js
-// dt
+// dt (main)
 var {firstChild} = Parser.parse(';');
 assert(firstChild.dt);
 ```
@@ -61,7 +61,7 @@ assert(firstChild.dt);
 Whether it contains `*`, read-only.
 
 ```js
-// ul
+// ul (main)
 var {firstChild} = Parser.parse('*');
 assert(firstChild.ul);
 ```
@@ -77,7 +77,7 @@ assert(firstChild.ul);
 Whether it contains `#`, read-only.
 
 ```js
-// ol
+// ol (main)
 var {firstChild} = Parser.parse('#');
 assert(firstChild.ol);
 ```
@@ -95,7 +95,7 @@ assert(firstChild.ol);
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse(';');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -111,7 +111,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 Get the range of the list.
 
 ```js
-// getRange
+// getRange (main)
 var {firstChild} = Parser.parse(';a'),
 	range = firstChild.getRange();
 assert.equal(range, ';a');

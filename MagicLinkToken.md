@@ -6,7 +6,7 @@
 	- [protocol](#protocol)
 	- [link](#link)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [getUrl](#geturl)
 	- [setTarget](#settarget)
@@ -36,7 +36,7 @@
 外链协议。
 
 ```js
-// protocol
+// protocol (main)
 var {firstChild} = Parser.parse('ftp://a');
 assert.strictEqual(firstChild.protocol, 'ftp://');
 firstChild.protocol = 'https://';
@@ -54,7 +54,7 @@ assert.equal(firstChild, 'https://a');
 外链。
 
 ```js
-// link
+// link (main)
 var {firstChild} = Parser.parse('ftp://a');
 assert.strictEqual(firstChild.link, 'ftp://a');
 firstChild.link = 'https://b';
@@ -115,7 +115,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('http://a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -131,7 +131,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 获取网址。
 
 ```js
-// getUrl
+// getUrl (main)
 var {firstChild} = Parser.parse('http://a');
 assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
 ```
@@ -147,7 +147,7 @@ assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
 设置外链目标。
 
 ```js
-// setTarget
+// setTarget (main)
 var {firstChild} = Parser.parse('http://a');
 firstChild.setTarget('https://b');
 assert.equal(firstChild, 'https://b');
@@ -164,7 +164,7 @@ assert.equal(firstChild, 'https://b');
 是否是模板或魔术字参数。
 
 ```js
-// isParamValue
+// isParamValue (main)
 var link = Parser.parse('{{a|http://a}}').querySelector('free-ext-link');
 assert.equal(link, 'http://a');
 assert(link.isParamValue());
@@ -182,7 +182,7 @@ assert(link.isParamValue());
 转义 `=`。
 
 ```js
-// escape
+// escape (main)
 var {firstChild} = Parser.parse('http://a/b?c=');
 assert.equal(firstChild, 'http://a/b?c=');
 firstChild.escape();

@@ -3,12 +3,12 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [name](#name)
-	- [tag](#tag)
-	- [balanced](#balanced)
+	- [name ✅](#name)
+	- [tag ✅](#tag)
+	- [balanced ✅](#balanced)
 	- [value](#value)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [getValue](#getvalue)
 	- [cloneNode](#clonenode)
 	- [escape](#escape)
@@ -77,6 +77,11 @@ Whether the quotes are matched.
 var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 assert.equal(attr, 'id="a');
 assert(!attr.balanced);
+```
+
+```js
+// balanced (main)
+var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 attr.balanced = true;
 assert.equal(attr, 'id="a"');
 ```
@@ -207,7 +212,7 @@ assert.deepStrictEqual(style.lint(), [
 Get the value of the attribute.
 
 ```js
-// getValue
+// getValue (main)
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 assert.strictEqual(attr.getValue(), 'a');
@@ -224,7 +229,7 @@ assert.strictEqual(attr.getValue(), 'a');
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
 	.querySelectorAll('ext-attr, html-attr, table-attr');
 assert.equal(ext, 'name=a');
@@ -245,7 +250,7 @@ assert.deepStrictEqual(table.cloneNode(), table);
 Escape equal signs. Used inside templates.
 
 ```js
-// escape
+// escape (main)
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.escape();
@@ -262,7 +267,7 @@ assert.equal(attr, 'id{{=}}a');
 Close the quotes.
 
 ```js
-// close
+// close (main)
 var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 assert.equal(attr, 'id="a');
 attr.close();
@@ -280,7 +285,7 @@ assert.equal(attr, 'id="a"');
 Set the value of the attribute.
 
 ```js
-// setValue
+// setValue (main)
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.setValue('b');
@@ -300,7 +305,7 @@ assert.strictEqual(attr.parentNode, undefined);
 Rename the attribute.
 
 ```js
-// rename
+// rename (main)
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.rename('class');

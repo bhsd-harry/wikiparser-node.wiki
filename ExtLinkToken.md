@@ -19,14 +19,11 @@
 
 ## innerText
 
-<details>
-	<summary>展开</summary>
-
 **type**: `string`  
 链接显示文字。
 
 ```js
-// innerText
+// innerText (main)
 var {firstChild, lastChild} = Parser.parse('[//a][//b bb]');
 assert.equal(firstChild, '[//a]');
 assert.equal(lastChild, '[//b bb]');
@@ -36,39 +33,27 @@ firstChild.innerText = 'a';
 assert.equal(firstChild, '[//a a]');
 ```
 
-</details>
-
 # Methods
 
 ## cloneNode
-
-<details>
-	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('[//a b]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
-</details>
-
 ## setLinkText
-
-<details>
-	<summary>展开</summary>
 
 **param**: `string` 链接显示文字  
 设置链接显示文字。
 
 ```js
-// setLinkText
+// setLinkText (main)
 var {firstChild} = Parser.parse('[//a]');
 firstChild.setLinkText('a');
 assert.equal(firstChild, '[//a a]');
 ```
-
-</details>

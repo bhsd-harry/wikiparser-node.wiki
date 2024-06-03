@@ -1,14 +1,19 @@
+<details>
+	<summary>Table of Contents</summary>
+
 - [IncludeToken](#includetoken)
 - [Properties](#properties)
-	- [name](#name)
-	- [closed](#closed)
-	- [selfClosing](#selfclosing)
-	- [innerText](#innertext)
+	- [name ✅](#name)
+	- [closed ✅](#closed)
+	- [selfClosing ✅](#selfclosing)
+	- [innerText ✅](#innertext)
 	- [hidden](#hidden)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [removeAttr](#removeattr)
+
+</details>
 
 # Other Languages
 
@@ -90,6 +95,11 @@ The text content of the tag.
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert.strictEqual(firstChild.innerText, 'a');
+```
+
+```js
+// innerText (main)
+var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '<includeonly>b</includeonly>');
 ```
@@ -105,7 +115,7 @@ assert.equal(firstChild, '<includeonly>b</includeonly>');
 IncludeToken is invisible, read-only.
 
 ```js
-// hidden
+// hidden (main)
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 assert(firstChild.hidden);
@@ -162,7 +172,7 @@ assert.deepEqual(include.lint(), [
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {
 	childNodes: [closed, selfClosing, open],
 } = Parser.parse('<includeonly>a</includeonly><includeonly/><includeonly>b');
@@ -184,7 +194,7 @@ assert.deepStrictEqual(open.cloneNode(), open);
 Remove attributes. The attributes of the `<includeonly>` tag have no effect.
 
 ```js
-// removeAttr
+// removeAttr (main)
 var {firstChild} = Parser.parse('<includeonly name="a">a</includeonly>');
 assert.equal(firstChild, '<includeonly name="a">a</includeonly>');
 firstChild.removeAttr();

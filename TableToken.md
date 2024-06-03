@@ -3,14 +3,14 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [closed](#closed)
+	- [closed ✅](#closed)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
+	- [getAllRows ✅](#getallrows)
+	- [getNthRow ✅](#getnthrow)
+	- [getRowCount ✅](#getrowcount)
+	- [getNthCol ✅](#getnthcol)
 	- [close](#close)
-	- [getAllRows](#getallrows)
-	- [getNthRow](#getnthrow)
-	- [getRowCount](#getrowcount)
-	- [getNthCol](#getnthcol)
 	- [cloneNode](#clonenode)
 	- [escape](#escape)
 	- [getColCount](#getcolcount)
@@ -43,6 +43,11 @@
 var {firstChild} = Parser.parse('{|\n!a');
 assert.equal(firstChild, '{|\n!a');
 assert(!firstChild.closed);
+```
+
+```js
+// closed (main)
+var {firstChild} = Parser.parse('{|\n!a');
 firstChild.closed = true;
 assert.equal(firstChild, '{|\n!a\n|}');
 ```
@@ -98,23 +103,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 16,
 	},
 ]);
-```
-
-</details>
-
-## close
-
-<details>
-	<summary>✅ 展开</summary>
-
-闭合表格语法。
-
-```js
-// close
-var {firstChild} = Parser.parse('{|\n!a');
-assert.equal(firstChild, '{|\n!a');
-firstChild.close();
-assert.equal(firstChild, '{|\n!a\n|}');
 ```
 
 </details>
@@ -194,6 +182,23 @@ assert.strictEqual(firstChild.getNthCol(0), td);
 
 </details>
 
+## close
+
+<details>
+	<summary>展开</summary>
+
+闭合表格语法。
+
+```js
+// close (main)
+var {firstChild} = Parser.parse('{|\n!a');
+assert.equal(firstChild, '{|\n!a');
+firstChild.close();
+assert.equal(firstChild, '{|\n!a\n|}');
+```
+
+</details>
+
 ## cloneNode
 
 <details>
@@ -203,7 +208,7 @@ assert.strictEqual(firstChild.getNthCol(0), td);
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('{|\n!a');
 assert.equal(firstChild, '{|\n!a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
@@ -219,7 +224,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 转义表格语法。
 
 ```js
-// escape
+// escape (main)
 var {firstChild} = Parser.parse('{|\n|-\n|a\n|}');
 assert.equal(firstChild, '{|\n|-\n|a\n|}');
 firstChild.escape();
@@ -237,7 +242,7 @@ assert.equal(firstChild, '{{{!}}\n{{!}}-\n{{!}}a\n{{!}}}');
 获取列数。仅用于直接写在 `TableToken` 下的表格首行。
 
 ```js
-// getColCount
+// getColCount (main)
 var {firstChild} = Parser.parse('{|\n|a\n|}');
 assert.equal(firstChild, '{|\n|a\n|}');
 assert.strictEqual(firstChild.getColCount(), 1);
@@ -254,7 +259,7 @@ assert.strictEqual(firstChild.getColCount(), 1);
 获取下一行（直接写在 TableToken 下的表格首行之后的下一行）。
 
 ```js
-// getNextRow
+// getNextRow (main)
 var {firstChild} = Parser.parse('{|\n|-\n|a\n|}'),
 	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n|-\n|a\n|}');

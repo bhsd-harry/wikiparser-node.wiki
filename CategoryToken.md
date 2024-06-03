@@ -1,13 +1,18 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Properties](#properties)
 	- [name](#name)
 	- [link](#link)
 	- [sortkey](#sortkey)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [setTarget](#settarget)
 	- [setSortkey](#setsortkey)
+
+</details>
 
 # Other Languages
 
@@ -30,7 +35,7 @@
 分类名，只读。
 
 ```js
-// name
+// name (main)
 var {firstChild} = Parser.parse('[[category:a]]');
 assert.strictEqual(firstChild.name, 'Category:A');
 ```
@@ -46,7 +51,7 @@ assert.strictEqual(firstChild.name, 'Category:A');
 完整链接。
 
 ```js
-// link
+// link (main)
 var {firstChild} = Parser.parse('[[category:a]]');
 assert.deepStrictEqual({...firstChild.link}, {
 	valid: true,
@@ -69,7 +74,7 @@ assert.equal(firstChild, '[[category:b]]');
 分类关键字。
 
 ```js
-// sortkey
+// sortkey (main)
 var {firstChild} = Parser.parse('[[category:a|*]]');
 assert.strictEqual(firstChild.sortkey, '*');
 firstChild.sortkey = 'b';
@@ -121,7 +126,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('[[category:a#]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -137,7 +142,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 设置分类目标。
 
 ```js
-// setTarget
+// setTarget (main)
 var {firstChild} = Parser.parse('[[category:a]]');
 firstChild.setTarget('category:b');
 assert.equal(firstChild, '[[category:b]]');
@@ -154,7 +159,7 @@ assert.equal(firstChild, '[[category:b]]');
 设置排序关键字。
 
 ```js
-// setSortkeyvar
+// setSortkey (main)
 var {firstChild} = Parser.parse('[[category:a]]');
 firstChild.setSortkey('b');
 assert.equal(firstChild, '[[category:a|b]]');

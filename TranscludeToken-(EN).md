@@ -3,18 +3,18 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [modifier](#modifier)
+	- [modifier ✅](#modifier)
 	- [name](#name)
 	- [duplication](#duplication)
 - [Methods](#methods)
-	- [setModifier](#setmodifier)
-	- [isTemplate](#istemplate)
-	- [lint](#lint)
-	- [getAllArgs](#getallargs)
-	- [getAnonArgs](#getanonargs)
-	- [getArgs](#getargs)
-	- [getDuplicatedArgs](#getduplicatedargs)
-	- [getPossibleValues](#getpossiblevalues)
+	- [setModifier ✅](#setmodifier)
+	- [isTemplate ✅](#istemplate)
+	- [lint ✅](#lint)
+	- [getAllArgs ✅](#getallargs)
+	- [getAnonArgs ✅](#getanonargs)
+	- [getArgs ✅](#getargs)
+	- [getDuplicatedArgs ✅](#getduplicatedargs)
+	- [getPossibleValues ✅](#getpossiblevalues)
 	- [cloneNode](#clonenode)
 	- [subst](#subst)
 	- [safesubst](#safesubst)
@@ -76,7 +76,7 @@ assert.strictEqual(magicWord.modifier, 'subst:');
 Name of template (with namespace) or magic word, read-only.
 
 ```js
-// name
+// name (main)
 var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
 assert.equal(firstChild, '{{a}}');
 assert.equal(lastChild, '{{!}}');
@@ -95,7 +95,7 @@ assert.strictEqual(lastChild.name, '!');
 Whether there are duplicate parameters, read-only.
 
 ```js
-// duplication
+// duplication (main)
 var {firstChild} = Parser.parse('{{a|b|1=b}}');
 assert.equal(firstChild, '{{a|b|1=b}}');
 assert(firstChild.duplication);
@@ -337,7 +337,7 @@ assert.deepStrictEqual(
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
 assert.equal(firstChild, '{{a}}');
 assert.equal(lastChild, '{{!}}');
@@ -355,7 +355,7 @@ assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 Substitution.
 
 ```js
-// subst
+// subst (main)
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
 firstChild.subst();
@@ -372,7 +372,7 @@ assert.equal(firstChild, '{{subst:a}}');
 Safe substitution.
 
 ```js
-// safesubst
+// safesubst (main)
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
 firstChild.safesubst();
@@ -391,7 +391,7 @@ assert.equal(firstChild, '{{safesubst:a}}');
 Whether the node has specified parameter.
 
 ```js
-// hasArg
+// hasArg (main)
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 assert(firstChild.hasArg(1));
@@ -409,7 +409,7 @@ assert(firstChild.hasArg(1));
 Get specified parameter.
 
 ```js
-// getArg
+// getArg (main)
 var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.strictEqual(firstChild.getArg(1), firstChild.lastChild);
@@ -426,7 +426,7 @@ assert.strictEqual(firstChild.getArg(1), firstChild.lastChild);
 Remove specified parameter.
 
 ```js
-// removeArg
+// removeArg (main)
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 firstChild.removeArg(1);
@@ -444,7 +444,7 @@ assert.equal(firstChild, '{{a}}');
 Get all parameter names.
 
 ```js
-// getKeys
+// getKeys (main)
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 assert.deepStrictEqual(firstChild.getKeys(), ['1']);
@@ -462,7 +462,7 @@ assert.deepStrictEqual(firstChild.getKeys(), ['1']);
 Get specified parameter values.
 
 ```js
-// getValues
+// getValues (main)
 var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getValues(1), ['b', 'c']);
@@ -480,7 +480,7 @@ assert.deepStrictEqual(firstChild.getValues(1), ['b', 'c']);
 Get effective value of the specified parameter.
 
 ```js
-// getValue
+// getValue (main)
 var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.deepStrictEqual(firstChild.getValue(1), 'c');
@@ -496,7 +496,7 @@ assert.deepStrictEqual(firstChild.getValue(1), 'c');
 **param**: `string` Parameter value  
 Insert anonymous parameter.
 
-```js
+```js (main)
 // newAnonArg
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
@@ -516,7 +516,7 @@ assert.equal(firstChild, '{{a|b}}');
 Set specified parameter value.
 
 ```js
-// setValue
+// setValue (main)
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 firstChild.setValue('1', 'c');
@@ -534,7 +534,7 @@ assert.equal(firstChild, '{{a|c|2=d}}');
 Convert anonymous parameters to named parameters.
 
 ```js
-// anonToNamed
+// anonToNamed (main)
 var {firstChild} = Parser.parse('{{a|b|c}}');
 assert.equal(firstChild, '{{a|b|c}}');
 firstChild.anonToNamed();
@@ -552,7 +552,7 @@ assert.equal(firstChild, '{{a|1=b|2=c}}');
 Rename template.
 
 ```js
-// replaceTemplate
+// replaceTemplate (main)
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
 firstChild.replaceTemplate('b');
@@ -570,7 +570,7 @@ assert.equal(firstChild, '{{b}}');
 Rename module.
 
 ```js
-// replaceModule
+// replaceModule (main)
 var {firstChild} = Parser.parse('{{#invoke:a|b}}');
 assert.equal(firstChild, '{{#invoke:a|b}}');
 firstChild.replaceModule('c');
@@ -588,7 +588,7 @@ assert.equal(firstChild, '{{#invoke:c|b}}');
 Rename module function.
 
 ```js
-// replaceFunction
+// replaceFunction (main)
 var {firstChild} = Parser.parse('{{#invoke:a|b}}');
 assert.equal(firstChild, '{{#invoke:a|b}}');
 firstChild.replaceFunction('c');
@@ -606,7 +606,7 @@ assert.equal(firstChild, '{{#invoke:a|c}}');
 Get the number of duplicated parameters.
 
 ```js
-// hasDuplicatedArgs
+// hasDuplicatedArgs (main)
 var {firstChild} = Parser.parse('{{a|b|1=c}}');
 assert.equal(firstChild, '{{a|b|1=c}}');
 assert.strictEqual(firstChild.hasDuplicatedArgs(), 1);
@@ -623,7 +623,7 @@ assert.strictEqual(firstChild.hasDuplicatedArgs(), 1);
 Fix duplicated parameters.
 
 ```js
-// fixDuplication
+// fixDuplication (main)
 var {firstChild} = Parser.parse('{{a|b|1=b|1=}}');
 assert.equal(firstChild, '{{a|b|1=b|1=}}');
 firstChild.fixDuplication();
@@ -641,7 +641,7 @@ assert.equal(firstChild, '{{a|b}}');
 Escape tables in template.
 
 ```js
-// escapeTables
+// escapeTables (main)
 var root = Parser.parse('{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}'),
 	{firstChild} = root;
 assert.equal(firstChild, '{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}');

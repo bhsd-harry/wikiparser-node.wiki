@@ -6,7 +6,7 @@
 	- [protocol](#protocol)
 	- [link](#link)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [getUrl](#geturl)
 	- [setTarget](#settarget)
@@ -36,7 +36,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 Protocol of the external link.
 
 ```js
-// protocol
+// protocol (main)
 var {firstChild} = Parser.parse('ftp://a');
 assert.strictEqual(firstChild.protocol, 'ftp://');
 firstChild.protocol = 'https://';
@@ -54,7 +54,7 @@ assert.equal(firstChild, 'https://a');
 The external link.
 
 ```js
-// link
+// link (main)
 var {firstChild} = Parser.parse('ftp://a');
 assert.strictEqual(firstChild.link, 'ftp://a');
 firstChild.link = 'https://b';
@@ -115,7 +115,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('http://a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -131,7 +131,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 Get the URL object.
 
 ```js
-// getUrl
+// getUrl (main)
 var {firstChild} = Parser.parse('http://a');
 assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
 ```
@@ -147,7 +147,7 @@ assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
 Set the target of the external link.
 
 ```js
-// setTarget
+// setTarget (main)
 var {firstChild} = Parser.parse('http://a');
 firstChild.setTarget('https://b');
 assert.equal(firstChild, 'https://b');
@@ -164,7 +164,7 @@ assert.equal(firstChild, 'https://b');
 Whether it is a template or magic word parameter.
 
 ```js
-// isParamValue
+// isParamValue (main)
 var link = Parser.parse('{{a|http://a}}').querySelector('free-ext-link');
 assert.equal(link, 'http://a');
 assert(link.isParamValue());
@@ -182,7 +182,7 @@ assert(link.isParamValue());
 Escape `=`.
 
 ```js
-// escape
+// escape (main)
 var {firstChild} = Parser.parse('http://a/b?c=');
 assert.equal(firstChild, 'http://a/b?c=');
 firstChild.escape();

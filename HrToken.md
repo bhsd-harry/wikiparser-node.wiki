@@ -16,17 +16,12 @@
 
 ## cloneNode
 
-<details>
-	<summary>展开</summary>
-
 **returns**: `this`  
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('----');
 assert.equal(firstChild, '----');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
-
-</details>

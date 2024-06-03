@@ -1,9 +1,9 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [level](#level)
+	- [level ✅](#level)
 	- [innerText](#innertext)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [setLevel](#setlevel)
 
@@ -45,7 +45,7 @@ assert.strictEqual(firstChild.level, 2);
 The text content of the header.
 
 ```js
-// innerText
+// innerText (main)
 var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.strictEqual(firstChild.innerText, 'a');
@@ -130,7 +130,7 @@ assert.deepStrictEqual(header.lint(), [
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
@@ -147,7 +147,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 Set the level of the header.
 
 ```js
-// setLevel
+// setLevel (main)
 var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 firstChild.setLevel(3);

@@ -3,7 +3,7 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [length](#length)
+	- [length ✅](#length)
 	- [children](#children)
 	- [firstElementChild](#firstelementchild)
 	- [lastElementChild](#lastelementchild)
@@ -14,19 +14,19 @@
 	- [clientHeight](#clientheight)
 	- [clientWidth](#clientwidth)
 - [Methods](#methods)
-	- [text](#text)
-	- [normalize](#normalize)
+	- [text ✅](#text)
+	- [closest ✅](#closest)
+	- [querySelector ✅](#queryselector)
+	- [querySelectorAll ✅](#queryselectorall)
+	- [lint ✅](#lint)
+	- [print 🌐](#print)
+	- [json 🌐](#json)
 	- [removeAt](#removeat)
 	- [insertAt](#insertat)
-	- [closest](#closest)
-	- [querySelector](#queryselector)
-	- [querySelectorAll](#queryselectorall)
 	- [append](#append)
 	- [replaceChildren](#replacechildren)
 	- [setText](#settext)
-	- [lint](#lint)
-	- [print](#print)
-	- [json](#json)
+	- [normalize](#normalize)
 	- [matches](#matches)
 	- [getElementByTypes](#getelementbytypes)
 	- [getElementById](#getelementbyid)
@@ -75,7 +75,7 @@ assert.strictEqual(Parser.parse('[[a]]b').length, 2);
 Total number of non-text child nodes, read-only.
 
 ```js
-// children
+// children (main)
 var root = Parser.parse('[[a]]b'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -93,11 +93,11 @@ assert.deepStrictEqual(root.children, [firstChild]);
 First non-text child node, read-only.
 
 ```js
-// firstElementChild
-var root = Parser.parse('[[a]]b'),
-	{firstChild} = root;
-assert.equal(firstChild, '[[a]]');
-assert.strictEqual(root.firstElementChild, firstChild);
+// firstElementChild (main)
+var root = Parser.parse('b[[a]]'),
+	{lastChild} = root;
+assert.equal(lastChild, '[[a]]');
+assert.strictEqual(root.firstElementChild, lastChild);
 ```
 
 </details>
@@ -111,7 +111,7 @@ assert.strictEqual(root.firstElementChild, firstChild);
 Last non-text child node, read-only.
 
 ```js
-// lastElementChild
+// lastElementChild (main)
 var root = Parser.parse('[[a]]b'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -129,7 +129,7 @@ assert.strictEqual(root.lastElementChild, firstChild);
 Total number of non-text child nodes, read-only.
 
 ```js
-// childElementCount
+// childElementCount (main)
 assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 ```
 
@@ -162,10 +162,12 @@ Equivalent to the [`text`](#text) method, read-only.
 Whether the node is invisible, read-only.
 
 ```js
-// hidden
-var {firstChild} = Parser.parse('<!--a-->');
+// hidden (main)
+var {firstChild, lastChild} = Parser.parse('<!--a-->__nocc__');
 assert.equal(firstChild, '<!--a-->');
+assert.equal(lastChild, '__nocc__');
 assert(firstChild.hidden);
+assert(lastChild.hidden);
 ```
 
 </details>
@@ -179,9 +181,10 @@ assert(firstChild.hidden);
 Inner height, only exists when the `innerText` property is defined, read-only.
 
 ```js
-// clientHeight
+// clientHeight (main)
 var {firstChild} = Parser.parse('<pre>a\nb</pre>');
 assert.equal(firstChild, '<pre>a\nb</pre>');
+assert.strictEqual(firstChild.innerText, 'a\nb');
 assert.strictEqual(firstChild.clientHeight, 2);
 ```
 
@@ -196,10 +199,11 @@ assert.strictEqual(firstChild.clientHeight, 2);
 Inner width, only exists when the `innerText` property is defined, read-only.
 
 ```js
-// clientWidth
-var {firstChild} = Parser.parse('<pre>ab</pre>');
-assert.equal(firstChild, '<pre>ab</pre>');
-assert.strictEqual(firstChild.clientWidth, 2);
+// clientWidth (main)
+var {firstChild} = Parser.parse('<pre>ab\nc</pre>');
+assert.equal(firstChild, '<pre>ab\nc</pre>');
+assert.strictEqual(firstChild.innerText, 'ab\nc');
+assert.strictEqual(firstChild.clientWidth, 1);
 ```
 
 </details>
@@ -216,62 +220,7 @@ Visible text.
 
 ```js
 // text
-assert.strictEqual(Parser.parse('<!--a-->b').text(), 'b');
-```
-
-</details>
-
-## normalize
-
-<details>
-	<summary>✅ Expand</summary>
-
-Merge adjacent text child nodes.
-
-```js
-// normalize
-var root = Parser.parse('a');
-root.append('b');
-assert.strictEqual(root.length, 2);
-root.normalize();
-assert.strictEqual(root.length, 1);
-```
-
-</details>
-
-## removeAt
-
-<details>
-	<summary>✅ Expand</summary>
-
-**param**: `number` Position of the child node to be removed  
-**returns**: [`AstNode`](./AstNode-%28EN%29)  
-Remove a child node at the specified position.
-
-```js
-// removeAt
-var root = Parser.parse('[[a]]b');
-root.removeAt(0);
-assert.equal(root, 'b');
-```
-
-</details>
-
-## insertAt
-
-<details>
-	<summary>✅ Expand</summary>
-
-**param**: `AstNode | string` Child node to be inserted  
-**param**: `number` Position of the child node to be inserted  
-**returns**: [`AstNode`](./AstNode-%28EN%29)  
-Insert a child node at the specified position.
-
-```js
-// insertAt
-var root = Parser.parse('a');
-root.insertAt('b', 0);
-assert.equal(root, 'ba');
+assert.strictEqual(Parser.parse('<!--a-->b{{c|__nocc__}}').text(), 'b{{c|}}');
 ```
 
 </details>
@@ -281,7 +230,7 @@ assert.equal(root, 'ba');
 <details>
 	<summary>✅ Expand</summary>
 
-**param**: `string` Selector  
+**param**: `string` [Selector](./Selector-%28EN%29)  
 Closest ancestor node.
 
 ```js
@@ -290,9 +239,18 @@ var root = Parser.parse('[[a]]'),
 	{firstChild: link} = root,
 	{firstChild} = link;
 assert.equal(link, '[[a]]');
-assert.equal(firstChild, 'a');
 assert.strictEqual(firstChild.closest('root'), root);
-assert.strictEqual(firstChild.closest('link'), link);
+assert.strictEqual(firstChild.closest('root, link'), link);
+```
+
+```js
+// closest (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild: link} = root,
+	{firstChild} = link;
+assert.equal(link, '[[a]]');
+assert.strictEqual(firstChild.closest('link#A'), link);
+assert.strictEqual(firstChild.closest('root, link#B'), root);
 ```
 
 </details>
@@ -302,7 +260,7 @@ assert.strictEqual(firstChild.closest('link'), link);
 <details>
 	<summary>✅ Expand</summary>
 
-**param**: `string` Selector  
+**param**: `string` [Selector](./Selector-%28EN%29)  
 **returns**: [`Token`](./Token-%28EN%29)  
 First descendant node that matches the selector.
 
@@ -321,7 +279,7 @@ assert.strictEqual(root.querySelector('html'), firstChild);
 <details>
 	<summary>✅ Expand</summary>
 
-**param**: `string` Selector  
+**param**: `string` [Selector](./Selector-%28EN%29)  
 **returns**: [`Token[]`](./Token-%28EN%29)  
 All descendant nodes that match the selector.
 
@@ -335,59 +293,6 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 	firstChild,
 	lastChild,
 ]);
-```
-
-</details>
-
-## append
-
-<details>
-	<summary>✅ Expand</summary>
-
-**param**: `AstNode | string` Child node to be inserted  
-Batch insert child nodes at the end.
-
-```js
-// append
-var root = Parser.parse('a');
-root.append('b', 'c');
-assert.equal(root, 'abc');
-```
-
-</details>
-
-## replaceChildren
-
-<details>
-	<summary>✅ Expand</summary>
-
-**param**: `AstNode | string` New child nodes  
-Replace all child nodes.
-
-```js
-// replaceChildren
-var root = Parser.parse('a[[b]]');
-root.replaceChildren('c', 'd');
-assert.equal(root, 'cd');
-```
-
-</details>
-
-## setText
-
-<details>
-	<summary>✅ Expand</summary>
-
-**param**: `string` New text  
-**param**: `number` Position of the text child node to be modified  
-**returns**: `string`  
-Modify the text child node.
-
-```js
-// setText
-var root = Parser.parse('[[a]]b');
-root.setText('c', 1);
-assert.equal(root, '[[a]]c');
 ```
 
 </details>
@@ -433,40 +338,7 @@ assert.strictEqual(
 Save the syntax tree as JSON. The saved JSON files are in the printed/ path of WikiParser-Node.
 
 ```js
-// json
-assert.deepStrictEqual(Parser.parse('==a==').json(), {
-	range: [0, 5],
-	childNodes: [
-		{
-			range: [0, 5],
-			childNodes: [
-				{
-					range: [2, 3],
-					childNodes: [
-						{
-							range: [2, 3],
-							data: 'a',
-						},
-					],
-					type: 'heading-title',
-				},
-				{
-					range: [5, 5],
-					childNodes: [
-						{
-							range: [5, 5],
-							data: '',
-						},
-					],
-					type: 'heading-trail',
-				},
-			],
-			type: 'heading',
-			level: 2,
-		},
-	],
-	type: 'root',
-});
+// json (main)
 assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
 	range: [0, 9],
 	childNodes: [
@@ -501,152 +373,160 @@ assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
 	],
 	type: 'root',
 });
-assert.deepStrictEqual(Parser.parse('<br/>').json(), {
-	range: [0, 5],
+```
+
+```js
+// json (browser)
+assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
+	range: [0, 9],
 	childNodes: [
 		{
-			range: [0, 5],
+			range: [0, 9],
 			childNodes: [
 				{
-					range: [3, 3],
-					childNodes: [],
-					name: 'br',
-					type: 'html-attrs',
-				},
-			],
-			name: 'br',
-			type: 'html',
-			closing: false,
-			selfClosing: true,
-		},
-	],
-	type: 'root',
-});
-assert.deepStrictEqual(Parser.parse('<!--c').json(), {
-	range: [0, 5],
-	childNodes: [
-		{
-			range: [0, 5],
-			childNodes: [
-				{
-					range: [4, 5],
-					data: 'c',
-				},
-			],
-			type: 'comment',
-			closed: false,
-		},
-	],
-	type: 'root',
-});
-assert.deepStrictEqual(Parser.parse('{{lc:d}}').json(), {
-	range: [0, 8],
-	childNodes: [
-		{
-			range: [0, 8],
-			childNodes: [
-				{
-					range: [2, 4],
+					range: [3, 4],
 					childNodes: [
 						{
-							range: [2, 4],
-							data: 'lc',
+							range: [3, 4],
+							data: 'b',
 						},
 					],
-					type: 'magic-word-name',
+					type: 'arg-name',
 				},
 				{
 					range: [5, 6],
 					childNodes: [
 						{
-							range: [5, 5],
-							childNodes: [],
-							type: 'parameter-key',
-						},
-						{
 							range: [5, 6],
-							childNodes: [
-								{
-									range: [5, 6],
-									data: 'd',
-								},
-							],
-							type: 'parameter-value',
+							data: 'B',
 						},
 					],
-					name: '1',
-					type: 'parameter',
-					anon: true,
+					type: 'arg-default',
 				},
 			],
-			name: 'lc',
-			type: 'magic-word',
+			type: 'arg',
+			default: 'B',
 		},
 	],
 	type: 'root',
 });
-assert.deepStrictEqual(Parser.parse('{|\n!e').json(), {
-	range: [0, 5],
-	childNodes: [
-		{
-			range: [0, 5],
-			childNodes: [
-				{
-					range: [0, 2],
-					childNodes: [
-						{
-							range: [0, 2],
-							data: '{|',
-						},
-					],
-					type: 'table-syntax',
-				},
-				{
-					range: [2, 2],
-					childNodes: [],
-					name: 'table',
-					type: 'table-attrs',
-				},
-				{
-					range: [2, 5],
-					childNodes: [
-						{
-							range: [2, 4],
-							childNodes: [
-								{
-									range: [2, 4],
-									data: '\n!',
-								},
-							],
-							type: 'table-syntax',
-						},
-						{
-							range: [4, 4],
-							childNodes: [],
-							name: 'td',
-							type: 'table-attrs',
-						},
-						{
-							range: [4, 5],
-							childNodes: [
-								{
-									range: [4, 5],
-									data: 'e',
-								},
-							],
-							type: 'td-inner',
-						},
-					],
-					type: 'td',
-					subtype: 'th',
-				},
-			],
-			type: 'table',
-			closed: false,
-		},
-	],
-	type: 'root',
-});
+```
+
+</details>
+
+## removeAt
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `number` Position of the child node to be removed  
+**returns**: [`AstNode`](./AstNode-%28EN%29)  
+Remove a child node at the specified position.
+
+```js
+// removeAt
+var root = Parser.parse('[[a]]b');
+root.removeAt(1);
+assert.equal(root, '[[a]]');
+```
+
+</details>
+
+## insertAt
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `AstNode | string` Child node to be inserted  
+**param**: `number` Position of the child node to be inserted  
+**returns**: [`AstNode`](./AstNode-%28EN%29)  
+Insert a child node at the specified position.
+
+```js
+// insertAt
+var root = Parser.parse('a');
+root.insertAt('b', 0);
+assert.equal(root, 'ba');
+```
+
+</details>
+
+## append
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `AstNode | string` Child node to be inserted  
+Batch insert child nodes at the end.
+
+```js
+// append
+var root = Parser.parse('a');
+root.append('b', 'c');
+assert.equal(root, 'abc');
+```
+
+</details>
+
+## replaceChildren
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `AstNode | string` New child nodes  
+Replace all child nodes.
+
+```js
+// replaceChildren
+var root = Parser.parse('a[[b]]');
+root.replaceChildren('c', 'd');
+assert.equal(root, 'cd');
+```
+
+</details>
+
+## setText
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` New text  
+**param**: `number` Position of the text child node to be modified  
+**returns**: `string`  
+Modify the text child node.
+
+```js
+// setText
+var root = Parser.parse('[[a]]b');
+root.setText('c', -1);
+assert.equal(root, '[[a]]c');
+```
+
+</details>
+
+## normalize
+
+<details>
+	<summary>Expand</summary>
+
+Merge adjacent text child nodes.
+
+```js
+// normalize
+var root = Parser.parse('[[a]]');
+root.append('');
+assert.strictEqual(root.length, 2);
+root.normalize();
+assert.strictEqual(root.length, 1);
+```
+
+```js
+// normalize (main)
+var root = Parser.parse('a');
+root.prepend('b');
+assert.strictEqual(root.length, 2);
+root.normalize();
+assert.strictEqual(root.length, 1);
 ```
 
 </details>
@@ -661,7 +541,7 @@ assert.deepStrictEqual(Parser.parse('{|\n!e').json(), {
 Check if it matches the [selector](./Selector-%28EN%29).
 
 ```js
-// matches
+// matches (main)
 var {firstChild} = Parser.parse('<br/>');
 assert(firstChild.matches('root > :is(#br[selfClosing])'));
 ```
@@ -678,7 +558,7 @@ assert(firstChild.matches('root > :is(#br[selfClosing])'));
 Select by token type.
 
 ```js
-// getElementByTypes
+// getElementByTypes (main)
 var root = Parser.parse('[[a]]<i>'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -697,7 +577,7 @@ assert.strictEqual(root.getElementByTypes('html, link'), firstChild);
 Select by `id`.
 
 ```js
-// getElementById
+// getElementById (main)
 var root = Parser.parse('<p id=a>'),
 	{firstChild} = root;
 assert.equal(firstChild, '<p id=a>');
@@ -716,7 +596,7 @@ assert.strictEqual(root.getElementById('a'), firstChild);
 Select by class name.
 
 ```js
-// getElementsByClassName
+// getElementsByClassName (main)
 var root = Parser.parse(`{|class="a b"
 |}<p class="a c"><pre class="a d"></pre>`),
 	{childNodes: [table, html, ext]} = root;
@@ -748,7 +628,7 @@ assert.deepStrictEqual(root.getElementsByClassName('a'), [
 Select by tag name.
 
 ```js
-// getElementsByTagName
+// getElementsByTagName (main)
 var root = Parser.parse('<i></i>'),
 	{firstChild, lastChild} = root;
 assert.equal(firstChild, '<i>');
@@ -770,7 +650,7 @@ assert.deepStrictEqual(root.getElementsByTagName('i'), [
 Batch insert child nodes at the beginning.
 
 ```js
-// prepend
+// prepend (main)
 var root = Parser.parse('a');
 root.prepend('b', 'c');
 assert.equal(root, 'bca');
@@ -787,10 +667,10 @@ assert.equal(root, 'bca');
 Remove a child node.
 
 ```js
-// removeChild
-var root = Parser.parse('a');
+// removeChild (main)
+var root = Parser.parse('a[[b]]');
 root.removeChild(root.firstChild);
-assert.equal(root, '');
+assert.equal(root, '[[b]]');
 ```
 
 </details>
@@ -805,7 +685,7 @@ assert.equal(root, '');
 Insert a child node before the specified position.
 
 ```js
-// insertBefore
+// insertBefore (main)
 var root = Parser.parse('a');
 root.insertBefore('b', root.firstChild);
 assert.equal(root, 'ba');

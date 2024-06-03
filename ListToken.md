@@ -29,7 +29,7 @@
 是否包含`:`，只读。
 
 ```js
-// dd
+// dd (main)
 var {firstChild} = Parser.parse(':');
 assert(firstChild.dd);
 ```
@@ -45,7 +45,7 @@ assert(firstChild.dd);
 是否包含`;`，只读。
 
 ```js
-// dt
+// dt (main)
 var {firstChild} = Parser.parse(';');
 assert(firstChild.dt);
 ```
@@ -61,7 +61,7 @@ assert(firstChild.dt);
 是否包含`*`，只读。
 
 ```js
-// ul
+// ul (main)
 var {firstChild} = Parser.parse('*');
 assert(firstChild.ul);
 ```
@@ -77,7 +77,7 @@ assert(firstChild.ul);
 是否包含`#`，只读。
 
 ```js
-// ol
+// ol (main)
 var {firstChild} = Parser.parse('#');
 assert(firstChild.ol);
 ```
@@ -95,7 +95,7 @@ assert(firstChild.ol);
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse(';');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -111,7 +111,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 获取列表行的范围。
 
 ```js
-// getRange
+// getRange (main)
 var {firstChild} = Parser.parse(';a'),
 	range = firstChild.getRange();
 assert.equal(range, ';a');

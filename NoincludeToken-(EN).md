@@ -22,7 +22,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 NoincludeToken is invisible, read-only.
 
 ```js
-// hidden
+// hidden (main)
 var {firstChild} = Parser.parse('<noinclude>');
 assert.equal(firstChild, '<noinclude>');
 assert(firstChild.hidden);
@@ -36,7 +36,7 @@ assert(firstChild.hidden);
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('</noinclude>'),
 	cloned = firstChild.cloneNode();
 assert.equal(firstChild, '</noinclude>');

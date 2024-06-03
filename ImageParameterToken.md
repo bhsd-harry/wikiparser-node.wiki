@@ -3,15 +3,15 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [name](#name)
-	- [link](#link)
+	- [name ✅](#name)
+	- [link ✅](#link)
 	- [value](#value)
 	- [size](#size)
 	- [width](#width)
 	- [height](#height)
 - [Methods](#methods)
-	- [lint](#lint)
-	- [getValue](#getvalue)
+	- [lint ✅](#lint)
+	- [getValue ✅](#getvalue)
 	- [cloneNode](#clonenode)
 	- [setValue](#setvalue)
 
@@ -60,6 +60,12 @@ var param = Parser.parse('[[file:a|link=//b]]')
 	.querySelector('image-parameter');
 assert.equal(param, 'link=//b');
 assert.strictEqual(param.link, '//b');
+```
+
+```js
+// link (main)
+var param = Parser.parse('[[file:a|link=//b]]')
+	.querySelector('image-parameter');
 param.link = 'c';
 assert.equal(param, 'link=c');
 ```
@@ -75,7 +81,7 @@ assert.equal(param, 'link=c');
 见 [`getValue`](#getvalue) 和 [`setValue`](#setvalue) 方法。
 
 ```js
-// value
+// value (main)
 var param = Parser.parse('[[file:a|thumb]]').querySelector('image-parameter');
 assert.equal(param, 'thumb');
 assert.strictEqual(param.value, true);
@@ -94,7 +100,7 @@ assert.strictEqual(param.parentNode, undefined);
 图片大小。
 
 ```js
-// size
+// size (main)
 var param = Parser.parse('[[file:a|1px]]').querySelector('image-parameter');
 assert.equal(param, '1px');
 assert.deepStrictEqual(param.size, {width: '1', height: ''});
@@ -113,7 +119,7 @@ assert.equal(param, 'x2px');
 图片宽度。
 
 ```js
-// width
+// width (main)
 var param = Parser.parse('[[file:a|1x1px]]').querySelector('image-parameter');
 assert.equal(param, '1x1px');
 assert.strictEqual(param.width, '1');
@@ -132,7 +138,7 @@ assert.equal(param, 'x1px');
 图片高度。
 
 ```js
-// height
+// height (main)
 var param = Parser.parse('[[file:a|1x1px]]').querySelector('image-parameter');
 assert.equal(param, '1x1px');
 assert.strictEqual(param.height, '1');
@@ -203,7 +209,7 @@ assert.strictEqual(width.getValue(), '100');
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var param = Parser.parse('[[file:a|link=b]]').querySelector('image-parameter');
 assert.equal(param, 'link=b');
 assert.deepStrictEqual(param.cloneNode(), param);
@@ -220,7 +226,7 @@ assert.deepStrictEqual(param.cloneNode(), param);
 设置参数值。
 
 ```js
-// setValue
+// setValue (main)
 var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]')
 	.querySelectorAll('image-parameter');
 assert.equal(thumbnail, 'thumb');

@@ -10,7 +10,7 @@
 	- [selfLink](#selflink)
 	- [interwiki](#interwiki)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [setTarget](#settarget)
 	- [setLinkText](#setlinktext)
@@ -42,7 +42,7 @@ Internal link, including interwiki link.
 Normalized target page name, read-only.
 
 ```js
-// name
+// name (main)
 var {firstChild} = Parser.parse('[[a]]');
 assert.strictEqual(firstChild.name, 'A');
 ```
@@ -58,7 +58,7 @@ assert.strictEqual(firstChild.name, 'A');
 Full link target.
 
 ```js
-// name
+// link (main)
 var {firstChild} = Parser.parse('[[a]]');
 assert.deepStrictEqual({...firstChild.link}, {
 	valid: true,
@@ -80,7 +80,7 @@ assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
 **type**: `string`  
 
 ```js
-// fragment
+// fragment (main)
 var {firstChild} = Parser.parse('[[#%7B%7D]]');
 assert.strictEqual(firstChild.fragment, '{}');
 firstChild.fragment = 'a';
@@ -98,7 +98,7 @@ assert.equal(firstChild, '[[#a]]');
 Displayed link text.
 
 ```js
-// innerText
+// innerText (main)
 var {firstChild, lastChild} = Parser.parse('[[a]][[b|c]]');
 assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, '[[b|c]]');
@@ -119,7 +119,7 @@ assert.equal(firstChild, '[[a|b]]');
 Whether the link is a self-link.
 
 ```js
-// selfLink
+// selfLink (main)
 var {firstChild} = Parser.parse('[[a#a]]');
 assert(!firstChild.selfLink);
 firstChild.selfLink = true;
@@ -137,7 +137,7 @@ assert.equal(firstChild, '[[#a]]');
 Interwiki prefix.
 
 ```js
-// interwiki
+// interwiki (main)
 var firstChild;
 // Interwiki prefixes depend on the specific settings of each MediaWiki site
 Parser.config = 'moegirl';
@@ -229,7 +229,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 Deep clone the node.
 
 ```js
-// lint
+// cloneNode (main)
 var {firstChild} = Parser.parse('[[a]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -245,7 +245,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 Set the target page name.
 
 ```js
-// setTarget
+// setTarget (main)
 var {firstChild} = Parser.parse('[[a]]');
 firstChild.setTarget('b');
 assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
@@ -262,7 +262,7 @@ assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
 Set the displayed link text.
 
 ```js
-// setLinkText
+// setLinkText (main)
 var {firstChild} = Parser.parse('[[a]]');
 firstChild.setLinkText('b');
 assert.equal(firstChild, '[[a|b]]');
@@ -282,7 +282,7 @@ assert.equal(firstChild, '[[a|c]]');
 Set inter-language link.
 
 ```js
-// setLangLink
+// setLangLink (main)
 var firstChild;
 // Interwiki prefixes depend on the specific settings of each MediaWiki site
 Parser.config = 'moegirl';
@@ -303,7 +303,7 @@ assert.equal(firstChild, '[[en:b]]');
 Set fragment.
 
 ```js
-// setFragment
+// setFragment (main)
 var {firstChild} = Parser.parse('[[a]]');
 firstChild.setFragment('b');
 // this method will normalize the target page name
@@ -321,7 +321,7 @@ assert.equal(firstChild, '[[:A#b]]');
 Convert the link to a self-link.
 
 ```js
-// asSelfLink
+// asSelfLink (main)
 var {firstChild} = Parser.parse('[[a#b]]');
 firstChild.asSelfLink();
 assert.equal(firstChild, '[[#b]]');
@@ -337,7 +337,7 @@ assert.equal(firstChild, '[[#b]]');
 Automatically generate the link text after the pipe.
 
 ```js
-// pipeTrick
+// pipeTrick (main)
 var {firstChild} = Parser.parse('[[a (b)]]');
 firstChild.pipeTrick();
 assert.equal(firstChild, '[[a (b)|a]]');

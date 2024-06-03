@@ -18,34 +18,24 @@ All of the following properties and methods are not available in the [Mini](./Ho
 
 ## noConvert
 
-<details>
-	<summary>Expand</summary>
-
 **type**: `boolean`  
 Whether it is not converted, read-only.
 
 ```js
-// noConvert
+// noConvert (main)
 var {firstChild} = Parser.parse('-{x}-');
 assert(firstChild.noConvert);
 ```
-
-</details>
 
 # Methods
 
 ## cloneNode
 
-<details>
-	<summary>Expand</summary>
-
 **returns**: `this`  
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('-{}-');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
-
-</details>

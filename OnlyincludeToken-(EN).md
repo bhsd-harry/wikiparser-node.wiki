@@ -22,7 +22,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 The text content of the tag.
 
 ```js
-// innerText
+// innerText (main)
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
 assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
 assert.strictEqual(firstChild.innerText, 'a');
@@ -39,7 +39,7 @@ assert.strictEqual(firstChild.firstChild.type, 'link');
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true),
 	cloned = firstChild.cloneNode();
 assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');

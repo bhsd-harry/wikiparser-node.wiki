@@ -38,7 +38,7 @@ All of the following properties and methods are not available in the [Mini](./Ho
 The language variant.
 
 ```js
-// variant
+// variant (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 assert.strictEqual(rule.variant, 'zh-hans');
 rule.variant = 'zh-hant';
@@ -56,7 +56,7 @@ assert.equal(rule, '繁體=>zh-hant:繁体');
 Whether it is a unidirectional conversion.
 
 ```js
-// unidirectional
+// unidirectional (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 assert(rule.unidirectional);
 rule.unidirectional = false;
@@ -74,7 +74,7 @@ assert.equal(rule, 'zh-hans:繁体');
 Whether it is a bidirectional conversion.
 
 ```js
-// bidirectional
+// bidirectional (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 assert(!rule.bidirectional);
 rule.bidirectional = true;
@@ -94,7 +94,7 @@ assert.equal(rule, 'zh-hans:繁体');
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 assert.deepStrictEqual(rule.cloneNode(), rule);
 ```
@@ -109,7 +109,7 @@ assert.deepStrictEqual(rule.cloneNode(), rule);
 修改为不转换。
 
 ```js
-// noConvert
+// noConvert (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-rule');
 rule.noConvert();
 assert.equal(rule, '繁體');
@@ -126,7 +126,7 @@ assert.equal(rule, '繁體');
 Set the target of conversion.
 
 ```js
-// setTo
+// setTo (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-rule');
 rule.setTo('繁体');
 assert.equal(rule, '繁體=>zh-hans:繁体');
@@ -143,7 +143,7 @@ assert.equal(rule, '繁體=>zh-hans:繁体');
 Set the language variant.
 
 ```js
-// setVariant
+// setVariant (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-rule');
 rule.setVariant('zh-cn');
 assert.equal(rule, '繁體=>zh-cn:繁體');
@@ -160,7 +160,7 @@ assert.equal(rule, '繁體=>zh-cn:繁體');
 Set the source of conversion.
 
 ```js
-// setFrom
+// setFrom (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 rule.setFrom('正體');
 assert.equal(rule, '正體=>zh-hans:繁体');
@@ -185,7 +185,7 @@ Alias for [setFrom](#setfrom) method.
 Change to bidirectional conversion.
 
 ```js
-// makeBidirectional
+// makeBidirectional (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 rule.makeBidirectional();
 assert.equal(rule, 'zh-hans:繁体');

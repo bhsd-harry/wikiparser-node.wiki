@@ -19,14 +19,11 @@ All of the following properties and methods are not available in the [Mini](./Ho
 
 ## innerText
 
-<details>
-	<summary>Expand</summary>
-
 **type**: `string`  
 Display text of the external link.
 
 ```js
-// innerText
+// innerText (main)
 var {firstChild, lastChild} = Parser.parse('[//a][//b bb]');
 assert.equal(firstChild, '[//a]');
 assert.equal(lastChild, '[//b bb]');
@@ -36,39 +33,27 @@ firstChild.innerText = 'a';
 assert.equal(firstChild, '[//a a]');
 ```
 
-</details>
-
 # Methods
 
 ## cloneNode
-
-<details>
-	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('[//a b]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
-</details>
-
 ## setLinkText
-
-<details>
-	<summary>Expand</summary>
 
 **param**: `string` display text  
 Set the display text of the external link.
 
 ```js
-// setLinkText
+// setLinkText (main)
 var {firstChild} = Parser.parse('[//a]');
 firstChild.setLinkText('a');
 assert.equal(firstChild, '[//a a]');
 ```
-
-</details>

@@ -18,36 +18,26 @@ All of the following properties and methods are not available in the [Mini](./Ho
 
 ## name
 
-<details>
-	<summary>Expand</summary>
-
 **type**: `string`  
 Lowercase name of the behavior switch, read-only.
 
 ```js
-// name
+// name (main)
 var {firstChild} = Parser.parse('__NOTOC__');
 assert.equal(firstChild, '__NOTOC__');
 assert.strictEqual(firstChild.name, 'notoc');
 ```
 
-</details>
-
 # Methods
 
 ## cloneNode
-
-<details>
-	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {firstChild} = Parser.parse('__NOTOC__');
 assert.equal(firstChild, '__NOTOC__');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
-
-</details>

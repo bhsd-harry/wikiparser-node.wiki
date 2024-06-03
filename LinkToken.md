@@ -10,7 +10,7 @@
 	- [selfLink](#selflink)
 	- [interwiki](#interwiki)
 - [Methods](#methods)
-	- [lint](#lint)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [setTarget](#settarget)
 	- [setLinkText](#setlinktext)
@@ -42,7 +42,7 @@
 规范化的目标页面名称，只读。
 
 ```js
-// name
+// name (main)
 var {firstChild} = Parser.parse('[[a]]');
 assert.strictEqual(firstChild.name, 'A');
 ```
@@ -58,7 +58,7 @@ assert.strictEqual(firstChild.name, 'A');
 完整链接。
 
 ```js
-// name
+// link (main)
 var {firstChild} = Parser.parse('[[a]]');
 assert.deepStrictEqual({...firstChild.link}, {
 	valid: true,
@@ -80,7 +80,7 @@ assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
 **type**: `string`  
 
 ```js
-// fragment
+// fragment (main)
 var {firstChild} = Parser.parse('[[#%7B%7D]]');
 assert.strictEqual(firstChild.fragment, '{}');
 firstChild.fragment = 'a';
@@ -98,7 +98,7 @@ assert.equal(firstChild, '[[#a]]');
 链接显示文字。
 
 ```js
-// innerText
+// innerText (main)
 var {firstChild, lastChild} = Parser.parse('[[a]][[b|c]]');
 assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, '[[b|c]]');
@@ -119,7 +119,7 @@ assert.equal(firstChild, '[[a|b]]');
 是否链接到自身。
 
 ```js
-// selfLink
+// selfLink (main)
 var {firstChild} = Parser.parse('[[a#a]]');
 assert(!firstChild.selfLink);
 firstChild.selfLink = true;
@@ -137,7 +137,7 @@ assert.equal(firstChild, '[[#a]]');
 跨维基前缀。
 
 ```js
-// interwiki
+// interwiki (main)
 var firstChild;
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 ({firstChild} = Parser.parse('[[zhwp:a]]'));
@@ -228,7 +228,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 深拷贝节点。
 
 ```js
-// lint
+// cloneNode (main)
 var {firstChild} = Parser.parse('[[a]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
@@ -244,7 +244,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 设置链接目标。
 
 ```js
-// setTarget
+// setTarget (main)
 var {firstChild} = Parser.parse('[[a]]');
 firstChild.setTarget('b');
 assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
@@ -261,7 +261,7 @@ assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
 设置链接显示文字。
 
 ```js
-// setLinkText
+// setLinkText (main)
 var {firstChild} = Parser.parse('[[a]]');
 firstChild.setLinkText('b');
 assert.equal(firstChild, '[[a|b]]');
@@ -281,7 +281,7 @@ assert.equal(firstChild, '[[a|c]]');
 设置跨语言链接。
 
 ```js
-// setLangLink
+// setLangLink (main)
 var firstChild;
 Parser.config = 'moegirl'; // 跨语言链接依赖每个MediaWiki站点具体的设定
 ({firstChild} = Parser.parse('[[a]]'));
@@ -300,7 +300,7 @@ assert.equal(firstChild, '[[en:b]]'); // 与setTarget方法不同，开头没有
 设置fragment。
 
 ```js
-// setFragment
+// setFragment (main)
 var {firstChild} = Parser.parse('[[a]]');
 firstChild.setFragment('b');
 assert.equal(firstChild, '[[:A#b]]'); // 这个方法会同时规范化页面名
@@ -317,7 +317,7 @@ assert.equal(firstChild, '[[:A#b]]'); // 这个方法会同时规范化页面名
 修改为到自身的链接。
 
 ```js
-// asSelfLink
+// asSelfLink (main)
 var {firstChild} = Parser.parse('[[a#b]]');
 firstChild.asSelfLink();
 assert.equal(firstChild, '[[#b]]');
@@ -333,7 +333,7 @@ assert.equal(firstChild, '[[#b]]');
 自动生成管道符后的链接文字。
 
 ```js
-// pipeTrick
+// pipeTrick (main)
 var {firstChild} = Parser.parse('[[a (b)]]');
 firstChild.pipeTrick();
 assert.equal(firstChild, '[[a (b)|a]]');

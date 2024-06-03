@@ -3,7 +3,7 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [length](#length)
+	- [length ✅](#length)
 	- [children](#children)
 	- [firstElementChild](#firstelementchild)
 	- [lastElementChild](#lastelementchild)
@@ -14,19 +14,19 @@
 	- [clientHeight](#clientheight)
 	- [clientWidth](#clientwidth)
 - [Methods](#methods)
-	- [text](#text)
-	- [normalize](#normalize)
+	- [text ✅](#text)
+	- [closest ✅](#closest)
+	- [querySelector ✅](#queryselector)
+	- [querySelectorAll ✅](#queryselectorall)
+	- [lint ✅](#lint)
+	- [print 🌐](#print)
+	- [json 🌐](#json)
 	- [removeAt](#removeat)
 	- [insertAt](#insertat)
-	- [closest](#closest)
-	- [querySelector](#queryselector)
-	- [querySelectorAll](#queryselectorall)
 	- [append](#append)
 	- [replaceChildren](#replacechildren)
 	- [setText](#settext)
-	- [lint](#lint)
-	- [print](#print)
-	- [json](#json)
+	- [normalize](#normalize)
 	- [matches](#matches)
 	- [getElementByTypes](#getelementbytypes)
 	- [getElementById](#getelementbyid)
@@ -75,7 +75,7 @@ assert.strictEqual(Parser.parse('[[a]]b').length, 2);
 全部非文本子节点，只读。
 
 ```js
-// children
+// children (main)
 var root = Parser.parse('[[a]]b'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -93,11 +93,11 @@ assert.deepStrictEqual(root.children, [firstChild]);
 首位非文本子节点，只读。
 
 ```js
-// firstElementChild
-var root = Parser.parse('[[a]]b'),
-	{firstChild} = root;
-assert.equal(firstChild, '[[a]]');
-assert.strictEqual(root.firstElementChild, firstChild);
+// firstElementChild (main)
+var root = Parser.parse('b[[a]]'),
+	{lastChild} = root;
+assert.equal(lastChild, '[[a]]');
+assert.strictEqual(root.firstElementChild, lastChild);
 ```
 
 </details>
@@ -111,7 +111,7 @@ assert.strictEqual(root.firstElementChild, firstChild);
 末位非文本子节点，只读。
 
 ```js
-// lastElementChild
+// lastElementChild (main)
 var root = Parser.parse('[[a]]b'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -129,7 +129,7 @@ assert.strictEqual(root.lastElementChild, firstChild);
 非文本子节点总数，只读。
 
 ```js
-// childElementCount
+// childElementCount (main)
 assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 ```
 
@@ -162,10 +162,12 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 是否不可见，只读。
 
 ```js
-// hidden
-var {firstChild} = Parser.parse('<!--a-->');
+// hidden (main)
+var {firstChild, lastChild} = Parser.parse('<!--a-->__nocc__');
 assert.equal(firstChild, '<!--a-->');
+assert.equal(lastChild, '__nocc__');
 assert(firstChild.hidden);
+assert(lastChild.hidden);
 ```
 
 </details>
@@ -179,9 +181,10 @@ assert(firstChild.hidden);
 内部高度，仅当内部文本 `innerText` 属性有定义时存在，只读。
 
 ```js
-// clientHeight
+// clientHeight (main)
 var {firstChild} = Parser.parse('<pre>a\nb</pre>');
 assert.equal(firstChild, '<pre>a\nb</pre>');
+assert.strictEqual(firstChild.innerText, 'a\nb');
 assert.strictEqual(firstChild.clientHeight, 2);
 ```
 
@@ -196,10 +199,11 @@ assert.strictEqual(firstChild.clientHeight, 2);
 内部宽度，仅当内部文本 `innerText` 属性有定义时存在，只读。
 
 ```js
-// clientWidth
-var {firstChild} = Parser.parse('<pre>ab</pre>');
-assert.equal(firstChild, '<pre>ab</pre>');
-assert.strictEqual(firstChild.clientWidth, 2);
+// clientWidth (main)
+var {firstChild} = Parser.parse('<pre>ab\nc</pre>');
+assert.equal(firstChild, '<pre>ab\nc</pre>');
+assert.strictEqual(firstChild.innerText, 'ab\nc');
+assert.strictEqual(firstChild.clientWidth, 1);
 ```
 
 </details>
@@ -216,25 +220,196 @@ assert.strictEqual(firstChild.clientWidth, 2);
 
 ```js
 // text
-assert.strictEqual(Parser.parse('<!--a-->b').text(), 'b');
+assert.strictEqual(Parser.parse('<!--a-->b{{c|__nocc__}}').text(), 'b{{c|}}');
 ```
 
 </details>
 
-## normalize
+## closest
 
 <details>
 	<summary>✅ 展开</summary>
 
-合并相邻的文本子节点。
+**param**: `string` [选择器](./Selector)  
+最近的祖先节点。
 
 ```js
-// normalize
-var root = Parser.parse('a');
-root.append('b');
-assert.strictEqual(root.length, 2);
-root.normalize();
-assert.strictEqual(root.length, 1);
+// closest
+var root = Parser.parse('[[a]]'),
+	{firstChild: link} = root,
+	{firstChild} = link;
+assert.equal(link, '[[a]]');
+assert.strictEqual(firstChild.closest('root'), root);
+assert.strictEqual(firstChild.closest('root, link'), link);
+```
+
+```js
+// closest (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild: link} = root,
+	{firstChild} = link;
+assert.equal(link, '[[a]]');
+assert.strictEqual(firstChild.closest('link#A'), link);
+assert.strictEqual(firstChild.closest('root, link#B'), root);
+```
+
+</details>
+
+## querySelector
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `string` [选择器](./Selector)  
+**returns**: [`Token`](./Token)  
+符合选择器的第一个后代节点。
+
+```js
+// querySelector
+var root = Parser.parse('<p><i>'),
+	{firstChild} = root;
+assert.equal(firstChild, '<p>');
+assert.strictEqual(root.querySelector('html'), firstChild);
+```
+
+</details>
+
+## querySelectorAll
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `string` [选择器](./Selector)  
+**returns**: [`Token[]`](./Token)  
+符合选择器的所有后代节点。
+
+```js
+// querySelectorAll
+var root = Parser.parse('<p><i>'),
+	{firstChild, lastChild} = root;
+assert.equal(firstChild, '<p>');
+assert.equal(lastChild, '<i>');
+assert.deepStrictEqual(root.querySelectorAll('html'), [
+	firstChild,
+	lastChild,
+]);
+```
+
+</details>
+
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: [`LintError[]`](./types#linterror)  
+报告潜在语法错误，详见各类型[节点](./Tokens)的文档。
+</details>
+
+## print
+
+<details>
+	<summary>🌐 展开</summary>
+
+**returns**: `string`  
+以HTML格式输出。
+
+```js
+// print
+/* eslint-disable @stylistic/indent-binary-ops */
+assert.strictEqual(
+	Parser.parse('[[a]]').print(),
+	'<span class="wpb-root">'
+		+ '<span class="wpb-link">'
+			+ '[[<span class="wpb-link-target">a</span>]]'
+		+ '</span>'
+	+ '</span>',
+);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+**param**: `string` 文件名  
+将语法树保存为 JSON。保存的 JSON 文件都在 WikiParser-Node 的 printed/ 路径下。
+
+```js
+// json (main)
+assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
+	range: [0, 9],
+	childNodes: [
+		{
+			range: [0, 9],
+			childNodes: [
+				{
+					range: [3, 4],
+					childNodes: [
+						{
+							range: [3, 4],
+							data: 'b',
+						},
+					],
+					type: 'arg-name',
+				},
+				{
+					range: [5, 6],
+					childNodes: [
+						{
+							range: [5, 6],
+							data: 'B',
+						},
+					],
+					type: 'arg-default',
+				},
+			],
+			name: 'b',
+			type: 'arg',
+			default: 'B',
+		},
+	],
+	type: 'root',
+});
+```
+
+```js
+// json (browser)
+assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
+	range: [0, 9],
+	childNodes: [
+		{
+			range: [0, 9],
+			childNodes: [
+				{
+					range: [3, 4],
+					childNodes: [
+						{
+							range: [3, 4],
+							data: 'b',
+						},
+					],
+					type: 'arg-name',
+				},
+				{
+					range: [5, 6],
+					childNodes: [
+						{
+							range: [5, 6],
+							data: 'B',
+						},
+					],
+					type: 'arg-default',
+				},
+			],
+			type: 'arg',
+			default: 'B',
+		},
+	],
+	type: 'root',
+});
 ```
 
 </details>
@@ -251,8 +426,8 @@ assert.strictEqual(root.length, 1);
 ```js
 // removeAt
 var root = Parser.parse('[[a]]b');
-root.removeAt(0);
-assert.equal(root, 'b');
+root.removeAt(1);
+assert.equal(root, '[[a]]');
 ```
 
 </details>
@@ -272,69 +447,6 @@ assert.equal(root, 'b');
 var root = Parser.parse('a');
 root.insertAt('b', 0);
 assert.equal(root, 'ba');
-```
-
-</details>
-
-## closest
-
-<details>
-	<summary>✅ 展开</summary>
-
-**param**: `string` 选择器  
-最近的祖先节点。
-
-```js
-// closest
-var root = Parser.parse('[[a]]'),
-	{firstChild: link} = root,
-	{firstChild} = link;
-assert.equal(link, '[[a]]');
-assert.equal(firstChild, 'a');
-assert.strictEqual(firstChild.closest('root'), root);
-assert.strictEqual(firstChild.closest('link'), link);
-```
-
-</details>
-
-## querySelector
-
-<details>
-	<summary>✅ 展开</summary>
-
-**param**: `string` 选择器  
-**returns**: [`Token`](./Token)  
-符合选择器的第一个后代节点。
-
-```js
-// querySelector
-var root = Parser.parse('<p><i>'),
-	{firstChild} = root;
-assert.equal(firstChild, '<p>');
-assert.strictEqual(root.querySelector('html'), firstChild);
-```
-
-</details>
-
-## querySelectorAll
-
-<details>
-	<summary>✅ 展开</summary>
-
-**param**: `string` 选择器  
-**returns**: [`Token[]`](./Token)  
-符合选择器的所有后代节点。
-
-```js
-// querySelectorAll
-var root = Parser.parse('<p><i>'),
-	{firstChild, lastChild} = root;
-assert.equal(firstChild, '<p>');
-assert.equal(lastChild, '<i>');
-assert.deepStrictEqual(root.querySelectorAll('html'), [
-	firstChild,
-	lastChild,
-]);
 ```
 
 </details>
@@ -386,267 +498,35 @@ assert.equal(root, 'cd');
 ```js
 // setText
 var root = Parser.parse('[[a]]b');
-root.setText('c', 1);
+root.setText('c', -1);
 assert.equal(root, '[[a]]c');
 ```
 
 </details>
 
-## lint
+## normalize
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
-**returns**: [`LintError[]`](./types#linterror)  
-报告潜在语法错误，详见各类型[节点](./Tokens)的文档。
-</details>
-
-## print
-
-<details>
-	<summary>🌐 展开</summary>
-
-**returns**: `string`  
-以HTML格式输出。
+合并相邻的文本子节点。
 
 ```js
-// print
-/* eslint-disable @stylistic/indent-binary-ops */
-assert.strictEqual(
-	Parser.parse('[[a]]').print(),
-	'<span class="wpb-root">'
-		+ '<span class="wpb-link">'
-			+ '[[<span class="wpb-link-target">a</span>]]'
-		+ '</span>'
-	+ '</span>',
-);
+// normalize
+var root = Parser.parse('[[a]]');
+root.append('');
+assert.strictEqual(root.length, 2);
+root.normalize();
+assert.strictEqual(root.length, 1);
 ```
 
-</details>
-
-## json
-
-<details>
-	<summary>🌐 展开</summary>
-
-**param**: `string` 文件名  
-将语法树保存为 JSON。保存的 JSON 文件都在 WikiParser-Node 的 printed/ 路径下。
-
 ```js
-// json
-assert.deepStrictEqual(Parser.parse('==a==').json(), {
-	range: [0, 5],
-	childNodes: [
-		{
-			range: [0, 5],
-			childNodes: [
-				{
-					range: [2, 3],
-					childNodes: [
-						{
-							range: [2, 3],
-							data: 'a',
-						},
-					],
-					type: 'heading-title',
-				},
-				{
-					range: [5, 5],
-					childNodes: [
-						{
-							range: [5, 5],
-							data: '',
-						},
-					],
-					type: 'heading-trail',
-				},
-			],
-			type: 'heading',
-			level: 2,
-		},
-	],
-	type: 'root',
-});
-assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
-	range: [0, 9],
-	childNodes: [
-		{
-			range: [0, 9],
-			childNodes: [
-				{
-					range: [3, 4],
-					childNodes: [
-						{
-							range: [3, 4],
-							data: 'b',
-						},
-					],
-					type: 'arg-name',
-				},
-				{
-					range: [5, 6],
-					childNodes: [
-						{
-							range: [5, 6],
-							data: 'B',
-						},
-					],
-					type: 'arg-default',
-				},
-			],
-			name: 'b',
-			type: 'arg',
-			default: 'B',
-		},
-	],
-	type: 'root',
-});
-assert.deepStrictEqual(Parser.parse('<br/>').json(), {
-	range: [0, 5],
-	childNodes: [
-		{
-			range: [0, 5],
-			childNodes: [
-				{
-					range: [3, 3],
-					childNodes: [],
-					name: 'br',
-					type: 'html-attrs',
-				},
-			],
-			name: 'br',
-			type: 'html',
-			closing: false,
-			selfClosing: true,
-		},
-	],
-	type: 'root',
-});
-assert.deepStrictEqual(Parser.parse('<!--c').json(), {
-	range: [0, 5],
-	childNodes: [
-		{
-			range: [0, 5],
-			childNodes: [
-				{
-					range: [4, 5],
-					data: 'c',
-				},
-			],
-			type: 'comment',
-			closed: false,
-		},
-	],
-	type: 'root',
-});
-assert.deepStrictEqual(Parser.parse('{{lc:d}}').json(), {
-	range: [0, 8],
-	childNodes: [
-		{
-			range: [0, 8],
-			childNodes: [
-				{
-					range: [2, 4],
-					childNodes: [
-						{
-							range: [2, 4],
-							data: 'lc',
-						},
-					],
-					type: 'magic-word-name',
-				},
-				{
-					range: [5, 6],
-					childNodes: [
-						{
-							range: [5, 5],
-							childNodes: [],
-							type: 'parameter-key',
-						},
-						{
-							range: [5, 6],
-							childNodes: [
-								{
-									range: [5, 6],
-									data: 'd',
-								},
-							],
-							type: 'parameter-value',
-						},
-					],
-					name: '1',
-					type: 'parameter',
-					anon: true,
-				},
-			],
-			name: 'lc',
-			type: 'magic-word',
-		},
-	],
-	type: 'root',
-});
-assert.deepStrictEqual(Parser.parse('{|\n!e').json(), {
-	range: [0, 5],
-	childNodes: [
-		{
-			range: [0, 5],
-			childNodes: [
-				{
-					range: [0, 2],
-					childNodes: [
-						{
-							range: [0, 2],
-							data: '{|',
-						},
-					],
-					type: 'table-syntax',
-				},
-				{
-					range: [2, 2],
-					childNodes: [],
-					name: 'table',
-					type: 'table-attrs',
-				},
-				{
-					range: [2, 5],
-					childNodes: [
-						{
-							range: [2, 4],
-							childNodes: [
-								{
-									range: [2, 4],
-									data: '\n!',
-								},
-							],
-							type: 'table-syntax',
-						},
-						{
-							range: [4, 4],
-							childNodes: [],
-							name: 'td',
-							type: 'table-attrs',
-						},
-						{
-							range: [4, 5],
-							childNodes: [
-								{
-									range: [4, 5],
-									data: 'e',
-								},
-							],
-							type: 'td-inner',
-						},
-					],
-					type: 'td',
-					subtype: 'th',
-				},
-			],
-			type: 'table',
-			closed: false,
-		},
-	],
-	type: 'root',
-});
+// normalize (main)
+var root = Parser.parse('a');
+root.prepend('b');
+assert.strictEqual(root.length, 2);
+root.normalize();
+assert.strictEqual(root.length, 1);
 ```
 
 </details>
@@ -661,7 +541,7 @@ assert.deepStrictEqual(Parser.parse('{|\n!e').json(), {
 检查是否符合[选择器](./Selector)。
 
 ```js
-// matches
+// matches (main)
 var {firstChild} = Parser.parse('<br/>');
 assert(firstChild.matches('root > :is(#br[selfClosing])'));
 ```
@@ -678,7 +558,7 @@ assert(firstChild.matches('root > :is(#br[selfClosing])'));
 类型选择器。
 
 ```js
-// getElementByTypes
+// getElementByTypes (main)
 var root = Parser.parse('[[a]]<i>'),
 	{firstChild} = root;
 assert.equal(firstChild, '[[a]]');
@@ -697,7 +577,7 @@ assert.strictEqual(root.getElementByTypes('html, link'), firstChild);
 `id` 选择器。
 
 ```js
-// getElementById
+// getElementById (main)
 var root = Parser.parse('<p id=a>'),
 	{firstChild} = root;
 assert.equal(firstChild, '<p id=a>');
@@ -716,7 +596,7 @@ assert.strictEqual(root.getElementById('a'), firstChild);
 类选择器。
 
 ```js
-// getElementsByClassName
+// getElementsByClassName (main)
 var root = Parser.parse(`{|class="a b"
 |}<p class="a c"><pre class="a d"></pre>`),
 	{childNodes: [table, html, ext]} = root;
@@ -748,7 +628,7 @@ assert.deepStrictEqual(root.getElementsByClassName('a'), [
 标签名选择器。  
 
 ```js
-// getElementsByTagName
+// getElementsByTagName (main)
 var root = Parser.parse('<i></i>'),
 	{firstChild, lastChild} = root;
 assert.equal(firstChild, '<i>');
@@ -770,7 +650,7 @@ assert.deepStrictEqual(root.getElementsByTagName('i'), [
 在开头批量插入子节点。
 
 ```js
-// prepend
+// prepend (main)
 var root = Parser.parse('a');
 root.prepend('b', 'c');
 assert.equal(root, 'bca');
@@ -787,10 +667,10 @@ assert.equal(root, 'bca');
 移除子节点。
 
 ```js
-// removeChild
-var root = Parser.parse('a');
+// removeChild (main)
+var root = Parser.parse('a[[b]]');
 root.removeChild(root.firstChild);
-assert.equal(root, '');
+assert.equal(root, '[[b]]');
 ```
 
 </details>
@@ -805,7 +685,7 @@ assert.equal(root, '');
 在指定位置前插入子节点。
 
 ```js
-// insertBefore
+// insertBefore (main)
 var root = Parser.parse('a');
 root.insertBefore('b', root.firstChild);
 assert.equal(root, 'ba');

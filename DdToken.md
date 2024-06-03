@@ -18,14 +18,11 @@
 
 ## indent
 
-<details>
-	<summary>展开</summary>
-
 **type**: `number`  
 缩进数。
 
 ```js
-// indent
+// indent (main)
 var {lastElementChild} = Parser.parse(';;a::b');
 assert.equal(lastElementChild, '::');
 assert.strictEqual(lastElementChild.indent, 2);
@@ -33,23 +30,16 @@ lastElementChild.indent = 1;
 assert.equal(lastElementChild, ':');
 ```
 
-</details>
-
 # Methods
 
 ## cloneNode
-
-<details>
-	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
 
 ```js
-// cloneNode
+// cloneNode (main)
 var {lastElementChild} = Parser.parse(';a::');
 assert.equal(lastElementChild, ':');
 assert.deepStrictEqual(lastElementChild.cloneNode(), lastElementChild);
 ```
-
-</details>
