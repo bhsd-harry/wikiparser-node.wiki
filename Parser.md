@@ -14,6 +14,7 @@
 - [Methods](#methods)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
+	- [getConfig ✅](#getconfig)
 	- [isInterwiki](#isinterwiki)
 
 </details>
@@ -51,8 +52,8 @@ import Parser = require('wikiparser-node'); // TypeScript
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: `string`  
-指定解析设置的绝对路径或相对于 WikiParser-Node 的路径。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](../blob/main/config/.schema.json) 填入相关内容。
+**type**: [`Config | string`](./types#config)  
+指定解析设置的绝对路径或相对于 WikiParser-Node 的路径，或完整的设置对象。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](../blob/main/config/.schema.json) 填入相关内容。
 
 ```js
 // config
@@ -123,8 +124,11 @@ assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 
 ```js
 // redirects (main)
-Parser.redirects.set('Main_page', '首页');
-assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
+var title;
+Parser.redirects.set('Main_page', '首页#EN');
+title = Parser.normalizeTitle('main page');
+assert.strictEqual(title.title, '首页');
+assert.strictEqual(title.toString(), '首页#EN');
 ```
 
 </details>
@@ -221,6 +225,16 @@ var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
 assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 ```
+
+</details>
+
+## getConfig
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: [`Config`](./types#config)  
+获取解析设置。
 
 </details>
 

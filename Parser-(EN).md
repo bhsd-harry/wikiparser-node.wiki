@@ -14,6 +14,7 @@
 - [Methods](#methods)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
+	- [getConfig ✅](#getconfig)
 	- [isInterwiki](#isinterwiki)
 
 </details>
@@ -51,8 +52,8 @@ import Parser = require('wikiparser-node'); // TypeScript
 <details>
 	<summary>✅ Expand</summary>
 
-**type**: `string`  
-The absolute path or relative path to the parsing configurations. The default configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](../blob/main/config/.schema.json) for the relevant content.
+**type**: [`Config | string`](./types-%28EN%29#config)  
+The absolute path or relative path to the parsing configurations, or a complete configuration object. The default configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](../blob/main/config/.schema.json) for the relevant content.
 
 ```js
 // config
@@ -125,8 +126,11 @@ Used to define [redirects](https://www.mediawiki.org/wiki/Help:Redirects). Note 
 
 ```js
 // redirects (main)
-Parser.redirects.set('Main_page', '首页');
-assert.strictEqual(Parser.normalizeTitle('main page').title, '首页');
+var title;
+Parser.redirects.set('Main_page', '首页#EN');
+title = Parser.normalizeTitle('main page');
+assert.strictEqual(title.title, '首页');
+assert.strictEqual(title.toString(), '首页#EN');
 ```
 
 </details>
@@ -223,6 +227,16 @@ var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
 assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 ```
+
+</details>
+
+## getConfig
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: [`Config`](./types-%28EN%29#config)  
+Get the parsing configurations.
 
 </details>
 

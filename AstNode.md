@@ -256,8 +256,8 @@ assert.strictEqual(a.previousElementSibling, undefined);
 后一个可见的兄弟节点，只读。
 
 ```js
-// nextVisibleSibling
-var {firstChild, lastChild} = Parser.parse('[[a]]<!--b-->c');
+// nextVisibleSibling (main)
+var {firstChild, lastChild} = Parser.parse('[[a]]<!--b--><noinclude>c');
 assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, 'c');
 assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
@@ -274,8 +274,8 @@ assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
 前一个可见的兄弟节点，只读。
 
 ```js
-// previousVisibleSibling
-var {firstChild, lastChild} = Parser.parse('a<!--b-->{{c}}');
+// previousVisibleSibling (main)
+var {firstChild, lastChild} = Parser.parse('a<!--b--><noinclude>{{c}}');
 assert.equal(firstChild, 'a');
 assert.equal(lastChild, '{{c}}');
 assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
@@ -417,12 +417,24 @@ assert.deepStrictEqual(lastChild.style, {
 字体样式。
 
 ```js
-// font
-var {childNodes: [, text]} = Parser.parse("''a'''");
+// font (main)
+var {
+	childNodes: [, text],
+	lastChild: {lastChild},
+} = Parser.parse("''a'''\n'''''[//b c''d]");
 assert.equal(text, "a'");
+assert.equal(lastChild, "c''d");
 assert.deepStrictEqual(text.font, {
 	italic: true,
 	bold: false,
+});
+assert.deepStrictEqual(lastChild.firstChild.font, {
+	italic: true,
+	bold: true,
+});
+assert.deepStrictEqual(lastChild.lastChild.font, {
+	italic: false,
+	bold: true,
 });
 ```
 
@@ -438,10 +450,16 @@ assert.deepStrictEqual(text.font, {
 是否粗体。
 
 ```js
-// bold
-var {childNodes: [, text]} = Parser.parse("''a'''");
+// bold (main)
+var {
+	childNodes: [, text],
+	lastChild: {lastChild},
+} = Parser.parse("''a'''\n'''''[//b c''d]");
 assert.equal(text, "a'");
+assert.equal(lastChild, "c''d");
 assert(text.bold === false);
+assert(lastChild.firstChild.bold === true);
+assert(lastChild.lastChild.bold === true);
 ```
 
 </details>
@@ -456,10 +474,16 @@ assert(text.bold === false);
 是否斜体。
 
 ```js
-// italic
-var {childNodes: [, text]} = Parser.parse("''a'''");
+// italic (main)
+var {
+	childNodes: [, text],
+	lastChild: {lastChild},
+} = Parser.parse("''a'''\n'''''[//b c''d]");
 assert.equal(text, "a'");
+assert.equal(lastChild, "c''d");
 assert(text.italic === true);
+assert(lastChild.firstChild.italic === true);
+assert(lastChild.lastChild.italic === false);
 ```
 
 </details>
@@ -930,7 +954,7 @@ assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
 获取某一行的源文本。
 
 ```js
-// getLine
+// getLine (main)
 assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
 ```
 

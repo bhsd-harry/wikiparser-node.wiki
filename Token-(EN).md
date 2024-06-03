@@ -8,7 +8,6 @@
 	- [links](#links)
 	- [embeds](#embeds)
 - [Methods](#methods)
-	- [normalizeTitle](#normalizetitle)
 	- [safeReplaceWith](#safereplacewith)
 	- [createComment](#createcomment)
 	- [createElement](#createelement)
@@ -124,17 +123,6 @@ assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
 
 # Methods
 
-## normalizeTitle
-
-<details>
-	<summary>✅ Expand</summary>
-
-**param**: `string` Title (with or without namespace)  
-**param**: `number` Namespace ID, default as `0`  
-**returns**: [`Title`](./Title-%28EN%29)  
-Similar to [`Parser.normalizeTitle`](./Parser-%28EN%29#normalizetitle), but using the same parsing configurations as the current node.
-</details>
-
 ## safeReplaceWith
 
 <details>
@@ -154,7 +142,7 @@ try {
 	firstChild.lastChild.replaceWith(attrs);
 } catch (e) {
 	assert(e instanceof Error);
-	assert.equal(e.message, 'HtmlToken 不可插入元素！');
+	assert.equal(e.message, 'HtmlToken cannot insert child nodes!');
 }
 firstChild.lastChild.safeReplaceWith(attrs);
 ```
@@ -239,7 +227,7 @@ var root = Parser.parse('text'),
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 3);
-assert.strictEqual(String(range), 'ex');
+assert.strictEqual(range.toString(), 'ex');
 ```
 
 </details>
