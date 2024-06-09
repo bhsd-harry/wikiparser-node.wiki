@@ -502,12 +502,14 @@ assert(root.matches(':has(#A, #B)'));
 
 ```js
 // lang (main)
-var p = Parser.parse('<poem lang="en"><p lang="zh-cn"></poem>')
-	.querySelector('html');
+var [p, b] = Parser.parse('<poem lang="en"><p lang="zh-cn"><b></poem>')
+	.querySelectorAll('html');
 assert.equal(p, '<p lang="zh-cn">');
+assert.equal(b, '<b>');
 assert(p.matches(':lang(zh)'));
 assert(p.matches(':lang(zh-CN)'));
 assert(!p.matches(':lang(en)'));
+assert(b.matches(':lang(en)'));
 ```
 
 </details>
