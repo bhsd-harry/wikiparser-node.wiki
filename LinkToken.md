@@ -45,6 +45,8 @@
 // name (main)
 var {firstChild} = Parser.parse('[[a]]');
 assert.strictEqual(firstChild.name, 'A');
+firstChild.firstChild.setText('b', 0);
+assert.strictEqual(firstChild.name, 'B');
 ```
 
 </details>
@@ -68,6 +70,7 @@ assert.deepStrictEqual({...firstChild.link}, {
 });
 firstChild.link = 'b';
 assert.equal(firstChild, '[[:b]]'); // 自动在开头添加':'
+assert.strictEqual(firstChild.name, 'B');
 ```
 
 </details>

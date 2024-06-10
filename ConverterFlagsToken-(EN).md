@@ -194,6 +194,9 @@ Whether it has a specific conversion flag.
 // hasFlag (main)
 var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
 assert(flags.hasFlag('R'));
+flags.firstChild.replaceChildren('H');
+assert(!flags.hasFlag('R'));
+assert(flags.hasFlag('H'));
 ```
 
 </details>

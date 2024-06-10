@@ -38,6 +38,8 @@ Name of the category, read-only.
 // name (main)
 var {firstChild} = Parser.parse('[[category:a]]');
 assert.strictEqual(firstChild.name, 'Category:A');
+firstChild.firstChild.setText('category:b', 0);
+assert.strictEqual(firstChild.name, 'Category:B');
 ```
 
 </details>
@@ -61,6 +63,7 @@ assert.deepStrictEqual({...firstChild.link}, {
 });
 firstChild.link = 'category:b';
 assert.equal(firstChild, '[[category:b]]');
+assert.strictEqual(firstChild.name, 'Category:B');
 ```
 
 </details>

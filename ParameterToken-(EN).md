@@ -47,6 +47,13 @@ assert.strictEqual(anonymous.name, '1');
 assert.strictEqual(named.name, 'c');
 ```
 
+```js
+// name (main)
+var named = Parser.parse('{{a|b=1}}').querySelector('parameter');
+named.firstChild.replaceChildren('c');
+assert.strictEqual(named.name, 'c');
+```
+
 </details>
 
 ## anon

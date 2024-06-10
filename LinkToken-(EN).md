@@ -45,6 +45,8 @@ Normalized target page name, read-only.
 // name (main)
 var {firstChild} = Parser.parse('[[a]]');
 assert.strictEqual(firstChild.name, 'A');
+firstChild.firstChild.setText('b', 0);
+assert.strictEqual(firstChild.name, 'B');
 ```
 
 </details>
@@ -68,6 +70,7 @@ assert.deepStrictEqual({...firstChild.link}, {
 });
 firstChild.link = 'b';
 assert.equal(firstChild, '[[:b]]'); // auto add ':' at the beginning
+assert.strictEqual(firstChild.name, 'B');
 ```
 
 </details>

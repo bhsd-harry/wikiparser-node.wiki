@@ -194,6 +194,9 @@ assert.deepStrictEqual(flags.getEffectiveFlags(), new Set(['S']));
 // hasFlag (main)
 var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
 assert(flags.hasFlag('R'));
+flags.firstChild.replaceChildren('H');
+assert(!flags.hasFlag('R'));
+assert(flags.hasFlag('H'));
 ```
 
 </details>

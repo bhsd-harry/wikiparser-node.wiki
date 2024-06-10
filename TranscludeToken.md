@@ -82,6 +82,8 @@ assert.equal(firstChild, '{{a}}');
 assert.equal(lastChild, '{{!}}');
 assert.strictEqual(firstChild.name, 'Template:A');
 assert.strictEqual(lastChild.name, '!');
+firstChild.firstChild.setText('b', 0);
+assert.strictEqual(firstChild.name, 'Template:B');
 ```
 
 </details>
@@ -445,9 +447,11 @@ assert.equal(firstChild, '{{a}}');
 
 ```js
 // getKeys (main)
-var {firstChild} = Parser.parse('{{a|b}}');
-assert.equal(firstChild, '{{a|b}}');
-assert.deepStrictEqual(firstChild.getKeys(), ['1']);
+var {firstChild} = Parser.parse('{{a|b|c=1}}');
+assert.equal(firstChild, '{{a|b|c=1}}');
+assert.deepStrictEqual(firstChild.getKeys(), ['1', 'c']);
+firstChild.lastChild.firstChild.setText('d', 0);
+assert.deepStrictEqual(firstChild.getKeys(), ['1', 'd']);
 ```
 
 </details>

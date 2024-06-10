@@ -60,9 +60,12 @@ assert.equal(firstChild, '{{{a|b}}}');
 
 ```js
 // name (main)
-var {firstChild} = Parser.parse('{{{a}}}');
+var {firstChild} = Parser.parse('{{{a}}}'),
+	argName = firstChild.firstChild;
 assert.equal(firstChild, '{{{a}}}');
 assert.strictEqual(firstChild.name, 'a');
+argName.replaceChildren('b');
+assert.strictEqual(firstChild.name, 'b');
 ```
 
 </details>

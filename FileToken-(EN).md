@@ -70,6 +70,8 @@ File name，read-only.
 // name (main)
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.strictEqual(firstChild.name, 'File:A');
+firstChild.firstChild.setText('file:b', 0);
+assert.strictEqual(firstChild.name, 'File:B');
 ```
 
 </details>
