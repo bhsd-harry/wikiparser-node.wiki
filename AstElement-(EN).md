@@ -303,7 +303,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 	<summary>✅ Expand</summary>
 
 **returns**: [`LintError[]`](./types-%28EN%29#linterror)  
-Report potential grammar errors, see the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
+Report potential grammar errors. See the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
 </details>
 
 ## print
@@ -312,21 +312,7 @@ Report potential grammar errors, see the documentation for each type of [nodes](
 	<summary>🌐 Expand</summary>
 
 **returns**: `string`  
-Output in HTML format.
-
-```js
-// print
-/* eslint-disable @stylistic/indent-binary-ops */
-assert.strictEqual(
-	Parser.parse('[[a]]').print(),
-	'<span class="wpb-root">'
-		+ '<span class="wpb-link">'
-			+ '[[<span class="wpb-link-target">a</span>]]'
-		+ '</span>'
-	+ '</span>',
-);
-```
-
+Output in HTML format. See the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
 </details>
 
 ## json
@@ -335,77 +321,23 @@ assert.strictEqual(
 	<summary>🌐 Expand</summary>
 
 **param**: `string` file name  
-Save the syntax tree as JSON. The saved JSON files are in the printed/ path of WikiParser-Node.
+Save the syntax tree as JSON. The saved JSON files are in the `printed/` path of WikiParser-Node.
 
 ```js
-// json (main)
-assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
-	range: [0, 9],
+// json
+assert.deepStrictEqual(Parser.parse('<!-- a -->').json(), {
+	range: [0, 10],
 	childNodes: [
 		{
-			range: [0, 9],
+			range: [0, 10],
 			childNodes: [
 				{
-					range: [3, 4],
-					childNodes: [
-						{
-							range: [3, 4],
-							data: 'b',
-						},
-					],
-					type: 'arg-name',
-				},
-				{
-					range: [5, 6],
-					childNodes: [
-						{
-							range: [5, 6],
-							data: 'B',
-						},
-					],
-					type: 'arg-default',
+					range: [4, 7],
+					data: ' a ',
 				},
 			],
-			name: 'b',
-			type: 'arg',
-			default: 'B',
-		},
-	],
-	type: 'root',
-});
-```
-
-```js
-// json (browser)
-assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
-	range: [0, 9],
-	childNodes: [
-		{
-			range: [0, 9],
-			childNodes: [
-				{
-					range: [3, 4],
-					childNodes: [
-						{
-							range: [3, 4],
-							data: 'b',
-						},
-					],
-					type: 'arg-name',
-				},
-				{
-					range: [5, 6],
-					childNodes: [
-						{
-							range: [5, 6],
-							data: 'B',
-						},
-					],
-					type: 'arg-default',
-				},
-			],
-			type: 'arg',
-			default: 'B',
+			closed: true,
+			type: 'comment',
 		},
 	],
 	type: 'root',

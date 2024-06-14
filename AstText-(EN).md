@@ -94,24 +94,63 @@ Report potential grammar errors.
 
 ```js
 // lint
-var {firstChild} = Parser.parse('{{[[<div');
-assert.equal(firstChild, '{{[[<div');
-assert.deepStrictEqual(firstChild.lint(), [
+var root, lastChild, linkText;
+
+assert.deepStrictEqual(Parser.parse('<a>\n0<b<c').firstChild.lint(), [
 	{
-		rule: 'lonely-bracket',
+		rule: 'tag-like',
 		severity: 'error',
-		message: 'lonely "{"',
+		message: 'lonely "<"',
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
 		endLine: 0,
 		endCol: 2,
 		endIndex: 2,
+		suggestions: [
+			{
+				desc: 'escape',
+				range: [0, 1],
+				text: '&lt;',
+			},
+		],
+	},
+	{
+		rule: 'tag-like',
+		severity: 'warning',
+		message: 'lonely "<"',
+		startLine: 1,
+		startCol: 1,
+		startIndex: 5,
+		endLine: 1,
+		endCol: 3,
+		endIndex: 7,
+		suggestions: [
+			{
+				desc: 'escape',
+				range: [5, 6],
+				text: '&lt;',
+			},
+		],
+	},
+]);
+
+assert.deepStrictEqual(Parser.parse('{ {{}-').firstChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "{"',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 1,
+		endIndex: 1,
 	},
 	{
 		rule: 'lonely-bracket',
 		severity: 'error',
-		message: 'lonely "["',
+		message: 'lonely "{"',
 		startLine: 0,
 		startCol: 2,
 		startIndex: 2,
@@ -120,20 +159,141 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 4,
 	},
 	{
-		rule: 'tag-like',
-		severity: 'warning',
-		message: 'lonely "<"',
+		rule: 'lonely-bracket',
+		severity: 'error',
+		message: 'lonely "}"',
 		startLine: 0,
 		startCol: 4,
 		startIndex: 4,
+		endLine: 0,
+		endCol: 5,
+		endIndex: 5,
+	},
+]);
+
+assert.deepStrictEqual(Parser.parse(' ]] ][[').firstChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'error',
+		message: 'lonely "]"',
+		startLine: 0,
+		startCol: 1,
+		startIndex: 1,
+		endLine: 0,
+		endCol: 3,
+		endIndex: 3,
+	},
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "]"',
+		startLine: 0,
+		startCol: 4,
+		startIndex: 4,
+		endLine: 0,
+		endCol: 5,
+		endIndex: 5,
+	},
+	{
+		rule: 'lonely-bracket',
+		severity: 'error',
+		message: 'lonely "["',
+		startLine: 0,
+		startCol: 5,
+		startIndex: 5,
+		endLine: 0,
+		endCol: 7,
+		endIndex: 7,
+	},
+]);
+
+root = Parser.parse('[//a []]');
+linkText = root.querySelector('ext-link-text');
+({lastChild} = root);
+assert.equal(linkText, '[');
+assert.equal(lastChild, ']');
+assert.deepStrictEqual(linkText.firstChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'error',
+		message: 'lonely "["',
+		startLine: 0,
+		startCol: 5,
+		startIndex: 5,
+		endLine: 0,
+		endCol: 6,
+		endIndex: 6,
+		suggestions: [
+			{
+				desc: 'escape',
+				range: [6, 7],
+				text: '&#93;',
+			},
+		],
+	},
+]);
+assert.deepStrictEqual(lastChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'error',
+		message: 'lonely "]"',
+		startLine: 0,
+		startCol: 7,
+		startIndex: 7,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+	},
+]);
+
+assert.deepStrictEqual(Parser.parse('[ftp://a').firstChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'error',
+		message: 'lonely "["',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 1,
+		endIndex: 1,
+	},
+]);
+
+assert.deepStrictEqual(Parser.parse('ftp://a]').lastChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'error',
+		message: 'lonely "]"',
+		startLine: 0,
+		startCol: 7,
+		startIndex: 7,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+		fix: {
+			range: [0, 0],
+			text: '[',
+		},
+	},
+]);
+
+assert.deepStrictEqual(Parser.parse('中http://a').firstChild.lint(), [
+	{
+		rule: 'lonely-http',
+		severity: 'error',
+		message: 'lonely "http://"',
+		startLine: 0,
+		startCol: 1,
+		startIndex: 1,
 		endLine: 0,
 		endCol: 8,
 		endIndex: 8,
 		suggestions: [
 			{
-				desc: 'escape',
-				range: [4, 5],
-				text: '&lt;',
+				desc: 'whitespace',
+				range: [1, 1],
+				text: ' ',
 			},
 		],
 	},
@@ -219,7 +379,7 @@ Delete part of the string.
 ```js
 // deleteData (main)
 var {firstChild} = Parser.parse('abc');
-firstChild.deleteData(1, 1);
+firstChild.deleteData(-2, 1);
 assert.equal(firstChild, 'ac');
 ```
 
@@ -237,7 +397,7 @@ Insert a string.
 ```js
 // insertData (main)
 var {firstChild} = Parser.parse('ab');
-firstChild.insertData(1, 'c');
+firstChild.insertData(-1, 'c');
 assert.equal(firstChild, 'acb');
 ```
 
@@ -256,7 +416,7 @@ Extract a substring.
 ```js
 // substringData (main)
 var {firstChild} = Parser.parse('abc');
-assert.strictEqual(firstChild.substringData(1, 1), 'b');
+assert.strictEqual(firstChild.substringData(-2, 1), 'b');
 ```
 
 </details>

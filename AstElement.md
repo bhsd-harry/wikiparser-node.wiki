@@ -312,21 +312,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 	<summary>🌐 展开</summary>
 
 **returns**: `string`  
-以HTML格式输出。
-
-```js
-// print
-/* eslint-disable @stylistic/indent-binary-ops */
-assert.strictEqual(
-	Parser.parse('[[a]]').print(),
-	'<span class="wpb-root">'
-		+ '<span class="wpb-link">'
-			+ '[[<span class="wpb-link-target">a</span>]]'
-		+ '</span>'
-	+ '</span>',
-);
-```
-
+以HTML格式输出，详见各类型[节点](./Tokens)的文档。
 </details>
 
 ## json
@@ -335,77 +321,23 @@ assert.strictEqual(
 	<summary>🌐 展开</summary>
 
 **param**: `string` 文件名  
-将语法树保存为 JSON。保存的 JSON 文件都在 WikiParser-Node 的 printed/ 路径下。
+将语法树保存为 JSON。保存的 JSON 文件都在 WikiParser-Node 的 `printed/` 路径下。
 
 ```js
-// json (main)
-assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
-	range: [0, 9],
+// json
+assert.deepStrictEqual(Parser.parse('<!-- a -->').json(), {
+	range: [0, 10],
 	childNodes: [
 		{
-			range: [0, 9],
+			range: [0, 10],
 			childNodes: [
 				{
-					range: [3, 4],
-					childNodes: [
-						{
-							range: [3, 4],
-							data: 'b',
-						},
-					],
-					type: 'arg-name',
-				},
-				{
-					range: [5, 6],
-					childNodes: [
-						{
-							range: [5, 6],
-							data: 'B',
-						},
-					],
-					type: 'arg-default',
+					range: [4, 7],
+					data: ' a ',
 				},
 			],
-			name: 'b',
-			type: 'arg',
-			default: 'B',
-		},
-	],
-	type: 'root',
-});
-```
-
-```js
-// json (browser)
-assert.deepStrictEqual(Parser.parse('{{{b|B}}}').json(), {
-	range: [0, 9],
-	childNodes: [
-		{
-			range: [0, 9],
-			childNodes: [
-				{
-					range: [3, 4],
-					childNodes: [
-						{
-							range: [3, 4],
-							data: 'b',
-						},
-					],
-					type: 'arg-name',
-				},
-				{
-					range: [5, 6],
-					childNodes: [
-						{
-							range: [5, 6],
-							data: 'B',
-						},
-					],
-					type: 'arg-default',
-				},
-			],
-			type: 'arg',
-			default: 'B',
+			closed: true,
+			type: 'comment',
 		},
 	],
 	type: 'root',
