@@ -57,11 +57,18 @@ AstElement is the base class for [non-text nodes](./Token-%28EN%29). It is model
 	<summary>✅ Expand</summary>
 
 **type**: `number`  
-Total number of child nodes, read-only.
+Total number of child nodes.
 
 ```js
 // length
 assert.strictEqual(Parser.parse('[[a]]b').length, 2);
+```
+
+```js
+// length (main)
+var root = Parser.parse('[[a]]b');
+root.length = 1;
+assert.equal(root, '[[a]]');
 ```
 
 </details>

@@ -57,11 +57,18 @@ AstElement 是[非纯文本节点](./Token)的基类，仿照 [HTMLElement](http
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
-子节点总数，只读。
+子节点总数。
 
 ```js
 // length
 assert.strictEqual(Parser.parse('[[a]]b').length, 2);
+```
+
+```js
+// length (main)
+var root = Parser.parse('[[a]]b');
+root.length = 1;
+assert.equal(root, '[[a]]');
 ```
 
 </details>

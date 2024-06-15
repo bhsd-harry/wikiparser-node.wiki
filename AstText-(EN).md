@@ -71,12 +71,14 @@ assert.strictEqual(firstChild.data, 'a');
 	<summary>Expand</summary>
 
 **type**: `number`  
-The length of the text content, read-only.
+The length of the text content.
 
 ```js
 // length (main)
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.length, 1);
+firstChild.length = 0;
+assert.equal(firstChild, '');
 ```
 
 </details>

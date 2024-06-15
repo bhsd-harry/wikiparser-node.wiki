@@ -71,12 +71,14 @@ assert.strictEqual(firstChild.data, 'a');
 	<summary>展开</summary>
 
 **type**: `number`  
-文本长度，只读。
+文本长度。
 
 ```js
 // length (main)
 var {firstChild} = Parser.parse('a');
 assert.strictEqual(firstChild.length, 1);
+firstChild.length = 0;
+assert.equal(firstChild, '');
 ```
 
 </details>
