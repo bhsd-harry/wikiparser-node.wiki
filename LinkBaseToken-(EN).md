@@ -1,0 +1,248 @@
+<details>
+	<summary>Table of Contents</summary>
+
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [name](#name)
+	- [link](#link)
+	- [fragment](#fragment)
+	- [interwiki](#interwiki)
+- [Methods](#methods)
+	- [lint ✅](#lint)
+	- [setTarget](#settarget)
+	- [setFragment](#setfragment)
+	- [setLinkText](#setlinktext)
+
+</details>
+
+# Other Languages
+
+- [简体中文](./LinkBaseToken)
+
+# Introduction
+
+The parent class of [CategoryToken](./CategoryToken-%28EN%29), [FileToken](./FileToken-%28EN%29), [LinkToken](./LinkToken-%28EN%29) and [RedirectTargetToken](./RedirectTargetToken-%28EN%29). LinkBaseToken inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
+
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+
+# Properties
+
+## name
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string`  
+Normalized target page name, read-only.
+
+```js
+// name (main)
+var {firstChild} = Parser.parse('[[category:a b]]');
+assert.strictEqual(firstChild.name, 'Category:A_b');
+```
+
+</details>
+
+## link
+
+<details>
+	<summary>Expand</summary>
+
+**type**: [`Title`](./Title-%28EN%29)  
+Full link target.
+
+```js
+// link (main)
+var {firstChild} = Parser.parse('[[a]]');
+assert.deepStrictEqual({...firstChild.link}, {
+	valid: true,
+	ns: 0,
+	fragment: undefined,
+	interwiki: '',
+});
+firstChild.link = 'file:b';
+assert.equal(firstChild, '[[:file:b]]'); // auto add ':' at the beginning
+assert.strictEqual(firstChild.name, 'File:B');
+
+({firstChild} = Parser.parse('[[category:c]]'));
+firstChild.link = 'category:d';
+assert.equal(firstChild, '[[category:d]]');
+assert.strictEqual(firstChild.name, 'Category:D');
+```
+
+</details>
+
+## fragment
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string`  
+
+```js
+// fragment (main)
+var {firstChild} = Parser.parse('[[a#%7B%7D]]');
+assert.strictEqual(firstChild.fragment, '{}');
+firstChild.fragment = undefined;
+assert.equal(firstChild, '[[A]]'); // auto normalize the target page name
+firstChild.fragment = 'b';
+assert.equal(firstChild, '[[A#b]]');
+```
+
+</details>
+
+## interwiki
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string`  
+Interwiki prefix.
+
+```js
+// interwiki (main)
+var firstChild;
+// Interwiki prefixes depend on the specific settings of each MediaWiki site
+Parser.config = 'moegirl';
+({firstChild} = Parser.parse('[[zhwp:a]]'));
+assert.strictEqual(firstChild.interwiki, 'zhwp');
+firstChild.interwiki = 'enwp';
+assert.equal(firstChild, '[[enwp:A]]');
+```
+
+</details>
+
+# Methods
+
+## lint
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
+Report potential grammar errors.
+
+```js
+// lint
+var {firstChild} = Parser.parse('[[category:%61{{lj|a}}#b|c|]]');
+assert.deepStrictEqual(firstChild.lint(), [
+	{
+		rule: 'unknown-page',
+		severity: 'warning',
+		message: 'template in an internal link target',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 24,
+		endIndex: 24,
+	},
+	{
+		rule: 'url-encoding',
+		severity: 'error',
+		message: 'unnecessary URL encoding in an internal link',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 24,
+		endIndex: 24,
+	},
+	{
+		rule: 'pipe-like',
+		severity: 'warning',
+		message: 'additional "|" in the link text',
+		startLine: 0,
+		startCol: 25,
+		startIndex: 25,
+		endLine: 0,
+		endCol: 27,
+		endIndex: 27,
+		suggestions: [
+			{
+				desc: 'escape',
+				range: [25, 27],
+				text: 'c&#124;',
+			},
+		],
+	},
+	{
+		rule: 'no-ignored',
+		severity: 'error',
+		message: 'useless fragment',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 24,
+		endIndex: 24,
+		fix: {
+			range: [22, 24],
+			text: '',
+		},
+	},
+]);
+```
+
+</details>
+
+## setTarget
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string`  
+Set the target page name.
+
+```js
+// setTarget (main)
+var {firstChild} = Parser.parse('[[a]]');
+firstChild.setTarget('b');
+assert.equal(firstChild, '[[b]]');
+firstChild.setTarget('category:c');
+assert.equal(firstChild, '[[:category:c]]'); // auto add ':' at the beginning
+```
+
+</details>
+
+## setFragment
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string`  
+Set fragment.
+
+```js
+// setFragment (main)
+var {firstChild} = Parser.parse('[[a#a]]');
+firstChild.setFragment();
+// this method will normalize the target page name
+assert.equal(firstChild, '[[A]]');
+firstChild.setFragment('b');
+assert.equal(firstChild, '[[A#b]]');
+```
+
+</details>
+
+## setLinkText
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string`  
+Set the displayed link text.
+
+```js
+// setLinkText (main)
+var {firstChild} = Parser.parse('[[a|a]]');
+firstChild.setLinkText();
+assert.equal(firstChild, '[[a]]');
+firstChild.setLinkText('{{b}}');
+assert.equal(firstChild, '[[a|{{b}}]]');
+assert(firstChild.querySelector('template#Template:B'));
+firstChild.setLinkText('c');
+assert.equal(firstChild, '[[a|c]]');
+```
+
+</details>

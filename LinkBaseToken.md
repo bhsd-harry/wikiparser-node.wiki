@@ -1,0 +1,246 @@
+<details>
+	<summary>目录</summary>
+
+- [简介](#简介)
+- [Properties](#properties)
+	- [name](#name)
+	- [link](#link)
+	- [fragment](#fragment)
+	- [interwiki](#interwiki)
+- [Methods](#methods)
+	- [lint ✅](#lint)
+	- [setTarget](#settarget)
+	- [setFragment](#setfragment)
+	- [setLinkText](#setlinktext)
+
+</details>
+
+# Other Languages
+
+- [English](./LinkBaseToken-%28EN%29)
+
+# 简介
+
+[CategoryToken](./CategoryToken)、[FileToken](./FileToken)、[LinkToken](./LinkToken) 和 [RedirectTargetToken](./RedirectTargetToken) 的父类。LinkBaseToken 继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
+
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+
+# Properties
+
+## name
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+规范化的目标页面名称，只读。
+
+```js
+// name (main)
+var {firstChild} = Parser.parse('[[category:a b]]');
+assert.strictEqual(firstChild.name, 'Category:A_b');
+```
+
+</details>
+
+## link
+
+<details>
+	<summary>展开</summary>
+
+**type**: [`Title`](./Title)  
+完整链接。
+
+```js
+// link (main)
+var {firstChild} = Parser.parse('[[a]]');
+assert.deepStrictEqual({...firstChild.link}, {
+	valid: true,
+	ns: 0,
+	fragment: undefined,
+	interwiki: '',
+});
+firstChild.link = 'file:b';
+assert.equal(firstChild, '[[:file:b]]'); // 自动在开头添加':'
+assert.strictEqual(firstChild.name, 'File:B');
+
+({firstChild} = Parser.parse('[[category:c]]'));
+firstChild.link = 'category:d';
+assert.equal(firstChild, '[[category:d]]');
+assert.strictEqual(firstChild.name, 'Category:D');
+```
+
+</details>
+
+## fragment
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+
+```js
+// fragment (main)
+var {firstChild} = Parser.parse('[[a#%7B%7D]]');
+assert.strictEqual(firstChild.fragment, '{}');
+firstChild.fragment = undefined;
+assert.equal(firstChild, '[[A]]'); // 自动规范化页面名
+firstChild.fragment = 'b';
+assert.equal(firstChild, '[[A#b]]');
+```
+
+</details>
+
+## interwiki
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+跨维基前缀。
+
+```js
+// interwiki (main)
+var firstChild;
+Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
+({firstChild} = Parser.parse('[[zhwp:a]]'));
+assert.strictEqual(firstChild.interwiki, 'zhwp');
+firstChild.interwiki = 'enwp';
+assert.equal(firstChild, '[[enwp:A]]');
+```
+
+</details>
+
+# Methods
+
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: [`LintError[]`](./types#linterror)  
+报告潜在语法错误。
+
+```js
+// lint
+var {firstChild} = Parser.parse('[[category:%61{{lj|a}}#b|c|]]');
+assert.deepStrictEqual(firstChild.lint(), [
+	{
+		rule: 'unknown-page',
+		severity: 'warning',
+		message: 'template in an internal link target',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 24,
+		endIndex: 24,
+	},
+	{
+		rule: 'url-encoding',
+		severity: 'error',
+		message: 'unnecessary URL encoding in an internal link',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 24,
+		endIndex: 24,
+	},
+	{
+		rule: 'pipe-like',
+		severity: 'warning',
+		message: 'additional "|" in the link text',
+		startLine: 0,
+		startCol: 25,
+		startIndex: 25,
+		endLine: 0,
+		endCol: 27,
+		endIndex: 27,
+		suggestions: [
+			{
+				desc: 'escape',
+				range: [25, 27],
+				text: 'c&#124;',
+			},
+		],
+	},
+	{
+		rule: 'no-ignored',
+		severity: 'error',
+		message: 'useless fragment',
+		startLine: 0,
+		startCol: 2,
+		startIndex: 2,
+		endLine: 0,
+		endCol: 24,
+		endIndex: 24,
+		fix: {
+			range: [22, 24],
+			text: '',
+		},
+	},
+]);
+```
+
+</details>
+
+## setTarget
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string`  
+设置链接目标。
+
+```js
+// setTarget (main)
+var {firstChild} = Parser.parse('[[a]]');
+firstChild.setTarget('b');
+assert.equal(firstChild, '[[b]]');
+firstChild.setTarget('category:c');
+assert.equal(firstChild, '[[:category:c]]'); // 自动在开头添加':'
+```
+
+</details>
+
+## setFragment
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string`  
+设置fragment。
+
+```js
+// setFragment (main)
+var {firstChild} = Parser.parse('[[a#a]]');
+firstChild.setFragment();
+assert.equal(firstChild, '[[A]]'); // 这个方法会同时规范化页面名
+firstChild.setFragment('b');
+assert.equal(firstChild, '[[A#b]]');
+```
+
+</details>
+
+## setLinkText
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string`  
+设置链接显示文字。
+
+```js
+// setLinkText (main)
+var {firstChild} = Parser.parse('[[a|a]]');
+firstChild.setLinkText();
+assert.equal(firstChild, '[[a]]');
+firstChild.setLinkText('{{b}}');
+assert.equal(firstChild, '[[a|{{b}}]]');
+assert(firstChild.querySelector('template#Template:B'));
+firstChild.setLinkText('c');
+assert.equal(firstChild, '[[a|c]]');
+```
+
+</details>

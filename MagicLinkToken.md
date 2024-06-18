@@ -83,11 +83,11 @@ assert.deepStrictEqual(firstChild.lint(), [
 		severity: 'warning',
 		message: 'full-width punctuation in URL',
 		startLine: 0,
-		startCol: 8,
-		startIndex: 8,
+		startCol: 0,
+		startIndex: 0,
 		endLine: 0,
-		endCol: 9,
-		endIndex: 9,
+		endCol: 10,
+		endIndex: 10,
 		suggestions: [
 			{
 				desc: 'whitespace',
