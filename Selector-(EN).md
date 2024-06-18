@@ -93,8 +93,8 @@ assert(firstChild.matches('[selfClosing]'));
 assert(firstChild.matches('[id^=A i]'));
 assert(firstChild.matches('[id$=C i]'));
 assert(firstChild.matches('[style*=TOP i]'));
-assert(firstChild.matches('[id!=AB-C]'));
-assert(firstChild.matches('[id=AB-C i]'));
+assert(firstChild.matches('[name!=P]'));
+assert(firstChild.matches('[name=P i]'));
 assert(firstChild.matches('[id|=AB i]'));
 assert(firstChild.matches('[class~=C1 i]'));
 ```

@@ -17,13 +17,14 @@ try {
 	firstChild.length = 1;
 } catch {}
 assert.equal(firstChild, '{{{!}}');
+firstChild.replaceChildren('{|');
+assert.equal(firstChild, '{|');
 
-({firstChild: {firstChild}} = Parser.parse('[[a]]'));
-assert.equal(firstChild.type, 'link-target');
+token = Parser.parse('<gallery>a</gallery>').querySelector('link-target');
 try {
-	firstChild.append('<');
+	token.append('<');
 } catch {}
-assert.equal(firstChild, 'a');
+assert.equal(token, 'a');
 
 token = Parser.parse('-{zh-cn:a}-')
 	.querySelector('converter-rule');
