@@ -10,6 +10,7 @@ WikiParser-Node 解析生成的语法树的每个非[纯文本节点](./AstText)
 |:-:|-|
 |[root](./Token)|根节点|
 |[redirect](./RedirectToken)|重定向|
+|[redirect-target](./RedirectTargetToken)|重定向目标|
 |[onlyinclude](./OnlyincludeToken)|`<onlyinclude>`|
 |[noinclude](./NoincludeToken)|`<noinclude>`|
 |[include](./IncludeToken)|`<includeonly>`|

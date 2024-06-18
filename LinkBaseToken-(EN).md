@@ -3,7 +3,7 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [name](#name)
+	- [name ✅](#name)
 	- [link](#link)
 	- [fragment](#fragment)
 	- [interwiki](#interwiki)
@@ -30,13 +30,13 @@ The parent class of [CategoryToken](./CategoryToken-%28EN%29), [FileToken](./Fil
 ## name
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `string`  
 Normalized target page name, read-only.
 
 ```js
-// name (main)
+// name
 var {firstChild} = Parser.parse('[[category:a b]]');
 assert.strictEqual(firstChild.name, 'Category:A_b');
 ```

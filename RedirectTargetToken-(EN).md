@@ -1,0 +1,86 @@
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [type ✅](#type)
+- [Methods](#methods)
+	- [lint ✅](#lint)
+	- [cloneNode](#clonenode)
+
+# Other Languages
+
+- [简体中文](./RedirectTargetToken)
+
+# Introduction
+
+The target of redirect. RedirectTargetToken inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class which are not repeated here.
+
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+
+# Properties
+
+## type
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `'redirect-target'`  
+
+```js
+// type
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
+assert.equal(lastChild, '[[a]]');
+assert.strictEqual(lastChild.type, 'redirect-target');
+```
+
+</details>
+
+# Methods
+
+## lint
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
+Report potential grammar errors.
+
+```js
+// lint
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
+assert.equal(lastChild, '[[a|b]]');
+assert.deepStrictEqual(lastChild.lint(), [
+	{
+		rule: 'no-ignored',
+		severity: 'error',
+		message: 'useless link text',
+		startLine: 0,
+		startCol: 13,
+		startIndex: 13,
+		endLine: 0,
+		endCol: 15,
+		endIndex: 15,
+		fix: {
+			range: [13, 15],
+			text: '',
+		},
+	},
+]);
+```
+
+</details>
+
+## cloneNode
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `this`  
+Deep clone the node.
+
+```js
+// cloneNode (main)
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
+assert.equal(lastChild, '[[a|b]]');
+assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
+```
+
+</details>

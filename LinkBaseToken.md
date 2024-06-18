@@ -3,7 +3,7 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [name](#name)
+	- [name ✅](#name)
 	- [link](#link)
 	- [fragment](#fragment)
 	- [interwiki](#interwiki)
@@ -30,13 +30,13 @@
 ## name
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string`  
 规范化的目标页面名称，只读。
 
 ```js
-// name (main)
+// name
 var {firstChild} = Parser.parse('[[category:a b]]');
 assert.strictEqual(firstChild.name, 'Category:A_b');
 ```

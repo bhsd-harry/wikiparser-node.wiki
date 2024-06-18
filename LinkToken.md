@@ -3,6 +3,7 @@
 
 - [简介](#简介)
 - [Properties](#properties)
+	- [type ✅](#type)
 	- [innerText](#innertext)
 	- [selfLink](#selflink)
 - [Methods](#methods)
@@ -20,11 +21,26 @@
 
 # 简介
 
-内链，包括跨维基链接。
+内链，包括跨维基链接。LinkToken 继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法，这里不再列出。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
+
+## type
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `'link'`  
+
+```js
+// type
+var {firstChild} = Parser.parse('[[:category:a]]');
+assert.strictEqual(firstChild.type, 'link');
+```
+
+</details>
 
 ## innerText
 
@@ -106,7 +122,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('[[a]]');
+var {firstChild} = Parser.parse('[[a#b|c]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -126,8 +142,8 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 var firstChild;
 Parser.config = 'moegirl'; // 跨语言链接依赖每个MediaWiki站点具体的设定
 ({firstChild} = Parser.parse('[[a]]'));
-firstChild.setLangLink('en', 'b');
-assert.equal(firstChild, '[[en:b]]'); // 与setTarget方法不同，开头没有':'
+firstChild.setLangLink('en', 'b#c');
+assert.equal(firstChild, '[[en:b#c]]');
 ```
 
 </details>
@@ -145,6 +161,8 @@ assert.equal(firstChild, '[[en:b]]'); // 与setTarget方法不同，开头没有
 var {firstChild} = Parser.parse('[[a#b]]');
 firstChild.asSelfLink();
 assert.equal(firstChild, '[[#b]]');
+firstChild.asSelfLink('[');
+assert.equal(firstChild, '[[#%5B]]');
 ```
 
 </details>
@@ -158,9 +176,13 @@ assert.equal(firstChild, '[[#b]]');
 
 ```js
 // pipeTrick (main)
-var {firstChild} = Parser.parse('[[a (b)]]');
+var {firstChild, lastChild} = Parser.parse('[[a (a), a]][[b（b）]]');
+assert.equal(firstChild, '[[a (a), a]]');
+assert.equal(lastChild, '[[b（b）]]');
 firstChild.pipeTrick();
-assert.equal(firstChild, '[[a (b)|a]]');
+assert.equal(firstChild, '[[a (a), a|a]]');
+lastChild.pipeTrick();
+assert.equal(lastChild, '[[b（b）|b]]');
 ```
 
 </details>

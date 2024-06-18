@@ -3,6 +3,7 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [type ✅](#type)
 	- [innerText](#innertext)
 	- [selfLink](#selflink)
 - [Methods](#methods)
@@ -20,11 +21,26 @@
 
 # Introduction
 
-Internal link, including interwiki link.
+Internal link, including interwiki link. LinkToken inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class which are not repeated here.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
+
+## type
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `'link'`  
+
+```js
+// type
+var {firstChild} = Parser.parse('[[:category:a]]');
+assert.strictEqual(firstChild.type, 'link');
+```
+
+</details>
 
 ## innerText
 
@@ -106,7 +122,7 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('[[a]]');
+var {firstChild} = Parser.parse('[[a#b|c]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -127,9 +143,8 @@ var firstChild;
 // Interwiki prefixes depend on the specific settings of each MediaWiki site
 Parser.config = 'moegirl';
 ({firstChild} = Parser.parse('[[a]]'));
-firstChild.setLangLink('en', 'b');
-// unlike `setTarget`, this method will not automatically add ':'
-assert.equal(firstChild, '[[en:b]]');
+firstChild.setLangLink('en', 'b#c');
+assert.equal(firstChild, '[[en:b#c]]');
 ```
 
 </details>
@@ -147,6 +162,8 @@ Convert the link to a self-link.
 var {firstChild} = Parser.parse('[[a#b]]');
 firstChild.asSelfLink();
 assert.equal(firstChild, '[[#b]]');
+firstChild.asSelfLink('[');
+assert.equal(firstChild, '[[#%5B]]');
 ```
 
 </details>
@@ -160,9 +177,13 @@ Automatically generate the link text after the pipe.
 
 ```js
 // pipeTrick (main)
-var {firstChild} = Parser.parse('[[a (b)]]');
+var {firstChild, lastChild} = Parser.parse('[[a (a), a]][[b（b）]]');
+assert.equal(firstChild, '[[a (a), a]]');
+assert.equal(lastChild, '[[b（b）]]');
 firstChild.pipeTrick();
-assert.equal(firstChild, '[[a (b)|a]]');
+assert.equal(firstChild, '[[a (a), a|a]]');
+lastChild.pipeTrick();
+assert.equal(lastChild, '[[b（b）|b]]');
 ```
 
 </details>
