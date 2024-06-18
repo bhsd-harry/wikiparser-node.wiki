@@ -54,7 +54,7 @@
 
 # Introduction
 
-AstNode is the base class for all [text nodes](./AstText-%28EN%29) and other [nodes](./AstElement-%28EN%29), modeled after the [Node](https://developer.mozilla.org/en-US/docs/Web/API/Node) class, with properties and methods very similar to the Node class.
+AstNode is the parent class of all [text nodes](./AstText-%28EN%29) and other [nodes](./AstElement-%28EN%29), modeled after the [Node](https://developer.mozilla.org/en-US/docs/Web/API/Node) class, with properties and methods very similar to the Node class.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 

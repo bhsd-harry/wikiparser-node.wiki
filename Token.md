@@ -37,7 +37,7 @@
 
 # 简介
 
-这是所有特定维基语法对应[节点](./Tokens)的基础类。Token 类的父类 [AstElement](./AstElement) 是仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的。本页面仅介绍 Token 类新增的属性和方法。
+这是所有特定维基语法对应[节点](./Tokens)的父类。Token 类的父类 [AstElement](./AstElement) 是仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的。本页面仅介绍 Token 类新增的属性和方法。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 

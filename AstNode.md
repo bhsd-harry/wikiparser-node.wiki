@@ -54,7 +54,7 @@
 
 # 简介
 
-AstNode 是所有[纯文本节点](./AstText)和[其他节点](./AstElement)的基类，仿照 [Node](https://developer.mozilla.org/en-US/docs/Web/API/Node) 类设计，属性和方法也和 Node 类非常相似。
+AstNode 是所有[纯文本节点](./AstText)和[其他节点](./AstElement)的父类，仿照 [Node](https://developer.mozilla.org/en-US/docs/Web/API/Node) 类设计，属性和方法也和 Node 类非常相似。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
