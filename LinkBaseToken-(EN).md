@@ -9,6 +9,7 @@
 	- [interwiki](#interwiki)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [print 🌐](#print)
 	- [setTarget](#settarget)
 	- [setFragment](#setfragment)
 	- [setLinkText](#setlinktext)
@@ -23,7 +24,8 @@
 
 The parent class of [CategoryToken](./CategoryToken-%28EN%29), [FileToken](./FileToken-%28EN%29), [LinkToken](./LinkToken-%28EN%29) and [RedirectTargetToken](./RedirectTargetToken-%28EN%29). LinkBaseToken inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -182,6 +184,25 @@ assert.deepStrictEqual(firstChild.lint(), [
 		},
 	},
 ]);
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>🌐 Expand</summary>
+
+**returns**: `string`  
+Output in HTML format.
+
+```js
+// print
+var {firstChild} = Parser.parse('[[a#b|b]]');
+assert.equal(
+	firstChild.print(),
+	`<span class="wpb-link">[[<span class="wpb-link-target">a#b</span>|<span class="wpb-link-text">b</span>]]</span>`,
+);
 ```
 
 </details>

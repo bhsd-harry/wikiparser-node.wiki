@@ -9,6 +9,7 @@
 	- [interwiki](#interwiki)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [print 🌐](#print)
 	- [setTarget](#settarget)
 	- [setFragment](#setfragment)
 	- [setLinkText](#setlinktext)
@@ -23,7 +24,8 @@
 
 [CategoryToken](./CategoryToken)、[FileToken](./FileToken)、[LinkToken](./LinkToken) 和 [RedirectTargetToken](./RedirectTargetToken) 的父类。LinkBaseToken 继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -181,6 +183,25 @@ assert.deepStrictEqual(firstChild.lint(), [
 		},
 	},
 ]);
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>🌐 展开</summary>
+
+**returns**: `string`  
+以HTML格式输出。
+
+```js
+// print
+var {firstChild} = Parser.parse('[[a#b|b]]');
+assert.equal(
+	firstChild.print(),
+	`<span class="wpb-link">[[<span class="wpb-link-target">a#b</span>|<span class="wpb-link-text">b</span>]]</span>`,
+);
 ```
 
 </details>

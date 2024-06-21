@@ -1,7 +1,9 @@
 - [简介](#简介)
 - [Properties](#properties)
+	- [type ✅](#type)
 	- [innerText](#innertext)
 - [Methods](#methods)
+	- [print 🌐](#print)
 	- [cloneNode](#clonenode)
 
 # Other Languages
@@ -12,9 +14,26 @@
 
 被`<onlyinclude>`和`</onlyinclude>`包裹的内容。仅在嵌入时（即 `Parser.parse(text, true)`）生效。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
+
+## type
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `'onlyinclude'`  
+
+```js
+// type
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
+assert.strictEqual(firstChild.type, 'onlyinclude');
+```
+
+</details>
 
 ## innerText
 
@@ -33,6 +52,25 @@ assert.strictEqual(firstChild.firstChild.type, 'link');
 
 # Methods
 
+## print
+
+<details>
+	<summary>🌐 展开</summary>
+
+**returns**: `string`  
+以HTML格式输出。
+
+```js
+// print
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+assert.equal(
+	firstChild.print(),
+	`<span class="wpb-onlyinclude"><span class="wpb-ext">&lt;onlyinclude&gt;</span>a<span class="wpb-ext">&lt;/onlyinclude&gt;</span></span>`,
+);
+```
+
+</details>
+
 ## cloneNode
 
 **returns**: `this`  
@@ -40,9 +78,6 @@ assert.strictEqual(firstChild.firstChild.type, 'link');
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true),
-	cloned = firstChild.cloneNode();
-assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
-assert.equal(cloned, '<onlyinclude>a</onlyinclude>');
-assert.deepStrictEqual(cloned, firstChild);
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```

@@ -223,7 +223,7 @@ assert.strictEqual(firstChild.clientWidth, 1);
 	<summary>✅ Expand</summary>
 
 **returns**: `string`  
-Visible text.
+Visible text. See the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
 
 ```js
 // text

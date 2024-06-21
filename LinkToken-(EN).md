@@ -52,13 +52,13 @@ Displayed link text.
 
 ```js
 // innerText (main)
-var {firstChild, lastChild} = Parser.parse('[[a]][[b|c]]');
-assert.equal(firstChild, '[[a]]');
+var {firstChild, lastChild} = Parser.parse('[[ : a]][[b|c]]');
+assert.equal(firstChild, '[[ : a]]');
 assert.equal(lastChild, '[[b|c]]');
-assert.strictEqual(firstChild.innerText, 'a');
+assert.strictEqual(firstChild.innerText, ' a');
 assert.strictEqual(lastChild.innerText, 'c');
-firstChild.innerText = 'b';
-assert.equal(firstChild, '[[a|b]]');
+firstChild.innerText = 'd';
+assert.equal(firstChild, '[[ : a|d]]');
 ```
 
 </details>
@@ -73,8 +73,11 @@ Whether the link is a self-link.
 
 ```js
 // selfLink (main)
-var {firstChild} = Parser.parse('[[a#a]]');
+var {firstChild, lastChild} = Parser.parse('[[a#a]][[##]]');
+assert.equal(firstChild, '[[a#a]]');
+assert.equal(lastChild, '[[##]]');
 assert(!firstChild.selfLink);
+assert(lastChild.selfLink);
 firstChild.selfLink = true;
 assert.equal(firstChild, '[[#a]]');
 ```
@@ -177,13 +180,22 @@ Automatically generate the link text after the pipe.
 
 ```js
 // pipeTrick (main)
-var {firstChild, lastChild} = Parser.parse('[[a (a), a]][[b（b）]]');
-assert.equal(firstChild, '[[a (a), a]]');
-assert.equal(lastChild, '[[b（b）]]');
-firstChild.pipeTrick();
-assert.equal(firstChild, '[[a (a), a|a]]');
-lastChild.pipeTrick();
-assert.equal(lastChild, '[[b（b）|b]]');
+var {children: [a, b, c, d]} = Parser.parse(`[[:file: a  (a), a]]
+[[:user: b  （b）]]
+[[:talk: c , c]]
+[[:help: d  (d) ]]`);
+assert.equal(a, '[[:file: a  (a), a]]');
+assert.equal(b, '[[:user: b  （b）]]');
+assert.equal(c, '[[:talk: c , c]]');
+assert.equal(d, '[[:help: d  (d) ]]');
+a.pipeTrick();
+assert.equal(a, '[[:file: a  (a), a| a ]]');
+b.pipeTrick();
+assert.equal(b, '[[:user: b  （b）| b ]]');
+c.pipeTrick();
+assert.equal(c, '[[:talk: c , c| c ]]');
+d.pipeTrick();
+assert.equal(d.toString(), '[[:help: d  (d) | d  (d) ]]');
 ```
 
 </details>

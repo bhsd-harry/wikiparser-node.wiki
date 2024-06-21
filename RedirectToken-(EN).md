@@ -1,0 +1,91 @@
+- [Introduction](#introduction)
+- [Properties](#properties)
+	- [type ✅](#type)
+- [Methods](#methods)
+	- [text ✅](#text)
+	- [print 🌐](#print)
+	- [cloneNode](#clonenode)
+
+# Other Languages
+
+- [简体中文](./RedirectToken)
+
+# Introduction
+
+Redirect, which is always at the very beginning of a page. RedirectToken inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
+
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
+
+# Properties
+
+## type
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `'redirect'`  
+
+```js
+// type
+var {firstChild} = Parser.parse('#redirect [[a]]');
+assert.equal(firstChild, '#redirect [[a]]');
+assert.strictEqual(firstChild.type, 'redirect');
+```
+
+</details>
+
+# Methods
+
+## text
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: `string`  
+Redirect is invisible.
+
+```js
+// text
+var {firstChild} = Parser.parse('#redirect [[a]]');
+assert.strictEqual(firstChild.text(), '');
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>🌐 Expand</summary>
+
+**returns**: `string`  
+Output in HTML format.
+
+```js
+// print
+var {firstChild} = Parser.parse('\n#redirect [[a]]\n');
+assert.equal(
+	firstChild.print(),
+	`<span class="wpb-redirect">
+<span class="wpb-redirect-syntax">#redirect </span><span class="wpb-redirect-target">[[<span class="wpb-link-target">a</span>]]</span>
+</span>`,
+);
+```
+
+</details>
+
+## cloneNode
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `this`  
+Deep clone the node.
+
+```js
+// cloneNode (main)
+var {firstChild} = Parser.parse('#redirect [[a|b]]');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>

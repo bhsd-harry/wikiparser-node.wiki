@@ -223,7 +223,7 @@ assert.strictEqual(firstChild.clientWidth, 1);
 	<summary>✅ 展开</summary>
 
 **returns**: `string`  
-可见部分。
+可见部分，详见各类型[节点](./Tokens)的文档。
 
 ```js
 // text

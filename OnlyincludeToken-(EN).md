@@ -1,7 +1,9 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [type ✅](#type)
 	- [innerText](#innertext)
 - [Methods](#methods)
+	- [print 🌐](#print)
 	- [cloneNode](#clonenode)
 
 # Other Languages
@@ -12,9 +14,26 @@
 
 Content wrapped in `<onlyinclude>` and `</onlyinclude>`. Only available when transcluded (i.e. `Parser.parse(text, true)`).
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
+
+## type
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `'onlyinclude'`  
+
+```js
+// type
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
+assert.strictEqual(firstChild.type, 'onlyinclude');
+```
+
+</details>
 
 ## innerText
 
@@ -33,6 +52,25 @@ assert.strictEqual(firstChild.firstChild.type, 'link');
 
 # Methods
 
+## print
+
+<details>
+	<summary>🌐 Expand</summary>
+
+**returns**: `string`  
+Output in HTML format.
+
+```js
+// print
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+assert.equal(
+	firstChild.print(),
+	`<span class="wpb-onlyinclude"><span class="wpb-ext">&lt;onlyinclude&gt;</span>a<span class="wpb-ext">&lt;/onlyinclude&gt;</span></span>`,
+);
+```
+
+</details>
+
 ## cloneNode
 
 **returns**: `this`  
@@ -40,9 +78,6 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true),
-	cloned = firstChild.cloneNode();
-assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
-assert.equal(cloned, '<onlyinclude>a</onlyinclude>');
-assert.deepStrictEqual(cloned, firstChild);
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```

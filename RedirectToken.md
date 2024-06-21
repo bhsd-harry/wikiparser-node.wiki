@@ -1,0 +1,91 @@
+- [简介](#简介)
+- [Properties](#properties)
+	- [type ✅](#type)
+- [Methods](#methods)
+	- [text ✅](#text)
+	- [print 🌐](#print)
+	- [cloneNode](#clonenode)
+
+# Other Languages
+
+- [English](./RedirectToken-%28EN%29)
+
+# 简介
+
+重定向，总是位于页面开头。RedirectToken 继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
+
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
+
+# Properties
+
+## type
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `'redirect'`  
+
+```js
+// type
+var {firstChild} = Parser.parse('#redirect [[a]]');
+assert.equal(firstChild, '#redirect [[a]]');
+assert.strictEqual(firstChild.type, 'redirect');
+```
+
+</details>
+
+# Methods
+
+## text
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: `string`  
+重定向不可见。
+
+```js
+// text
+var {firstChild} = Parser.parse('#redirect [[a]]');
+assert.strictEqual(firstChild.text(), '');
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>🌐 展开</summary>
+
+**returns**: `string`  
+以HTML格式输出。
+
+```js
+// print
+var {firstChild} = Parser.parse('\n#redirect [[a]]\n');
+assert.equal(
+	firstChild.print(),
+	`<span class="wpb-redirect">
+<span class="wpb-redirect-syntax">#redirect </span><span class="wpb-redirect-target">[[<span class="wpb-link-target">a</span>]]</span>
+</span>`,
+);
+```
+
+</details>
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**param**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode (main)
+var {firstChild} = Parser.parse('#redirect [[a|b]]');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>

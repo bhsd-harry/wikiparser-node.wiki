@@ -154,26 +154,11 @@ Report potential grammar errors.
 
 ```js
 // lint
-var [a, b] = Parser.parse(`{{#invoke:[a]#a}}{{#invoke:b|b|b=1|b=2}}`)
+var [a, b] = Parser.parse(`{{#invoke:[a]}}{{#invoke:b#b|b|b=1|b=2}}`)
 	.querySelectorAll('magic-word');
-assert.equal(a, '{{#invoke:[a]#a}}');
-assert.equal(b, '{{#invoke:b|b|b=1|b=2}}');
+assert.equal(a, '{{#invoke:[a]}}');
+assert.equal(b, '{{#invoke:b#b|b|b=1|b=2}}');
 assert.deepEqual(a.lint(), [
-	{
-		rule: 'no-ignored',
-		severity: 'error',
-		message: 'useless fragment',
-		startLine: 0,
-		startCol: 10,
-		startIndex: 10,
-		endLine: 0,
-		endCol: 15,
-		endIndex: 15,
-		fix: {
-			range: [13, 15],
-			text: '',
-		},
-	},
 	{
 		rule: 'invalid-invoke',
 		severity: 'error',
@@ -182,8 +167,8 @@ assert.deepEqual(a.lint(), [
 		startCol: 10,
 		startIndex: 10,
 		endLine: 0,
-		endCol: 15,
-		endIndex: 15,
+		endCol: 13,
+		endIndex: 13,
 	},
 	{
 		rule: 'invalid-invoke',
@@ -193,11 +178,26 @@ assert.deepEqual(a.lint(), [
 		startCol: 0,
 		startIndex: 0,
 		endLine: 0,
-		endCol: 17,
-		endIndex: 17,
+		endCol: 15,
+		endIndex: 15,
 	},
 ]);
 assert.deepEqual(b.lint(), [
+	{
+		rule: 'no-ignored',
+		severity: 'error',
+		message: 'useless fragment',
+		startLine: 0,
+		startCol: 25,
+		startIndex: 25,
+		endLine: 0,
+		endCol: 28,
+		endIndex: 28,
+		fix: {
+			range: [26, 28],
+			text: '',
+		},
+	},
 	{
 		rule: 'no-duplicate',
 		severity: 'error',

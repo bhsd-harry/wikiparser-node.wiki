@@ -504,13 +504,23 @@ assert.deepStrictEqual(root.childNodes.map(String), [
 <details>
 	<summary>展开</summary>
 
+**returns**: `Token`  
 解析参变量和部分魔术字。
 
 ```js
 // solveConst (main)
-var root = Parser.parse('{{{|a}}}{{#if:||b}}{{#switch:|#default=c}}');
-root.solveConst();
-assert.equal(root, 'abc');
+var root = Parser.parse(
+		`{{{null}}}{{{|[[a]]}}}{{#if:||[//b]}}{{#switch:|#default={{c}}}}{{#switch:d|d|e=}}`,
+	),
+	copy = root.solveConst();
+assert.deepStrictEqual(
+	copy.childNodes.map(({type}) => type),
+	['text', 'link', 'ext-link', 'template'],
+);
+assert.deepStrictEqual(
+	copy.childNodes.map(String),
+	['{{{null}}}', '[[a]]', '[//b]', '{{c}}'],
+);
 ```
 
 </details>
