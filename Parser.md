@@ -6,6 +6,7 @@
 	- [config ✅](#config)
 	- [i18n ✅](#i18n)
 	- [rules ✅](#rules)
+	- [templateDir](#templatedir)
 	- [conversionTable](#conversiontable)
 	- [redirects](#redirects)
 	- [viewOnly](#viewonly)
@@ -96,6 +97,17 @@ assert.strictEqual(message, '未闭合的HTML注释');
 
 **type**: [`LintError.Rule[]`](./types#linterror)  
 全部语法检查规则。
+</details>
+
+## templateDir
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.10.0*
+
+**type**: `string`  
+指定模板文件夹的绝对路径或相对于 WikiParser-Node 的路径，用于 [`Token.prototype.expand`](./Token#expand)。
 </details>
 
 ## conversionTable

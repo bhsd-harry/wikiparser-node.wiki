@@ -18,6 +18,7 @@
 	- [isTalkPage](#istalkpage)
 	- [toBasePage](#tobasepage)
 	- [toRootPage](#torootpage)
+	- [getUrl](#geturl)
 
 </details>
 
@@ -310,6 +311,23 @@ Switch to the root page.
 var title = Parser.normalizeTitle('A/AA/AAA');
 title.toRootPage();
 assert.equal(title, 'A');
+```
+
+</details>
+
+## getUrl
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+Get the URL of the title.
+
+```js
+// getUrl (main)
+var title = Parser.normalizeTitle('?/a#b');
+assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
 ```
 
 </details>

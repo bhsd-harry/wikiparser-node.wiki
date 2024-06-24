@@ -55,6 +55,9 @@
 **property**: `redirects` 重定向，可选  
 **type**: `[string, string][]`  
 
+**property**: `articlePath` [`$wgArticlePath`](https://www.mediawiki.org/wiki/Manual:$wgArticlePath)，可选  
+**type**: `string`  
+
 </details>
 
 ## LintError

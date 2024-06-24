@@ -1,6 +1,7 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [type ✅](#type)
+	- [innerText](#innertext)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
@@ -29,6 +30,25 @@ The target of redirect. RedirectTargetToken inherits all the properties and meth
 var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
 assert.equal(lastChild, '[[a]]');
 assert.strictEqual(lastChild.type, 'redirect-target');
+```
+
+</details>
+
+## innerText
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**type**: `string`  
+Link text, read-only.
+
+```js
+// innerText (main)
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a#a|b]]');
+assert.equal(lastChild, '[[a#a|b]]');
+assert.strictEqual(lastChild.innerText, 'A#a');
 ```
 
 </details>

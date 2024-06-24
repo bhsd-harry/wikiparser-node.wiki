@@ -18,6 +18,7 @@
 	- [isTalkPage](#istalkpage)
 	- [toBasePage](#tobasepage)
 	- [toRootPage](#torootpage)
+	- [getUrl](#geturl)
 
 </details>
 
@@ -310,6 +311,23 @@ assert.equal(title, 'A');
 var title = Parser.normalizeTitle('A/AA/AAA');
 title.toRootPage();
 assert.equal(title, 'A');
+```
+
+</details>
+
+## getUrl
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+获取标题的 URL。
+
+```js
+// getUrl (main)
+var title = Parser.normalizeTitle('?/a#b');
+assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
 ```
 
 </details>

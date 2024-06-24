@@ -6,6 +6,7 @@
 	- [config ✅](#config)
 	- [i18n ✅](#i18n)
 	- [rules ✅](#rules)
+	- [templateDir](#templatedir)
 	- [conversionTable](#conversiontable)
 	- [redirects](#redirects)
 	- [viewOnly](#viewonly)
@@ -98,6 +99,17 @@ assert.strictEqual(message, '未闭合的HTML注释');
 
 **type**: [`LintError.Rule[]`](./types-%28EN%29#linterror)  
 All linting rules.
+</details>
+
+## templateDir
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**type**: `string`  
+The absolute path or relative path to the directory of templates used by [`Token.prototype.expand`](./Token-%28EN%29#expand).
 </details>
 
 ## conversionTable

@@ -3,8 +3,9 @@
 
 - [简介](#简介)
 - [Properties](#properties)
+	- [innerText ✅](#innertext)
+	- [link ✅](#link)
 	- [protocol](#protocol)
-	- [link](#link)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
@@ -27,6 +28,42 @@
 
 # Properties
 
+## innerText
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本: 1.10.0*
+
+**type**: `string`  
+链接文本，只读。
+
+```js
+// innerText
+var {firstChild} = Parser.parse('ftp://a');
+assert.strictEqual(firstChild.innerText, 'ftp://a');
+```
+
+</details>
+
+## link
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string`  
+外链。
+
+```js
+// link
+var {firstChild} = Parser.parse('ftp://a');
+assert.strictEqual(firstChild.link, 'ftp://a');
+firstChild.link = 'https://b';
+assert.equal(firstChild, 'https://b');
+```
+
+</details>
+
 ## protocol
 
 <details>
@@ -41,24 +78,6 @@ var {firstChild} = Parser.parse('ftp://a');
 assert.strictEqual(firstChild.protocol, 'ftp://');
 firstChild.protocol = 'https://';
 assert.equal(firstChild, 'https://a');
-```
-
-</details>
-
-## link
-
-<details>
-	<summary>展开</summary>
-
-**type**: `string`  
-外链。
-
-```js
-// link (main)
-var {firstChild} = Parser.parse('ftp://a');
-assert.strictEqual(firstChild.link, 'ftp://a');
-firstChild.link = 'https://b';
-assert.equal(firstChild, 'https://b');
 ```
 
 </details>

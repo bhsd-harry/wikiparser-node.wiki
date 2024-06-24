@@ -28,6 +28,7 @@
 	- [posFromIndex ✅](#posfromindex)
 	- [getRelativeIndex ✅](#getrelativeindex)
 	- [getAbsoluteIndex ✅](#getabsoluteindex)
+	- [is ✅](#is)
 	- [isEqualNode](#isequalnode)
 	- [after](#after)
 	- [before](#before)
@@ -575,6 +576,26 @@ assert.equal(firstChild, 'b');
 assert.strictEqual(root.getAbsoluteIndex(), 0);
 assert.strictEqual(lastChild.getAbsoluteIndex(), 1);
 assert.strictEqual(firstChild.getAbsoluteIndex(), 3);
+```
+
+</details>
+
+## is
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.10.0*
+
+**param**: `string` Node type  
+**returns**: `boolean`  
+Check if the node is of a certain type.
+
+```js
+// is
+var root = Parser.parse('a');
+assert(root.is('root'));
+assert(!root.firstChild.is('link'));
 ```
 
 </details>

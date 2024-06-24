@@ -3,8 +3,8 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [link ✅](#link)
 	- [protocol](#protocol)
-	- [link](#link)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
@@ -27,6 +27,42 @@ All of the following properties and methods are not available in the [Mini](./Ho
 
 # Properties
 
+## innerText
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.10.0*
+
+**type**: `string`  
+Link text, read-only.
+
+```js
+// innerText
+var {firstChild} = Parser.parse('ftp://a');
+assert.strictEqual(firstChild.innerText, 'ftp://a');
+```
+
+</details>
+
+## link
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `string`  
+The external link.
+
+```js
+// link
+var {firstChild} = Parser.parse('ftp://a');
+assert.strictEqual(firstChild.link, 'ftp://a');
+firstChild.link = 'https://b';
+assert.equal(firstChild, 'https://b');
+```
+
+</details>
+
 ## protocol
 
 <details>
@@ -41,24 +77,6 @@ var {firstChild} = Parser.parse('ftp://a');
 assert.strictEqual(firstChild.protocol, 'ftp://');
 firstChild.protocol = 'https://';
 assert.equal(firstChild, 'https://a');
-```
-
-</details>
-
-## link
-
-<details>
-	<summary>Expand</summary>
-
-**type**: `string`  
-The external link.
-
-```js
-// link (main)
-var {firstChild} = Parser.parse('ftp://a');
-assert.strictEqual(firstChild.link, 'ftp://a');
-firstChild.link = 'https://b';
-assert.equal(firstChild, 'https://b');
 ```
 
 </details>

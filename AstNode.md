@@ -28,6 +28,7 @@
 	- [posFromIndex ✅](#posfromindex)
 	- [getRelativeIndex ✅](#getrelativeindex)
 	- [getAbsoluteIndex ✅](#getabsoluteindex)
+	- [is ✅](#is)
 	- [isEqualNode](#isequalnode)
 	- [after](#after)
 	- [before](#before)
@@ -574,6 +575,26 @@ assert.equal(firstChild, 'b');
 assert.strictEqual(root.getAbsoluteIndex(), 0);
 assert.strictEqual(lastChild.getAbsoluteIndex(), 1);
 assert.strictEqual(firstChild.getAbsoluteIndex(), 3);
+```
+
+</details>
+
+## is
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.10.0*
+
+**param**: `string` Node type  
+**returns**: `boolean`  
+判断是否是指定类型的节点。
+
+```js
+// is
+var root = Parser.parse('a');
+assert(root.is('root'));
+assert(!root.firstChild.is('link'));
 ```
 
 </details>

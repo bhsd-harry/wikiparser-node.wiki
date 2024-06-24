@@ -26,6 +26,7 @@
 	- [findEnclosingHtml](#findenclosinghtml)
 	- [getCategories](#getcategories)
 	- [redoQuotes](#redoquotes)
+	- [expand](#expand)
 	- [solveConst](#solveconst)
 	- [flatten](#flatten)
 
@@ -495,6 +496,32 @@ assert.deepStrictEqual(root.childNodes.map(String), [
 	'b',
 	"''",
 ]);
+```
+
+</details>
+
+## expand
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `Token`  
+Expand templates and some magic words.
+
+```js
+// expand (main)
+var root, copy;
+Parser.templates.set(
+	'Template:Link_start',
+	`[[{{{1|<noinclude>Template:Link start]]</noinclude>}}}<noinclude>
+{{doc}}</noinclude>`,
+);
+root = Parser.parse('{{link start|a}}b|c]]');
+copy = root.expand();
+assert.deepStrictEqual(copy.childNodes.map(({type}) => type), ['link']);
+assert.equal(copy, '[[ab|c]]');
 ```
 
 </details>

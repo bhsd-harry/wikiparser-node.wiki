@@ -1,6 +1,7 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [type ✅](#type)
+	- [innerText](#innertext)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
@@ -29,6 +30,25 @@
 var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
 assert.equal(lastChild, '[[a]]');
 assert.strictEqual(lastChild.type, 'redirect-target');
+```
+
+</details>
+
+## innerText
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+**type**: `string`  
+链接文本，只读。
+
+```js
+// innerText (main)
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a#a|b]]');
+assert.equal(lastChild, '[[a#a|b]]');
+assert.strictEqual(lastChild.innerText, 'A#a');
 ```
 
 </details>

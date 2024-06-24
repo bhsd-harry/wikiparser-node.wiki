@@ -55,6 +55,9 @@ Parse configuration.
 **property**: `redirects` redirects, optional  
 **type**: `[string, string][]`  
 
+**property**: `articlePath` [`$wgArticlePath`](https://www.mediawiki.org/wiki/Manual:$wgArticlePath), optional  
+**type**: `string`  
+
 </details>
 
 ## LintError
