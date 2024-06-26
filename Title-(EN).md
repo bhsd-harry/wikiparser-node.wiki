@@ -322,6 +322,7 @@ assert.equal(title, 'A');
 
 *version added: 1.10.0*
 
+**returns**: `string`  
 Get the URL of the title.
 
 ```js

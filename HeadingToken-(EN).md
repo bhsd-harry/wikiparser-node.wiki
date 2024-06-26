@@ -6,6 +6,7 @@
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 	- [setLevel](#setlevel)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -152,6 +153,27 @@ var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 firstChild.setLevel(3);
 assert.equal(firstChild, '===a===');
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse("= '' a  b '' =");
+assert.strictEqual(
+	firstChild.toHtml(),
+	`<div class="mw-heading mw-heading1"><h1 id="a_b"><i> a  b </i></h1></div>`,
+);
 ```
 
 </details>

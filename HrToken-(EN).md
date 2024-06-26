@@ -1,6 +1,7 @@
 - [Introduction](#introduction)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -24,4 +25,17 @@ Deep clone the node.
 var {firstChild} = Parser.parse('----');
 assert.equal(firstChild, '----');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+## toHtml
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var firstChild = Parser.parse('----');
+assert.strictEqual(firstChild.toHtml(), '<hr>');
 ```

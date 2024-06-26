@@ -15,6 +15,7 @@
 	- [close](#close)
 	- [setValue](#setvalue)
 	- [rename](#rename)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -310,6 +311,31 @@ var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.rename('class');
 assert.equal(attr, 'class=a');
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var root = Parser.parse(
+		`<p foo style="cursor:url(a.cur)" tabindex=1 id=" a  b " title='c\n"'>`,
+	),
+	[foo, style, tabindex, id, title] = root.querySelectorAll('html-attr');
+assert.strictEqual(foo.toHtml(), '');
+assert.strictEqual(style.toHtml(), '');
+assert.strictEqual(tabindex.toHtml(), '');
+assert.strictEqual(id.toHtml(), 'id="a_b"');
+assert.strictEqual(title.toHtml(), 'title="c&#10;&quot;"');
 ```
 
 </details>

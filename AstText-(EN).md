@@ -17,6 +17,7 @@
 	- [substringData](#substringdata)
 	- [splitText](#splittext)
 	- [escape](#escape)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -458,6 +459,27 @@ assert.deepStrictEqual(
 	root.childNodes.map(String),
 	['a', '{{=}}', 'b', '{{=}}'],
 );
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**param**: `boolean` Whether to disable line breaks  
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var {lastChild} = Parser.parse("'''''<\n>");
+assert.equal(lastChild, '<\n>');
+assert.strictEqual(lastChild.toHtml(), '<b><i>&lt;</i></b>\n&gt;');
+assert.strictEqual(lastChild.toHtml(true), '<b><i>&lt; &gt;</i></b>');
 ```
 
 </details>

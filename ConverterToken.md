@@ -3,6 +3,7 @@
 	- [noConvert](#noconvert)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -38,4 +39,24 @@ assert(firstChild.noConvert);
 // cloneNode (main)
 var {firstChild} = Parser.parse('-{}-');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+## toHtml
+
+*加入的版本: 1.10.0*
+
+**param**: `boolean` 是否禁用换行  
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse('-{ a }-');
+assert.strictEqual(firstChild.toHtml(), ' a ');
+({firstChild} = Parser.parse('-{ a ; zh-cn : b }-'));
+assert.strictEqual(firstChild.toHtml(), 'b');
+({firstChild} = Parser.parse('-{R| a ; zh-cn : b }-'));
+assert.strictEqual(firstChild.toHtml(), ' a ; zh-cn : b ');
+({firstChild} = Parser.parse('-{H|a}-'));
+assert.strictEqual(firstChild.toHtml(), '');
 ```

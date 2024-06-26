@@ -40,7 +40,7 @@ assert.strictEqual(lastChild.type, 'attr-value');
 
 ({firstChild: {firstChild: {firstChild}, lastChild}} =
 	Parser.parse('-{R|from=>zh-cn:to}-'));
-[from, variant, to] = lastChild.childNodes;
+({childNodes: [from, variant, to]} = lastChild);
 assert.equal(firstChild, 'R');
 assert.equal(from, 'from');
 assert.equal(variant, 'zh-cn');

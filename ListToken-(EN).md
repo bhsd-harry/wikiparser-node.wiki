@@ -7,6 +7,7 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -112,9 +113,28 @@ Get the range of the list.
 
 ```js
 // getRange (main)
-var {firstChild} = Parser.parse(';a'),
-	range = firstChild.getRange();
-assert.equal(range, ';a');
+var {firstChild} = Parser.parse(';a');
+assert.equal(firstChild.getRange(), ';a');
+({firstChild} = Parser.parse(';a:b'));
+assert.equal(firstChild.getRange(), ';a');
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse(';*#:');
+assert.strictEqual(firstChild.toHtml(), '<dl><dt><ul><li><ol><li><dl><dd>');
 ```
 
 </details>

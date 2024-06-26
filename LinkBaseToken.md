@@ -13,6 +13,7 @@
 	- [setTarget](#settarget)
 	- [setFragment](#setfragment)
 	- [setLinkText](#setlinktext)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -262,6 +263,35 @@ assert.equal(firstChild, '[[a|{{b}}]]');
 assert(firstChild.querySelector('template#Template:B'));
 firstChild.setLinkText('c');
 assert.equal(firstChild, '[[a|c]]');
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var firstChild, lastChild;
+Parser.config = 'enwiki';
+({firstChild, lastChild} = Parser.parse('[[mw:a#b| c ]][[ : "? ]]'));
+assert.strictEqual(
+	firstChild.toHtml(),
+	'<a class="extiw" href="/wiki/mw%3AA#b" title="mw:A"> c </a>',
+);
+assert.strictEqual(
+	lastChild.toHtml(),
+	'<a href="/wiki/%22%3F" title="&quot;?"> "? </a>',
+);
+({firstChild} = Parser.parse('[[category:a]]'));
+assert.strictEqual(firstChild.toHtml(), '');
 ```
 
 </details>

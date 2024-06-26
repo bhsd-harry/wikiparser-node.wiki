@@ -6,6 +6,7 @@
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -124,6 +125,28 @@ assert.equal(lastChild, '<ref name="a"/>');
 assert.equal(selfClosing, '<ref name="a"/>');
 assert.deepStrictEqual(closed, firstChild);
 assert.deepStrictEqual(selfClosing, lastChild);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse('<nowiki>a\nb</nowiki>');
+assert.strictEqual(firstChild.toHtml(), 'a&#10;b');
+({firstChild} = Parser.parse('<pre id=a><nowiki>-{a\nb}-</nowiki></pre>'));
+assert.strictEqual(firstChild.toHtml(), '<pre id="a">a&#10;b</pre>');
+({firstChild} = Parser.parse('<poem class=b>a\nb</poem>'));
+assert.strictEqual(firstChild.toHtml(), '<div class="b poem">a<br>b</div>');
 ```
 
 </details>

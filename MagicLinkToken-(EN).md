@@ -12,6 +12,7 @@
 	- [setTarget](#settarget)
 	- [isParamValue](#isparamvalue)
 	- [escape](#escape)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -57,6 +58,11 @@ The external link.
 // link
 var {firstChild} = Parser.parse('ftp://a');
 assert.strictEqual(firstChild.link, 'ftp://a');
+```
+
+```js
+// link (main)
+var {firstChild} = Parser.parse('ftp://a');
 firstChild.link = 'https://b';
 assert.equal(firstChild, 'https://b');
 ```
@@ -205,6 +211,42 @@ var {firstChild} = Parser.parse('http://a/b?c=');
 assert.equal(firstChild, 'http://a/b?c=');
 firstChild.escape();
 assert.equal(firstChild, 'http://a/b?c{{=}}');
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse('ftp://a');
+assert.strictEqual(
+	firstChild.toHtml(),
+	'<a class="external free" rel="nofollow" href="ftp://a/">ftp://a</a>',
+);
+({firstChild} = Parser.parse('ISBN 1-2-3-4-5-6-7-8-9-0'));
+assert.strictEqual(
+	firstChild.toHtml(),
+	`<a href="/wiki/Special%3ABookSources%2F1234567890">ISBN 1-2-3-4-5-6-7-8-9-0</a>`,
+);
+({firstChild} = Parser.parse('PMID 1'));
+assert.strictEqual(
+	firstChild.toHtml(),
+	`<a class="external" rel="nofollow" href="https://pubmed.ncbi.nlm.nih.gov/1">PMID 1</a>`,
+);
+({firstChild} = Parser.parse('RFC 1'));
+assert.strictEqual(
+	firstChild.toHtml(),
+	`<a class="external" rel="nofollow" href="https://tools.ietf.org/html/rfc1">RFC 1</a>`,
+);
 ```
 
 </details>

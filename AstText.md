@@ -17,6 +17,7 @@
 	- [substringData](#substringdata)
 	- [splitText](#splittext)
 	- [escape](#escape)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -457,6 +458,27 @@ assert.deepStrictEqual(
 	root.childNodes.map(String),
 	['a', '{{=}}', 'b', '{{=}}'],
 );
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+**param**: `boolean` 是否禁用换行  
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var {lastChild} = Parser.parse("'''''<\n>");
+assert.equal(lastChild, '<\n>');
+assert.strictEqual(lastChild.toHtml(), '<b><i>&lt;</i></b>\n&gt;');
+assert.strictEqual(lastChild.toHtml(true), '<b><i>&lt; &gt;</i></b>');
 ```
 
 </details>

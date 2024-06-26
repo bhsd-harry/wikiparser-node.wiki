@@ -7,6 +7,7 @@
 	- [getPreviousRow](#getpreviousrow)
 	- [getNthCol](#getnthcol)
 	- [insertTableCell](#inserttablecell)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -156,6 +157,31 @@ var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
 assert.equal(tr, '\n|-\n|a');
 tr.insertTableCell('b', {column: 1}, 'th', {rowspan: 2});
 assert.equal(tr.toString(), '\n|-\n|a\n!rowspan="2"|b');
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var [caption, td, empty] = Parser
+	.parse('{|\n|-id=a\n|+a\n|-id=b\n|b\n|-id=c\n\n|}')
+	.querySelectorAll('tr');
+assert.equal(caption, '\n|-id=a\n|+a');
+assert.equal(td, '\n|-id=b\n|b');
+assert.equal(empty, '\n|-id=c\n');
+assert.strictEqual(caption.toHtml(), '<caption >a</caption>');
+assert.strictEqual(td.toHtml(), '<tr id="b"><td >b</td></tr>');
+assert.strictEqual(empty.toHtml(), '');
 ```
 
 </details>

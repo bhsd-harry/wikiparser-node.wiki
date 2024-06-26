@@ -4,6 +4,7 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 	- [setLinkText](#setlinktext)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -56,4 +57,26 @@ Set the display text of the external link.
 var {firstChild} = Parser.parse('[//a]');
 firstChild.setLinkText('a');
 assert.equal(firstChild, '[//a a]');
+```
+
+## toHtml
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var {firstChild, lastChild} = Parser.parse('[//a][news:b b ]');
+assert.equal(firstChild, '[//a]');
+assert.equal(lastChild, '[news:b b ]');
+assert.strictEqual(
+	firstChild.toHtml(),
+	`<a class="external" rel="nofollow" href="https://a/">[1]</a>`,
+);
+assert.strictEqual(
+	lastChild.toHtml(),
+	`<a class="external" rel="nofollow" href="news:b">b </a>`,
+);
 ```

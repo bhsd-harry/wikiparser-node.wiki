@@ -5,6 +5,7 @@
 	- [text ✅](#text)
 	- [print 🌐](#print)
 	- [cloneNode](#clonenode)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -86,6 +87,27 @@ assert.equal(
 // cloneNode (main)
 var {firstChild} = Parser.parse('#redirect [[a|b]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse('#redirect [[a#b|c]]');
+assert.strictEqual(
+	firstChild.toHtml(),
+	`<ul class="redirectText"><li><a href="/wiki/A#b" title="A">A#b</a></li></ul>`,
+);
 ```
 
 </details>

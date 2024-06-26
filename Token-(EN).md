@@ -29,6 +29,7 @@
 	- [expand](#expand)
 	- [solveConst](#solveconst)
 	- [flatten](#flatten)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -567,6 +568,30 @@ var root = Parser.parse(''),
 root.append(plain);
 root.flatten();
 assert.strictEqual(root.lastChild, firstChild);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**param**: `boolean` Whether to disable line breaks  
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var root;
+Parser.templates.set('Template:Dt', ';');
+root = Parser.parse('#{{dt}}*{{dt}}a:b:c');
+assert.strictEqual(
+	root.toHtml(),
+	`<ol><li><dl><dt><ul><li><dl><dt>a</dt></dl><dl><dd>b</dd></dl></li></ul></dt></dl><dl><dd>c</dd></dl></li></ol>`,
+);
 ```
 
 </details>

@@ -322,6 +322,7 @@ assert.equal(title, 'A');
 
 *加入的版本: 1.10.0*
 
+**returns**: `string`  
 获取标题的 URL。
 
 ```js

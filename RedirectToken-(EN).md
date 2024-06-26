@@ -5,6 +5,7 @@
 	- [text ✅](#text)
 	- [print 🌐](#print)
 	- [cloneNode](#clonenode)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -86,6 +87,27 @@ Deep clone the node.
 // cloneNode (main)
 var {firstChild} = Parser.parse('#redirect [[a|b]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse('#redirect [[a#b|c]]');
+assert.strictEqual(
+	firstChild.toHtml(),
+	`<ul class="redirectText"><li><a href="/wiki/A#b" title="A">A#b</a></li></ul>`,
+);
 ```
 
 </details>

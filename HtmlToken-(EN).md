@@ -12,6 +12,7 @@
 	- [cloneNode](#clonenode)
 	- [replaceTag](#replacetag)
 	- [fix](#fix)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -265,6 +266,30 @@ var {lastChild} = Parser.parse('<b><b/>');
 assert.equal(lastChild, '<b/>');
 lastChild.fix();
 assert.equal(lastChild, '</b>');
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse('</wbr id=a>');
+assert.strictEqual(firstChild.toHtml(), '');
+({firstChild} = Parser.parse('</br id=a>'));
+assert.strictEqual(firstChild.toHtml(), '<br>');
+({firstChild} = Parser.parse('<p id=a />'));
+assert.strictEqual(firstChild.toHtml(), '<p id="a">');
+({firstChild} = Parser.parse('<li id=a />'));
+assert.strictEqual(firstChild.toHtml(), '<li id="a"></li>');
 ```
 
 </details>

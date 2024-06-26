@@ -15,6 +15,7 @@
 	- [escape](#escape)
 	- [getColCount](#getcolcount)
 	- [getNextRow](#getnextrow)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -264,6 +265,27 @@ var {firstChild} = Parser.parse('{|\n|-\n|a\n|}'),
 	tr = firstChild.querySelector('tr');
 assert.equal(firstChild, '{|\n|-\n|a\n|}');
 assert.strictEqual(firstChild.getNextRow(), tr);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse('{|id=t\na\nb\n|c\n|-\nd\ne\n|-\n|f\n|}');
+assert.strictEqual(
+	firstChild.toHtml(),
+	` a b d e<table id="t"><tbody><tr><td >c</td></tr><tr ><td >f</td></tr></tbody></table>`,
+);
 ```
 
 </details>

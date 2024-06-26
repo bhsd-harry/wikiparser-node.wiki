@@ -1,6 +1,7 @@
 - [简介](#简介)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -24,4 +25,17 @@
 var {firstChild} = Parser.parse('----');
 assert.equal(firstChild, '----');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+## toHtml
+
+*加入的版本: 1.10.0*
+
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var firstChild = Parser.parse('----');
+assert.strictEqual(firstChild.toHtml(), '<hr>');
 ```

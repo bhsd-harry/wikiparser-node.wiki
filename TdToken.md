@@ -11,6 +11,7 @@
 	- [lint ✅](#lint)
 	- [isIndependent](#isindependent)
 	- [cloneNode](#clonenode)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -186,6 +187,30 @@ assert(!b.isIndependent());
 var th = Parser.parse('{|\n!a\n|}').querySelector('td');
 assert.equal(th, '\n!a');
 assert.deepStrictEqual(th.cloneNode(), th);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var [caption, th, td] = Parser.parse('{|\n|+id=a|a\nb\n!id=c|c\n|id=d|d\n|}')
+	.querySelectorAll('td');
+assert.equal(caption, '\n|+id=a|a\nb');
+assert.equal(th, '\n!id=c|c');
+assert.equal(td, '\n|id=d|d');
+assert.strictEqual(caption.toHtml(), '<caption id="a">a&#10;b</caption>');
+assert.strictEqual(th.toHtml(), '<th id="c">c</th>');
+assert.strictEqual(td.toHtml(), '<td id="d">d</td>');
 ```
 
 </details>

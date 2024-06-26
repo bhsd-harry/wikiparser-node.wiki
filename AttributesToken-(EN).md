@@ -22,6 +22,7 @@
 	- [getAttrs](#getattrs)
 	- [removeAttr](#removeattr)
 	- [toggleAttr](#toggleattr)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -95,6 +96,8 @@ The `class` attribute as a Set, read-only.
 var attrs = Parser.parse('{|class="a b"\n|}').querySelector('table-attrs');
 assert.equal(attrs, 'class="a b"');
 assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
+attrs.classList.add('c');
+assert.equal(attrs, 'class="a b c"');
 ```
 
 </details>
@@ -422,6 +425,25 @@ var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
 assert.equal(attrs, ' mode="slideshow" showthumbnails');
 attrs.toggleAttr('showthumbnails');
 assert.equal(attrs, ' mode="slideshow" ');
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var {firstChild: {firstChild}} = Parser.parse('<p / class=a\nclass=b>');
+assert.equal(firstChild, ' / class=a\nclass=b');
+assert.strictEqual(firstChild.toHtml(), ' class="b"');
 ```
 
 </details>
