@@ -25,7 +25,6 @@
 	- [section](#section)
 	- [findEnclosingHtml](#findenclosinghtml)
 	- [getCategories](#getcategories)
-	- [redoQuotes](#redoquotes)
 	- [expand](#expand)
 	- [solveConst](#solveconst)
 	- [flatten](#flatten)
@@ -472,35 +471,6 @@ assert.deepStrictEqual(
 
 </details>
 
-## redoQuotes
-
-<details>
-	<summary>Expand</summary>
-
-Re-parse single quotes.
-
-```js
-// redoQuotes (main)
-var root = Parser.parse("''[[a]]'''");
-assert.deepStrictEqual(root.childNodes.map(String), [
-	"''",
-	'[[a]]',
-	"'",
-	"''",
-]);
-root.append("b''");
-root.redoQuotes();
-assert.deepStrictEqual(root.childNodes.map(String), [
-	"''",
-	'[[a]]',
-	"'''",
-	'b',
-	"''",
-]);
-```
-
-</details>
-
 ## expand
 
 <details>
@@ -587,10 +557,10 @@ Convert to HTML.
 // toHtml (main)
 var root;
 Parser.templates.set('Template:Dt', ';');
-root = Parser.parse('#{{dt}}*{{dt}}a:b:c');
+root = Parser.parse('{{dt}}{{dt}}a:b');
 assert.strictEqual(
 	root.toHtml(),
-	`<ol><li><dl><dt><ul><li><dl><dt>a</dt></dl><dl><dd>b</dd></dl></li></ul></dt></dl><dl><dd>c</dd></dl></li></ol>`,
+	`<dl><dt></dt>\n<dt>a</dt>\n<dd>b</dd></dl>`,
 );
 ```
 

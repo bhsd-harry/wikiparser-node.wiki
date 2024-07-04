@@ -7,7 +7,6 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
-	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -108,33 +107,15 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 <details>
 	<summary>Expand</summary>
 
-**returns**: [`AstRange`](./AstRange-%28EN%29)  
+**returns**: [`Token`](./Token-%28EN%29)  
 Get the range of the list.
 
 ```js
 // getRange (main)
 var {firstChild} = Parser.parse(';a');
-assert.equal(firstChild.getRange(), ';a');
+assert.equal(firstChild.getRange(), 'a');
 ({firstChild} = Parser.parse(';a:b'));
-assert.equal(firstChild.getRange(), ';a');
-```
-
-</details>
-
-## toHtml
-
-<details>
-	<summary>Expand</summary>
-
-*version added: 1.10.0*
-
-**returns**: `string`  
-Convert to HTML.
-
-```js
-// toHtml (main)
-var {firstChild} = Parser.parse(';*#:');
-assert.strictEqual(firstChild.toHtml(), '<dl><dt><ul><li><ol><li><dl><dd>');
+assert.equal(firstChild.getRange(), 'a');
 ```
 
 </details>

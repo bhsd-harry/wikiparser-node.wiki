@@ -68,15 +68,16 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var {firstChild, lastChild} = Parser.parse('[//a][news:b b ]');
-assert.equal(firstChild, '[//a]');
-assert.equal(lastChild, '[news:b b ]');
+var root = Parser.parse('[//a][news:b b ]');
+root.type = 'plain';
 assert.strictEqual(
-	firstChild.toHtml(),
-	`<a class="external" rel="nofollow" href="https://a/">[1]</a>`,
+	root.toHtml(),
+	`<a rel="nofollow" class="external" href="https://a/">[1]</a><a rel="nofollow" class="external" href="news:b">b </a>`,
 );
+root = Parser.parse('[//a [[b]]c]');
+root.type = 'plain';
 assert.strictEqual(
-	lastChild.toHtml(),
-	`<a class="external" rel="nofollow" href="news:b">b </a>`,
+	root.toHtml(),
+	`<a rel="nofollow" class="external" href="https://a/"></a><a href="/wiki/B" title="B">b</a>c`,
 );
 ```

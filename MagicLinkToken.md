@@ -231,7 +231,7 @@ assert.equal(firstChild, 'http://a/b?c{{=}}');
 var {firstChild} = Parser.parse('ftp://a');
 assert.strictEqual(
 	firstChild.toHtml(),
-	'<a class="external free" rel="nofollow" href="ftp://a/">ftp://a</a>',
+	'<a rel="nofollow" class="external free" href="ftp://a/">ftp://a</a>',
 );
 ({firstChild} = Parser.parse('ISBN 1-2-3-4-5-6-7-8-9-0'));
 assert.strictEqual(
@@ -241,12 +241,12 @@ assert.strictEqual(
 ({firstChild} = Parser.parse('PMID 1'));
 assert.strictEqual(
 	firstChild.toHtml(),
-	`<a class="external" rel="nofollow" href="https://pubmed.ncbi.nlm.nih.gov/1">PMID 1</a>`,
+	`<a rel="nofollow" class="external" href="https://pubmed.ncbi.nlm.nih.gov/1">PMID 1</a>`,
 );
 ({firstChild} = Parser.parse('RFC 1'));
 assert.strictEqual(
 	firstChild.toHtml(),
-	`<a class="external" rel="nofollow" href="https://tools.ietf.org/html/rfc1">RFC 1</a>`,
+	`<a rel="nofollow" class="external" href="https://tools.ietf.org/html/rfc1">RFC 1</a>`,
 );
 ```
 

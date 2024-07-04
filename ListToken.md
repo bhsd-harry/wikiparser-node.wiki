@@ -7,7 +7,6 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
-	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -108,33 +107,15 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 <details>
 	<summary>展开</summary>
 
-**returns**: [`AstRange`](./AstRange)  
+**returns**: [`Token`](./Token)  
 获取列表行的范围。
 
 ```js
 // getRange (main)
 var {firstChild} = Parser.parse(';a');
-assert.equal(firstChild.getRange(), ';a');
+assert.equal(firstChild.getRange(), 'a');
 ({firstChild} = Parser.parse(';a:b'));
-assert.equal(firstChild.getRange(), ';a');
-```
-
-</details>
-
-## toHtml
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本: 1.10.0*
-
-**returns**: `string`  
-转换为 HTML。
-
-```js
-// toHtml (main)
-var {firstChild} = Parser.parse(';*#:');
-assert.strictEqual(firstChild.toHtml(), '<dl><dt><ul><li><ol><li><dl><dd>');
+assert.equal(firstChild.getRange(), 'a');
 ```
 
 </details>

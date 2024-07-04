@@ -13,11 +13,11 @@
 	- [lint ✅](#lint)
 	- [getAllArgs ✅](#getallargs)
 	- [getArgs ✅](#getargs)
-	- [getFrameArgs ✅](#getframeargs)
-	- [getHorizAlignArgs ✅](#gethorizalignargs)
-	- [getVertAlignArgs ✅](#getvertalignargs)
-	- [getArg](#getarg)
-	- [getValue](#getvalue)
+	- [getArg ✅](#getarg)
+	- [getValue ✅](#getvalue)
+	- [getFrameArgs](#getframeargs)
+	- [getHorizAlignArgs](#gethorizalignargs)
+	- [getVertAlignArgs](#getvertalignargs)
 	- [cloneNode](#clonenode)
 	- [setTarget](#settarget)
 	- [hasArg](#hasarg)
@@ -295,54 +295,6 @@ assert.deepStrictEqual(
 
 </details>
 
-## getFrameArgs
-
-<details>
-	<summary>✅ 展开</summary>
-
-**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
-获取图片框架属性参数节点。
-
-```js
-// getFrameArgs
-var {firstChild} = Parser.parse('[[file:a|thumb]]');
-assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
-```
-
-</details>
-
-## getHorizAlignArgs
-
-<details>
-	<summary>✅ 展开</summary>
-
-**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
-获取图片水平对齐参数节点。
-
-```js
-// getHorizAlignArgs
-var {firstChild} = Parser.parse('[[file:a|none]]');
-assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
-```
-
-</details>
-
-## getVertAlignArgs
-
-<details>
-	<summary>✅ 展开</summary>
-
-**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
-获取图片垂直对齐参数节点。
-
-```js
-// getVertAlignArgs
-var {firstChild} = Parser.parse('[[file:a|top]]');
-assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
-```
-
-</details>
-
 ## getArg
 
 <details>
@@ -353,7 +305,7 @@ assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 获取生效的指定图片参数。
 
 ```js
-// getArg (main)
+// getArg
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ```
@@ -370,9 +322,57 @@ assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 获取生效的指定图片参数值。
 
 ```js
-// getValue (main)
+// getValue
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.strictEqual(firstChild.getValue('caption'), 'c');
+```
+
+</details>
+
+## getFrameArgs
+
+<details>
+	<summary>展开</summary>
+
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
+获取图片框架属性参数节点。
+
+```js
+// getFrameArgs (main)
+var {firstChild} = Parser.parse('[[file:a|thumb]]');
+assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
+```
+
+</details>
+
+## getHorizAlignArgs
+
+<details>
+	<summary>展开</summary>
+
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
+获取图片水平对齐参数节点。
+
+```js
+// getHorizAlignArgs (main)
+var {firstChild} = Parser.parse('[[file:a|none]]');
+assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
+```
+
+</details>
+
+## getVertAlignArgs
+
+<details>
+	<summary>展开</summary>
+
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken)  
+获取图片垂直对齐参数节点。
+
+```js
+// getVertAlignArgs (main)
+var {firstChild} = Parser.parse('[[file:a|top]]');
+assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 ```
 
 </details>

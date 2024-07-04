@@ -36,6 +36,6 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var firstChild = Parser.parse('----');
+var {firstChild} = Parser.parse('----');
 assert.strictEqual(firstChild.toHtml(), '<hr>');
 ```

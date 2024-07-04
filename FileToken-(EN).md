@@ -13,11 +13,11 @@
 	- [lint ✅](#lint)
 	- [getAllArgs ✅](#getallargs)
 	- [getArgs ✅](#getargs)
-	- [getFrameArgs ✅](#getframeargs)
-	- [getHorizAlignArgs ✅](#gethorizalignargs)
-	- [getVertAlignArgs ✅](#getvertalignargs)
-	- [getArg](#getarg)
-	- [getValue](#getvalue)
+	- [getArg ✅](#getarg)
+	- [getValue ✅](#getvalue)
+	- [getFrameArgs](#getframeargs)
+	- [getHorizAlignArgs](#gethorizalignargs)
+	- [getVertAlignArgs](#getvertalignargs)
 	- [cloneNode](#clonenode)
 	- [setTarget](#settarget)
 	- [hasArg](#hasarg)
@@ -295,65 +295,17 @@ assert.deepStrictEqual(
 
 </details>
 
-## getFrameArgs
-
-<details>
-	<summary>✅ Expand</summary>
-
-**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
-Get image frame parameter nodes.
-
-```js
-// getFrameArgs
-var {firstChild} = Parser.parse('[[file:a|thumb]]');
-assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
-```
-
-</details>
-
-## getHorizAlignArgs
-
-<details>
-	<summary>✅ Expand</summary>
-
-**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
-Get image horizontal alignment parameter nodes.
-
-```js
-// getHorizAlignArgs
-var {firstChild} = Parser.parse('[[file:a|none]]');
-assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
-```
-
-</details>
-
-## getVertAlignArgs
-
-<details>
-	<summary>✅ Expand</summary>
-
-**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
-Get image vertical alignment parameter nodes.
-
-```js
-// getVertAlignArgs
-var {firstChild} = Parser.parse('[[file:a|top]]');
-assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
-```
-
-</details>
-
 ## getArg
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **param**: `string` parameter name  
 **returns**: [`ImageParameterToken`](./ImageParameterToken-%28EN%29)  
 Get effective node of the specified image parameter.
 
 ```js
-// getArg (main)
+// getArg
 var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
 assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ```
@@ -363,16 +315,64 @@ assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 ## getValue
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **param**: `string` parameter name  
 **returns**: `string | true`  
 Get effective value of the specified image parameter.
 
 ```js
-// getValue (main)
+// getValue
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.strictEqual(firstChild.getValue('caption'), 'c');
+```
+
+</details>
+
+## getFrameArgs
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
+Get image frame parameter nodes.
+
+```js
+// getFrameArgs (main)
+var {firstChild} = Parser.parse('[[file:a|thumb]]');
+assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
+```
+
+</details>
+
+## getHorizAlignArgs
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
+Get image horizontal alignment parameter nodes.
+
+```js
+// getHorizAlignArgs (main)
+var {firstChild} = Parser.parse('[[file:a|none]]');
+assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
+```
+
+</details>
+
+## getVertAlignArgs
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: [`ImageParameterToken[]`](./ImageParameterToken-%28EN%29)  
+Get image vertical alignment parameter nodes.
+
+```js
+// getVertAlignArgs (main)
+var {firstChild} = Parser.parse('[[file:a|top]]');
+assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 ```
 
 </details>
