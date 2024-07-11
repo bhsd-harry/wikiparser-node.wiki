@@ -5,6 +5,7 @@
 	- [Highlight](#highlight)
 	- [Editor](#editor)
 	- [Lint](#lint)
+	- [CodeJar](#codejar)
 
 # Other Languages
 
@@ -60,7 +61,7 @@ This extension adds a [`highlight`](./wikiparse-%28EN%29#highlight) method to th
 
 ## Editor
 
-This extension adds an [`edit`](./wikiparse-%28EN%29#edit) method to the global variable `wikiparse`, which can be used to highlight text boxes. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#editor). You can download the code through CDN:
+This extension adds an [`edit`](./wikiparse-%28EN%29#edit) method to the global variable `wikiparse`, which can be used to highlight text boxes. You can download the code through CDN:
 
 ```html
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/editor.min.js"></script>
@@ -72,4 +73,12 @@ This extension adds a [`Linter`](./wikiparse.Linter-%28EN%29) constructor to the
 
 ```html
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lint.min.js"></script>
+```
+
+## CodeJar
+
+This extension adds an [`codejar`](./wikiparse-%28EN%29#codejar) property to the global variable `wikiparse`, which can be used to highlight text boxes. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#editor). You can download the code through CDN:
+
+```html
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/codejar.min.js"></script>
 ```

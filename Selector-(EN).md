@@ -301,7 +301,13 @@ assert(root.matches(':only-whitespace'));
 
 ```js
 // any-link (main)
-var [a, b, c, d, e] = Parser.parse('[[a]]ftp://b PMID 0[//d][[file:e]]')
+var [
+	{lastChild: a},
+	b,
+	c,
+	d,
+	e,
+] = Parser.parse('#redirect [[a]]ftp://b PMID 0[//d][[file:e]]')
 	.children;
 assert.equal(a, '[[a]]');
 assert.equal(b, 'ftp://b');

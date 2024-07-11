@@ -2,6 +2,8 @@
 	<summary>Table of Contents</summary>
 
 - [Introduction](#introduction)
+- [Properties](#properties)
+	- [codejar](#codejar)
 - [Methods](#methods)
 	- [setI18N](#seti18n)
 	- [setConfig](#setconfig)
@@ -21,6 +23,24 @@
 # Introduction
 
 This is a global variable added by the browser [extension](./Browser#base), which can perform various operations such as highlighting static code or text boxes, reporting potential grammar errors, etc.
+
+# Properties
+
+## codejar
+
+<details>
+	<summary>Expand</summary>
+
+Requires [CodeJar](./Browser-%28EN%29#codejar) extension.
+
+**type**: [`Promise<(textbox: HTMLTextAreaElement, include?: boolean, linenums?: boolean) => CodeJar>`](https://npmjs.com/package/codejar-async)  
+Highlight text box.
+
+```javascript
+(await wikiparse.codejar)(document.getElementsByTagName('textarea')[0]);
+```
+
+</details>
 
 # Methods
 

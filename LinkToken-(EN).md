@@ -52,13 +52,13 @@ Displayed link text.
 
 ```js
 // innerText (main)
-var {firstChild, lastChild} = Parser.parse('[[ : a]][[b|c]]');
-assert.equal(firstChild, '[[ : a]]');
-assert.equal(lastChild, '[[b|c]]');
-assert.strictEqual(firstChild.innerText, ' a');
-assert.strictEqual(lastChild.innerText, 'c');
+var {firstChild, lastChild} = Parser.parse('[[ : %3f ]][[b| c ]]');
+assert.equal(firstChild, '[[ : %3f ]]');
+assert.equal(lastChild, '[[b| c ]]');
+assert.strictEqual(firstChild.innerText, ' ? ');
+assert.strictEqual(lastChild.innerText, ' c ');
 firstChild.innerText = 'd';
-assert.equal(firstChild, '[[ : a|d]]');
+assert.equal(firstChild, '[[ : %3f |d]]');
 ```
 
 </details>

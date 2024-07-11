@@ -12,6 +12,7 @@
 	- [extension ✅](#extension)
 	- [interwiki](#interwiki)
 - [Methods](#methods)
+	- [getRedirection](#getredirection)
 	- [autoConvert](#autoconvert)
 	- [toSubjectPage](#tosubjectpage)
 	- [toTalkPage](#totalkpage)
@@ -50,6 +51,7 @@ assert(!Parser.normalizeTitle('&#60;').valid);
 assert(!Parser.normalizeTitle('%3C').valid);
 assert(!Parser.normalizeTitle('#a').valid);
 assert(Parser.normalizeTitle('a#a<').valid);
+assert(!Parser.normalizeTitle('&amp;nbsp;').valid);
 ```
 
 </details>
@@ -112,7 +114,7 @@ assert.equal(title, '#Notes');
 
 ```js
 // main
-var title = Parser.normalizeTitle('template:birth_date');
+var title = Parser.normalizeTitle('template:birth_ date');
 assert.strictEqual(title.main, 'Birth date');
 title.main = 'birth_month';
 assert.strictEqual(title.main, 'Birth month');
@@ -146,7 +148,7 @@ assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
 ```js
 // title
 assert.strictEqual(
-	Parser.normalizeTitle('template:birth date').title,
+	Parser.normalizeTitle('template:birth _date').title,
 	'Template:Birth_date',
 );
 ```
@@ -204,6 +206,29 @@ assert.equal(title, 'metawiki:Main_Page');
 </details>
 
 # Methods
+
+## getRedirection
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.12.0*
+
+检测标题是否是一个重定向，并获取目标标题。
+
+**returns**: `[boolean, string]`  
+
+```js
+// getRedirection (main)
+var title;
+Parser.redirects.set('A', 'B');
+title = Parser.normalizeTitle('a');
+assert.deepStrictEqual(title.getRedirection(), [true, 'B']);
+title = Parser.normalizeTitle('c');
+assert.deepStrictEqual(title.getRedirection(), [false, 'C']);
+```
+
+</details>
 
 ## autoConvert
 
@@ -329,6 +354,8 @@ assert.equal(title, 'A');
 // getUrl (main)
 var title = Parser.normalizeTitle('?/a#b');
 assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
+title = Parser.normalizeTitle('#<');
+assert.strictEqual(title.getUrl(), '#%3C');
 ```
 
 </details>

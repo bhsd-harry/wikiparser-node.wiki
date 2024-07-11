@@ -5,6 +5,7 @@
 	- [Highlight](#highlight)
 	- [Editor](#editor)
 	- [Lint](#lint)
+	- [CodeJar](#codejar)
 
 # Other Languages
 
@@ -60,7 +61,7 @@
 
 ## Editor
 
-这个插件给全局变量 `wikiparse` 添加了一个 [`edit`](./wikiparse#edit) 方法，可以用来高亮文本框。效果可以在[这里](https://bhsd-harry.github.io/wikiparser-node/#editor)测试。可以通过 CDN 下载：
+这个插件给全局变量 `wikiparse` 添加了一个 [`edit`](./wikiparse#edit) 方法，可以用来高亮文本框。可以通过 CDN 下载：
 
 ```html
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/editor.min.js"></script>
@@ -72,4 +73,12 @@
 
 ```html
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lint.min.js"></script>
+```
+
+## CodeJar
+
+这个插件给全局变量 `wikiparse` 添加了一个 [`codejar`](./wikiparse#codejar) 属性，可以用来高亮文本框。效果可以在[这里](https://bhsd-harry.github.io/wikiparser-node/#editor)测试。可以通过 CDN 下载：
+
+```html
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/codejar.min.js"></script>
 ```

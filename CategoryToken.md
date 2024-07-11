@@ -5,6 +5,7 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 	- [setSortkey](#setsortkey)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -76,5 +77,23 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 **param**: `string` 排序关键字  
 设置排序关键字。[`LinkBaseToken.prototype.setLinkText`](./LinkBaseToken#setlinktext) 方法的别名。
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本: 1.10.0*
+
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse('[[category:a]]');
+assert.strictEqual(firstChild.toHtml(), '');
+```
 
 </details>

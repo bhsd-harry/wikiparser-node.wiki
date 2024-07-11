@@ -283,17 +283,15 @@ Convert to HTML.
 // toHtml (main)
 var firstChild, lastChild;
 Parser.config = 'enwiki';
-({firstChild, lastChild} = Parser.parse('[[mw:a#b| c ]][[ : "? ]]'));
+({firstChild, lastChild} = Parser.parse('[[mw:"?| c ]][[ #< ]]'));
 assert.strictEqual(
 	firstChild.toHtml(),
-	'<a class="extiw" href="/wiki/mw%3AA#b" title="mw:A"> c </a>',
+	'<a class="extiw" href="/wiki/mw%3A%22%3F" title="mw:&quot;?"> c </a>',
 );
 assert.strictEqual(
 	lastChild.toHtml(),
-	'<a href="/wiki/%22%3F" title="&quot;?"> "? </a>',
+	'<a href="#%3C">#&lt; </a>',
 );
-({firstChild} = Parser.parse('[[category:a]]'));
-assert.strictEqual(firstChild.toHtml(), '');
 ```
 
 </details>

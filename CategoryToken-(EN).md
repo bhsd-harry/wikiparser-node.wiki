@@ -5,6 +5,7 @@
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 	- [setSortkey](#setsortkey)
+	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -76,5 +77,23 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 **param**: `string` sort key  
 Set the sort key. Alias of [`LinkBaseToken.prototype.setLinkText`](./LinkBaseToken-%28EN%29#setlinktext).
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var {firstChild} = Parser.parse('[[category:a]]');
+assert.strictEqual(firstChild.toHtml(), '');
+```
 
 </details>

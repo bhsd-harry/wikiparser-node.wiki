@@ -2,6 +2,8 @@
 	<summary>目录</summary>
 
 - [简介](#简介)
+- [Properties](#properties)
+	- [codejar](#codejar)
 - [Methods](#methods)
 	- [setI18N](#seti18n)
 	- [setConfig](#setconfig)
@@ -21,6 +23,24 @@
 # 简介
 
 这是浏览器端的[插件](./Browser#base)添加的全局变量，可以执行高亮静态代码或文本框、报告潜在的语法错误等多种操作。
+
+# Properties
+
+## codejar
+
+<details>
+	<summary>展开</summary>
+
+需要加载 [CodeJar](./Browser#codejar) 插件。
+
+**type**: [`Promise<(textbox: HTMLTextAreaElement, include?: boolean, linenums?: boolean) => CodeJar>`](https://npmjs.com/package/codejar-async)  
+高亮文本框。
+
+```javascript
+(await wikiparse.codejar)(document.getElementsByTagName('textarea')[0]);
+```
+
+</details>
 
 # Methods
 
