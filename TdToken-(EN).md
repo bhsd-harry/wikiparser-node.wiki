@@ -208,9 +208,9 @@ var [caption, th, td] = Parser.parse('{|\n|+id=a|a\nb\n!id=c|c\n|id=d|d\n|}')
 assert.equal(caption, '\n|+id=a|a\nb');
 assert.equal(th, '\n!id=c|c');
 assert.equal(td, '\n|id=d|d');
-assert.strictEqual(caption.toHtml(), '<caption id="a">a&#10;b</caption>');
-assert.strictEqual(th.toHtml(), '<th id="c">c</th>');
-assert.strictEqual(td.toHtml(), '<td id="d">d</td>');
+assert.strictEqual(caption.toHtml(), '\n<caption id="a">a&#10;b</caption>');
+assert.strictEqual(th.toHtml(), '\n<th id="c">c\n</th>');
+assert.strictEqual(td.toHtml(), '\n<td id="d">d\n</td>');
 ```
 
 </details>

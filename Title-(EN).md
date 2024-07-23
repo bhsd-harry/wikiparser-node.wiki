@@ -71,15 +71,16 @@ assert.strictEqual(Parser.normalizeTitle(':File:a').ns, 6);
 assert.strictEqual(Parser.normalizeTitle('File:a', 10).ns, 6);
 title = Parser.normalizeTitle('A', 10);
 assert.strictEqual(title.ns, 10);
-title.ns = 0;
-assert.equal(title, 'A');
 ```
 
 ```js
 // ns (main)
+var title;
 Parser.config = 'zhwiki';
-assert.strictEqual(Parser.normalizeTitle('mw:File:a').ns, 6);
-assert.strictEqual(Parser.normalizeTitle('mw:a', 6).ns, 6);
+title = Parser.normalizeTitle('mw:File:a');
+assert.strictEqual(title.ns, 6);
+title.ns = 0;
+assert.equal(title, 'mw:A');
 ```
 
 </details>
@@ -98,8 +99,14 @@ var title;
 assert.strictEqual(Parser.normalizeTitle('Wikitext').fragment, undefined);
 title = Parser.normalizeTitle('#%3C');
 assert.strictEqual(title.fragment, '<');
-title.fragment = 'Notes';
-assert.equal(title, '#Notes');
+```
+
+```js
+// fragment (main)
+var title;
+title = Parser.normalizeTitle('#%3C');
+title.fragment = 'a%20 b&nbsp;';
+assert.equal(title, '#a_b');
 ```
 
 </details>

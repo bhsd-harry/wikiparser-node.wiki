@@ -46,9 +46,9 @@ assert.strictEqual(lastChild.type, 'redirect-target');
 
 ```js
 // innerText (main)
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a#a|b]]');
-assert.equal(lastChild, '[[a#a|b]]');
-assert.strictEqual(lastChild.innerText, 'A#a');
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a_b#a_b|b]]');
+assert.equal(lastChild, '[[a_b#a_b|b]]');
+assert.strictEqual(lastChild.innerText, 'A b#a_b');
 ```
 
 </details>

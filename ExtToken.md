@@ -146,7 +146,7 @@ assert.strictEqual(firstChild.toHtml(), 'a&#10;b');
 ({firstChild} = Parser.parse('<pre id=a><nowiki>-{a\nb}-</nowiki></pre>'));
 assert.strictEqual(firstChild.toHtml(), '<pre id="a">a&#10;b</pre>');
 ({firstChild} = Parser.parse('<poem class=b>a\nb</poem>'));
-assert.strictEqual(firstChild.toHtml(), '<div class="b poem">a<br>b</div>');
+assert.strictEqual(firstChild.toHtml(), '<div class="b poem">a<br>\nb</div>');
 ```
 
 </details>

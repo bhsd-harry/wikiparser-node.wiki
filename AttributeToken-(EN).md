@@ -335,7 +335,7 @@ assert.strictEqual(foo.toHtml(), '');
 assert.strictEqual(style.toHtml(), '');
 assert.strictEqual(tabindex.toHtml(), '');
 assert.strictEqual(id.toHtml(), 'id="a_b"');
-assert.strictEqual(title.toHtml(), 'title="c&#10;&quot;"');
+assert.strictEqual(title.toHtml(), 'title="c &quot;"');
 ```
 
 </details>

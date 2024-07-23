@@ -137,10 +137,10 @@ assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 ```js
 // redirects (main)
 var title;
-Parser.redirects.set('Main_page', '首页#EN');
+Parser.redirects.set('main_page', 'project : 首页#EN');
 title = Parser.normalizeTitle('main page');
-assert.strictEqual(title.title, '首页');
-assert.strictEqual(title.toString(), '首页#EN');
+assert.strictEqual(title.title, 'Project:首页');
+assert.strictEqual(title.toString(), 'Project:首页#EN');
 ```
 
 </details>
@@ -189,17 +189,10 @@ assert.strictEqual(title.toString(), '首页#EN');
 ```js
 // normalizeTitle
 var title = Parser.normalizeTitle('lang#參考資料', 10);
-assert.deepStrictEqual({...title}, {
-	ns: 10,
-	interwiki: '',
-	fragment: '參考資料',
-	valid: true,
-});
+assert.equal(title, 'Template:Lang#參考資料');
 title = Parser.normalizeTitle('File:<');
 assert.deepStrictEqual({...title}, {
-	ns: 6,
 	interwiki: '',
-	fragment: undefined,
 	valid: false,
 });
 ```
@@ -210,12 +203,6 @@ var title;
 // 跨维基前缀依赖每个MediaWiki站点具体的设定
 Parser.config = 'moegirl';
 title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
-assert.deepStrictEqual({...title}, {
-	ns: 10,
-	interwiki: 'zhwp',
-	fragment: '參考資料',
-	valid: true,
-});
 assert.equal(title, 'zhwp:Template:Lang#參考資料');
 ```
 

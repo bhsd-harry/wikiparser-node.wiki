@@ -57,12 +57,7 @@ assert.strictEqual(firstChild.name, 'Category:A_b');
 ```js
 // link (main)
 var {firstChild} = Parser.parse('[[a]]');
-assert.deepStrictEqual({...firstChild.link}, {
-	valid: true,
-	ns: 0,
-	fragment: undefined,
-	interwiki: '',
-});
+assert.equal(firstChild.link, 'A');
 firstChild.link = 'file:b';
 assert.equal(firstChild, '[[:file:b]]'); // 自动在开头添加':'
 assert.strictEqual(firstChild.name, 'File:B');

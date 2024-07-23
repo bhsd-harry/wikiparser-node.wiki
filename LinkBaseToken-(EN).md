@@ -57,12 +57,7 @@ Full link target.
 ```js
 // link (main)
 var {firstChild} = Parser.parse('[[a]]');
-assert.deepStrictEqual({...firstChild.link}, {
-	valid: true,
-	ns: 0,
-	fragment: undefined,
-	interwiki: '',
-});
+assert.equal(firstChild.link, 'A');
 firstChild.link = 'file:b';
 assert.equal(firstChild, '[[:file:b]]'); // auto add ':' at the beginning
 assert.strictEqual(firstChild.name, 'File:B');

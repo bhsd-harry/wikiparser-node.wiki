@@ -478,8 +478,8 @@ Convert to HTML.
 // toHtml (main)
 var {lastChild} = Parser.parse("'''''<\n>");
 assert.equal(lastChild, '<\n>');
-assert.strictEqual(lastChild.toHtml(), '<b><i>&lt;</i></b>\n&gt;');
-assert.strictEqual(lastChild.toHtml(true), '<b><i>&lt; &gt;</i></b>');
+assert.strictEqual(lastChild.toHtml(), '<i><b>&lt;</b></i>\n&gt;');
+assert.strictEqual(lastChild.toHtml(true), '<i><b>&lt; &gt;</b></i>');
 ```
 
 </details>
