@@ -6,6 +6,10 @@
 - [name](#name)
 - [attribute](#attribute)
 - [combinator](#combinator)
+	- [descendant combinator](#descendant-combinator)
+	- [child combinator](#child-combinator)
+	- [subsequent-sibling combinator](#subsequent-sibling-combinator)
+	- [next-sibling combinator](#next-sibling-combinator)
 - [pseudo selector](#pseudo-selector)
 	- [:root](#root)
 	- [:first-child](#first-child)
@@ -103,20 +107,64 @@ assert(firstChild.matches('[class~=C1 i]'));
 
 # combinator
 
+Similar to CSS combinator.
+
+## descendant combinator
+
 <details>
 	<summary>Expand</summary>
 
-Similar to CSS combinator.
-
 ```js
-// combinator (main)
+// descendant combinator (main)
 var template = Parser.parse('<poem>[[a]]{{{b}}}{{c}}</poem>')
 	.querySelector('template');
 assert.equal(template, '{{c}}');
-assert(template.matches(':root template'));
-assert(template.matches('arg + template'));
+assert(template.matches('root template'));
+```
+
+</details>
+
+## child combinator
+
+<details>
+	<summary>Expand</summary>
+
+```js
+// child combinator (main)
+var template = Parser.parse('<poem>[[a]]{{{b}}}{{c}}</poem>')
+	.querySelector('template');
+assert.equal(template, '{{c}}');
+assert(template.matches('root > ext > ext-inner > template'));
+```
+
+</details>
+
+## subsequent-sibling combinator
+
+<details>
+	<summary>Expand</summary>
+
+```js
+// subsequent-sibling combinator (main)
+var template = Parser.parse('<poem>[[a]]{{{b}}}{{c}}</poem>')
+	.querySelector('template');
+assert.equal(template, '{{c}}');
 assert(template.matches('link ~ template'));
-assert(template.matches('ext > * > template'));
+```
+
+</details>
+
+## next-sibling combinator
+
+<details>
+	<summary>Expand</summary>
+
+```js
+// next-sibling combinator (main)
+var template = Parser.parse('<poem>[[a]]{{{b}}}{{c}}</poem>')
+	.querySelector('template');
+assert.equal(template, '{{c}}');
+assert(template.matches('link + arg + template'));
 ```
 
 </details>

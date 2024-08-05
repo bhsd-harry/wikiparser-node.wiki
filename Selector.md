@@ -6,6 +6,10 @@
 - [name](#name)
 - [属性](#属性)
 - [组合器](#组合器)
+	- [后代选择器](#后代选择器)
+	- [子代选择器](#子代选择器)
+	- [通用兄弟选择器](#通用兄弟选择器)
+	- [邻接兄弟选择器](#邻接兄弟选择器)
 - [伪选择器](#伪选择器)
 	- [:root](#root)
 	- [:first-child](#first-child)
@@ -103,20 +107,64 @@ assert(firstChild.matches('[class~=C1 i]'));
 
 # 组合器
 
+类比 CSS 组合器。
+
+## 后代选择器
+
 <details>
 	<summary>展开</summary>
 
-类比 CSS 组合器。
-
 ```js
-// combinator (main)
+// descendant combinator (main)
 var template = Parser.parse('<poem>[[a]]{{{b}}}{{c}}</poem>')
 	.querySelector('template');
 assert.equal(template, '{{c}}');
-assert(template.matches(':root template'));
-assert(template.matches('arg + template'));
+assert(template.matches('root template'));
+```
+
+</details>
+
+## 子代选择器
+
+<details>
+	<summary>展开</summary>
+
+```js
+// child combinator (main)
+var template = Parser.parse('<poem>[[a]]{{{b}}}{{c}}</poem>')
+	.querySelector('template');
+assert.equal(template, '{{c}}');
+assert(template.matches('root > ext > ext-inner > template'));
+```
+
+</details>
+
+## 通用兄弟选择器
+
+<details>
+	<summary>展开</summary>
+
+```js
+// subsequent-sibling combinator (main)
+var template = Parser.parse('<poem>[[a]]{{{b}}}{{c}}</poem>')
+	.querySelector('template');
+assert.equal(template, '{{c}}');
 assert(template.matches('link ~ template'));
-assert(template.matches('ext > * > template'));
+```
+
+</details>
+
+## 邻接兄弟选择器
+
+<details>
+	<summary>展开</summary>
+
+```js
+// next-sibling combinator (main)
+var template = Parser.parse('<poem>[[a]]{{{b}}}{{c}}</poem>')
+	.querySelector('template');
+assert.equal(template, '{{c}}');
+assert(template.matches('link + arg + template'));
 ```
 
 </details>
