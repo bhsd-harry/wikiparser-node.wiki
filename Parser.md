@@ -107,7 +107,7 @@ assert.strictEqual(message, '未闭合的HTML注释');
 *加入的版本：1.10.0*
 
 **type**: `string`  
-指定模板文件夹的绝对路径或相对于 WikiParser-Node 的路径，用于 [`Token.prototype.expand`](./Token#expand)。
+指定模板文件夹的绝对路径或相对于 WikiParser-Node 的路径，用于 [`Token.prototype.expand`](./Token#expand)。在 Windows 文件系统中，页面标题中的冒号（`:`）需要被替换为 [Unicode 冒号](https://en.wikipedia.org/wiki/Colon_%28letter%29)（`꞉`）。
 </details>
 
 ## conversionTable

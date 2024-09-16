@@ -109,7 +109,7 @@ All linting rules.
 *version added: 1.10.0*
 
 **type**: `string`  
-The absolute path or relative path to the directory of templates used by [`Token.prototype.expand`](./Token-%28EN%29#expand).
+The absolute path or relative path to the directory of templates used by [`Token.prototype.expand`](./Token-%28EN%29#expand). In a Windows file system, the colon (`:`) in the page title needs to be replaced with a [modifier letter colon](https://en.wikipedia.org/wiki/Colon_%28letter%29) (`꞉`).
 </details>
 
 ## conversionTable
