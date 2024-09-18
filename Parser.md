@@ -215,6 +215,7 @@ assert.equal(title, 'zhwp:Template:Lang#參考資料');
 
 **param**: `string` 维基文本  
 **param**: `boolean` 是否嵌入  
+**param**: `number | string | string[]` 解析阶段  
 **returns**: [`Token`](./Token)  
 解析维基文本。
 
@@ -223,6 +224,8 @@ assert.equal(title, 'zhwp:Template:Lang#參考資料');
 var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
 assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
+wikitext = '{{a}}[[b]]';
+assert.equal(Parser.parse(wikitext, false, 'template').lastChild, '[[b]]');
 ```
 
 </details>

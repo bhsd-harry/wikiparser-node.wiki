@@ -217,6 +217,7 @@ assert.equal(title, 'zhwp:Template:Lang#參考資料');
 
 **param**: `string` Wikitext  
 **param**: `boolean` Whether to be transcluded  
+**param**: `number | string | string[]` Maximum stage of parsing  
 **returns**: [`Token`](./Token-%28EN%29)  
 Parse wikitext.
 
@@ -225,6 +226,8 @@ Parse wikitext.
 var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
 assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
+wikitext = '{{a}}[[b]]';
+assert.equal(Parser.parse(wikitext, false, 'template').lastChild, '[[b]]');
 ```
 
 </details>
