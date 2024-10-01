@@ -42,7 +42,7 @@ WikiParser-Node 解析生成的语法树的每个非[纯文本节点](./AstText)
 |[image-parameter](./ImageParameterToken)|图片内链参数|
 |[quote](./QuoteToken)|单引号（斜体和粗体）|
 |[ext-link](./ExtLinkToken)|外链|
-|[ext-link-url<br>free-ext-link](./MagicLinkToken)|外链网址或自由外链|
+|[ext-link-url<br>free-ext-link<br>magic-link](./MagicLinkToken)|外链网址或自由外链|
 |[list](./ListToken)|位于行首的各类列表|
 |[dd](./DdToken)|不在行首的`:`缩进|
 |[converter](./ConverterToken)|转换语法|
