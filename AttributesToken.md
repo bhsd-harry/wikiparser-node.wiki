@@ -230,7 +230,7 @@ assert.deepStrictEqual(attrs.lint(), [
 	},
 	{
 		rule: 'no-ignored',
-		severity: 'error',
+		severity: 'warning',
 		message: 'containing invalid attribute',
 		startLine: 0,
 		startCol: 8,
