@@ -129,7 +129,7 @@ wikiparse.highlight(document.getElementsByTagName('pre')[0], false, true);
 <details>
 	<summary>展开</summary>
 
-需要加载 [Editor](./Browser#editor) 插件。
+（已弃用）需要加载 [Editor](./Browser#editor) 插件。
 
 **param**: `HTMLTextAreaElement` 文本框  
 **param**: `boolean` 是否嵌入，默认为 `false`  

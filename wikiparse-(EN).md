@@ -129,7 +129,7 @@ wikiparse.highlight(document.getElementsByTagName('pre')[0], false, true);
 <details>
 	<summary>Expand</summary>
 
-Requires [Editor](./Browser-%28EN%29#editor) extension.
+(Deprecated) Requires [Editor](./Browser-%28EN%29#editor) extension.
 
 **param**: `HTMLTextAreaElement` Text box  
 **param**: `boolean` Whether to be transcluded, default to `false`  
