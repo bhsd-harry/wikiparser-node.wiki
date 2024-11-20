@@ -25,6 +25,7 @@
 	- [italic](#italic)
 - [Methods](#methods)
 	- [getRootNode ✅](#getrootnode)
+	- [indexFromPos ✅](#indexfrompos)
 	- [posFromIndex ✅](#posfromindex)
 	- [getRelativeIndex ✅](#getrelativeindex)
 	- [getAbsoluteIndex ✅](#getabsoluteindex)
@@ -42,7 +43,6 @@
 	- [dispatchEvent](#dispatchevent)
 	- [getAncestors](#getancestors)
 	- [compareDocumentPosition](#comparedocumentposition)
-	- [indexFromPos](#indexfrompos)
 	- [getBoundingClientRect](#getboundingclientrect)
 	- [destroy](#destroy)
 	- [getLine](#getline)
@@ -510,6 +510,28 @@ assert.strictEqual(root.getRootNode(), root);
 
 </details>
 
+## indexFromPos
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 行号  
+**param**: `number` 列号  
+**returns**: `number`  
+将字符位置转换为行列号。
+
+```js
+// indexFromPos (main)
+var root = Parser.parse('a\nb');
+assert.strictEqual(root.indexFromPos(0, 0), 0);
+assert.strictEqual(root.indexFromPos(0, 1), 1);
+assert.strictEqual(root.indexFromPos(1, 0), 2);
+assert.strictEqual(root.indexFromPos(1, 1), 3);
+assert.strictEqual(root.indexFromPos(2, 0), undefined);
+```
+
+</details>
+
 ## posFromIndex
 
 <details>
@@ -902,28 +924,6 @@ assert(firstElementChild.compareDocumentPosition(lastChild) < 0);
 assert(lastChild.compareDocumentPosition(firstElementChild) > 0);
 assert(firstChild.compareDocumentPosition(lastChild) < 0);
 assert(lastChild.compareDocumentPosition(firstChild) > 0);
-```
-
-</details>
-
-## indexFromPos
-
-<details>
-	<summary>展开</summary>
-
-**param**: `number` 行号  
-**param**: `number` 列号  
-**returns**: `number`  
-将字符位置转换为行列号。
-
-```js
-// indexFromPos (main)
-var root = Parser.parse('a\nb');
-assert.strictEqual(root.indexFromPos(0, 0), 0);
-assert.strictEqual(root.indexFromPos(0, 1), 1);
-assert.strictEqual(root.indexFromPos(1, 0), 2);
-assert.strictEqual(root.indexFromPos(1, 1), 3);
-assert.strictEqual(root.indexFromPos(2, 0), undefined);
 ```
 
 </details>

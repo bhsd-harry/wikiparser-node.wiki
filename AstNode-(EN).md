@@ -25,6 +25,7 @@
 	- [italic](#italic)
 - [Methods](#methods)
 	- [getRootNode ✅](#getrootnode)
+	- [indexFromPos ✅](#indexfrompos)
 	- [posFromIndex ✅](#posfromindex)
 	- [getRelativeIndex ✅](#getrelativeindex)
 	- [getAbsoluteIndex ✅](#getabsoluteindex)
@@ -42,7 +43,6 @@
 	- [dispatchEvent](#dispatchevent)
 	- [getAncestors](#getancestors)
 	- [compareDocumentPosition](#comparedocumentposition)
-	- [indexFromPos](#indexfrompos)
 	- [getBoundingClientRect](#getboundingclientrect)
 	- [destroy](#destroy)
 	- [getLine](#getline)
@@ -510,6 +510,28 @@ assert.strictEqual(root.getRootNode(), root);
 
 </details>
 
+## indexFromPos
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `number` row number  
+**param**: `number` column number  
+**returns**: `number`  
+Converts row and column numbers to character position.
+
+```js
+// indexFromPos (main)
+var root = Parser.parse('a\nb');
+assert.strictEqual(root.indexFromPos(0, 0), 0);
+assert.strictEqual(root.indexFromPos(0, 1), 1);
+assert.strictEqual(root.indexFromPos(1, 0), 2);
+assert.strictEqual(root.indexFromPos(1, 1), 3);
+assert.strictEqual(root.indexFromPos(2, 0), undefined);
+```
+
+</details>
+
 ## posFromIndex
 
 <details>
@@ -904,28 +926,6 @@ assert(firstElementChild.compareDocumentPosition(lastChild) < 0);
 assert(lastChild.compareDocumentPosition(firstElementChild) > 0);
 assert(firstChild.compareDocumentPosition(lastChild) < 0);
 assert(lastChild.compareDocumentPosition(firstChild) > 0);
-```
-
-</details>
-
-## indexFromPos
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` row number  
-**param**: `number` column number  
-**returns**: `number`  
-Converts row and column numbers to character position.
-
-```js
-// indexFromPos (main)
-var root = Parser.parse('a\nb');
-assert.strictEqual(root.indexFromPos(0, 0), 0);
-assert.strictEqual(root.indexFromPos(0, 1), 1);
-assert.strictEqual(root.indexFromPos(1, 0), 2);
-assert.strictEqual(root.indexFromPos(1, 1), 3);
-assert.strictEqual(root.indexFromPos(2, 0), undefined);
 ```
 
 </details>
