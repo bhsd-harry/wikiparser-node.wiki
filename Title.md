@@ -48,10 +48,13 @@ Title 对象由 [Parser.normalizeTitle](./Parser#normalizetitle) 方法生成，
 assert(!Parser.normalizeTitle('').valid);
 assert(!Parser.normalizeTitle('<').valid);
 assert(!Parser.normalizeTitle('&#60;').valid);
-assert(!Parser.normalizeTitle('%3C').valid);
+assert(!Parser.normalizeTitle('%3C', 0, false, undefined, false, true).valid);
 assert(!Parser.normalizeTitle('#a').valid);
 assert(Parser.normalizeTitle('a#a<').valid);
 assert(!Parser.normalizeTitle('&amp;nbsp;').valid);
+assert(
+	!Parser.normalizeTitle('&#x25;25', 0, false, undefined, false, true).valid,
+);
 ```
 
 </details>
@@ -155,8 +158,9 @@ assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
 ```js
 // title
 assert.strictEqual(
-	Parser.normalizeTitle('template:birth _date').title,
-	'Template:Birth_date',
+	Parser.normalizeTitle('file:a _%26#x25;', 0, false, undefined, false, true)
+		.title,
+	'File:A_%',
 );
 ```
 
@@ -228,9 +232,9 @@ assert.equal(title, 'metawiki:Main_Page');
 ```js
 // getRedirection (main)
 var title;
-Parser.redirects.set('A', 'B');
-title = Parser.normalizeTitle('a');
-assert.deepStrictEqual(title.getRedirection(), [true, 'B']);
+Parser.redirects.set('File:A', 'File:B');
+title = Parser.normalizeTitle('media:a');
+assert.deepStrictEqual(title.getRedirection(), [true, 'Media:B']);
 title = Parser.normalizeTitle('c');
 assert.deepStrictEqual(title.getRedirection(), [false, 'C']);
 ```

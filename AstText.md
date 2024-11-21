@@ -383,6 +383,8 @@ assert.equal(firstChild, 'ab');
 var {firstChild} = Parser.parse('abc');
 firstChild.deleteData(-2, 1);
 assert.equal(firstChild, 'ac');
+firstChild.deleteData(1);
+assert.equal(firstChild, 'a');
 ```
 
 </details>

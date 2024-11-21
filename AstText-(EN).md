@@ -384,6 +384,8 @@ Delete part of the string.
 var {firstChild} = Parser.parse('abc');
 firstChild.deleteData(-2, 1);
 assert.equal(firstChild, 'ac');
+firstChild.deleteData(1);
+assert.equal(firstChild, 'a');
 ```
 
 </details>

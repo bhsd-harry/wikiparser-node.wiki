@@ -30,6 +30,7 @@
 	- [:valid](#valid)
 	- [:required](#required)
 	- [:optional](#optional)
+	- [:scope](#scope)
 	- [:is](#is)
 	- [:not](#not)
 	- [:nth-child](#nth-child)
@@ -521,7 +522,7 @@ assert.deepStrictEqual(
 
 </details>
 
-## valid
+## scope
 
 <details>
 	<summary>展开</summary>

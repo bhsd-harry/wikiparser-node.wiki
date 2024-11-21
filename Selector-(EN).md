@@ -30,6 +30,7 @@
 	- [:valid](#valid)
 	- [:required](#required)
 	- [:optional](#optional)
+	- [:scope](#scope)
 	- [:is](#is)
 	- [:not](#not)
 	- [:nth-child](#nth-child)
