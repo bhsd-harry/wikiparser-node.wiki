@@ -54,7 +54,7 @@ import Parser = require('wikiparser-node'); // TypeScript
 	<summary>✅ 展开</summary>
 
 **type**: [`Config | string`](./types#config)  
-指定解析设置的绝对路径或相对于 WikiParser-Node 的路径，或完整的设置对象。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](../blob/main/config/.schema.json) 填入相关内容。
+指定解析设置的绝对路径或相对于 WikiParser-Node 的路径，或完整的设置对象。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) 填入相关内容。
 
 ```js
 // config
@@ -73,7 +73,7 @@ assert.deepStrictEqual(Parser.getConfig(), config);
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-指定语法错误信息需要用到的语言文件的绝对路径或相对于 WikiParser-Node 的路径。默认语言为英文，其他预设的语言包含[简体中文](../blob/main/i18n/zh-hans.json)和[繁体中文](../blob/main/i18n/zh-hant.json)。
+指定语法错误信息需要用到的语言文件的绝对路径或相对于 WikiParser-Node 的路径。默认语言为英文，其他预设的语言包含[简体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json)和[繁体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json)。
 
 ```js
 // i18n
@@ -224,8 +224,8 @@ assert.equal(title, 'zhwp:Template:Lang#參考資料');
 var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
 assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
-wikitext = '{{a}}[[b]]';
-assert.equal(Parser.parse(wikitext, false, 'template').lastChild, '[[b]]');
+wikitext = '{{a}} [[b]] ';
+assert.equal(Parser.parse(wikitext, false, 'template').lastChild, ' [[b]] ');
 ```
 
 </details>

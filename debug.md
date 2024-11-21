@@ -2,13 +2,13 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // debug (main)
-var {firstChild} = Parser.parse('__toc__'),
+var {firstChild: {firstChild}} = Parser.parse('[[file:a]]'),
 	token, cloned;
-assert.equal(firstChild.type, 'double-underscore');
+assert.equal(firstChild.type, 'link-target');
 try {
-	firstChild.setText('');
+	firstChild.setText('a');
 } catch {}
-// assert.equal(firstChild, '__toc__');
+assert.equal(String(firstChild), 'file:a');
 
 token = Parser.parse('{{{!}}').firstChild;
 ({firstChild} = token);

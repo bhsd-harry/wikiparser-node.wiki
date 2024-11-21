@@ -54,7 +54,7 @@ import Parser = require('wikiparser-node'); // TypeScript
 	<summary>✅ Expand</summary>
 
 **type**: [`Config | string`](./types-%28EN%29#config)  
-The absolute path or relative path to the parsing configurations, or a complete configuration object. The default configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](../blob/main/config/.schema.json) for the relevant content.
+The absolute path or relative path to the parsing configurations, or a complete configuration object. The default configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) for the relevant content.
 
 ```js
 // config
@@ -75,7 +75,7 @@ assert.deepStrictEqual(Parser.getConfig(), config);
 	<summary>✅ Expand</summary>
 
 **type**: `string`  
-The absolute path or relative path to the language file used to specify the linting message. The default language is English, and other preset languages include [Simplified Chinese](../blob/main/i18n/zh-hans.json) and [Traditional Chinese](../blob/main/i18n/zh-hant.json).
+The absolute path or relative path to the language file used to specify the linting message. The default language is English, and other preset languages include [Simplified Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json) and [Traditional Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json).
 
 ```js
 // i18n
@@ -226,8 +226,8 @@ Parse wikitext.
 var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
 assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
-wikitext = '{{a}}[[b]]';
-assert.equal(Parser.parse(wikitext, false, 'template').lastChild, '[[b]]');
+wikitext = '{{a}} [[b]] ';
+assert.equal(Parser.parse(wikitext, false, 'template').lastChild, ' [[b]] ');
 ```
 
 </details>
