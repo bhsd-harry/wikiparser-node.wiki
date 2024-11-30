@@ -29,7 +29,7 @@ Header of a section.
 The level of the header, read-only.
 
 ```js
-// name
+// level
 var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.strictEqual(firstChild.level, 2);

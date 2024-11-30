@@ -3,7 +3,7 @@
 
 - [简介](#简介)
 - [type ✅](#type)
-- [name](#name)
+- [name ✅](#name)
 - [属性](#属性)
 - [组合器](#组合器)
 	- [后代选择器](#后代选择器)
@@ -78,12 +78,12 @@ assert.deepStrictEqual(
 # name
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 类比 CSS id 选择器。
 
 ```js
-// name (main)
+// name
 var root = Parser.parse('<ref/><poem/>'),
 	{firstChild} = root;
 assert.equal(firstChild, '<ref/>');

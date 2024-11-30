@@ -29,6 +29,7 @@
 	- [posFromIndex ✅](#posfromindex)
 	- [getRelativeIndex ✅](#getrelativeindex)
 	- [getAbsoluteIndex ✅](#getabsoluteindex)
+	- [getBoundingClientRect ✅](#getboundingclientrect)
 	- [is ✅](#is)
 	- [isEqualNode](#isequalnode)
 	- [after](#after)
@@ -43,7 +44,6 @@
 	- [dispatchEvent](#dispatchevent)
 	- [getAncestors](#getancestors)
 	- [compareDocumentPosition](#comparedocumentposition)
-	- [getBoundingClientRect](#getboundingclientrect)
 	- [destroy](#destroy)
 	- [getLine](#getline)
 
@@ -521,7 +521,7 @@ assert.strictEqual(root.getRootNode(), root);
 Converts row and column numbers to character position.
 
 ```js
-// indexFromPos (main)
+// indexFromPos
 var root = Parser.parse('a\nb');
 assert.strictEqual(root.indexFromPos(0, 0), 0);
 assert.strictEqual(root.indexFromPos(0, 1), 1);
@@ -598,6 +598,34 @@ assert.equal(firstChild, 'b');
 assert.strictEqual(root.getAbsoluteIndex(), 0);
 assert.strictEqual(lastChild.getAbsoluteIndex(), 1);
 assert.strictEqual(firstChild.getAbsoluteIndex(), 3);
+```
+
+</details>
+
+## getBoundingClientRect
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: `{top: number, left: number, height: number, width: number}`  
+Get the row and column position and size of the current node.
+
+```js
+// getBoundingClientRect
+var {firstChild, lastChild} = Parser.parse('a\n[[b]]');
+assert.equal(lastChild, '[[b]]');
+assert.deepStrictEqual(firstChild.getBoundingClientRect(), {
+	top: 0,
+	left: 0,
+	height: 2,
+	width: 0,
+});
+assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
+	top: 1,
+	left: 0,
+	height: 1,
+	width: 5,
+});
 ```
 
 </details>
@@ -926,34 +954,6 @@ assert(firstElementChild.compareDocumentPosition(lastChild) < 0);
 assert(lastChild.compareDocumentPosition(firstElementChild) > 0);
 assert(firstChild.compareDocumentPosition(lastChild) < 0);
 assert(lastChild.compareDocumentPosition(firstChild) > 0);
-```
-
-</details>
-
-## getBoundingClientRect
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `{top: number, left: number, height: number, width: number}`  
-Get the row and column position and size of the current node.
-
-```js
-// getBoundingClientRect (main)
-var {firstChild, lastChild} = Parser.parse('a\n[[b]]');
-assert.equal(lastChild, '[[b]]');
-assert.deepStrictEqual(firstChild.getBoundingClientRect(), {
-	top: 0,
-	left: 0,
-	height: 2,
-	width: 0,
-});
-assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
-	top: 1,
-	left: 0,
-	height: 1,
-	width: 5,
-});
 ```
 
 </details>

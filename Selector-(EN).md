@@ -3,7 +3,7 @@
 
 - [Introduction](#introduction)
 - [type ✅](#type)
-- [name](#name)
+- [name ✅](#name)
 - [attribute](#attribute)
 - [combinator](#combinator)
 	- [descendant combinator](#descendant-combinator)
@@ -78,12 +78,12 @@ assert.deepStrictEqual(
 # name
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 Similar to CSS id selector.
 
 ```js
-// name (main)
+// name
 var root = Parser.parse('<ref/><poem/>'),
 	{firstChild} = root;
 assert.equal(firstChild, '<ref/>');

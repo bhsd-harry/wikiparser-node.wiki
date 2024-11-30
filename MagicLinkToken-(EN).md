@@ -3,6 +3,7 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [innerText ✅](#innertext)
 	- [link ✅](#link)
 	- [protocol](#protocol)
 - [Methods](#methods)
