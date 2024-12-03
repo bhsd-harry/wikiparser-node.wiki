@@ -500,8 +500,8 @@ assert.deepStrictEqual(firstChild.getValue(1), 'c');
 **param**: `string` Parameter value  
 Insert anonymous parameter.
 
-```js (main)
-// newAnonArg
+```js
+// newAnonArg (main)
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
 firstChild.newAnonArg('b');

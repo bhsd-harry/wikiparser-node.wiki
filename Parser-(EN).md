@@ -254,7 +254,7 @@ Determine whether it is an [interwiki link](https://www.mediawiki.org/wiki/Manua
 ```js
 // isInterwiki (main)
 // Interwiki prefixes depend on the specific settings of each MediaWiki site
-Parser.config = 'moegirl';
+Parser.config = 'zhwiki';
 assert.deepStrictEqual(
 	Parser.isInterwiki('mw :Main Page'),
 	Object.assign(['mw :', 'mw'], {
