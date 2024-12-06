@@ -196,6 +196,7 @@ assert.deepEqual(b.lint(), [
 		fix: {
 			range: [26, 28],
 			text: '',
+			desc: 'remove',
 		},
 	},
 	{

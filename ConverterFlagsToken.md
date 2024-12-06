@@ -109,6 +109,7 @@ assert.deepStrictEqual(flags.lint(), [
 		fix: {
 			range: [2, 3],
 			text: 'H',
+			desc: 'uppercase',
 		},
 	},
 ]);

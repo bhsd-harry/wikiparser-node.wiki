@@ -148,6 +148,7 @@ assert.deepEqual(td.lint(), [
 		fix: {
 			range: [4, 9],
 			text: '\na\n|b',
+			desc: 'newline',
 		},
 	},
 ]);

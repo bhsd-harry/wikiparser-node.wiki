@@ -81,6 +81,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 		fix: {
 			range: [13, 15],
 			text: '',
+			desc: 'remove',
 		},
 	},
 ]);

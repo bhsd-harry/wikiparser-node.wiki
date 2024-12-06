@@ -226,6 +226,7 @@ assert.deepStrictEqual(attrs.lint(), [
 		fix: {
 			range: [3, 15],
 			text: '',
+			desc: 'remove',
 		},
 	},
 	{

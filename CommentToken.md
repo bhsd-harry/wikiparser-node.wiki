@@ -107,6 +107,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 		fix: {
 			range: [4, 4],
 			text: '-->',
+			desc: 'close',
 		},
 	},
 ]);

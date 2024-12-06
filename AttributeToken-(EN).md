@@ -186,6 +186,7 @@ assert.deepStrictEqual(style.lint(), [
 		fix: {
 			range: [70, 70],
 			text: '"',
+			desc: 'close',
 		},
 	},
 	{

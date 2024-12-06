@@ -148,6 +148,7 @@ assert.deepStrictEqual(br.lint(), [
 		fix: {
 			range: [6, 7],
 			text: '',
+			desc: 'open',
 		},
 	},
 ]);

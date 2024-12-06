@@ -115,4 +115,7 @@ Fix suggestion for grammar error.
 **property**: `text` replacement text  
 **type**: `string`  
 
+**property**: `desc` description  
+**type**: `string`  
+
 </details>

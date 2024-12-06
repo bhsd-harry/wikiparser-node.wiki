@@ -115,4 +115,7 @@
 **property**: `text` 替换文本  
 **type**: `string`  
 
+**property**: `desc` 描述  
+**type**: `string`  
+
 </details>

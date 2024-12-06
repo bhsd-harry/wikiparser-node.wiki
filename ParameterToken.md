@@ -143,6 +143,7 @@ assert.deepStrictEqual(parameter.lint(), [
 		fix: {
 			range: [28, 29],
 			text: '{{=}}',
+			desc: 'escape',
 		},
 	},
 ]);
