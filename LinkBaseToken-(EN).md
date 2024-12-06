@@ -145,6 +145,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 24,
 		endIndex: 24,
+		suggestions: [
+			{
+				desc: 'decode',
+				range: [2, 24],
+				text: 'category:a{{lj|a}}#b',
+			},
+		],
 	},
 	{
 		rule: 'pipe-like',

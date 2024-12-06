@@ -105,11 +105,15 @@ assert.equal(firstChild, '<br>');
 
 ```js
 // lint
-var {childNodes: [h1, br, i, big]} = Parser.parse(`<h1/></br/><i></big>`);
+var [h1, li, i, big, i2, wbr] = Parser.parse(`<h1/></li/><i></big><i>
+{|</wbr>
+|}`).querySelectorAll('html');
 assert.equal(h1, '<h1/>');
-assert.equal(br, '</br/>');
+assert.equal(li, '</li/>');
 assert.equal(i, '<i>');
 assert.equal(big, '</big>');
+assert.equal(i2, '<i>');
+assert.equal(wbr, '</wbr>');
 assert.deepStrictEqual(h1.lint(), [
 	{
 		rule: 'h1',
@@ -121,6 +125,13 @@ assert.deepStrictEqual(h1.lint(), [
 		endLine: 0,
 		endCol: 5,
 		endIndex: 5,
+		suggestions: [
+			{
+				desc: 'h2',
+				range: [2, 3],
+				text: '2',
+			},
+		],
 	},
 	{
 		rule: 'unmatched-tag',
@@ -132,9 +143,21 @@ assert.deepStrictEqual(h1.lint(), [
 		endLine: 0,
 		endCol: 5,
 		endIndex: 5,
+		suggestions: [
+			{
+				desc: 'no self-closing',
+				range: [3, 4],
+				text: '',
+			},
+			{
+				desc: 'close',
+				range: [3, 5],
+				text: '></h1>',
+			},
+		],
 	},
 ]);
-assert.deepStrictEqual(br.lint(), [
+assert.deepStrictEqual(li.lint(), [
 	{
 		rule: 'unmatched-tag',
 		severity: 'error',
@@ -145,11 +168,18 @@ assert.deepStrictEqual(br.lint(), [
 		endLine: 0,
 		endCol: 11,
 		endIndex: 11,
-		fix: {
-			range: [6, 7],
-			text: '',
-			desc: 'open',
-		},
+		suggestions: [
+			{
+				desc: 'open',
+				range: [6, 7],
+				text: '',
+			},
+			{
+				desc: 'no self-closing',
+				range: [9, 10],
+				text: '',
+			},
+		],
 	},
 ]);
 assert.deepStrictEqual(i.lint(), [
@@ -194,6 +224,60 @@ assert.deepStrictEqual(big.lint(), [
 		endLine: 0,
 		endCol: 20,
 		endIndex: 20,
+	},
+]);
+assert.deepStrictEqual(i2.lint(), [
+	{
+		rule: 'unmatched-tag',
+		severity: 'error',
+		message: 'unclosed tag',
+		startLine: 0,
+		startCol: 20,
+		startIndex: 20,
+		endLine: 0,
+		endCol: 23,
+		endIndex: 23,
+		suggestions: [
+			{
+				desc: 'close',
+				range: [21, 21],
+				text: '/',
+			},
+		],
+	},
+]);
+assert.deepStrictEqual(wbr.lint(), [
+	{
+		rule: 'parsing-order',
+		severity: 'error',
+		message: 'HTML tag in table attributes',
+		startLine: 1,
+		startCol: 2,
+		startIndex: 26,
+		endLine: 1,
+		endCol: 8,
+		endIndex: 32,
+		fix: {
+			desc: 'remove',
+			range: [26, 32],
+			text: '',
+		},
+	},
+	{
+		rule: 'unmatched-tag',
+		severity: 'error',
+		message: 'tag that is both closing and self-closing',
+		startLine: 1,
+		startCol: 2,
+		startIndex: 26,
+		endLine: 1,
+		endCol: 8,
+		endIndex: 32,
+		fix: {
+			desc: 'open',
+			range: [27, 28],
+			text: '',
+		},
 	},
 ]);
 ```

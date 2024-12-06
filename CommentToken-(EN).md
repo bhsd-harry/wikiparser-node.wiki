@@ -104,11 +104,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 4,
 		endIndex: 4,
-		fix: {
-			range: [4, 4],
-			text: '-->',
-			desc: 'close',
-		},
+		suggestions: [
+			{
+				range: [4, 4],
+				text: '-->',
+				desc: 'close',
+			},
+		],
 	},
 ]);
 ```

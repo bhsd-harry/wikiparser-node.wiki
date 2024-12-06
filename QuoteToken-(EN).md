@@ -66,7 +66,7 @@ Report potential grammar errors.
 
 ```js
 // lint
-var {lastChild} = Parser.parse("''''");
+var {firstChild: {firstChild: {lastChild}}} = Parser.parse("==''''==");
 assert.equal(lastChild, "'''");
 assert.deepStrictEqual(lastChild.lint(), [
 	{
@@ -74,16 +74,39 @@ assert.deepStrictEqual(lastChild.lint(), [
 		severity: 'error',
 		message: `lonely "'"`,
 		startLine: 0,
-		startCol: 0,
-		startIndex: 0,
+		startCol: 2,
+		startIndex: 2,
 		endLine: 0,
-		endCol: 1,
-		endIndex: 1,
+		endCol: 3,
+		endIndex: 3,
 		suggestions: [
 			{
 				desc: 'escape',
-				range: [0, 1],
+				range: [2, 3],
 				text: '&apos;',
+			},
+			{
+				desc: 'remove',
+				range: [2, 3],
+				text: '',
+			},
+		],
+	},
+	{
+		rule: 'bold-header',
+		severity: 'warning',
+		message: 'bold in section header',
+		startLine: 0,
+		startCol: 3,
+		startIndex: 3,
+		endLine: 0,
+		endCol: 6,
+		endIndex: 6,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [3, 6],
+				text: '',
 			},
 		],
 	},

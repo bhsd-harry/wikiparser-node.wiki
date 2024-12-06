@@ -160,9 +160,9 @@ assert.equal(param, '1px');
 
 ```js
 // lint
-var param = Parser.parse('[[file:a|link=%25]]')
+var param = Parser.parse('[[file:a|link=%25%]]')
 	.querySelector('image-parameter');
-assert.equal(param, 'link=%25');
+assert.equal(param, 'link=%25%');
 assert.deepStrictEqual(param.lint(), [
 	{
 		rule: 'url-encoding',
@@ -172,8 +172,15 @@ assert.deepStrictEqual(param.lint(), [
 		startCol: 9,
 		startIndex: 9,
 		endLine: 0,
-		endCol: 17,
-		endIndex: 17,
+		endCol: 18,
+		endIndex: 18,
+		suggestions: [
+			{
+				desc: 'decode',
+				range: [9, 18],
+				text: 'link=%%',
+			},
+		],
 	},
 ]);
 ```

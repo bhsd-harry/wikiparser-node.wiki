@@ -301,6 +301,32 @@ assert.deepStrictEqual(Parser.parse('中http://a').firstChild.lint(), [
 		],
 	},
 ]);
+
+assert.deepStrictEqual(Parser.parse('pmid: 1').firstChild.lint(), [
+	{
+		rule: 'lonely-http',
+		severity: 'error',
+		message: 'lonely "PMID"',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 4,
+		endIndex: 4,
+		suggestions: [
+			{
+				desc: 'uppercase',
+				range: [0, 4],
+				text: 'PMID',
+			},
+			{
+				desc: 'whitespace',
+				range: [4, 5],
+				text: ' ',
+			},
+		],
+	},
+]);
 ```
 
 </details>

@@ -68,11 +68,15 @@ Report potential grammar errors.
 
 ```js
 // lint
-var header = Parser.parse(`<p
+var [h2, h1, h3] = Parser.parse(`<p
 =a''==
->`).querySelector('heading');
-assert.equal(header, "=a''==");
-assert.deepStrictEqual(header.lint(), [
+>
+= b =
+===== c'' ===`).querySelectorAll('heading');
+assert.equal(h2, "=a''==");
+assert.equal(h1, '= b =');
+assert.equal(h3, "===== c'' ===");
+assert.deepStrictEqual(h2.lint(), [
 	{
 		rule: 'h1',
 		severity: 'error',
@@ -94,6 +98,18 @@ assert.deepStrictEqual(header.lint(), [
 		endLine: 1,
 		endCol: 5,
 		endIndex: 8,
+		suggestions: [
+			{
+				desc: 'h1',
+				range: [7, 8],
+				text: '',
+			},
+			{
+				desc: 'h2',
+				range: [4, 4],
+				text: '=',
+			},
+		],
 	},
 	{
 		rule: 'parsing-order',
@@ -116,6 +132,72 @@ assert.deepStrictEqual(header.lint(), [
 		endLine: 1,
 		endCol: 4,
 		endIndex: 7,
+		fix: {
+			desc: 'close',
+			range: [8, 8],
+			text: "''",
+		},
+	},
+]);
+assert.deepStrictEqual(h1.lint(), [
+	{
+		rule: 'h1',
+		severity: 'error',
+		message: '<h1>',
+		startLine: 3,
+		startCol: 1,
+		startIndex: 13,
+		endLine: 3,
+		endCol: 4,
+		endIndex: 16,
+		suggestions: [
+			{
+				desc: 'h2',
+				range: [13, 16],
+				text: '= b =',
+			},
+		],
+	},
+]);
+assert.deepStrictEqual(h3.lint(), [
+	{
+		rule: 'unbalanced-header',
+		severity: 'error',
+		message: 'unbalanced "=" in a section header',
+		startLine: 4,
+		startCol: 3,
+		startIndex: 21,
+		endLine: 4,
+		endCol: 10,
+		endIndex: 28,
+		suggestions: [
+			{
+				desc: 'h3',
+				range: [21, 23],
+				text: '',
+			},
+			{
+				desc: 'h5',
+				range: [28, 28],
+				text: '==',
+			},
+		],
+	},
+	{
+		rule: 'format-leakage',
+		severity: 'error',
+		message: 'unbalanced italic apostrophes in a section header',
+		startLine: 4,
+		startCol: 7,
+		startIndex: 25,
+		endLine: 4,
+		endCol: 9,
+		endIndex: 27,
+		fix: {
+			desc: 'remove',
+			range: [25, 27],
+			text: '',
+		},
 	},
 ]);
 ```

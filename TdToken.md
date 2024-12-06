@@ -134,7 +134,7 @@ assert.equal(td, '\n|a');
 // lint
 var td = Parser.parse('{|\n|\na||b\n|}').querySelector('td');
 assert.equal(td, '\n|\na||b');
-assert.deepEqual(td.lint(), [
+assert.deepStrictEqual(td.lint(), [
 	{
 		rule: 'pipe-like',
 		severity: 'error',

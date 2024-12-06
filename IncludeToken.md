@@ -137,9 +137,27 @@ assert(firstChild.hidden);
 
 ```js
 // lint
-var include = Parser.parse('<includeonly>a');
-assert.equal(include, '<includeonly>a');
-assert.deepEqual(include.lint(), [
+var include = Parser.parse('<includeonly name=a>a');
+assert.equal(include, '<includeonly name=a>a');
+assert.deepStrictEqual(include.lint(), [
+	{
+		rule: 'no-ignored',
+		severity: 'warning',
+		message: 'useless attribute',
+		startLine: 0,
+		startCol: 12,
+		startIndex: 12,
+		endLine: 0,
+		endCol: 19,
+		endIndex: 19,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [12, 19],
+				text: '',
+			},
+		],
+	},
 	{
 		rule: 'unclosed-comment',
 		severity: 'error',
@@ -148,12 +166,12 @@ assert.deepEqual(include.lint(), [
 		startCol: 0,
 		startIndex: 0,
 		endLine: 0,
-		endCol: 14,
-		endIndex: 14,
+		endCol: 21,
+		endIndex: 21,
 		suggestions: [
 			{
 				desc: 'close',
-				range: [14, 14],
+				range: [21, 21],
 				text: '</includeonly>',
 			},
 		],

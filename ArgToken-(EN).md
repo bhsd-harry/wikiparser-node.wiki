@@ -82,10 +82,10 @@ Report potential grammar errors.
 
 ```js
 // lint
-var noinclude = Parser.parse('{{{a}}}').firstChild,
+var noinclude = Parser.parse('{{{a|b}}}').firstChild,
 	include = Parser.parse('{{{a|b|c}}}', true).firstChild;
-assert.equal(noinclude, '{{{a}}}');
-assert.deepEqual(noinclude.lint(), [
+assert.equal(noinclude, '{{{a|b}}}');
+assert.deepStrictEqual(noinclude.lint(), [
 	{
 		rule: 'no-arg',
 		severity: 'error',
@@ -94,12 +94,19 @@ assert.deepEqual(noinclude.lint(), [
 		startCol: 0,
 		startIndex: 0,
 		endLine: 0,
-		endCol: 7,
-		endIndex: 7,
+		endCol: 9,
+		endIndex: 9,
+		suggestions: [
+			{
+				desc: 'expand',
+				range: [0, 9],
+				text: 'b',
+			},
+		],
 	},
 ]);
 assert.equal(include, '{{{a|b|c}}}');
-assert.deepEqual(include.lint(), [
+assert.deepStrictEqual(include.lint(), [
 	{
 		rule: 'no-ignored',
 		severity: 'error',

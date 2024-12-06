@@ -158,7 +158,7 @@ var [a, b] = Parser.parse(`{{#invoke:[a]}}{{#invoke:b#b|b|b=1|b=2}}`)
 	.querySelectorAll('magic-word');
 assert.equal(a, '{{#invoke:[a]}}');
 assert.equal(b, '{{#invoke:b#b|b|b=1|b=2}}');
-assert.deepEqual(a.lint(), [
+assert.deepStrictEqual(a.lint(), [
 	{
 		rule: 'invalid-invoke',
 		severity: 'error',
@@ -182,7 +182,7 @@ assert.deepEqual(a.lint(), [
 		endIndex: 15,
 	},
 ]);
-assert.deepEqual(b.lint(), [
+assert.deepStrictEqual(b.lint(), [
 	{
 		rule: 'no-ignored',
 		severity: 'error',
@@ -209,6 +209,13 @@ assert.deepEqual(b.lint(), [
 		endLine: 0,
 		endCol: 34,
 		endIndex: 34,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [30, 34],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',
@@ -220,6 +227,13 @@ assert.deepEqual(b.lint(), [
 		endLine: 0,
 		endCol: 38,
 		endIndex: 38,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [34, 38],
+				text: '',
+			},
+		],
 	},
 ]);
 ```

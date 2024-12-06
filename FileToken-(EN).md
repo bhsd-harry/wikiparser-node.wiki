@@ -176,6 +176,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 45,
 		endIndex: 45,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [43, 45],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',
@@ -187,6 +194,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 47,
 		endIndex: 47,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [45, 47],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',
@@ -198,6 +212,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 18,
 		endIndex: 18,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [8, 18],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',
@@ -209,6 +230,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 25,
 		endIndex: 25,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [18, 25],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',
@@ -220,6 +248,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 30,
 		endIndex: 30,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [25, 30],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',
@@ -231,6 +266,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 35,
 		endIndex: 35,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [30, 35],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',
@@ -242,6 +284,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 39,
 		endIndex: 39,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [35, 39],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',
@@ -253,6 +302,13 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endLine: 0,
 		endCol: 43,
 		endIndex: 43,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [39, 43],
+				text: '',
+			},
+		],
 	},
 ]);
 ```

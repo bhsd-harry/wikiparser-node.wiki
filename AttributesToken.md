@@ -210,8 +210,8 @@ assert.strictEqual(attrs.getAttr('showthumbnails'), true);
 
 ```js
 // lint
-var attrs = Parser.parse('</p id=a / id=b>').querySelector('html-attrs');
-assert.equal(attrs, ' id=a / id=b');
+var attrs = Parser.parse('</p id=a / id=a>').querySelector('html-attrs');
+assert.equal(attrs, ' id=a / id=a');
 assert.deepStrictEqual(attrs.lint(), [
 	{
 		rule: 'no-ignored',
@@ -223,11 +223,18 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 15,
 		endIndex: 15,
-		fix: {
-			range: [3, 15],
-			text: '',
-			desc: 'remove',
-		},
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [3, 15],
+				text: '',
+			},
+			{
+				desc: 'open',
+				range: [1, 2],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-ignored',
@@ -257,6 +264,13 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 8,
 		endIndex: 8,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [4, 8],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',
@@ -268,6 +282,11 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 15,
 		endIndex: 15,
+		fix: {
+			desc: 'remove',
+			range: [11, 15],
+			text: '',
+		},
 	},
 ]);
 ```

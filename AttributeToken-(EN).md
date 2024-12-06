@@ -113,12 +113,12 @@ Report potential grammar errors.
 // lint
 var [lang, tabindex, align, style] = Parser.parse(`<p
 xml:lang=zh
-tabindex=1
+tabindex="1"
 align=center
 style="cursor:url('cursor.png')>`)
 	.querySelectorAll('html-attr');
 assert.equal(lang, 'xml:lang=zh');
-assert.equal(tabindex, 'tabindex=1');
+assert.equal(tabindex, 'tabindex="1"');
 assert.equal(align, 'align=center');
 assert.equal(style, `style="cursor:url('cursor.png')`);
 assert.deepStrictEqual(lang.lint(), [
@@ -132,6 +132,13 @@ assert.deepStrictEqual(lang.lint(), [
 		endLine: 1,
 		endCol: 8,
 		endIndex: 11,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [3, 14],
+				text: '',
+			},
+		],
 	},
 ]);
 assert.deepStrictEqual(tabindex.lint(), [
@@ -140,20 +147,20 @@ assert.deepStrictEqual(tabindex.lint(), [
 		severity: 'error',
 		message: 'nonzero tabindex',
 		startLine: 2,
-		startCol: 9,
-		startIndex: 24,
+		startCol: 10,
+		startIndex: 25,
 		endLine: 2,
-		endCol: 10,
-		endIndex: 25,
+		endCol: 11,
+		endIndex: 26,
 		suggestions: [
 			{
 				desc: 'remove',
-				range: [15, 25],
+				range: [15, 27],
 				text: '',
 			},
 			{
 				desc: '0 tabindex',
-				range: [24, 25],
+				range: [25, 26],
 				text: '0',
 			},
 		],
@@ -166,10 +173,10 @@ assert.deepStrictEqual(align.lint(), [
 		message: 'obsolete attribute',
 		startLine: 3,
 		startCol: 0,
-		startIndex: 26,
+		startIndex: 28,
 		endLine: 3,
 		endCol: 5,
-		endIndex: 31,
+		endIndex: 33,
 	},
 ]);
 assert.deepStrictEqual(style.lint(), [
@@ -179,15 +186,17 @@ assert.deepStrictEqual(style.lint(), [
 		message: 'unclosed quotes',
 		startLine: 4,
 		startCol: 6,
-		startIndex: 45,
+		startIndex: 47,
 		endLine: 4,
 		endCol: 31,
-		endIndex: 70,
-		fix: {
-			range: [70, 70],
-			text: '"',
-			desc: 'close',
-		},
+		endIndex: 72,
+		suggestions: [
+			{
+				range: [72, 72],
+				text: '"',
+				desc: 'close',
+			},
+		],
 	},
 	{
 		rule: 'insecure-style',
@@ -195,10 +204,10 @@ assert.deepStrictEqual(style.lint(), [
 		message: 'insecure style',
 		startLine: 4,
 		startCol: 7,
-		startIndex: 46,
+		startIndex: 48,
 		endLine: 4,
 		endCol: 31,
-		endIndex: 70,
+		endIndex: 72,
 	},
 ]);
 ```
