@@ -281,7 +281,7 @@ assert.deepStrictEqual(Parser.parse('ftp://a]').lastChild.lint(), [
 	},
 ]);
 
-assert.deepStrictEqual(Parser.parse('中http://a').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse('中HTTP://a').firstChild.lint(), [
 	{
 		rule: 'lonely-http',
 		severity: 'error',
