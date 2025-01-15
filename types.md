@@ -29,10 +29,10 @@
 **type**: `Record<string, number>`  
 
 **property**: `parserFunction` 解析器函数  
-**type**: `[Record<string, string>, string[], string[], string[]]`  
+**type**: `[Record<string, string>, Record<string, string>, string[], string[]]`  
 
 **property**: `doubleUnderscore` 状态开关  
-**type**: `[string[], string[]]`  
+**type**: `[string[], string[], Record<string, string>?, Record<string, string>?]`  
 
 **property**: `protocol` 外部链接协议  
 **type**: `string`  

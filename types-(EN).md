@@ -29,10 +29,10 @@ Parse configuration.
 **type**: `Record<string, number>`  
 
 **property**: `parserFunction` parser functions  
-**type**: `[Record<string, string>, string[], string[], string[]]`  
+**type**: `[Record<string, string>, Record<string, string>, string[], string[]]`  
 
 **property**: `doubleUnderscore` behavior switches  
-**type**: `[string[], string[]]`  
+**type**: `[string[], string[], Record<string, string>?, Record<string, string>?]`  
 
 **property**: `protocol` external link protocol  
 **type**: `string`  
