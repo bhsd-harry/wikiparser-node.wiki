@@ -252,6 +252,8 @@ assert.equal(Parser.parse(wikitext, false, 'template').lastChild, ' [[b]] ');
 ```js
 // isInterwiki (main)
 Parser.config = 'zhwiki'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
+Parser.getConfig();
+Parser.config.interwiki.push('mw');
 assert.deepStrictEqual(
 	Parser.isInterwiki('mw :Main Page'),
 	Object.assign(['mw :', 'mw'], {

@@ -102,6 +102,8 @@ Interwiki prefix.
 var firstChild;
 // Interwiki prefixes depend on the specific settings of each MediaWiki site
 Parser.config = 'moegirl';
+Parser.getConfig();
+Parser.config.interwiki.push('zhwp', 'enwp');
 ({firstChild} = Parser.parse('[[zhwp:a]]'));
 assert.strictEqual(firstChild.interwiki, 'zhwp');
 firstChild.interwiki = 'enwp';
@@ -286,6 +288,8 @@ Convert to HTML.
 // toHtml (main)
 var firstChild, lastChild;
 Parser.config = 'enwiki';
+Parser.getConfig();
+Parser.config.interwiki.push('mw');
 ({firstChild, lastChild} = Parser.parse('[[mw:"?| c ]][[ #< ]]'));
 assert.strictEqual(
 	firstChild.toHtml(),
