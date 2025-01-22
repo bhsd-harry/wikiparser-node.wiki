@@ -80,6 +80,8 @@ assert.strictEqual(title.ns, 10);
 // ns (main)
 var title;
 Parser.config = 'zhwiki';
+Parser.getConfig();
+Parser.config.interwiki.push('mw');
 title = Parser.normalizeTitle('mw:File:a');
 assert.strictEqual(title.ns, 6);
 title.ns = 0;
@@ -107,9 +109,11 @@ assert.strictEqual(title.fragment, '<');
 ```js
 // fragment (main)
 var title;
-title = Parser.normalizeTitle('#%3C');
+title = Parser.normalizeTitle('a#%3C');
 title.fragment = 'a%20 b&nbsp;';
-assert.equal(title, '#a_b');
+assert.equal(title, 'A#a_b');
+title.fragment = undefined;
+assert.equal(title, 'A');
 ```
 
 </details>
@@ -208,6 +212,8 @@ Interwiki prefix of the title. Note that it does not contain `:` and will be emp
 var title;
 assert.strictEqual(Parser.normalizeTitle('mw:Main Page', 0).interwiki, '');
 Parser.config = 'zhwiki';
+Parser.getConfig();
+Parser.config.interwiki.push('mw', 'metawiki');
 title = Parser.normalizeTitle('mw:Main Page');
 assert.strictEqual(title.interwiki, 'mw');
 title.interwiki = 'metawiki';
@@ -235,6 +241,10 @@ var title;
 Parser.redirects.set('File:A', 'File:B');
 title = Parser.normalizeTitle('media:a');
 assert.deepStrictEqual(title.getRedirection(), [true, 'Media:B']);
+Parser.conversionTable.set('漢', '汉');
+Parser.redirects.set('汉', 'Chinese');
+title = Parser.normalizeTitle('漢');
+assert.deepStrictEqual(title.getRedirection(), [true, 'Chinese']);
 title = Parser.normalizeTitle('c');
 assert.deepStrictEqual(title.getRedirection(), [false, 'C']);
 ```
@@ -365,8 +375,13 @@ Get the URL of the title.
 // getUrl (main)
 var title = Parser.normalizeTitle('?/a#b');
 assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
+Parser.redirects.set('C', 'D#C');
+title = Parser.normalizeTitle('C');
+assert.strictEqual(title.getUrl(), '/wiki/D#C');
 title = Parser.normalizeTitle('#<');
 assert.strictEqual(title.getUrl(), '#%3C');
+title = Parser.normalizeTitle('');
+assert.strictEqual(title.getUrl(), '');
 ```
 
 </details>

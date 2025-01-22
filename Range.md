@@ -137,6 +137,13 @@ assert.deepStrictEqual({...range}, {
 	step: 3,
 });
 assert.deepStrictEqual(range.applyTo(target), [0]);
+range = new Range(' -4n-0 ');
+assert.deepStrictEqual({...range}, {
+	start: 0,
+	end: 4,
+	step: 4,
+});
+assert.deepStrictEqual(range.applyTo(target), [0]);
 range = new Range(' n ');
 assert.deepStrictEqual({...range}, {
 	start: 0,

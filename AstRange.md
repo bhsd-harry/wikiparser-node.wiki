@@ -677,6 +677,16 @@ var root = Parser.parse('abc'),
 	{firstChild} = root,
 	range = root.createRange();
 assert.equal(firstChild, 'abc');
+range.setStart(firstChild, 0);
+range.setEnd(firstChild, 0);
+assert.equal(range, '');
+assert.deepStrictEqual(range.extractContents(), []);
+range.setEnd(firstChild, 3);
+assert.equal(range, 'abc');
+assert.deepStrictEqual(
+	range.extractContents(),
+	[root.createTextNode('abc')],
+);
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
 assert.equal(range, 'b');
@@ -684,7 +694,6 @@ assert.deepStrictEqual(
 	range.extractContents(),
 	[root.createTextNode('b')],
 );
-assert.equal(range, 'b');
 range.setEnd(root, 3);
 assert.equal(range, 'bc');
 assert.deepStrictEqual(range.extractContents(), [

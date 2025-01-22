@@ -2,6 +2,7 @@
 - [Properties](#properties)
 	- [type ✅](#type)
 - [Methods](#methods)
+	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
 
 # Other Languages
@@ -42,6 +43,23 @@ assert.strictEqual(firstChild.type, 'table-syntax');
 </details>
 
 # Methods
+
+## lint
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
+Report potential grammar errors.
+
+```js
+// lint
+var {firstChild: {firstChild}} = Parser.parse('{|\n|}');
+assert.equal(firstChild, '{|');
+assert.deepStrictEqual(firstChild.lint(), []);
+```
+
+</details>
 
 ## cloneNode
 

@@ -5,6 +5,9 @@
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
+	- [setTarget](#settarget)
+	- [setFragment](#setfragment)
+	- [setLinkText](#setlinktext)
 
 # Other Languages
 
@@ -102,6 +105,65 @@ Deep clone the node.
 var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
 assert.equal(lastChild, '[[a|b]]');
 assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
+```
+
+</details>
+
+## setTarget
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string`  
+Set the target page name.
+
+```js
+// setTarget (main)
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
+assert.equal(lastChild, '[[a]]');
+lastChild.setTarget('b');
+assert.equal(lastChild, '[[b]]');
+lastChild.setTarget('category:c');
+assert.equal(lastChild, '[[category:c]]');
+```
+
+</details>
+
+## setFragment
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string`  
+Set fragment.
+
+```js
+// setFragment (main)
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a#a]]');
+assert.equal(lastChild, '[[a#a]]');
+lastChild.setFragment();
+// this method will normalize the target page name
+assert.equal(lastChild, '[[A]]');
+lastChild.setFragment('b');
+assert.equal(lastChild, '[[A#b]]');
+```
+
+</details>
+
+## setLinkText
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string`  
+Remove the useless displayed link text.
+
+```js
+// setLinkText (main)
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
+assert.equal(lastChild, '[[a|b]]');
+lastChild.setLinkText();
+assert.equal(lastChild, '[[a]]');
 ```
 
 </details>

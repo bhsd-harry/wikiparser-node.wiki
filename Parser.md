@@ -137,7 +137,7 @@ assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 ```js
 // redirects (main)
 var title;
-Parser.redirects.set('main_page', 'project : 首页#EN');
+Parser.redirects = new Map([['main_page', 'project : 首页#EN']]);
 title = Parser.normalizeTitle('main page');
 assert.strictEqual(title.title, 'Project:首页');
 assert.strictEqual(title.toString(), 'Project:首页#EN');
@@ -202,6 +202,8 @@ assert.deepStrictEqual({...title}, {
 var title;
 // 跨维基前缀依赖每个MediaWiki站点具体的设定
 Parser.config = 'moegirl';
+Parser.getConfig();
+Parser.config.interwiki.push('zhwp');
 title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
 assert.equal(title, 'zhwp:Template:Lang#參考資料');
 ```
@@ -226,6 +228,8 @@ assert.strictEqual(Parser.parse(wikitext).text(), 'n');
 assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
 wikitext = '{{a}} [[b]] ';
 assert.equal(Parser.parse(wikitext, false, 'template').lastChild, ' [[b]] ');
+// 存在未知阶段时会解析到最后一个阶段
+assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
 ```
 
 </details>

@@ -5,6 +5,9 @@
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
+	- [setTarget](#settarget)
+	- [setFragment](#setfragment)
+	- [setLinkText](#setlinktext)
 
 # Other Languages
 
@@ -102,6 +105,64 @@ assert.deepStrictEqual(lastChild.lint(), [
 var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
 assert.equal(lastChild, '[[a|b]]');
 assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
+```
+
+</details>
+
+## setTarget
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string`  
+设置链接目标。
+
+```js
+// setTarget (main)
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
+assert.equal(lastChild, '[[a]]');
+lastChild.setTarget('b');
+assert.equal(lastChild, '[[b]]');
+lastChild.setTarget('category:c');
+assert.equal(lastChild, '[[category:c]]');
+```
+
+</details>
+
+## setFragment
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string`  
+设置fragment。
+
+```js
+// setFragment (main)
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a#a]]');
+assert.equal(lastChild, '[[a#a]]');
+lastChild.setFragment();
+assert.equal(lastChild, '[[A]]'); // 这个方法会同时规范化页面名
+lastChild.setFragment('b');
+assert.equal(lastChild, '[[A#b]]');
+```
+
+</details>
+
+## setLinkText
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string`  
+移除无效的链接显示文字。
+
+```js
+// setLinkText (main)
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
+assert.equal(lastChild, '[[a|b]]');
+lastChild.setLinkText();
+assert.equal(lastChild, '[[a]]');
 ```
 
 </details>

@@ -822,11 +822,25 @@ var listener = () => {
 	counter++;
 };
 root.addEventListener('x', listener);
+root.addEventListener('y', listener);
+root.addEventListener('z', listener);
 root.dispatchEvent(new Event('x'));
 assert.strictEqual(counter, 1);
+root.dispatchEvent(new Event('y'));
+assert.strictEqual(counter, 2);
+root.dispatchEvent(new Event('z'));
+assert.strictEqual(counter, 3);
 root.removeEventListener('x', listener);
 root.dispatchEvent(new Event('x'));
-assert.strictEqual(counter, 1);
+assert.strictEqual(counter, 3);
+root.dispatchEvent(new Event('y'));
+assert.strictEqual(counter, 4);
+root.dispatchEvent(new Event('z'));
+assert.strictEqual(counter, 5);
+root.removeEventListener(['y', 'z'], listener);
+root.dispatchEvent(new Event('y'));
+root.dispatchEvent(new Event('z'));
+assert.strictEqual(counter, 5);
 ```
 
 </details>
@@ -851,11 +865,25 @@ var g = () => {
 };
 root.addEventListener('x', f);
 root.addEventListener('x', g);
+root.addEventListener('y', f);
+root.addEventListener('z', g);
 root.dispatchEvent(new Event('x'));
 assert.strictEqual(counter, 3);
+root.dispatchEvent(new Event('y'));
+assert.strictEqual(counter, 4);
+root.dispatchEvent(new Event('z'));
+assert.strictEqual(counter, 6);
 root.removeAllEventListeners('x');
 root.dispatchEvent(new Event('x'));
-assert.strictEqual(counter, 3);
+assert.strictEqual(counter, 6);
+root.dispatchEvent(new Event('y'));
+assert.strictEqual(counter, 7);
+root.dispatchEvent(new Event('z'));
+assert.strictEqual(counter, 9);
+root.removeAllEventListeners(['y', 'z']);
+root.dispatchEvent(new Event('y'));
+root.dispatchEvent(new Event('z'));
+assert.strictEqual(counter, 9);
 ```
 
 </details>
@@ -964,6 +992,15 @@ assert(lastChild.compareDocumentPosition(firstChild) > 0);
 	<summary>Expand</summary>
 
 Destroy the node. Will destroy all ancestor nodes in a chain, so please use the [`remove`](#remove) method to detach from the parent node before using it.
+
+```js
+// destroy (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+root.destroy();
+assert.strictEqual(firstChild.parentNode, undefined);
+assert.strictEqual(root.firstChild, undefined);
+```
 
 </details>
 

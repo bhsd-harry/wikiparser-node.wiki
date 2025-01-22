@@ -103,10 +103,10 @@ var firstChild;
 Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 Parser.getConfig();
 Parser.config.interwiki.push('zhwp', 'enwp');
-({firstChild} = Parser.parse('[[zhwp:a]]'));
+({firstChild} = Parser.parse('[[zhwp:a#b]]'));
 assert.strictEqual(firstChild.interwiki, 'zhwp');
 firstChild.interwiki = 'enwp';
-assert.equal(firstChild, '[[enwp:A]]');
+assert.equal(firstChild, '[[enwp:A#b]]');
 ```
 
 </details>

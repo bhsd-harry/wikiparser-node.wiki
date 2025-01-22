@@ -179,8 +179,8 @@ var [caption, td, empty] = Parser
 assert.equal(caption, '\n|-id=a\n|+a');
 assert.equal(td, '\n|-id=b\n|b');
 assert.equal(empty, '\n|-id=c\n');
-assert.strictEqual(caption.toHtml(), '\n<caption >a</caption>');
-assert.strictEqual(td.toHtml(), '<tr id="b">\n<td >b\n</td></tr>');
+assert.strictEqual(caption.toHtml(), '\n<caption>a</caption>');
+assert.strictEqual(td.toHtml(), '<tr id="b">\n<td>b\n</td></tr>');
 assert.strictEqual(empty.toHtml(), '');
 ```
 

@@ -97,9 +97,9 @@ Report potential grammar errors.
 
 ```js
 // lint
-var root, lastChild, linkText;
+var root, lastChild, linkText, attrValue;
 
-assert.deepStrictEqual(Parser.parse('<a>\n0<b<c').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse('<a>\n0<c<b').firstChild.lint(), [
 	{
 		rule: 'tag-like',
 		severity: 'error',
@@ -123,22 +123,22 @@ assert.deepStrictEqual(Parser.parse('<a>\n0<b<c').firstChild.lint(), [
 		severity: 'warning',
 		message: 'lonely "<"',
 		startLine: 1,
-		startCol: 1,
-		startIndex: 5,
+		startCol: 3,
+		startIndex: 7,
 		endLine: 1,
-		endCol: 3,
-		endIndex: 7,
+		endCol: 5,
+		endIndex: 9,
 		suggestions: [
 			{
 				desc: 'escape',
-				range: [5, 6],
+				range: [7, 8],
 				text: '&lt;',
 			},
 		],
 	},
 ]);
 
-assert.deepStrictEqual(Parser.parse('{ {{}-').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse('{ {{}- { }{[[a]]}').firstChild.lint(), [
 	{
 		rule: 'lonely-bracket',
 		severity: 'warning',
@@ -207,6 +207,34 @@ assert.deepStrictEqual(Parser.parse(' ]] ][[').firstChild.lint(), [
 		endLine: 0,
 		endCol: 7,
 		endIndex: 7,
+	},
+]);
+
+root = Parser.parse('<p title="[[A]]">[[a]]</p>');
+attrValue = root.querySelector('attr-value');
+assert.equal(attrValue, '[[A]]');
+assert.deepStrictEqual(attrValue.firstChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "["',
+		startLine: 0,
+		startCol: 10,
+		startIndex: 10,
+		endLine: 0,
+		endCol: 12,
+		endIndex: 12,
+	},
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "]"',
+		startLine: 0,
+		startCol: 13,
+		startIndex: 13,
+		endLine: 0,
+		endCol: 15,
+		endIndex: 15,
 	},
 ]);
 
@@ -303,31 +331,70 @@ assert.deepStrictEqual(Parser.parse('中HTTP://a').firstChild.lint(), [
 	},
 ]);
 
-assert.deepStrictEqual(Parser.parse('pmid: 1').firstChild.lint(), [
-	{
-		rule: 'lonely-http',
-		severity: 'error',
-		message: 'lonely "PMID"',
-		startLine: 0,
-		startCol: 0,
-		startIndex: 0,
-		endLine: 0,
-		endCol: 4,
-		endIndex: 4,
-		suggestions: [
-			{
-				desc: 'uppercase',
-				range: [0, 4],
-				text: 'PMID',
-			},
-			{
-				desc: 'whitespace',
-				range: [4, 5],
-				text: ' ',
-			},
-		],
-	},
-]);
+assert.deepStrictEqual(
+	Parser.parse('pmid: 1\nRFC：1\nisbn 123456').firstChild.lint(),
+	[
+		{
+			rule: 'lonely-http',
+			severity: 'error',
+			message: 'lonely "PMID"',
+			startLine: 0,
+			startCol: 0,
+			startIndex: 0,
+			endLine: 0,
+			endCol: 4,
+			endIndex: 4,
+			suggestions: [
+				{
+					desc: 'uppercase',
+					range: [0, 4],
+					text: 'PMID',
+				},
+				{
+					desc: 'whitespace',
+					range: [4, 5],
+					text: ' ',
+				},
+			],
+		},
+		{
+			rule: 'lonely-http',
+			severity: 'error',
+			message: 'lonely "RFC"',
+			startLine: 1,
+			startCol: 0,
+			startIndex: 8,
+			endLine: 1,
+			endCol: 3,
+			endIndex: 11,
+			suggestions: [
+				{
+					desc: 'whitespace',
+					range: [11, 12],
+					text: ' ',
+				},
+			],
+		},
+		{
+			rule: 'lonely-http',
+			severity: 'error',
+			message: 'lonely "ISBN"',
+			startLine: 2,
+			startCol: 0,
+			startIndex: 14,
+			endLine: 2,
+			endCol: 4,
+			endIndex: 18,
+			suggestions: [
+				{
+					desc: 'uppercase',
+					range: [14, 18],
+					text: 'ISBN',
+				},
+			],
+		},
+	],
+);
 ```
 
 </details>
@@ -408,10 +475,12 @@ Delete part of the string.
 
 ```js
 // deleteData (main)
-var {firstChild} = Parser.parse('abc');
+var {firstChild} = Parser.parse('abcd');
 firstChild.deleteData(-2, 1);
-assert.equal(firstChild, 'ac');
-firstChild.deleteData(1);
+assert.equal(firstChild, 'abd');
+firstChild.deleteData(2);
+assert.equal(firstChild, 'ab');
+firstChild.deleteData(-1, 2);
 assert.equal(firstChild, 'a');
 ```
 

@@ -10,6 +10,13 @@ try {
 } catch {}
 assert.equal(String(firstChild), 'file:a');
 
+({firstChild: {firstChild}} = Parser.parse('[[category:a]]'));
+assert.equal(firstChild.type, 'link-target');
+try {
+	firstChild.setText('a');
+} catch {}
+assert.equal(String(firstChild), 'category:a');
+
 token = Parser.parse('{{{!}}').firstChild;
 ({firstChild} = token);
 assert.equal(firstChild.type, 'table-syntax');

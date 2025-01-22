@@ -149,6 +149,16 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 
 **type**: [`Token`](./Token)  
 父节点，即 [`parentNode`](./AstNode#parentnode) 属性的别名，只读。
+
+```js
+// parentElement (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(firstChild.parentElement, root);
+assert.strictEqual(root.parentElement, undefined);
+```
+
 </details>
 
 ## outerText
@@ -158,6 +168,15 @@ assert.strictEqual(Parser.parse('[[a]]b').childElementCount, 1);
 
 **type**: `string`  
 等效 [text](#text) 方法的返回值，只读。
+
+```js
+// outerText (main)
+assert.strictEqual(
+	Parser.parse('<!--a-->b{{c|__nocc__}}').outerText,
+	'b{{c|}}',
+);
+```
+
 </details>
 
 ## hidden
@@ -189,10 +208,12 @@ assert(lastChild.hidden);
 
 ```js
 // clientHeight (main)
-var {firstChild} = Parser.parse('<pre>a\nb</pre>');
+var root = Parser.parse('<pre>a\nb</pre>'),
+	{firstChild} = root;
 assert.equal(firstChild, '<pre>a\nb</pre>');
 assert.strictEqual(firstChild.innerText, 'a\nb');
 assert.strictEqual(firstChild.clientHeight, 2);
+assert.strictEqual(root.clientHeight, undefined);
 ```
 
 </details>
@@ -207,10 +228,12 @@ assert.strictEqual(firstChild.clientHeight, 2);
 
 ```js
 // clientWidth (main)
-var {firstChild} = Parser.parse('<pre>ab\nc</pre>');
+var root = Parser.parse('<pre>ab\nc</pre>'),
+	{firstChild} = root;
 assert.equal(firstChild, '<pre>ab\nc</pre>');
 assert.strictEqual(firstChild.innerText, 'ab\nc');
 assert.strictEqual(firstChild.clientWidth, 1);
+assert.strictEqual(root.clientWidth, undefined);
 ```
 
 </details>

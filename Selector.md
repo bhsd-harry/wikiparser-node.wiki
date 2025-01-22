@@ -126,6 +126,13 @@ assert.deepStrictEqual(
 	root.querySelectorAll('[class~=C1 i]'),
 	[firstChild, attrs],
 );
+assert.deepStrictEqual(
+	root.querySelectorAll('[classList~=C1 i]'),
+	[firstChild, attrs],
+);
+({firstChild} = Parser.parse('__INDEX__'));
+assert.equal(firstChild, '__INDEX__');
+assert(firstChild.matches('[pattern="^INDEX$"]'));
 ```
 
 </details>
@@ -178,6 +185,7 @@ var root = Parser.parse('<poem>[[a]]{{b}}</poem>{{c}}'),
 	template = root.querySelector('template');
 assert.equal(template, '{{b}}');
 assert.deepStrictEqual(root.querySelectorAll('link ~ template'), [template]);
+assert(!root.matches('* ~ root'));
 ```
 
 </details>
@@ -495,10 +503,15 @@ assert(!b.matches(':valid'));
 
 ```js
 // required (main)
-var root = Parser.parse('{{{a}}}'),
-	a = root.querySelector('arg-name');
+var root = Parser.parse('{{{a}}}\n=b='),
+	a = root.querySelector('arg-name'),
+	b = root.querySelector('heading-title');
 assert.equal(a, 'a');
-assert.deepStrictEqual(root.querySelectorAll(':required'), [a]);
+assert.equal(b, 'b');
+// 根节点不适用
+assert(!root.matches(':required'));
+assert(a.matches(':required'));
+assert(b.matches(':required'));
 ```
 
 </details>
@@ -514,6 +527,8 @@ var root = Parser.parse('{{{|a}}}'),
 	{firstChild} = root,
 	{lastChild} = firstChild;
 assert.equal(lastChild, 'a');
+// 根节点不适用
+assert(!root.matches(':optional'));
 assert.deepStrictEqual(
 	root.querySelectorAll(':optional'),
 	[firstChild, lastChild],
@@ -677,14 +692,15 @@ assert.deepStrictEqual(
 
 ```js
 // lang (main)
-var [p, b] = Parser.parse('<poem lang="en"><p lang="zh-cn"><b></poem>')
-	.querySelectorAll('html');
+var root = Parser.parse('<poem lang="en"><p lang="zh-cn"><b></poem>'),
+	[p, b] = root.querySelectorAll('html');
 assert.equal(p, '<p lang="zh-cn">');
 assert.equal(b, '<b>');
 assert(p.matches(':lang(zh)'));
 assert(p.matches(':lang(zh-CN)'));
 assert(!p.matches(':lang(en)'));
 assert(b.matches(':lang(en)'));
+assert(!root.matches(':lang(en)'));
 ```
 
 </details>

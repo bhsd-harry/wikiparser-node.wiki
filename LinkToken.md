@@ -96,9 +96,9 @@ assert.equal(firstChild, '[[#a]]');
 
 ```js
 // lint
-var {firstChild: {lastChild}} = Parser.parse('[//a [[b]]]');
-assert.equal(lastChild, '[[b]]');
-assert.deepStrictEqual(lastChild.lint(), [
+var link = Parser.parse('[//a [[b]]]').querySelector('link');
+assert.equal(link, '[[b]]');
+assert.deepStrictEqual(link.lint(), [
 	{
 		rule: 'nested-link',
 		severity: 'error',
@@ -144,9 +144,13 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 // setLangLink (main)
 var firstChild;
 Parser.config = 'moegirl'; // 跨语言链接依赖每个MediaWiki站点具体的设定
+Parser.getConfig();
+Parser.config.interwiki.push('en');
 ({firstChild} = Parser.parse('[[a]]'));
 firstChild.setLangLink('en', 'b#c');
 assert.equal(firstChild, '[[en:b#c]]');
+firstChild.setLangLink('en', ':file:d');
+assert.equal(firstChild, '[[en:file:d]]');
 ```
 
 </details>
@@ -179,20 +183,20 @@ assert.equal(firstChild, '[[#%5B]]');
 
 ```js
 // pipeTrick (main)
-var {children: [a, b, c, d]} = Parser.parse(`[[:file: a  (a), a]]
+var {children: [a, b, c, d]} = Parser.parse(`[[:file: a  (a)]]
 [[:user: b  （b）]]
-[[:talk: c , c]]
+[[:talk: c (c), c]]
 [[:help: d  (d) ]]`);
-assert.equal(a, '[[:file: a  (a), a]]');
+assert.equal(a, '[[:file: a  (a)]]');
 assert.equal(b, '[[:user: b  （b）]]');
-assert.equal(c, '[[:talk: c , c]]');
+assert.equal(c, '[[:talk: c (c), c]]');
 assert.equal(d, '[[:help: d  (d) ]]');
 a.pipeTrick();
-assert.equal(a, '[[:file: a  (a), a| a ]]');
+assert.equal(a, '[[:file: a  (a)| a ]]');
 b.pipeTrick();
 assert.equal(b, '[[:user: b  （b）| b ]]');
 c.pipeTrick();
-assert.equal(c, '[[:talk: c , c| c ]]');
+assert.equal(c, '[[:talk: c (c), c| c]]');
 d.pipeTrick();
 assert.equal(d.toString(), '[[:help: d  (d) | d  (d) ]]');
 ```
