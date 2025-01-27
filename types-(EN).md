@@ -28,6 +28,9 @@ Parse configuration.
 **property**: `nsid` namespace IDs  
 **type**: `Record<string, number>`  
 
+**property**: `variable` variables  
+**type**: `string[]`  
+
 **property**: `parserFunction` parser functions  
 **type**: `[Record<string, string>, Record<string, string>, string[], string[]]`  
 

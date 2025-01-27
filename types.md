@@ -28,6 +28,9 @@
 **property**: `nsid` 命名空间编号  
 **type**: `Record<string, number>`  
 
+**property**: `variable` 变量名  
+**type**: `string[]`  
+
 **property**: `parserFunction` 解析器函数  
 **type**: `[Record<string, string>, Record<string, string>, string[], string[]]`  
 
