@@ -254,7 +254,7 @@ assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
 
 **param**: `object` 文档对象  
 **returns**: [`LanguageService`](./LanguageService)  
-创建一个语言服务任务。
+创建一个语言服务任务。注意调用这个方法会自动将 [`viewOnly`](#viewonly) 设置为 `true`。
 
 </details>
 

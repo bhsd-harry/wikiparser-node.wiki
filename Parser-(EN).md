@@ -256,7 +256,7 @@ Get the parsing configurations.
 
 **param**: `object` The document object  
 **returns**: [`LanguageService`](./LanguageService-%28EN%29)  
-Create a language service task.
+Create a language service task. Note that calling this method will automatically set [`viewOnly`](#viewonly) to `true`.
 
 </details>
 

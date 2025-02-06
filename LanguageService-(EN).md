@@ -108,6 +108,36 @@ List all color references found in the document.
 **returns**: [`ColorPresentation[]`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorPresentation)  
 Obtain a list of presentations for a color value at a given location.
 
+```js
+// provideColorPresentations
+var lsp = Parser.createLanguageService({}),
+	range = {start: {line: 0, character: 0}, end: {line: 0, character: 1}};
+assert.deepStrictEqual(
+	lsp.provideColorPresentations({
+		color: {red: 1, green: 0, blue: 0, alpha: 0.5},
+		range,
+	}),
+	[
+		{
+			label: '#ff000080',
+			textEdit: {range, newText: '#ff000080'},
+		},
+	],
+);
+assert.deepStrictEqual(
+	lsp.provideColorPresentations({
+		color: {red: 0, green: 0.9, blue: 0, alpha: 1},
+		range,
+	}),
+	[
+		{
+			label: '#00e600',
+			textEdit: {range, newText: '#00e600'},
+		},
+	],
+);
+```
+
 </details>
 
 ## provideCompletionItems
@@ -136,6 +166,7 @@ __T
 [[ file : c | Thumbnail | 100x100px ]]
 [[ file : c | 100px ]]
 <poem C
+<ref n
 <p Da
 {{ c | c | CC = }}
 `;
@@ -147,7 +178,10 @@ __T
 				label: 'imagemap',
 				kind: 'Class',
 				textEdit: {
-					range: {start: {line: 1, character: 1}, end: {line: 1, character: 3}},
+					range: {
+						start: {line: 1, character: 1},
+						end: {line: 1, character: 3},
+					},
 					newText: 'imagemap',
 				},
 			},
@@ -155,7 +189,10 @@ __T
 				label: 'img',
 				kind: 'Class',
 				textEdit: {
-					range: {start: {line: 1, character: 1}, end: {line: 1, character: 3}},
+					range: {
+						start: {line: 1, character: 1},
+						end: {line: 1, character: 3},
+					},
 					newText: 'img',
 				},
 			},
@@ -168,7 +205,10 @@ __T
 				label: 'a',
 				kind: 'Variable',
 				textEdit: {
-					range: {start: {line: 2, character: 4}, end: {line: 2, character: 5}},
+					range: {
+						start: {line: 2, character: 4},
+						end: {line: 2, character: 5},
+					},
 					newText: 'a',
 				},
 			},
@@ -182,7 +222,10 @@ __T
 				label: 'A',
 				kind: 'Folder',
 				textEdit: {
-					range: {start: {line: 3, character: 3}, end: {line: 3, character: 4}},
+					range: {
+						start: {line: 3, character: 3},
+						end: {line: 3, character: 4},
+					},
 					newText: 'A',
 				},
 			},
@@ -196,7 +239,10 @@ __T
 				label: 'File:B',
 				kind: 'Folder',
 				textEdit: {
-					range: {start: {line: 4, character: 5}, end: {line: 4, character: 11}},
+					range: {
+						start: {line: 4, character: 5},
+						end: {line: 4, character: 11},
+					},
 					newText: 'File:B',
 				},
 			},
@@ -204,7 +250,10 @@ __T
 				label: 'File:C',
 				kind: 'Folder',
 				textEdit: {
-					range: {start: {line: 4, character: 5}, end: {line: 4, character: 11}},
+					range: {
+						start: {line: 4, character: 5},
+						end: {line: 4, character: 11},
+					},
 					newText: 'File:C',
 				},
 			},
@@ -218,7 +267,10 @@ __T
 				label: '#ifexpr',
 				kind: 'Function',
 				textEdit: {
-					range: {start: {line: 5, character: 3}, end: {line: 5, character: 9}},
+					range: {
+						start: {line: 5, character: 3},
+						end: {line: 5, character: 9},
+					},
 					newText: '#ifexpr',
 				},
 			},
@@ -232,7 +284,10 @@ __T
 				label: 'PAGENAMEE',
 				kind: 'Function',
 				textEdit: {
-					range: {start: {line: 6, character: 3}, end: {line: 6, character: 12}},
+					range: {
+						start: {line: 6, character: 3},
+						end: {line: 6, character: 12},
+					},
 					newText: 'PAGENAMEE',
 				},
 			},
@@ -240,7 +295,10 @@ __T
 				label: 'Pagenamee',
 				kind: 'Folder',
 				textEdit: {
-					range: {start: {line: 6, character: 3}, end: {line: 6, character: 12}},
+					range: {
+						start: {line: 6, character: 3},
+						end: {line: 6, character: 12},
+					},
 					newText: 'Pagenamee',
 				},
 			},
@@ -254,7 +312,10 @@ __T
 				label: '__toc__',
 				kind: 'Constant',
 				textEdit: {
-					range: {start: {line: 7, character: 0}, end: {line: 7, character: 3}},
+					range: {
+						start: {line: 7, character: 0},
+						end: {line: 7, character: 3},
+					},
 					newText: '__toc__',
 				},
 			},
@@ -268,7 +329,10 @@ __T
 				label: 'git://',
 				kind: 'Reference',
 				textEdit: {
-					range: {start: {line: 8, character: 1}, end: {line: 8, character: 3}},
+					range: {
+						start: {line: 8, character: 1},
+						end: {line: 8, character: 3},
+					},
 					newText: 'git://',
 				},
 			},
@@ -282,7 +346,10 @@ __T
 				label: 'thumbnail',
 				kind: 'Property',
 				textEdit: {
-					range: {start: {line: 9, character: 14}, end: {line: 9, character: 20}},
+					range: {
+						start: {line: 9, character: 14},
+						end: {line: 9, character: 20},
+					},
 					newText: 'thumbnail',
 				},
 			},
@@ -290,7 +357,10 @@ __T
 				label: 'thumbnail=',
 				kind: 'Property',
 				textEdit: {
-					range: {start: {line: 9, character: 14}, end: {line: 9, character: 20}},
+					range: {
+						start: {line: 9, character: 14},
+						end: {line: 9, character: 20},
+					},
 					newText: 'thumbnail=',
 				},
 			},
@@ -304,7 +374,10 @@ __T
 				label: '100x100px',
 				kind: 'Unit',
 				textEdit: {
-					range: {start: {line: 10, character: 14}, end: {line: 10, character: 15}},
+					range: {
+						start: {line: 10, character: 14},
+						end: {line: 10, character: 15},
+					},
 					newText: '100x100px',
 				},
 			},
@@ -312,7 +385,10 @@ __T
 				label: '100px',
 				kind: 'Unit',
 				textEdit: {
-					range: {start: {line: 10, character: 14}, end: {line: 10, character: 15}},
+					range: {
+						start: {line: 10, character: 14},
+						end: {line: 10, character: 15},
+					},
 					newText: '100px',
 				},
 			},
@@ -326,7 +402,10 @@ __T
 				label: 'compact',
 				kind: 'Field',
 				textEdit: {
-					range: {start: {line: 11, character: 6}, end: {line: 11, character: 7}},
+					range: {
+						start: {line: 11, character: 6},
+						end: {line: 11, character: 7},
+					},
 					newText: 'compact',
 				},
 			},
@@ -334,21 +413,44 @@ __T
 				label: 'class',
 				kind: 'Property',
 				textEdit: {
-					range: {start: {line: 11, character: 6}, end: {line: 11, character: 7}},
+					range: {
+						start: {line: 11, character: 6},
+						end: {line: 11, character: 7},
+					},
 					newText: 'class',
 				},
 			},
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 12, character: 5}))
+		(await lsp.provideCompletionItems(wikitext, {line: 12, character: 6}))
+			?.filter(({label}) => label.startsWith('n')),
+		[
+			{
+				label: 'name',
+				kind: 'Field',
+				textEdit: {
+					range: {
+						start: {line: 12, character: 5},
+						end: {line: 12, character: 6},
+					},
+					newText: 'name',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 13, character: 5}))
 			?.filter(({label}) => label.startsWith('da')),
 		[
 			{
 				label: 'datatype',
 				kind: 'Property',
 				textEdit: {
-					range: {start: {line: 12, character: 3}, end: {line: 12, character: 5}},
+					range: {
+						start: {line: 13, character: 3},
+						end: {line: 13, character: 5},
+					},
 					newText: 'datatype',
 				},
 			},
@@ -356,21 +458,27 @@ __T
 				label: 'data-',
 				kind: 'Variable',
 				textEdit: {
-					range: {start: {line: 12, character: 3}, end: {line: 12, character: 5}},
+					range: {
+						start: {line: 13, character: 3},
+						end: {line: 13, character: 5},
+					},
 					newText: 'data-',
 				},
 			},
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 13, character: 8}))
+		(await lsp.provideCompletionItems(wikitext, {line: 14, character: 8}))
 			?.filter(({label}) => /^c/iu.test(label)),
 		[
 			{
 				label: 'CC',
 				kind: 'Variable',
 				textEdit: {
-					range: {start: {line: 13, character: 6}, end: {line: 13, character: 8}},
+					range: {
+						start: {line: 14, character: 6},
+						end: {line: 14, character: 8},
+					},
 					newText: 'CC',
 				},
 			},
@@ -494,26 +602,50 @@ y }} z
 			{
 				name: '1',
 				kind: 15,
-				range: {start: {line: 3, character: 3}, end: {line: 22, character: 0}},
-				selectionRange: {start: {line: 3, character: 3}, end: {line: 3, character: 8}},
+				range: {
+					start: {line: 3, character: 3},
+					end: {line: 22, character: 0},
+				},
+				selectionRange: {
+					start: {line: 3, character: 3},
+					end: {line: 3, character: 8},
+				},
 				children: [
 					{
 						name: '2',
 						kind: 15,
-						range: {start: {line: 7, character: 8}, end: {line: 19, character: 0}},
-						selectionRange: {start: {line: 7, character: 8}, end: {line: 7, character: 15}},
+						range: {
+							start: {line: 7, character: 8},
+							end: {line: 19, character: 0},
+						},
+						selectionRange: {
+							start: {line: 7, character: 8},
+							end: {line: 7, character: 15},
+						},
 						children: [
 							{
 								name: '3',
 								kind: 15,
-								range: {start: {line: 11, character: 0}, end: {line: 19, character: 0}},
-								selectionRange: {start: {line: 11, character: 0}, end: {line: 11, character: 13}},
+								range: {
+									start: {line: 11, character: 0},
+									end: {line: 19, character: 0},
+								},
+								selectionRange: {
+									start: {line: 11, character: 0},
+									end: {line: 11, character: 13},
+								},
 								children: [
 									{
 										name: '4_2',
 										kind: 15,
-										range: {start: {line: 16, character: 0}, end: {line: 19, character: 0}},
-										selectionRange: {start: {line: 16, character: 0}, end: {line: 17, character: 11}},
+										range: {
+											start: {line: 16, character: 0},
+											end: {line: 19, character: 0},
+										},
+										selectionRange: {
+											start: {line: 16, character: 0},
+											end: {line: 17, character: 11},
+										},
 									},
 								],
 							},
@@ -522,22 +654,40 @@ y }} z
 					{
 						name: '4',
 						kind: 15,
-						range: {start: {line: 20, character: 0}, end: {line: 22, character: 0}},
-						selectionRange: {start: {line: 20, character: 0}, end: {line: 20, character: 7}},
+						range: {
+							start: {line: 20, character: 0},
+							end: {line: 22, character: 0},
+						},
+						selectionRange: {
+							start: {line: 20, character: 0},
+							end: {line: 20, character: 7},
+						},
 					},
 				],
 			},
 			{
 				name: '4_3',
 				kind: 15,
-				range: {start: {line: 23, character: 0}, end: {line: 30, character: 0}},
-				selectionRange: {start: {line: 23, character: 0}, end: {line: 23, character: 5}},
+				range: {
+					start: {line: 23, character: 0},
+					end: {line: 30, character: 0},
+				},
+				selectionRange: {
+					start: {line: 23, character: 0},
+					end: {line: 23, character: 5},
+				},
 				children: [
 					{
 						name: '4_4',
 						kind: 15,
-						range: {start: {line: 27, character: 0}, end: {line: 30, character: 0}},
-						selectionRange: {start: {line: 27, character: 0}, end: {line: 27, character: 9}},
+						range: {
+							start: {line: 27, character: 0},
+							end: {line: 30, character: 0},
+						},
+						selectionRange: {
+							start: {line: 27, character: 0},
+							end: {line: 27, character: 9},
+						},
 					},
 				],
 			},
@@ -562,7 +712,7 @@ Request the location of links in a document.
 (async () => {
 	var lsp = Parser.createLanguageService({}),
 		wikitext = `
-[[ : help : a ]]
+[[ : help : a#a ]]
 {{ b }}
 {{ #invoke: c | c }}
 RFC 1
@@ -575,106 +725,107 @@ News:e
 [[file:a|link=a]]
 [[file:a|link=//a]]
 `,
-	results = [
-		{
-			range: {
-				start: {line: 1, character: 2},
-				end: {line: 1, character: 14},
+		results = [
+			{
+				range: {
+					start: {line: 1, character: 2},
+					end: {line: 1, character: 16},
+				},
+				target: 'https://mediawiki.org/wiki/Help%3AA#a',
 			},
-			target: 'https://mediawiki.org/wiki/Help%3AA',
-		},
-		{
-			range: {
-				start: {line: 2, character: 2},
-				end: {line: 2, character: 5},
+			{
+				range: {
+					start: {line: 2, character: 2},
+					end: {line: 2, character: 5},
+				},
+				target: 'https://mediawiki.org/wiki/Template%3AB',
 			},
-			target: 'https://mediawiki.org/wiki/Template%3AB',
-		},
-		{
-			range: {
-				start: {line: 3, character: 11},
-				end: {line: 3, character: 14},
+			{
+				range: {
+					start: {line: 3, character: 11},
+					end: {line: 3, character: 14},
+				},
+				target: 'https://mediawiki.org/wiki/Module%3AC',
 			},
-			target: 'https://mediawiki.org/wiki/Module%3AC',
-		},
-		{
-			range: {
-				start: {line: 4, character: 0},
-				end: {line: 4, character: 5},
+			{
+				range: {
+					start: {line: 4, character: 0},
+					end: {line: 4, character: 5},
+				},
+				target: 'https://tools.ietf.org/html/rfc1',
 			},
-			target: 'https://tools.ietf.org/html/rfc1',
-		},
-		{
-			range: {
-				start: {line: 5, character: 0},
-				end: {line: 5, character: 6},
+			{
+				range: {
+					start: {line: 5, character: 0},
+					end: {line: 5, character: 6},
+				},
+				target: 'https://pubmed.ncbi.nlm.nih.gov/1',
 			},
-			target: 'https://pubmed.ncbi.nlm.nih.gov/1',
-		},
-		{
-			range: {
-				start: {line: 6, character: 0},
-				end: {line: 6, character: 24},
+			{
+				range: {
+					start: {line: 6, character: 0},
+					end: {line: 6, character: 24},
+				},
+				// eslint-disable-next-line @stylistic/max-len
+				target: 'https://mediawiki.org/wiki/Special%3ABooksources%2F1234567890',
 			},
-			target: 'https://mediawiki.org/wiki/Special%3ABooksources%2F1234567890',
-		},
-		{
-			range: {
-				start: {line: 7, character: 1},
-				end: {line: 7, character: 4},
+			{
+				range: {
+					start: {line: 7, character: 1},
+					end: {line: 7, character: 4},
+				},
+				target: 'https://d/',
 			},
-			target: 'https://d/',
-		},
-		{
-			range: {
-				start: {line: 8, character: 0},
-				end: {line: 8, character: 6},
+			{
+				range: {
+					start: {line: 8, character: 0},
+					end: {line: 8, character: 6},
+				},
+				target: 'news:e',
 			},
-			target: 'news:e',
-		},
-		{
-			range: {
-				start: {line: 9, character: 22},
-				end: {line: 9, character: 23},
+			{
+				range: {
+					start: {line: 9, character: 22},
+					end: {line: 9, character: 23},
+				},
+				target: 'https://mediawiki.org/wiki/Template%3AF',
 			},
-			target: 'https://mediawiki.org/wiki/Template%3AF',
-		},
-		{
-			range: {
-				start: {line: 10, character: 11},
-				end: {line: 10, character: 22},
+			{
+				range: {
+					start: {line: 10, character: 11},
+					end: {line: 10, character: 22},
+				},
+				target: 'https://g/G',
 			},
-			target: 'https://g/G',
-		},
-		{
-			range: {
-				start: {line: 11, character: 2},
-				end: {line: 11, character: 8},
+			{
+				range: {
+					start: {line: 11, character: 2},
+					end: {line: 11, character: 8},
+				},
+				target: 'https://mediawiki.org/wiki/File%3AA',
 			},
-			target: 'https://mediawiki.org/wiki/File%3AA',
-		},
-		{
-			range: {
-				start: {line: 11, character: 14},
-				end: {line: 11, character: 15},
+			{
+				range: {
+					start: {line: 11, character: 14},
+					end: {line: 11, character: 15},
+				},
+				target: 'https://mediawiki.org/wiki/A',
 			},
-			target: 'https://mediawiki.org/wiki/A',
-		},
-		{
-			range: {
-				start: {line: 12, character: 2},
-				end: {line: 12, character: 8},
+			{
+				range: {
+					start: {line: 12, character: 2},
+					end: {line: 12, character: 8},
+				},
+				target: 'https://mediawiki.org/wiki/File%3AA',
 			},
-			target: 'https://mediawiki.org/wiki/File%3AA',
-		},
-		{
-			range: {
-				start: {line: 12, character: 14},
-				end: {line: 12, character: 17},
+			{
+				range: {
+					start: {line: 12, character: 14},
+					end: {line: 12, character: 17},
+				},
+				target: 'https://a/',
 			},
-			target: 'https://a/',
-		},
-	];
+		];
 	Parser.getConfig();
 	Parser.config.articlePath = 'https://mediawiki.org/wiki/$1';
 	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
@@ -682,7 +833,6 @@ News:e
 	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
 	Parser.config.articlePath = 'https://mediawiki.org/wiki';
 	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
-	delete Parser.config.articlePath;
 })();
 ```
 
