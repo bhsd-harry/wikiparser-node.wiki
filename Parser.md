@@ -16,6 +16,7 @@
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
 	- [getConfig ✅](#getconfig)
+	- [createLanguageService ✅](#createlanguageservice)
 	- [isInterwiki](#isinterwiki)
 
 </details>
@@ -241,6 +242,19 @@ assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
 
 **returns**: [`Config`](./types#config)  
 获取解析设置。
+
+</details>
+
+## createLanguageService
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.16.0*
+
+**param**: `object` 文档对象  
+**returns**: [`LanguageService`](./LanguageService)  
+创建一个语言服务任务。
 
 </details>
 

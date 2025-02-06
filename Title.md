@@ -231,9 +231,8 @@ assert.equal(title, 'metawiki:Main_Page');
 
 *加入的版本: 1.12.0*
 
-检测标题是否是一个重定向，并获取目标标题。
-
 **returns**: `[boolean, string]`  
+检测标题是否是一个重定向，并获取目标标题。
 
 ```js
 // getRedirection (main)

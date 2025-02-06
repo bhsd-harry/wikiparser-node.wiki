@@ -1,0 +1,689 @@
+<details>
+	<summary>目录</summary>
+
+- [简介](#简介)
+- [Methods](#methods)
+	- [provideDocumentColors](#providedocumentcolors)
+	- [provideColorPresentations](#providecolorpresentations)
+	- [provideCompletionItems](#providecompletionitems)
+	- [provideFoldingRanges](#providefoldingranges)
+	- [provideDocumentSymbols](#providedocumentsymbols)
+	- [provideLinks](#providelinks)
+
+</details>
+
+# Other Languages
+
+- [简体中文](./LanguageService)
+
+# 简介
+
+LanguageService 对象由 [Parser.createLanguageService](./Parser#createlanguageservice) 方法创建，用于语言服务。
+
+以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均可用。
+
+# Methods
+
+## provideDocumentColors
+
+<details>
+	<summary>展开</summary>
+
+**param**: `(s: string) => [number, number, number, number] | []` 解析颜色字符串的函数。  
+**param**: `string` 维基文本内容。  
+**returns**: [`Promise<ColorInformation[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorInformation)  
+列出文档中找到的所有颜色。
+
+```js
+// provideDocumentColors
+(async () => {
+	var rgba = (await import('color-rgba')).default;
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+<p style="color: rgba(255, 0, 0, .7)">
+<poem style="color: #00ff00ff"/>
+{{#tag:font|color=#f000}}
+{{color|rgb(0 0 255 / 50%)}}
+{{color|1=hsla(0, 100%, 50%, 0.5)}}
+{{{|hsl(0deg 100 50)}}}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(rgba, wikitext),
+		[
+			{
+				range: {
+					start: {line: 1, character: 17},
+					end: {line: 1, character: 36},
+				},
+				color: {red: 1, green: 0, blue: 0, alpha: 0.7},
+			},
+			{
+				range: {
+					start: {line: 2, character: 20},
+					end: {line: 2, character: 29},
+				},
+				color: {red: 0, green: 1, blue: 0, alpha: 1},
+			},
+			{
+				range: {
+					start: {line: 3, character: 18},
+					end: {line: 3, character: 23},
+				},
+				color: {red: 1, green: 0, blue: 0, alpha: 0},
+			},
+			{
+				range: {
+					start: {line: 4, character: 8},
+					end: {line: 4, character: 26},
+				},
+				color: {red: 0, green: 0, blue: 1, alpha: 0.5},
+			},
+			{
+				range: {
+					start: {line: 5, character: 10},
+					end: {line: 5, character: 33},
+				},
+				color: {red: 1, green: 0, blue: 0, alpha: 0.5},
+			},
+			{
+				range: {
+					start: {line: 6, character: 4},
+					end: {line: 6, character: 20},
+				},
+				color: {red: 1, green: 0, blue: 0, alpha: 1},
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideColorPresentations
+
+<details>
+	<summary>展开</summary>
+
+**param**: [`ColorPresentationParams`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorPresentationParams)  
+**returns**: [`ColorPresentation[]`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorPresentation)  
+获取给定位置的颜色值。
+
+</details>
+
+## provideCompletionItems
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<CompletionItem[] | null>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem)  
+计算给定光标位置的自动补全项。
+
+```js
+// provideCompletionItems
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+<Im
+{{{ a }}}
+[[ a ]]
+[[ : file : b ]]
+{{ #Ifexp
+{{ pagenamee }}
+__T
+[Gi
+[[ file : c | Thumbnail | 100x100px ]]
+[[ file : c | 100px ]]
+<poem C
+<p Da
+{{ c | c | CC = }}
+`;
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 1, character: 3}))
+			?.filter(({label}) => label.startsWith('im')),
+		[
+			{
+				label: 'imagemap',
+				kind: 'Class',
+				textEdit: {
+					range: {start: {line: 1, character: 1}, end: {line: 1, character: 3}},
+					newText: 'imagemap',
+				},
+			},
+			{
+				label: 'img',
+				kind: 'Class',
+				textEdit: {
+					range: {start: {line: 1, character: 1}, end: {line: 1, character: 3}},
+					newText: 'img',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideCompletionItems(wikitext, {line: 2, character: 5}),
+		[
+			{
+				label: 'a',
+				kind: 'Variable',
+				textEdit: {
+					range: {start: {line: 2, character: 4}, end: {line: 2, character: 5}},
+					newText: 'a',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 3, character: 4}))
+			?.filter(({label}) => /^a/iu.test(label)),
+		[
+			{
+				label: 'A',
+				kind: 'Folder',
+				textEdit: {
+					range: {start: {line: 3, character: 3}, end: {line: 3, character: 4}},
+					newText: 'A',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 4, character: 11}))
+			?.filter(({label}) => /^file:/iu.test(label)),
+		[
+			{
+				label: 'File:B',
+				kind: 'Folder',
+				textEdit: {
+					range: {start: {line: 4, character: 5}, end: {line: 4, character: 11}},
+					newText: 'File:B',
+				},
+			},
+			{
+				label: 'File:C',
+				kind: 'Folder',
+				textEdit: {
+					range: {start: {line: 4, character: 5}, end: {line: 4, character: 11}},
+					newText: 'File:C',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 5, character: 9}))
+			?.filter(({label}) => /^#ifexp/iu.test(label)),
+		[
+			{
+				label: '#ifexpr',
+				kind: 'Function',
+				textEdit: {
+					range: {start: {line: 5, character: 3}, end: {line: 5, character: 9}},
+					newText: '#ifexpr',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 6, character: 12}))
+			?.filter(({label}) => /^pagenamee/iu.test(label)),
+		[
+			{
+				label: 'PAGENAMEE',
+				kind: 'Function',
+				textEdit: {
+					range: {start: {line: 6, character: 3}, end: {line: 6, character: 12}},
+					newText: 'PAGENAMEE',
+				},
+			},
+			{
+				label: 'Pagenamee',
+				kind: 'Folder',
+				textEdit: {
+					range: {start: {line: 6, character: 3}, end: {line: 6, character: 12}},
+					newText: 'Pagenamee',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 7, character: 3}))
+			?.filter(({label}) => /^__t/iu.test(label)),
+		[
+			{
+				label: '__toc__',
+				kind: 'Constant',
+				textEdit: {
+					range: {start: {line: 7, character: 0}, end: {line: 7, character: 3}},
+					newText: '__toc__',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 8, character: 3}))
+			?.filter(({label}) => label.startsWith('gi')),
+		[
+			{
+				label: 'git://',
+				kind: 'Reference',
+				textEdit: {
+					range: {start: {line: 8, character: 1}, end: {line: 8, character: 3}},
+					newText: 'git://',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 9, character: 20}))
+			?.filter(({label}) => label.startsWith('thumbn')),
+		[
+			{
+				label: 'thumbnail',
+				kind: 'Property',
+				textEdit: {
+					range: {start: {line: 9, character: 14}, end: {line: 9, character: 20}},
+					newText: 'thumbnail',
+				},
+			},
+			{
+				label: 'thumbnail=',
+				kind: 'Property',
+				textEdit: {
+					range: {start: {line: 9, character: 14}, end: {line: 9, character: 20}},
+					newText: 'thumbnail=',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 10, character: 15}))
+			?.filter(({label}) => label.startsWith('1')),
+		[
+			{
+				label: '100x100px',
+				kind: 'Unit',
+				textEdit: {
+					range: {start: {line: 10, character: 14}, end: {line: 10, character: 15}},
+					newText: '100x100px',
+				},
+			},
+			{
+				label: '100px',
+				kind: 'Unit',
+				textEdit: {
+					range: {start: {line: 10, character: 14}, end: {line: 10, character: 15}},
+					newText: '100px',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 11, character: 7}))
+			?.filter(({label}) => label.startsWith('c')),
+		[
+			{
+				label: 'compact',
+				kind: 'Field',
+				textEdit: {
+					range: {start: {line: 11, character: 6}, end: {line: 11, character: 7}},
+					newText: 'compact',
+				},
+			},
+			{
+				label: 'class',
+				kind: 'Property',
+				textEdit: {
+					range: {start: {line: 11, character: 6}, end: {line: 11, character: 7}},
+					newText: 'class',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 12, character: 5}))
+			?.filter(({label}) => label.startsWith('da')),
+		[
+			{
+				label: 'datatype',
+				kind: 'Property',
+				textEdit: {
+					range: {start: {line: 12, character: 3}, end: {line: 12, character: 5}},
+					newText: 'datatype',
+				},
+			},
+			{
+				label: 'data-',
+				kind: 'Variable',
+				textEdit: {
+					range: {start: {line: 12, character: 3}, end: {line: 12, character: 5}},
+					newText: 'data-',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 13, character: 8}))
+			?.filter(({label}) => /^c/iu.test(label)),
+		[
+			{
+				label: 'CC',
+				kind: 'Variable',
+				textEdit: {
+					range: {start: {line: 13, character: 6}, end: {line: 13, character: 8}},
+					newText: 'CC',
+				},
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideFoldingRanges
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**returns**: [`Promise<FoldingRange[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#foldingRange)  
+返回在给定文档中找到的所有折叠范围。
+
+```js
+// provideFoldingRanges
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+<!--
+
+-->= 1 =
+
+<!-- -->
+
+<!-- -->== 2 ==
+
+
+
+===== 3 ===== <!--
+
+--> 
+
+x {{a|
+====== 4_<!--
+-->2 ====== 
+y }} z
+
+== 4 ==
+
+
+= 4 =
+
+ : {|
+|
+=== 4 ===
+ |} x
+
+`;
+	assert.deepStrictEqual(
+		await lsp.provideFoldingRanges(wikitext),
+		[
+			{startLine: 15, endLine: 17, kind: 'region'},
+			{startLine: 7, endLine: 19, kind: 'region'},
+			{startLine: 11, endLine: 19, kind: 'region'},
+			{startLine: 17, endLine: 19, kind: 'region'},
+			{startLine: 3, endLine: 22, kind: 'region'},
+			{startLine: 20, endLine: 22, kind: 'region'},
+			{startLine: 25, endLine: 27, kind: 'region'},
+			{startLine: 23, endLine: 30, kind: 'region'},
+			{startLine: 27, endLine: 30, kind: 'region'},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideDocumentSymbols
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**returns**: [`Promise<DocumentSymbol[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentSymbol)  
+返回在给定文档中找到的章节层次结构。
+
+```js
+// provideDocumentSymbols
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+<!--
+
+-->= 1 =
+
+<!-- -->
+
+<!-- -->== 2 ==
+
+
+
+===== 3 ===== <!--
+
+--> 
+
+x {{a|
+====== 4_<!--
+-->2 ====== 
+y }} z
+
+== 4 ==
+
+
+= 4 =
+
+ : {|
+|
+=== 4 ===
+ |} x
+
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDocumentSymbols(wikitext),
+		[
+			{
+				name: '1',
+				kind: 15,
+				range: {start: {line: 3, character: 3}, end: {line: 22, character: 0}},
+				selectionRange: {start: {line: 3, character: 3}, end: {line: 3, character: 8}},
+				children: [
+					{
+						name: '2',
+						kind: 15,
+						range: {start: {line: 7, character: 8}, end: {line: 19, character: 0}},
+						selectionRange: {start: {line: 7, character: 8}, end: {line: 7, character: 15}},
+						children: [
+							{
+								name: '3',
+								kind: 15,
+								range: {start: {line: 11, character: 0}, end: {line: 19, character: 0}},
+								selectionRange: {start: {line: 11, character: 0}, end: {line: 11, character: 13}},
+								children: [
+									{
+										name: '4_2',
+										kind: 15,
+										range: {start: {line: 16, character: 0}, end: {line: 19, character: 0}},
+										selectionRange: {start: {line: 16, character: 0}, end: {line: 17, character: 11}},
+									},
+								],
+							},
+						],
+					},
+					{
+						name: '4',
+						kind: 15,
+						range: {start: {line: 20, character: 0}, end: {line: 22, character: 0}},
+						selectionRange: {start: {line: 20, character: 0}, end: {line: 20, character: 7}},
+					},
+				],
+			},
+			{
+				name: '4_3',
+				kind: 15,
+				range: {start: {line: 23, character: 0}, end: {line: 30, character: 0}},
+				selectionRange: {start: {line: 23, character: 0}, end: {line: 23, character: 5}},
+				children: [
+					{
+						name: '4_4',
+						kind: 15,
+						range: {start: {line: 27, character: 0}, end: {line: 30, character: 0}},
+						selectionRange: {start: {line: 27, character: 0}, end: {line: 27, character: 9}},
+					},
+				],
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideLinks
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**returns**: [`Promise<DocumentLink[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentLink)  
+请求文档中链接的位置。
+
+```js
+// provideLinks
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+[[ : help : a ]]
+{{ b }}
+{{ #invoke: c | c }}
+RFC 1
+PMID 1
+ISBN 1-2-3-4-5-6-7-8-9-0
+[//d d]
+News:e
+<templatestyles src = f />
+<q cite = "HTTPS://G/G">
+[[file:a|link=a]]
+[[file:a|link=//a]]
+`,
+	results = [
+		{
+			range: {
+				start: {line: 1, character: 2},
+				end: {line: 1, character: 14},
+			},
+			target: 'https://mediawiki.org/wiki/Help%3AA',
+		},
+		{
+			range: {
+				start: {line: 2, character: 2},
+				end: {line: 2, character: 5},
+			},
+			target: 'https://mediawiki.org/wiki/Template%3AB',
+		},
+		{
+			range: {
+				start: {line: 3, character: 11},
+				end: {line: 3, character: 14},
+			},
+			target: 'https://mediawiki.org/wiki/Module%3AC',
+		},
+		{
+			range: {
+				start: {line: 4, character: 0},
+				end: {line: 4, character: 5},
+			},
+			target: 'https://tools.ietf.org/html/rfc1',
+		},
+		{
+			range: {
+				start: {line: 5, character: 0},
+				end: {line: 5, character: 6},
+			},
+			target: 'https://pubmed.ncbi.nlm.nih.gov/1',
+		},
+		{
+			range: {
+				start: {line: 6, character: 0},
+				end: {line: 6, character: 24},
+			},
+			target: 'https://mediawiki.org/wiki/Special%3ABooksources%2F1234567890',
+		},
+		{
+			range: {
+				start: {line: 7, character: 1},
+				end: {line: 7, character: 4},
+			},
+			target: 'https://d/',
+		},
+		{
+			range: {
+				start: {line: 8, character: 0},
+				end: {line: 8, character: 6},
+			},
+			target: 'news:e',
+		},
+		{
+			range: {
+				start: {line: 9, character: 22},
+				end: {line: 9, character: 23},
+			},
+			target: 'https://mediawiki.org/wiki/Template%3AF',
+		},
+		{
+			range: {
+				start: {line: 10, character: 11},
+				end: {line: 10, character: 22},
+			},
+			target: 'https://g/G',
+		},
+		{
+			range: {
+				start: {line: 11, character: 2},
+				end: {line: 11, character: 8},
+			},
+			target: 'https://mediawiki.org/wiki/File%3AA',
+		},
+		{
+			range: {
+				start: {line: 11, character: 14},
+				end: {line: 11, character: 15},
+			},
+			target: 'https://mediawiki.org/wiki/A',
+		},
+		{
+			range: {
+				start: {line: 12, character: 2},
+				end: {line: 12, character: 8},
+			},
+			target: 'https://mediawiki.org/wiki/File%3AA',
+		},
+		{
+			range: {
+				start: {line: 12, character: 14},
+				end: {line: 12, character: 17},
+			},
+			target: 'https://a/',
+		},
+	];
+	Parser.getConfig();
+	Parser.config.articlePath = 'https://mediawiki.org/wiki/$1';
+	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
+	Parser.config.articlePath = 'https://mediawiki.org/wiki/';
+	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
+	Parser.config.articlePath = 'https://mediawiki.org/wiki';
+	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
+	delete Parser.config.articlePath;
+})();
+```
+
+</details>

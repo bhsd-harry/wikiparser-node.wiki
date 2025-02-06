@@ -16,6 +16,7 @@
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
 	- [getConfig ✅](#getconfig)
+	- [createLanguageService ✅](#createlanguageservice)
 	- [isInterwiki](#isinterwiki)
 
 </details>
@@ -243,6 +244,19 @@ assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
 
 **returns**: [`Config`](./types-%28EN%29#config)  
 Get the parsing configurations.
+
+</details>
+
+## createLanguageService
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.16.0*
+
+**param**: `object` The document object  
+**returns**: [`LanguageService`](./LanguageService-%28EN%29)  
+Create a language service task.
 
 </details>
 

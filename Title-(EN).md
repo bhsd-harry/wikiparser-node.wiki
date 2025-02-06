@@ -231,9 +231,8 @@ assert.equal(title, 'metawiki:Main_Page');
 
 *version added: 1.12.0*
 
-Check if the title is a redirection and get the target title.
-
 **returns**: `[boolean, string]`  
+Check if the title is a redirection and get the target title.
 
 ```js
 // getRedirection (main)
