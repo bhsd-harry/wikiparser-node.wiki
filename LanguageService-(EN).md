@@ -9,6 +9,7 @@
 	- [provideFoldingRanges](#providefoldingranges)
 	- [provideDocumentSymbols](#providedocumentsymbols)
 	- [provideLinks](#providelinks)
+	- [provideReferences](#providereferences)
 
 </details>
 
@@ -111,7 +112,10 @@ Obtain a list of presentations for a color value at a given location.
 ```js
 // provideColorPresentations
 var lsp = Parser.createLanguageService({}),
-	range = {start: {line: 0, character: 0}, end: {line: 0, character: 1}};
+	range = {
+		start: {line: 0, character: 0},
+		end: {line: 0, character: 1},
+	};
 assert.deepStrictEqual(
 	lsp.provideColorPresentations({
 		color: {red: 1, green: 0, blue: 0, alpha: 0.5},
@@ -147,7 +151,7 @@ assert.deepStrictEqual(
 
 **param**: `string` The wikitext content.  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
-**returns**: [`Promise<CompletionItem[] | null>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem)  
+**returns**: [`Promise<CompletionItem[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem)  
 Compute completion items at a given cursor position.
 
 ```js
@@ -833,6 +837,626 @@ News:e
 	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
 	Parser.config.articlePath = 'https://mediawiki.org/wiki';
 	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
+	Parser.config.articlePath = '//mediawiki.org/wiki/$1';
+	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
+})();
+```
+
+</details>
+
+## provideReferences
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` The wikitext content.  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<Omit<Location, 'uri'>[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#location)  
+Resolve references for the symbol denoted by the given document position.
+
+```js
+// provideReferences
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+{{{ a }}}
+{{{a|}}}
+{{ b }}
+{{ : template : b |b=}}
+{{ PAGENAME }}
+{{PAGENAME:c}}
+[[ file : d | thumb ]]
+[[ :file:d ]]
+{{ e | e = }}
+{{Template:E|e=}}
+<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' />
+<b></b>
+<references group = f />
+[[file:g|thumbnail]]
+== h ==
+== i ==
+`;
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 1, character: 4}),
+		[
+			{
+				range: {
+					start: {line: 1, character: 3},
+					end: {line: 1, character: 6},
+				},
+			},
+			{
+				range: {
+					start: {line: 2, character: 3},
+					end: {line: 2, character: 4},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 3, character: 4}),
+		[
+			{
+				range: {
+					start: {line: 3, character: 2},
+					end: {line: 3, character: 5},
+				},
+			},
+			{
+				range: {
+					start: {line: 4, character: 2},
+					end: {line: 4, character: 18},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 5, character: 4}),
+		[
+			{
+				range: {
+					start: {line: 5, character: 2},
+					end: {line: 5, character: 12},
+				},
+			},
+			{
+				range: {
+					start: {line: 6, character: 2},
+					end: {line: 6, character: 10},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 7, character: 4}),
+		[
+			{
+				range: {
+					start: {line: 7, character: 2},
+					end: {line: 7, character: 12},
+				},
+			},
+			{
+				range: {
+					start: {line: 8, character: 2},
+					end: {line: 8, character: 11},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 9, character: 8}),
+		[
+			{
+				range: {
+					start: {line: 9, character: 6},
+					end: {line: 9, character: 11},
+				},
+			},
+			{
+				range: {
+					start: {line: 10, character: 13},
+					end: {line: 10, character: 15},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 11, character: 2}),
+		[
+			{
+				range: {
+					start: {line: 11, character: 0},
+					end: {line: 11, character: 32},
+				},
+			},
+			{
+				range: {
+					start: {line: 12, character: 0},
+					end: {line: 12, character: 37},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 13, character: 2}),
+		[
+			{
+				range: {
+					start: {line: 13, character: 0},
+					end: {line: 13, character: 3},
+				},
+			},
+			{
+				range: {
+					start: {line: 13, character: 3},
+					end: {line: 13, character: 7},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 11, character: 6}),
+		[
+			{
+				range: {
+					start: {line: 11, character: 5},
+					end: {line: 11, character: 10},
+				},
+			},
+			{
+				range: {
+					start: {line: 12, character: 5},
+					end: {line: 12, character: 10},
+				},
+			},
+			{
+				range: {
+					start: {line: 14, character: 12},
+					end: {line: 14, character: 17},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 15, character: 10}),
+		[
+			{
+				range: {
+					start: {line: 7, character: 13},
+					end: {line: 7, character: 20},
+				},
+			},
+			{
+				range: {
+					start: {line: 15, character: 9},
+					end: {line: 15, character: 18},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 16, character: 4}),
+		[
+			{
+				range: {
+					start: {line: 16, character: 0},
+					end: {line: 16, character: 7},
+				},
+			},
+			{
+				range: {
+					start: {line: 17, character: 0},
+					end: {line: 17, character: 7},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 16, character: 1}),
+		[
+			{
+				range: {
+					start: {line: 16, character: 0},
+					end: {line: 16, character: 7},
+				},
+			},
+			{
+				range: {
+					start: {line: 17, character: 0},
+					end: {line: 17, character: 7},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 11, character: 23}),
+		[
+			{
+				range: {
+					start: {line: 11, character: 22},
+					end: {line: 11, character: 23},
+				},
+			},
+			{
+				range: {
+					start: {line: 12, character: 30},
+					end: {line: 12, character: 33},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 11, character: 14}),
+		[
+			{
+				range: {
+					start: {line: 11, character: 13},
+					end: {line: 11, character: 14},
+				},
+			},
+			{
+				range: {
+					start: {line: 12, character: 14},
+					end: {line: 12, character: 17},
+				},
+			},
+			{
+				range: {
+					start: {line: 14, character: 20},
+					end: {line: 14, character: 21},
+				},
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideDefinition
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` The wikitext content.  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<Omit<Location, 'uri'>[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#location)  
+Resolve the definition location of a symbol at a given document position.
+
+```js
+// provideDefinition
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+{{{ a }}}
+{{{a|}}}
+{{ b }}
+{{ : template : b |b=}}
+{{ PAGENAME }}
+{{PAGENAME:c}}
+[[ file : d | thumb ]]
+[[ :file:d ]]
+{{ e | e = }}
+{{Template:E|e=}}
+<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' />
+<b></b>
+<references group = f />
+[[file:g|thumbnail]]
+== h ==
+== i ==
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDefinition(wikitext, {line: 12, character: 32}),
+		[
+			{
+				range: {
+					start: {line: 11, character: 22},
+					end: {line: 11, character: 23},
+				},
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## resolveRenameLocation
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` The wikitext content.  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<Range | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range)  
+Test the validity of a rename operation at a given location.
+
+```js
+// resolveRenameLocation
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+{{{ a }}}
+{{{a|}}}
+{{ b }}
+{{ : template : b |b=}}
+{{ PAGENAME }}
+{{PAGENAME:c}}
+[[ file : d | thumb ]]
+[[ :file:d ]]
+{{ e | e = }}
+{{Template:E|e=}}
+<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' />
+<b></b>
+<references group = f />
+[[file:g|thumbnail]]
+== h ==
+== i ==
+`;
+	assert.deepStrictEqual(
+		await lsp.resolveRenameLocation(wikitext, {line: 1, character: 4}),
+		{
+			start: {line: 1, character: 3},
+			end: {line: 1, character: 6},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveRenameLocation(wikitext, {line: 3, character: 4}),
+		{
+			start: {line: 3, character: 2},
+			end: {line: 3, character: 5},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveRenameLocation(wikitext, {line: 5, character: 4}),
+		{
+			start: {line: 5, character: 2},
+			end: {line: 5, character: 12},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveRenameLocation(wikitext, {line: 7, character: 4}),
+		{
+			start: {line: 7, character: 2},
+			end: {line: 7, character: 12},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveRenameLocation(wikitext, {line: 9, character: 8}),
+		{
+			start: {line: 9, character: 6},
+			end: {line: 9, character: 9},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveRenameLocation(wikitext, {line: 11, character: 23}),
+		{
+			start: {line: 11, character: 22},
+			end: {line: 11, character: 23},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveRenameLocation(wikitext, {line: 11, character: 14}),
+		{
+			start: {line: 11, character: 13},
+			end: {line: 11, character: 14},
+		},
+	);
+})();
+```
+
+</details>
+
+## provideRenameEdits
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` The wikitext content.  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**param**: `string` The new name.  
+**returns**: [`Promise<WorkspaceEdit | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#workspaceEdit)  
+Compute a change for a document-wide rename of a symbol.
+
+```js
+// provideRenameEdits
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+{{{ a }}}
+{{{a|}}}
+{{ b }}
+{{ : template : b |b=}}
+{{ PAGENAME }}
+{{PAGENAME:c}}
+[[ file : d | thumb ]]
+[[ :file:d ]]
+{{ e | e = }}
+{{Template:E|e=}}
+<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' />
+<b></b>
+<references group = f />
+[[file:g|thumbnail]]
+== h ==
+== i ==
+`;
+	assert.deepStrictEqual(
+		await lsp.provideRenameEdits(wikitext, {line: 1, character: 4}, 'x'),
+		{
+			changes: {
+				'': [
+					{
+						range: {
+							start: {line: 1, character: 3},
+							end: {line: 1, character: 6},
+						},
+						newText: 'x',
+					},
+					{
+						range: {
+							start: {line: 2, character: 3},
+							end: {line: 2, character: 4},
+						},
+						newText: 'x',
+					},
+				],
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRenameEdits(wikitext, {line: 3, character: 4}, 'x'),
+		{
+			changes: {
+				'': [
+					{
+						range: {
+							start: {line: 3, character: 2},
+							end: {line: 3, character: 5},
+						},
+						newText: 'x',
+					},
+					{
+						range: {
+							start: {line: 4, character: 2},
+							end: {line: 4, character: 18},
+						},
+						newText: 'x',
+					},
+				],
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRenameEdits(
+			wikitext,
+			{line: 5, character: 4},
+			'PAGENAMEE',
+		),
+		{
+			changes: {
+				'': [
+					{
+						range: {
+							start: {line: 5, character: 2},
+							end: {line: 5, character: 12},
+						},
+						newText: 'PAGENAMEE',
+					},
+					{
+						range: {
+							start: {line: 6, character: 2},
+							end: {line: 6, character: 10},
+						},
+						newText: 'PAGENAMEE',
+					},
+				],
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRenameEdits(wikitext, {line: 7, character: 4}, 'x'),
+		{
+			changes: {
+				'': [
+					{
+						range: {
+							start: {line: 7, character: 2},
+							end: {line: 7, character: 12},
+						},
+						newText: 'x',
+					},
+					{
+						range: {
+							start: {line: 8, character: 2},
+							end: {line: 8, character: 11},
+						},
+						newText: 'x',
+					},
+				],
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRenameEdits(wikitext, {line: 9, character: 8}, 'x'),
+		{
+			changes: {
+				'': [
+					{
+						range: {
+							start: {line: 9, character: 6},
+							end: {line: 9, character: 9},
+						},
+						newText: 'x',
+					},
+					{
+						range: {
+							start: {line: 10, character: 13},
+							end: {line: 10, character: 14},
+						},
+						newText: 'x',
+					},
+				],
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRenameEdits(wikitext, {line: 11, character: 23}, 'x'),
+		{
+			changes: {
+				'': [
+					{
+						range: {
+							start: {line: 11, character: 22},
+							end: {line: 11, character: 23},
+						},
+						newText: 'x',
+					},
+					{
+						range: {
+							start: {line: 12, character: 30},
+							end: {line: 12, character: 33},
+						},
+						newText: 'x',
+					},
+				],
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRenameEdits(wikitext, {line: 11, character: 14}, 'x'),
+		{
+			changes: {
+				'': [
+					{
+						range: {
+							start: {line: 11, character: 13},
+							end: {line: 11, character: 14},
+						},
+						newText: 'x',
+					},
+					{
+						range: {
+							start: {line: 12, character: 14},
+							end: {line: 12, character: 17},
+						},
+						newText: 'x',
+					},
+					{
+						range: {
+							start: {line: 14, character: 20},
+							end: {line: 14, character: 21},
+						},
+						newText: 'x',
+					},
+				],
+			},
+		},
+	);
 })();
 ```
 
