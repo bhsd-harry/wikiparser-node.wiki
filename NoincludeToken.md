@@ -10,7 +10,7 @@
 
 # 简介
 
-非嵌入时为`<noinclude>`，嵌入时为`<includeonly>`或`<onlyinclude>`。
+非嵌入时为`<noinclude>`，嵌入时为`<includeonly>`或`<onlyinclude>`。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
 以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 

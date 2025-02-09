@@ -13,6 +13,7 @@
 	- [edit](#edit)
 - [Constructors](#constructors)
 	- [Linter](#linter)
+	- [LanguageService](#languageservice)
 
 </details>
 
@@ -146,3 +147,7 @@ wikiparse.edit(document.getElementsByTagName('textarea')[0]);
 ## Linter
 
 See [Linter](./wikiparse.Linter-%28EN%29).
+
+## LanguageService
+
+See [LanguageService](./wikiparse.LanguageService-%28EN%29).

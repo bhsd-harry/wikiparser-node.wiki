@@ -250,7 +250,7 @@ assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
 <details>
 	<summary>✅ 展开</summary>
 
-*加入的版本：1.16.0*
+*加入的版本：1.16.1*
 
 **param**: `object` 文档对象  
 **returns**: [`LanguageService`](./LanguageService)  

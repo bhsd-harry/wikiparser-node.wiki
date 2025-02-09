@@ -6,6 +6,7 @@
 	- [Editor](#editor)
 	- [Lint](#lint)
 	- [CodeJar](#codejar)
+	- [LSP](#lsp)
 
 # Other Languages
 
@@ -81,4 +82,12 @@ This extension adds an [`codejar`](./wikiparse-%28EN%29#codejar) property to the
 
 ```html
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/codejar.min.js"></script>
+```
+
+## LSP
+
+This extension adds a [`LanguageService`](./wikiparse.LanguageService-%28EN%29) constructor to the global variable `wikiparse`, which can be used as a language server. You can download the code through CDN:
+
+```html
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lsp.min.js"></script>
 ```

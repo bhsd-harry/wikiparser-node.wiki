@@ -3,13 +3,21 @@
 
 - [Introduction](#introduction)
 - [Methods](#methods)
-	- [provideDocumentColors](#providedocumentcolors)
-	- [provideColorPresentations](#providecolorpresentations)
-	- [provideCompletionItems](#providecompletionitems)
-	- [provideFoldingRanges](#providefoldingranges)
+	- [destroy](#destroy)
+	- [provideDocumentColors 🌐](#providedocumentcolors)
+	- [provideColorPresentations 🌐](#providecolorpresentations)
+	- [provideCompletionItems 🌐](#providecompletionitems)
+	- [provideFoldingRanges 🌐](#providefoldingranges)
+	- [provideLinks 🌐](#providelinks)
+	- [provideReferences 🌐](#providereferences)
+	- [provideDefinition 🌐](#providedefinition)
+	- [resolveRenameLocation 🌐](#resolverenamelocation)
+	- [provideRenameEdits 🌐](#providerenameedits)
+	- [provideDiagnostics 🌐](#providediagnostics)
+	- [provideHover 🌐](#providehover)
+	- [provideSignatureHelp](#providesignaturehelp)
+	- [provideCodeAction](#providecodeaction)
 	- [provideDocumentSymbols](#providedocumentsymbols)
-	- [provideLinks](#providelinks)
-	- [provideReferences](#providereferences)
 
 </details>
 
@@ -21,14 +29,32 @@
 
 The LanguageService object is created by the [Parser.createLanguageService](./Parser-%28EN%29#createlanguageservice) method and used for language services.
 
-All of the following properties and methods are available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+All of the following properties and methods are available in the [Mini](./Home-%28EN%29#mini) version.
+
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Methods
+
+## destroy
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Destroy the instance.
+
+```js
+// destroy
+var lsp = Parser.createLanguageService({});
+lsp.destroy();
+assert.strictEqual(lsp.provideDiagnostics, undefined);
+```
+
+</details>
 
 ## provideDocumentColors
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: `(s: string) => [number, number, number, number] | []` The function to parse the color string.  
 **param**: `string` The wikitext content.  
@@ -103,7 +129,7 @@ List all color references found in the document.
 ## provideColorPresentations
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: [`ColorPresentationParams`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorPresentationParams)  
 **returns**: [`ColorPresentation[]`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorPresentation)  
@@ -147,7 +173,7 @@ assert.deepStrictEqual(
 ## provideCompletionItems
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: `string` The wikitext content.  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
@@ -496,7 +522,7 @@ __T
 ## provideFoldingRanges
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: `string` The wikitext content.  
 **returns**: [`Promise<FoldingRange[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#foldingRange)  
@@ -556,156 +582,10 @@ y }} z
 
 </details>
 
-## provideDocumentSymbols
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` The wikitext content.  
-**returns**: [`Promise<DocumentSymbol[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentSymbol)  
-Return a hierarchy of sections found in a given document.
-
-```js
-// provideDocumentSymbols
-(async () => {
-	var lsp = Parser.createLanguageService({}),
-		wikitext = `
-<!--
-
--->= 1 =
-
-<!-- -->
-
-<!-- -->== 2 ==
-
-
-
-===== 3 ===== <!--
-
---> 
-
-x {{a|
-====== 4_<!--
--->2 ====== 
-y }} z
-
-== 4 ==
-
-
-= 4 =
-
- : {|
-|
-=== 4 ===
- |} x
-
-`;
-	assert.deepStrictEqual(
-		await lsp.provideDocumentSymbols(wikitext),
-		[
-			{
-				name: '1',
-				kind: 15,
-				range: {
-					start: {line: 3, character: 3},
-					end: {line: 22, character: 0},
-				},
-				selectionRange: {
-					start: {line: 3, character: 3},
-					end: {line: 3, character: 8},
-				},
-				children: [
-					{
-						name: '2',
-						kind: 15,
-						range: {
-							start: {line: 7, character: 8},
-							end: {line: 19, character: 0},
-						},
-						selectionRange: {
-							start: {line: 7, character: 8},
-							end: {line: 7, character: 15},
-						},
-						children: [
-							{
-								name: '3',
-								kind: 15,
-								range: {
-									start: {line: 11, character: 0},
-									end: {line: 19, character: 0},
-								},
-								selectionRange: {
-									start: {line: 11, character: 0},
-									end: {line: 11, character: 13},
-								},
-								children: [
-									{
-										name: '4_2',
-										kind: 15,
-										range: {
-											start: {line: 16, character: 0},
-											end: {line: 19, character: 0},
-										},
-										selectionRange: {
-											start: {line: 16, character: 0},
-											end: {line: 17, character: 11},
-										},
-									},
-								],
-							},
-						],
-					},
-					{
-						name: '4',
-						kind: 15,
-						range: {
-							start: {line: 20, character: 0},
-							end: {line: 22, character: 0},
-						},
-						selectionRange: {
-							start: {line: 20, character: 0},
-							end: {line: 20, character: 7},
-						},
-					},
-				],
-			},
-			{
-				name: '4_3',
-				kind: 15,
-				range: {
-					start: {line: 23, character: 0},
-					end: {line: 30, character: 0},
-				},
-				selectionRange: {
-					start: {line: 23, character: 0},
-					end: {line: 23, character: 5},
-				},
-				children: [
-					{
-						name: '4_4',
-						kind: 15,
-						range: {
-							start: {line: 27, character: 0},
-							end: {line: 30, character: 0},
-						},
-						selectionRange: {
-							start: {line: 27, character: 0},
-							end: {line: 27, character: 9},
-						},
-					},
-				],
-			},
-		],
-	);
-})();
-```
-
-</details>
-
 ## provideLinks
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: `string` The wikitext content.  
 **returns**: [`Promise<DocumentLink[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentLink)  
@@ -847,7 +727,7 @@ News:e
 ## provideReferences
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: `string` The wikitext content.  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
@@ -1118,7 +998,7 @@ Resolve references for the symbol denoted by the given document position.
 ## provideDefinition
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: `string` The wikitext content.  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
@@ -1167,7 +1047,7 @@ Resolve the definition location of a symbol at a given document position.
 ## resolveRenameLocation
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: `string` The wikitext content.  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
@@ -1254,7 +1134,7 @@ Test the validity of a rename operation at a given location.
 ## provideRenameEdits
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: `string` The wikitext content.  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
@@ -1456,6 +1336,456 @@ Compute a change for a document-wide rename of a symbol.
 				],
 			},
 		},
+	);
+})();
+```
+
+</details>
+
+## provideDiagnostics
+
+<details>
+	<summary>🌐 Expand</summary>
+
+**param**: `string` The wikitext content.  
+**returns**: [`Promise<Diagnostic[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic)  
+Compute the syntax diagnostics for a given document.
+
+```js
+// provideDiagnostics
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+http://a]
+</p>
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics(wikitext),
+		[
+			{
+				range: {
+					start: {line: 1, character: 8},
+					end: {line: 1, character: 9},
+				},
+				severity: 1,
+				source: 'WikiLint',
+				code: 'lonely-bracket',
+				message: 'lonely "]"',
+				data: [
+					{
+						range: {
+							start: {line: 1, character: 0},
+							end: {line: 1, character: 0},
+						},
+						newText: '[',
+						title: 'Fix: left bracket',
+						fix: true,
+					},
+				],
+			},
+			{
+				range: {
+					start: {line: 2, character: 0},
+					end: {line: 2, character: 4},
+				},
+				severity: 1,
+				source: 'WikiLint',
+				code: 'unmatched-tag',
+				message: 'unmatched closing tag',
+				data: [
+					{
+						range: {
+							start: {line: 2, character: 0},
+							end: {line: 2, character: 4},
+						},
+						newText: '',
+						title: 'Suggestion: remove',
+						fix: false,
+					},
+				],
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideHover
+
+<details>
+	<summary>🌐 Expand</summary>
+
+**param**: `string` The wikitext content.  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<Hover | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#hover)  
+Request hover information at a given document position.
+
+```js
+// provideHover (Node.js)
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+__NOTOC__
+{{ #LEN: }}
+{{ NUMBEROFPAGES }}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideHover(wikitext, {line: 1, character: 0}),
+		{
+			contents: {
+				kind: 'markdown',
+				value: 'Hides the table of contents (TOC).',
+			},
+			range: {
+				start: {line: 1, character: 0},
+				end: {line: 1, character: 9},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideHover(wikitext, {line: 2, character: 7}),
+		{
+			contents: {
+				kind: 'markdown',
+				value: `- **{{ #LEN:** *string* **}}**
+
+The #len function returns the length of the given string.`,
+			},
+			range: {
+				start: {line: 2, character: 2},
+				end: {line: 2, character: 7},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideHover(wikitext, {line: 3, character: 4}),
+		{
+			contents: {
+				kind: 'markdown',
+				value: `- **{{ NUMBEROFPAGES** **}}**
+- **{{ NUMBEROFPAGES:** R **}}**
+
+Number of wiki pages.`,
+			},
+			range: {
+				start: {line: 3, character: 2},
+				end: {line: 3, character: 17},
+			},
+		},
+	);
+})();
+```
+
+</details>
+
+## provideSignatureHelp
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` The wikitext content.  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<SignatureHelp | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#signatureHelp)  
+Request signature information of a magic word at a given cursor position. Once this method is called, the other methods will be disabled, vice versa.
+
+```js
+// provideSignatureHelp (Node.js)
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+{{ #invoke: a | b | c | d }}
+{{ PAGENAME }}
+{{ PAGESIZE: a | R }}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideSignatureHelp(wikitext, {line: 1, character: 12}),
+		{
+			signatures: [
+				{
+					label: '{{#invoke:module name|function name|args}}',
+					parameters: [
+						{label: 'module name'},
+						{label: 'function name'},
+						{label: 'args'},
+					],
+					activeParameter: 0,
+				},
+			],
+			activeParameter: 0,
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideSignatureHelp(wikitext, {line: 1, character: 16}),
+		{
+			signatures: [
+				{
+					label: '{{#invoke:module name|function name|args}}',
+					parameters: [
+						{label: 'module name'},
+						{label: 'function name'},
+						{label: 'args'},
+					],
+					activeParameter: 1,
+				},
+			],
+			activeParameter: 1,
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideSignatureHelp(wikitext, {line: 1, character: 25}),
+		{
+			signatures: [
+				{
+					label: '{{#invoke:module name|function name|args}}',
+					parameters: [
+						{label: 'module name'},
+						{label: 'function name'},
+						{label: 'args'},
+					],
+					activeParameter: 2,
+				},
+			],
+			activeParameter: 3,
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideSignatureHelp(wikitext, {line: 2, character: 11}),
+		{
+			signatures: [
+				{
+					label: '{{PAGENAME}}',
+					parameters: [],
+				},
+				{
+					label: '{{PAGENAME:page name}}',
+					parameters: [{label: 'page name'}],
+				},
+			],
+			activeParameter: -1,
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideSignatureHelp(wikitext, {line: 3, character: 13}),
+		{
+			signatures: [
+				{
+					label: '{{PAGESIZE:page name|R}}',
+					parameters: [
+						{label: 'page name'},
+						{label: 'R', documentation: 'Predefined parameter'},
+					],
+				},
+			],
+			activeParameter: 0,
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideSignatureHelp(wikitext, {line: 3, character: 17}),
+		{
+			signatures: [
+				{
+					label: '{{PAGESIZE:page name|R}}',
+					parameters: [
+						{label: 'page name'},
+						{label: 'R', documentation: 'Predefined parameter'},
+					],
+				},
+			],
+			activeParameter: 1,
+		},
+	);
+})();
+```
+
+</details>
+
+## provideCodeAction
+
+<details>
+	<summary>Expand</summary>
+
+**param**: [`Diagnostic[]`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic)  
+**returns**: [`CodeAction[]`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+Compute commands for a given document and syntax diagnostic.
+
+```js
+// provideCodeAction (Node.js)
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+http://a]
+</p>
+`,
+		diagnostics = await lsp.provideDiagnostics(wikitext);
+	assert.deepStrictEqual(
+		lsp.provideCodeAction(diagnostics),
+		[
+			{
+				title: 'Fix: left bracket',
+				kind: 'quickfix',
+				diagnostics: [diagnostics[0]],
+				isPreferred: true,
+				edit: {
+					changes: {'': diagnostics[0].data},
+				},
+			},
+			{
+				title: 'Suggestion: remove',
+				kind: 'quickfix',
+				diagnostics: [diagnostics[1]],
+				isPreferred: false,
+				edit: {
+					changes: {'': diagnostics[1].data},
+				},
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideDocumentSymbols
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` The wikitext content.  
+**returns**: [`Promise<DocumentSymbol[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentSymbol)  
+Return a hierarchy of sections found in a given document.
+
+```js
+// provideDocumentSymbols (Node.js)
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+<!--
+
+-->= 1 =
+
+<!-- -->
+
+<!-- -->== 2 ==
+
+
+
+===== 3 ===== <!--
+
+--> 
+
+x {{a|
+====== 4_<!--
+-->2 ====== 
+y }} z
+
+== 4 ==
+
+
+= 4 =
+
+ : {|
+|
+=== 4 ===
+ |} x
+
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDocumentSymbols(wikitext),
+		[
+			{
+				name: '1',
+				kind: 15,
+				range: {
+					start: {line: 3, character: 3},
+					end: {line: 22, character: 0},
+				},
+				selectionRange: {
+					start: {line: 3, character: 3},
+					end: {line: 3, character: 8},
+				},
+				children: [
+					{
+						name: '2',
+						kind: 15,
+						range: {
+							start: {line: 7, character: 8},
+							end: {line: 19, character: 0},
+						},
+						selectionRange: {
+							start: {line: 7, character: 8},
+							end: {line: 7, character: 15},
+						},
+						children: [
+							{
+								name: '3',
+								kind: 15,
+								range: {
+									start: {line: 11, character: 0},
+									end: {line: 19, character: 0},
+								},
+								selectionRange: {
+									start: {line: 11, character: 0},
+									end: {line: 11, character: 13},
+								},
+								children: [
+									{
+										name: '4_2',
+										kind: 15,
+										range: {
+											start: {line: 16, character: 0},
+											end: {line: 19, character: 0},
+										},
+										selectionRange: {
+											start: {line: 16, character: 0},
+											end: {line: 17, character: 11},
+										},
+									},
+								],
+							},
+						],
+					},
+					{
+						name: '4',
+						kind: 15,
+						range: {
+							start: {line: 20, character: 0},
+							end: {line: 22, character: 0},
+						},
+						selectionRange: {
+							start: {line: 20, character: 0},
+							end: {line: 20, character: 7},
+						},
+					},
+				],
+			},
+			{
+				name: '4_3',
+				kind: 15,
+				range: {
+					start: {line: 23, character: 0},
+					end: {line: 30, character: 0},
+				},
+				selectionRange: {
+					start: {line: 23, character: 0},
+					end: {line: 23, character: 5},
+				},
+				children: [
+					{
+						name: '4_4',
+						kind: 15,
+						range: {
+							start: {line: 27, character: 0},
+							end: {line: 30, character: 0},
+						},
+						selectionRange: {
+							start: {line: 27, character: 0},
+							end: {line: 27, character: 9},
+						},
+					},
+				],
+			},
+		],
 	);
 })();
 ```

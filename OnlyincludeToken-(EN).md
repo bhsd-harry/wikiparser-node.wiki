@@ -12,7 +12,7 @@
 
 # Introduction
 
-Content wrapped in `<onlyinclude>` and `</onlyinclude>`. Only available when transcluded (i.e. `Parser.parse(text, true)`).
+Content wrapped in `<onlyinclude>` and `</onlyinclude>`. Only available when transcluded (i.e. `Parser.parse(text, true)`). This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.

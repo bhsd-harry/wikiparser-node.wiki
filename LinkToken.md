@@ -21,7 +21,7 @@
 
 # 简介
 
-内链，包括跨维基链接。LinkToken 继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法，这里不再列出。
+内链，包括跨维基链接。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法，这里不再列出。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 

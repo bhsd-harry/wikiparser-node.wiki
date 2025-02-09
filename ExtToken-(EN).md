@@ -14,7 +14,7 @@
 
 # Introduction
 
-Extended tags. This class includes the properties and methods of the [AttributesToken](./AttributesToken-%28EN%29) class.
+Extended tags. This class mixes the properties and methods of the [AttributesToken](./AttributesToken-%28EN%29) class, and inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 

@@ -15,7 +15,7 @@
 
 # Introduction
 
-Table row.
+Table row. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 

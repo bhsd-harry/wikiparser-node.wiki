@@ -22,7 +22,7 @@
 
 # 简介
 
-HTML标签，未进行匹配。这个类同时混合了 [AttributesToken](./AttributesToken) 类的方法。
+HTML标签，未进行匹配。这个类混合了 [AttributesToken](./AttributesToken) 类的属性和方法，且继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 

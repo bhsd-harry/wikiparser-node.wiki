@@ -12,7 +12,7 @@
 
 # 简介
 
-`[]`内的外部链接。这个类同时混合了 [MagicLinkToken](./MagicLinkToken) 类的属性和方法。
+`[]`内的外部链接。这个类混合了 [MagicLinkToken](./MagicLinkToken) 类的属性和方法，且继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
 以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 

@@ -146,3 +146,7 @@ wikiparse.edit(document.getElementsByTagName('textarea')[0]);
 ## Linter
 
 参见 [Linter](./wikiparse.Linter)。
+
+## LanguageService
+
+参见 [LanguageService](./wikiparse.LanguageService)。

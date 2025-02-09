@@ -252,7 +252,7 @@ Get the parsing configurations.
 <details>
 	<summary>✅ Expand</summary>
 
-*version added: 1.16.0*
+*version added: 1.16.1*
 
 **param**: `object` The document object  
 **returns**: [`LanguageService`](./LanguageService-%28EN%29)  

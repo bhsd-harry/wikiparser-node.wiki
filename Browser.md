@@ -6,6 +6,7 @@
 	- [Editor](#editor)
 	- [Lint](#lint)
 	- [CodeJar](#codejar)
+	- [LSP](#lsp)
 
 # Other Languages
 
@@ -81,4 +82,12 @@
 
 ```html
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/codejar.min.js"></script>
+```
+
+## LSP
+
+这个插件给全局变量 `wikiparse` 添加了一个 [`LanguageService`](./wikiparse.LanguageService) 构造器，可以用作语言服务器。可以通过 CDN 下载：
+
+```html
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lsp.min.js"></script>
 ```
