@@ -15,7 +15,8 @@
 	- [provideRenameEdits 🌐](#providerenameedits)
 	- [provideDiagnostics 🌐](#providediagnostics)
 	- [provideHover 🌐](#providehover)
-	- [provideSignatureHelp](#providesignaturehelp)
+	- [provideSignatureHelp 🌐](#providesignaturehelp)
+	- [provideInlayHints 🌐](#provideinlayhints)
 	- [provideCodeAction](#providecodeaction)
 	- [provideDocumentSymbols](#providedocumentsymbols)
 
@@ -1349,6 +1350,7 @@ Test the validity of a rename operation at a given location.
 	<summary>🌐 展开</summary>
 
 **param**: `string` 维基文本内容。  
+**param**: `boolean` 是否包含警告。  
 **returns**: [`Promise<Diagnostic[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic)  
 对给定文档进行语法诊断。
 
@@ -1406,6 +1408,26 @@ http://a]
 				],
 			},
 		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('['),
+		[
+			{
+				range: {
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 1},
+				},
+				severity: 2,
+				source: 'WikiLint',
+				code: 'lonely-bracket',
+				message: 'lonely "["',
+				data: [],
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('[', false),
+		[],
 	);
 })();
 ```
@@ -1483,7 +1505,7 @@ Number of wiki pages.`,
 ## provideSignatureHelp
 
 <details>
-	<summary>展开</summary>
+	<summary>🌐 展开</summary>
 
 **param**: `string` 维基文本内容。  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
@@ -1595,6 +1617,45 @@ Number of wiki pages.`,
 			],
 			activeParameter: 1,
 		},
+	);
+})();
+```
+
+</details>
+
+## provideInlayHints
+
+<details>
+	<summary>🌐 展开</summary>
+
+*加入的版本：1.16.2*
+
+**param**: `string` 维基文本内容。  
+**returns**: [`Promise<InlayHint[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#inlayHint)  
+计算给定文档的内联提示，这些提示可能会在编辑器中与其他文本一起呈现。
+
+```js
+// provideInlayHints
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+{{a|b=|c}}
+{{#invoke:a|b|c}}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideInlayHints(wikitext),
+		[
+			{
+				position: {line: 1, character: 7},
+				kind: 2,
+				label: '1=',
+			},
+			{
+				position: {line: 2, character: 14},
+				kind: 2,
+				label: '1=',
+			},
+		],
 	);
 })();
 ```

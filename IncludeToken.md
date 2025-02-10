@@ -130,7 +130,7 @@ assert(firstChild.hidden);
 <details>
 	<summary>✅ 展开</summary>
 
-*加入的版本: 1.3.2*
+*加入的版本：1.3.2*
 
 **returns**: [`LintError[]`](./types#linterror)  
 报告潜在语法错误。

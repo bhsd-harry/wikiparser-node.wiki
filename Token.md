@@ -547,7 +547,7 @@ assert.strictEqual(root.lastChild, firstChild);
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.10.0*
+*加入的版本：1.10.0*
 
 **param**: `boolean` 是否禁用换行  
 **returns**: `string`  

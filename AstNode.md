@@ -413,7 +413,7 @@ assert.deepStrictEqual(lastChild.style, {
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.8.0*
+*加入的版本：1.8.0*
 
 字体样式。
 
@@ -446,7 +446,7 @@ assert.deepStrictEqual(lastChild.lastChild.font, {
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.8.0*
+*加入的版本：1.8.0*
 
 是否粗体。
 
@@ -470,7 +470,7 @@ assert(lastChild.lastChild.bold === true);
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.8.0*
+*加入的版本：1.8.0*
 
 是否斜体。
 

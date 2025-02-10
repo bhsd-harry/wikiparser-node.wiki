@@ -34,7 +34,7 @@
 <details>
 	<summary>✅ 展开</summary>
 
-*加入的版本: 1.10.0*
+*加入的版本：1.10.0*
 
 **type**: `string`  
 链接文本，只读。
@@ -202,7 +202,7 @@ assert(link.isParamValue());
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.1.4*
+*加入的版本：1.1.4*
 
 转义 `=`。
 
@@ -221,7 +221,7 @@ assert.equal(firstChild, 'http://a/b?c{{=}}');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.10.0*
+*加入的版本：1.10.0*
 
 **returns**: `string`  
 转换为 HTML。

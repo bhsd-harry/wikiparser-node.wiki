@@ -481,7 +481,7 @@ assert.deepStrictEqual(root.querySelectorAll(':invalid'), [a, b]);
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.13.0*
+*加入的版本：1.13.0*
 
 ```js
 // valid (main)
@@ -542,7 +542,7 @@ assert.deepStrictEqual(
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.13.0*
+*加入的版本：1.13.0*
 
 ```js
 // scope (main)

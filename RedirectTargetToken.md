@@ -42,7 +42,7 @@ assert.strictEqual(lastChild.type, 'redirect-target');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.10.0*
+*加入的版本：1.10.0*
 
 **type**: `string`  
 链接文本，只读。

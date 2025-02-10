@@ -37,7 +37,7 @@
 
 ## monaco
 
-*加入的版本: 1.7.1*
+*加入的版本：1.7.1*
 
 **param**: `string` 待分析的维基文本  
 **returns**: [`Promise<editor.IMarkerData[]>`](https://microsoft.github.io/monaco-editor/docs.html#interfaces/editor.IMarkerData.html)  

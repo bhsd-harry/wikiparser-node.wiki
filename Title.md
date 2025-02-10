@@ -175,7 +175,7 @@ assert.strictEqual(
 <details>
 	<summary>✅ 展开</summary>
 
-*加入的版本: 1.1.0*
+*加入的版本：1.1.0*
 
 **type**: `string | undefined`  
 小写的扩展名。
@@ -229,7 +229,7 @@ assert.equal(title, 'metawiki:Main_Page');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.12.0*
+*加入的版本：1.12.0*
 
 **returns**: `[boolean, string]`  
 检测标题是否是一个重定向，并获取目标标题。
@@ -274,7 +274,7 @@ assert.strictEqual(title.main, 'Main page');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.1.0*
+*加入的版本：1.1.0*
 
 切换为主页面。
 
@@ -292,7 +292,7 @@ assert.equal(title, 'File:A.jpg');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.1.0*
+*加入的版本：1.1.0*
 
 切换为讨论页面。
 
@@ -310,7 +310,7 @@ assert.equal(title, 'File_talk:A.jpg');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.1.0*
+*加入的版本：1.1.0*
 
 是否是讨论页面。
 
@@ -327,7 +327,7 @@ assert(title.isTalkPage());
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.1.0*
+*加入的版本：1.1.0*
 
 切换为上一级页面。
 
@@ -347,7 +347,7 @@ assert.equal(title, 'A');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.1.0*
+*加入的版本：1.1.0*
 
 切换为根页面。
 
@@ -365,7 +365,7 @@ assert.equal(title, 'A');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.10.0*
+*加入的版本：1.10.0*
 
 **returns**: `string`  
 获取标题的 URL。

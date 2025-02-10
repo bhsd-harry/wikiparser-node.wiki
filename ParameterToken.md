@@ -232,7 +232,7 @@ assert.equal(parameter, 'c=1');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.1.4*
+*加入的版本：1.1.4*
 
 转义参数值中的 `=`。
 

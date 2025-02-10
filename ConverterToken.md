@@ -43,7 +43,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 ## toHtml
 
-*加入的版本: 1.10.0*
+*加入的版本：1.10.0*
 
 **param**: `boolean` 是否禁用换行  
 **returns**: `string`  

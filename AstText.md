@@ -544,7 +544,7 @@ assert.equal(firstChild.nextSibling, 'b');
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.1.4*
+*加入的版本：1.1.4*
 
 转义 `=`。
 
@@ -565,7 +565,7 @@ assert.deepStrictEqual(
 <details>
 	<summary>展开</summary>
 
-*加入的版本: 1.10.0*
+*加入的版本：1.10.0*
 
 **param**: `boolean` 是否禁用换行  
 **returns**: `string`  

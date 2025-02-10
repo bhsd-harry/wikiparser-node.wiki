@@ -15,7 +15,8 @@
 	- [provideRenameEdits 🌐](#providerenameedits)
 	- [provideDiagnostics 🌐](#providediagnostics)
 	- [provideHover 🌐](#providehover)
-	- [provideSignatureHelp](#providesignaturehelp)
+	- [provideSignatureHelp 🌐](#providesignaturehelp)
+	- [provideInlayHints 🌐](#provideinlayhints)
 	- [provideCodeAction](#providecodeaction)
 	- [provideDocumentSymbols](#providedocumentsymbols)
 
@@ -1348,6 +1349,7 @@ Compute a change for a document-wide rename of a symbol.
 	<summary>🌐 Expand</summary>
 
 **param**: `string` The wikitext content.  
+**param**: `boolean` Whether to include warnings.  
 **returns**: [`Promise<Diagnostic[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic)  
 Compute the syntax diagnostics for a given document.
 
@@ -1405,6 +1407,26 @@ http://a]
 				],
 			},
 		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('['),
+		[
+			{
+				range: {
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 1},
+				},
+				severity: 2,
+				source: 'WikiLint',
+				code: 'lonely-bracket',
+				message: 'lonely "["',
+				data: [],
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('[', false),
+		[],
 	);
 })();
 ```
@@ -1482,7 +1504,7 @@ Number of wiki pages.`,
 ## provideSignatureHelp
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **param**: `string` The wikitext content.  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
@@ -1594,6 +1616,45 @@ Request signature information of a magic word at a given cursor position. Once t
 			],
 			activeParameter: 1,
 		},
+	);
+})();
+```
+
+</details>
+
+## provideInlayHints
+
+<details>
+	<summary>🌐 Expand</summary>
+
+*version added: 1.16.2*
+
+**param**: `string` The wikitext content.  
+**returns**: [`Promise<InlayHint[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#inlayHint)  
+Compute inlay hints for a given document tuple that may be rendered in the editor in place with other text.
+
+```js
+// provideInlayHints
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `
+{{a|b=|c}}
+{{#invoke:a|b|c}}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideInlayHints(wikitext),
+		[
+			{
+				position: {line: 1, character: 7},
+				kind: 2,
+				label: '1=',
+			},
+			{
+				position: {line: 2, character: 14},
+				kind: 2,
+				label: '1=',
+			},
+		],
 	);
 })();
 ```
