@@ -5,6 +5,9 @@ This is an internal document. For visitors, you can now go back to the [home pag
 var {Range} = require('../lib/ranges');
 var range = new Range(' odd '),
 	target = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+Range.prototype.applyTo = function(arr) {
+	return arr.filter(ele => this.has(ele, arr.length));
+};
 assert.deepStrictEqual({...range}, {
 	start: 1,
 	end: Infinity,

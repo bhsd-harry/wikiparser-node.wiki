@@ -4,6 +4,9 @@ This is an internal document. For visitors, you can now go back to the [home pag
 // Ranges (main)
 var {Range, Ranges} = require('../lib/ranges');
 var ranges, target;
+Ranges.prototype.applyTo = function(arr) {
+	return arr.filter(ele => this.has(ele, arr.length));
+};
 assert.deepStrictEqual([...new Ranges(2)], [2]);
 assert.deepStrictEqual([...new Ranges(' ')], []);
 assert.deepStrictEqual([...new Ranges('2')], [2]);
