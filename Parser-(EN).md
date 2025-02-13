@@ -100,6 +100,7 @@ assert.strictEqual(message, '未闭合的HTML注释');
 
 **type**: [`LintError.Rule[]`](./types-%28EN%29#linterror)  
 All linting rules.
+
 </details>
 
 ## templateDir
@@ -111,6 +112,7 @@ All linting rules.
 
 **type**: `string`  
 The absolute path or relative path to the directory of templates used by [`Token.prototype.expand`](./Token-%28EN%29#expand). In a Windows file system, the colon (`:`) in the page title needs to be replaced with a [modifier letter colon](https://en.wikipedia.org/wiki/Colon_%28letter%29) (`꞉`).
+
 </details>
 
 ## conversionTable
@@ -157,6 +159,7 @@ assert.strictEqual(title.toString(), 'Project:首页#EN');
 
 **type**: `boolean`  
 Whether to parse the content without changing, defaults to `false`. When set to `true`, the parser's performance will be improved.
+
 </details>
 
 ## warning
@@ -166,6 +169,7 @@ Whether to parse the content without changing, defaults to `false`. When set to 
 
 **type**: `boolean`  
 Whether to output warning messages, defaults to `true`.
+
 </details>
 
 ## debugging
@@ -175,6 +179,7 @@ Whether to output warning messages, defaults to `true`.
 
 **type**: `boolean`  
 Whether to output debugging messages, defaults to `false`.
+
 </details>
 
 # Methods

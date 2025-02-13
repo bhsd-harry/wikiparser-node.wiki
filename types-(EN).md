@@ -2,6 +2,7 @@
 	- [Config ✅](#config)
 	- [LintError ✅](#linterror)
 	- [LintError.Fix ✅](#linterrorfix)
+	- [AST](#ast)
 
 # Other Languages
 
@@ -120,5 +121,29 @@ Fix suggestion for grammar error.
 
 **property**: `desc` description  
 **type**: `string`  
+
+</details>
+
+## AST
+
+<details>
+	<summary>Expand</summary>
+
+AST in JSON format.
+
+**property**: `range` start and end indices  
+**type**: `[number, number]`  
+
+**property**: `type` token type  
+**type**: `string | undefined`  
+
+**property**: `name` token name  
+**type**: `string | undefined`  
+
+**property**: `childNodes` array of child nodes  
+**type**: `AST[] | undefined`  
+
+**property**: `data` data of text node  
+**type**: `string | undefined`  
 
 </details>

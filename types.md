@@ -2,6 +2,7 @@
 	- [Config ✅](#config)
 	- [LintError ✅](#linterror)
 	- [LintError.Fix ✅](#linterrorfix)
+	- [AST](#ast)
 
 # Other Languages
 
@@ -120,5 +121,29 @@
 
 **property**: `desc` 描述  
 **type**: `string`  
+
+</details>
+
+## AST
+
+<details>
+	<summary>展开</summary>
+
+JSON 格式的 AST。
+
+**property**: `range` 起始和结束位置  
+**type**: `[number, number]`  
+
+**property**: `type` 节点类型  
+**type**: `string | undefined`  
+
+**property**: `name` 节点名  
+**type**: `string | undefined`  
+
+**property**: `childNodes` 子节点数组  
+**type**: `AST[] | undefined`  
+
+**property**: `data` 文本节点内容  
+**type**: `string | undefined`  
 
 </details>

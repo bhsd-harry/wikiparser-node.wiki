@@ -3,16 +3,20 @@
 
 - [简介](#简介)
 - [Properties](#properties)
+	- [version](#version)
 	- [codejar](#codejar)
 - [Methods](#methods)
 	- [setI18N](#seti18n)
 	- [setConfig](#setconfig)
 	- [getConfig](#getconfig)
 	- [lint](#lint)
+	- [json](#json)
+	- [lineNumbers](#linenumbers)
 	- [highlight](#highlight)
 	- [edit](#edit)
 - [Constructors](#constructors)
 	- [Linter](#linter)
+	- [LanguageService](#languageservice)
 
 </details>
 
@@ -25,6 +29,16 @@
 这是浏览器端的[插件](./Browser#base)添加的全局变量，可以执行高亮静态代码或文本框、报告潜在的语法错误等多种操作。
 
 # Properties
+
+## version
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+WikiParser-Node 的版本号。
+
+</details>
 
 ## codejar
 
@@ -98,8 +112,87 @@ const config = await wikiparse.getConfig();
 **returns**: [`Promise<LintError[]>`](./types#linterror)  
 报告潜在语法错误。
 
+```js
+// lint (browser)
+(async () => {
+	assert.deepStrictEqual(
+		await wikiparse.lint('[[a]'),
+		[
+			{
+				rule: 'lonely-bracket',
+				message: 'lonely "["',
+				severity: 'error',
+				startIndex: 0,
+				startLine: 0,
+				startCol: 0,
+				endIndex: 2,
+				endLine: 0,
+				endCol: 2,
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本  
+**param**: `boolean` 是否嵌入，默认为 `false`  
+**returns**: [`Promise<AST>`](./types#ast)  
+生成 JSON 格式的 AST。
+
+```js
+// json (browser)
+(async () => {
+	assert.deepStrictEqual(
+		await wikiparse.json('[[a]]'),
+		{
+			range: [0, 5],
+			type: 'root',
+			childNodes: [
+				{
+					range: [0, 5],
+					type: 'link',
+					name: 'A',
+					childNodes: [
+						{
+							range: [2, 3],
+							type: 'link-target',
+							childNodes: [
+								{
+									range: [2, 3],
+									data: 'a',
+								},
+							],
+						},
+					],
+				},
+			],
+		},
+	);
+})();
+```
+
+</details>
+
+## lineNumbers
+
+<details>
+	<summary>展开</summary>
+
+**param**: `HTMLElement` 静态代码所在的网页元素  
+**param**: `number` 行号起始值，可选  
+**param**: `number` 上方内边距，可选  
+**returns**: `Promise<void>`  
+给代码块添加行号。
+
 ```javascript
-const errors = await wikiparse.lint('[[a]');
+wikiparse.lineNumbers(document.getElementsByTagName('pre')[0]);
 ```
 
 </details>

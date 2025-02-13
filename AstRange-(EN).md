@@ -279,6 +279,7 @@ assert.strictEqual(range.commonAncestorContainer, root);
 **param**: [`AstNode`](./AstNode-%28EN%29) Container of the start point  
 **param**: `number` Position of the start point  
 Set the start point.
+
 </details>
 
 ## setEnd
@@ -289,6 +290,7 @@ Set the start point.
 **param**: [`AstNode`](./AstNode-%28EN%29) Container of the end point  
 **param**: `number` Position of the end point  
 Set the end point.
+
 </details>
 
 ## setStartAfter

@@ -364,6 +364,7 @@ assert.deepStrictEqual(root.elementsFromPoint(1, 0), [root, firstChild]);
 **param**: `string` Title  
 **returns**: `RegExpExecArray | null`  
 Similar to [`Parser.isInterwiki`](./Parser-%28EN%29#isinterwiki), but using the same parsing configurations as the current node.
+
 </details>
 
 ## cloneNode
@@ -373,6 +374,7 @@ Similar to [`Parser.isInterwiki`](./Parser-%28EN%29#isinterwiki), but using the 
 
 **returns**: `this`  
 Deep clone the node. Different types of nodes use different algorithms.
+
 </details>
 
 ## sections

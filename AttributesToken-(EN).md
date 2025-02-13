@@ -62,6 +62,7 @@ assert.strictEqual(attrs.name, 'ref');
 
 **type**: `Record<string, string | true>`  
 See [`getAttrs`](#getattr) method, read-only.
+
 </details>
 
 ## className

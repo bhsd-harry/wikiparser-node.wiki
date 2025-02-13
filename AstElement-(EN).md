@@ -334,6 +334,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 
 **returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 Report potential grammar errors. See the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
+
 </details>
 
 ## print
@@ -343,6 +344,7 @@ Report potential grammar errors. See the documentation for each type of [nodes](
 
 **returns**: `string`  
 Output in HTML format. See the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
+
 </details>
 
 ## json

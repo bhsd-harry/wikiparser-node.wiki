@@ -175,6 +175,7 @@ assert.equal(rule, '正體=>zh-hans:繁体');
 
 **param**: `string`  
 Alias for [setFrom](#setfrom) method.
+
 </details>
 
 ## makeBidirectional

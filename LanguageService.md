@@ -24,7 +24,7 @@
 
 # Other Languages
 
-- [简体中文](./LanguageService)
+- [English](./LanguageService-%28EN%29)
 
 # 简介
 
@@ -65,8 +65,8 @@ assert.strictEqual(lsp.provideDiagnostics, undefined);
 ```js
 // provideDocumentColors
 (async () => {
-	var rgba = (await import('color-rgba')).default;
-	var lsp = Parser.createLanguageService({}),
+	const rgba = (await import('color-rgba')).default;
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 <p style="color: rgba(255, 0, 0, .7)">
 <poem style="color: #00ff00ff"/>
@@ -184,7 +184,7 @@ assert.deepStrictEqual(
 ```js
 // provideCompletionItems
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 <Im
 {{{ a }}}
@@ -532,7 +532,7 @@ __T
 ```js
 // provideFoldingRanges
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 <!--
 
@@ -595,7 +595,7 @@ y }} z
 ```js
 // provideLinks
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 [[ : help : a#a ]]
 {{ b }}
@@ -738,7 +738,7 @@ News:e
 ```js
 // provideReferences
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{{ a }}}
 {{{a|}}}
@@ -1009,7 +1009,7 @@ News:e
 ```js
 // provideDefinition
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{{ a }}}
 {{{a|}}}
@@ -1053,13 +1053,12 @@ News:e
 **param**: `string` 维基文本内容。  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
 **returns**: [`Promise<Range | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range)  
-Test the validity of a rename operation at a given location.
 测试给定位置的变量更名操作的有效性。
 
 ```js
 // resolveRenameLocation
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{{ a }}}
 {{{a|}}}
@@ -1147,7 +1146,7 @@ Test the validity of a rename operation at a given location.
 ```js
 // provideRenameEdits
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{{ a }}}
 {{{a|}}}
@@ -1357,7 +1356,7 @@ Test the validity of a rename operation at a given location.
 ```js
 // provideDiagnostics
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 http://a]
 </p>
@@ -1447,7 +1446,7 @@ http://a]
 ```js
 // provideHover (Node.js)
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 __NOTOC__
 {{ #LEN: }}
@@ -1515,7 +1514,7 @@ Number of wiki pages.`,
 ```js
 // provideSignatureHelp (Node.js)
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{ #invoke: a | b | c | d }}
 {{ PAGENAME }}
@@ -1637,7 +1636,7 @@ Number of wiki pages.`,
 ```js
 // provideInlayHints
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{a|b=|c}}
 {{#invoke:a|b|c}}
@@ -1669,13 +1668,12 @@ Number of wiki pages.`,
 
 **param**: [`Diagnostic[]`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic)  
 **returns**: [`CodeAction[]`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
-compute commands for a given document and syntax diagnostic.
 对给定文档和语法诊断提供快速修复命令。
 
 ```js
 // provideCodeAction (Node.js)
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 http://a]
 </p>
@@ -1721,7 +1719,7 @@ http://a]
 ```js
 // provideDocumentSymbols (Node.js)
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 <!--
 

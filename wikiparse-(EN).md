@@ -3,12 +3,15 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [version](#version)
 	- [codejar](#codejar)
 - [Methods](#methods)
 	- [setI18N](#seti18n)
 	- [setConfig](#setconfig)
 	- [getConfig](#getconfig)
 	- [lint](#lint)
+	- [json](#json)
+	- [lineNumbers](#linenumbers)
 	- [highlight](#highlight)
 	- [edit](#edit)
 - [Constructors](#constructors)
@@ -26,6 +29,16 @@
 This is a global variable added by the browser [extension](./Browser#base), which can perform various operations such as highlighting static code or text boxes, reporting potential grammar errors, etc.
 
 # Properties
+
+## version
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string`  
+The version of WikiParser-Node.
+
+</details>
 
 ## codejar
 
@@ -99,8 +112,87 @@ const config = await wikiparse.getConfig();
 **returns**: [`Promise<LintError[]>`](./types-%28EN%29#linterror)  
 Report potential grammar errors.
 
+```js
+// lint (browser)
+(async () => {
+	assert.deepStrictEqual(
+		await wikiparse.lint('[[a]'),
+		[
+			{
+				rule: 'lonely-bracket',
+				message: 'lonely "["',
+				severity: 'error',
+				startIndex: 0,
+				startLine: 0,
+				startCol: 0,
+				endIndex: 2,
+				endLine: 0,
+				endCol: 2,
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Wikitext  
+**param**: `boolean` Whether to be transcluded, default to `false`  
+**returns**: [`Promise<AST>`](./types-%28EN%29#ast)  
+Produce an abstract syntax tree in JSON format.
+
+```js
+// json (browser)
+(async () => {
+	assert.deepStrictEqual(
+		await wikiparse.json('[[a]]'),
+		{
+			range: [0, 5],
+			type: 'root',
+			childNodes: [
+				{
+					range: [0, 5],
+					type: 'link',
+					name: 'A',
+					childNodes: [
+						{
+							range: [2, 3],
+							type: 'link-target',
+							childNodes: [
+								{
+									range: [2, 3],
+									data: 'a',
+								},
+							],
+						},
+					],
+				},
+			],
+		},
+	);
+})();
+```
+
+</details>
+
+## lineNumbers
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `HTMLElement` The HTML element for the static code  
+**param**: `number` The starting value of line numbers, optional  
+**param**: `number` The top padding, optional  
+**returns**: `Promise<void>`  
+Add line numbers to the code block.
+
 ```javascript
-const errors = await wikiparse.lint('[[a]');
+wikiparse.lineNumbers(document.getElementsByTagName('pre')[0]);
 ```
 
 </details>

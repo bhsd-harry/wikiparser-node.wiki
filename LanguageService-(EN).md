@@ -65,8 +65,8 @@ List all color references found in the document.
 ```js
 // provideDocumentColors
 (async () => {
-	var rgba = (await import('color-rgba')).default;
-	var lsp = Parser.createLanguageService({}),
+	const rgba = (await import('color-rgba')).default;
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 <p style="color: rgba(255, 0, 0, .7)">
 <poem style="color: #00ff00ff"/>
@@ -184,7 +184,7 @@ Compute completion items at a given cursor position.
 ```js
 // provideCompletionItems
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 <Im
 {{{ a }}}
@@ -532,7 +532,7 @@ Return all folding ranges found in a given document.
 ```js
 // provideFoldingRanges
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 <!--
 
@@ -595,7 +595,7 @@ Request the location of links in a document.
 ```js
 // provideLinks
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 [[ : help : a#a ]]
 {{ b }}
@@ -738,7 +738,7 @@ Resolve references for the symbol denoted by the given document position.
 ```js
 // provideReferences
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{{ a }}}
 {{{a|}}}
@@ -1009,7 +1009,7 @@ Resolve the definition location of a symbol at a given document position.
 ```js
 // provideDefinition
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{{ a }}}
 {{{a|}}}
@@ -1058,7 +1058,7 @@ Test the validity of a rename operation at a given location.
 ```js
 // resolveRenameLocation
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{{ a }}}
 {{{a|}}}
@@ -1146,7 +1146,7 @@ Compute a change for a document-wide rename of a symbol.
 ```js
 // provideRenameEdits
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{{ a }}}
 {{{a|}}}
@@ -1356,7 +1356,7 @@ Compute the syntax diagnostics for a given document.
 ```js
 // provideDiagnostics
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 http://a]
 </p>
@@ -1446,7 +1446,7 @@ Request hover information at a given document position.
 ```js
 // provideHover (Node.js)
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 __NOTOC__
 {{ #LEN: }}
@@ -1514,7 +1514,7 @@ Request signature information of a magic word at a given cursor position. Once t
 ```js
 // provideSignatureHelp (Node.js)
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{ #invoke: a | b | c | d }}
 {{ PAGENAME }}
@@ -1636,7 +1636,7 @@ Compute inlay hints for a given document tuple that may be rendered in the edito
 ```js
 // provideInlayHints
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{a|b=|c}}
 {{#invoke:a|b|c}}
@@ -1673,7 +1673,7 @@ Compute commands for a given document and syntax diagnostic.
 ```js
 // provideCodeAction (Node.js)
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 http://a]
 </p>
@@ -1719,7 +1719,7 @@ Return a hierarchy of sections found in a given document.
 ```js
 // provideDocumentSymbols (Node.js)
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 <!--
 
