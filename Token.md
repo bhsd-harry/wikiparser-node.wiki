@@ -8,15 +8,15 @@
 	- [links](#links)
 	- [embeds](#embeds)
 - [Methods](#methods)
+	- [caretPositionFromIndex ✅](#caretpositionfromindex)
+	- [elementFromIndex ✅](#elementfromindex)
+	- [elementFromPoint ✅](#elementfrompoint)
 	- [safeReplaceWith](#safereplacewith)
 	- [createComment](#createcomment)
 	- [createElement](#createelement)
 	- [createTextNode](#createtextnode)
 	- [createRange](#createrange)
-	- [caretPositionFromIndex](#caretpositionfromindex)
 	- [caretPositionFromPoint](#caretpositionfrompoint)
-	- [elementFromIndex](#elementfromindex)
-	- [elementFromPoint](#elementfrompoint)
 	- [elementsFromIndex](#elementsfromindex)
 	- [elementsFromPoint](#elementsfrompoint)
 	- [isInterwiki](#isinterwiki)
@@ -123,6 +123,67 @@ assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
 </details>
 
 # Methods
+
+## caretPositionFromIndex
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 字符位置  
+**returns**: `{offsetNode: AstNode, offset: number}`  
+找到给定位置。
+
+```js
+// caretPositionFromIndex
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.caretPositionFromIndex(1), {
+	offsetNode: firstChild,
+	offset: 1,
+});
+```
+
+</details>
+
+## elementFromIndex
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 字符位置  
+**returns**: `Token`  
+找到给定位置所在的最外层节点。
+
+```js
+// elementFromIndex
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.elementFromIndex(1), firstChild);
+```
+
+</details>
+
+## elementFromPoint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 字符所在列  
+**param**: `number` 字符所在行  
+**returns**: `Token`  
+找到给定位置所在的最外层节点。
+
+```js
+// elementFromPoint
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
+```
+
+</details>
 
 ## safeReplaceWith
 
@@ -233,28 +294,6 @@ assert.strictEqual(range.toString(), 'ex');
 
 </details>
 
-## caretPositionFromIndex
-
-<details>
-	<summary>展开</summary>
-
-**param**: `number` 字符位置  
-**returns**: `{offsetNode: AstNode, offset: number}`  
-找到给定位置。
-
-```js
-// caretPositionFromIndex (main)
-var root = Parser.parse('[[a]]'),
-	{firstChild} = root;
-assert.equal(firstChild, '[[a]]');
-assert.deepStrictEqual(root.caretPositionFromIndex(1), {
-	offsetNode: firstChild,
-	offset: 1,
-});
-```
-
-</details>
-
 ## caretPositionFromPoint
 
 <details>
@@ -278,52 +317,13 @@ assert.deepStrictEqual(root.caretPositionFromPoint(1, 0), {
 
 </details>
 
-## elementFromIndex
-
-<details>
-	<summary>展开</summary>
-
-**param**: `number` 字符位置  
-**returns**: [`AstNode`](./AstNode)  
-找到给定位置所在的最外层节点。
-
-```js
-// elementFromIndex (main)
-var root = Parser.parse('[[a]]'),
-	{firstChild} = root;
-assert.equal(firstChild, '[[a]]');
-assert.strictEqual(root.elementFromIndex(1), firstChild);
-```
-
-</details>
-
-## elementFromPoint
-
-<details>
-	<summary>展开</summary>
-
-**param**: `number` 字符所在列  
-**param**: `number` 字符所在行  
-**returns**: [`AstNode`](./AstNode)  
-找到给定位置所在的最外层节点。
-
-```js
-// elementFromPoint (main)
-var root = Parser.parse('[[a]]'),
-	{firstChild} = root;
-assert.equal(firstChild, '[[a]]');
-assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
-```
-
-</details>
-
 ## elementsFromIndex
 
 <details>
 	<summary>展开</summary>
 
 **param**: `number` 字符位置  
-**returns**: [`AstNode[]`](./AstNode)  
+**returns**: `Token[]`  
 找到给定位置所在的所有节点。
 
 ```js
@@ -343,7 +343,7 @@ assert.deepStrictEqual(root.elementsFromIndex(1), [root, firstChild]);
 
 **param**: `number` 字符行  
 **param**: `number` 字符列  
-**returns**: [`AstNode[]`](./AstNode)  
+**returns**: `Token[]`  
 找到给定位置所在的所有节点。
 
 ```js
@@ -364,6 +364,7 @@ assert.deepStrictEqual(root.elementsFromPoint(1, 0), [root, firstChild]);
 **param**: `string` 链接标题  
 **returns**: `RegExpExecArray | null`  
 类似 [`Parser.isInterwiki`](./Parser#isinterwiki) 方法，但使用与当前节点相同的解析设置。
+
 </details>
 
 ## cloneNode
@@ -373,6 +374,7 @@ assert.deepStrictEqual(root.elementsFromPoint(1, 0), [root, firstChild]);
 
 **returns**: `this`  
 深拷贝节点。不同类型的节点采用了不同的深拷贝算法。
+
 </details>
 
 ## sections

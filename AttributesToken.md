@@ -62,6 +62,7 @@ assert.strictEqual(attrs.name, 'ref');
 
 **type**: `Record<string, string | true>`  
 见 [`getAttrs`](#getattr) 方法，只读。
+
 </details>
 
 ## className

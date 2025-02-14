@@ -84,7 +84,6 @@ Similar to [queue](#queue) method, but the result has been converted to the form
 		[
 			{
 				source: 'WikiLint',
-				rule: 'lonely-bracket',
 				message: 'lonely "]" (lonely-bracket)',
 				severity: 'error',
 				from: 8,
@@ -122,8 +121,8 @@ Similar to [queue](#queue) method, but the result has been converted to the form
 		await new wikiparse.Linter().monaco('http://a]'),
 		[
 			{
-				source: 'WikiLint(lonely-bracket)',
-				rule: 'lonely-bracket',
+				source: 'WikiLint',
+				code: 'lonely-bracket',
 				message: 'lonely "]"',
 				severity: 8,
 				startLineNumber: 1,

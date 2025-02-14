@@ -200,6 +200,7 @@ __T
 <ref n
 <p Da
 {{ c | c | CC = }}
+{| st
 `;
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(wikitext, {line: 1, character: 3}))
@@ -511,6 +512,23 @@ __T
 						end: {line: 14, character: 8},
 					},
 					newText: 'CC',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 15, character: 5}))
+			?.filter(({label}) => label.startsWith('st')),
+		[
+			{
+				label: 'style',
+				kind: 'Property',
+				textEdit: {
+					range: {
+						start: {line: 15, character: 3},
+						end: {line: 15, character: 5},
+					},
+					newText: 'style',
 				},
 			},
 		],
@@ -1072,11 +1090,7 @@ News:e
 {{Template:E|e=}}
 <ref group = f name = f > </ref>
 <ref group = " f " extends = ' f ' />
-<b></b>
 <references group = f />
-[[file:g|thumbnail]]
-== h ==
-== i ==
 `;
 	assert.deepStrictEqual(
 		await lsp.resolveRenameLocation(wikitext, {line: 1, character: 4}),
@@ -1100,10 +1114,10 @@ News:e
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 7, character: 4}),
+		await lsp.resolveRenameLocation(wikitext, {line: 8, character: 4}),
 		{
-			start: {line: 7, character: 2},
-			end: {line: 7, character: 12},
+			start: {line: 8, character: 2},
+			end: {line: 8, character: 11},
 		},
 	);
 	assert.deepStrictEqual(
@@ -1160,11 +1174,7 @@ News:e
 {{Template:E|e=}}
 <ref group = f name = f > </ref>
 <ref group = " f " extends = ' f ' />
-<b></b>
 <references group = f />
-[[file:g|thumbnail]]
-== h ==
-== i ==
 `;
 	assert.deepStrictEqual(
 		await lsp.provideRenameEdits(wikitext, {line: 1, character: 4}, 'x'),
@@ -1240,17 +1250,10 @@ News:e
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 7, character: 4}, 'x'),
+		await lsp.provideRenameEdits(wikitext, {line: 8, character: 4}, 'x'),
 		{
 			changes: {
 				'': [
-					{
-						range: {
-							start: {line: 7, character: 2},
-							end: {line: 7, character: 12},
-						},
-						newText: 'x',
-					},
 					{
 						range: {
 							start: {line: 8, character: 2},
@@ -1329,8 +1332,8 @@ News:e
 					},
 					{
 						range: {
-							start: {line: 14, character: 20},
-							end: {line: 14, character: 21},
+							start: {line: 13, character: 20},
+							end: {line: 13, character: 21},
 						},
 						newText: 'x',
 					},

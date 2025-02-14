@@ -279,6 +279,7 @@ assert.strictEqual(range.commonAncestorContainer, root);
 **param**: [`AstNode`](./AstNode) 起点容器  
 **param**: `number` 起点位置  
 设置起点。
+
 </details>
 
 ## setEnd
@@ -289,6 +290,7 @@ assert.strictEqual(range.commonAncestorContainer, root);
 **param**: [`AstNode`](./AstNode) 终点容器  
 **param**: `number` 终点位置  
 设置终点。
+
 </details>
 
 ## setStartAfter

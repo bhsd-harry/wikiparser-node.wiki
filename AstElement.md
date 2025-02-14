@@ -334,6 +334,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 
 **returns**: [`LintError[]`](./types#linterror)  
 报告潜在语法错误，详见各类型[节点](./Tokens)的文档。
+
 </details>
 
 ## print
@@ -343,6 +344,7 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 
 **returns**: `string`  
 以HTML格式输出，详见各类型[节点](./Tokens)的文档。
+
 </details>
 
 ## json

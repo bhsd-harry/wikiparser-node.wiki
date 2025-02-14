@@ -66,9 +66,23 @@ WikiParser-Node 的版本号。
 **param**: `Record<string, string>`  
 设置语言。默认语言为英文，其他预设的语言包含[简体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json)和[繁体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json)。
 
-```javascript
-const i18n = await (await fetch('https://bhsd-harry.github.io/wikiparser-node/i18n/zh-hans.json')).json();
-wikiparse.setI18N(i18n);
+```js
+// setI18N (browser)
+(async () => {
+	const wikitext = '{{';
+	assert.strictEqual(
+		(await wikiparse.lint(wikitext))[0].message,
+		'lonely "{"',
+	);
+	const i18n = await (await fetch(
+		'https://cdn.jsdelivr.net/npm/wikiparser-node/i18n/zh-hans.json',
+	)).json();
+	wikiparse.setI18N(i18n);
+	assert.strictEqual(
+		(await wikiparse.lint(wikitext))[0].message,
+		'孤立的"{"',
+	);
+})();
 ```
 
 </details>
@@ -82,7 +96,9 @@ wikiparse.setI18N(i18n);
 添加解析设置。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) 填入相关内容。
 
 ```javascript
-const config = await (await fetch('https://bhsd-harry.github.io/wikiparser-node/config/zhwiki.json')).json();
+const config = await (await fetch(
+	'https://cdn.jsdelivr.net/npm/wikiparser-node/config/zhwiki.json',
+)).json();
 wikiparse.setConfig(config);
 ```
 

@@ -84,7 +84,6 @@
 		[
 			{
 				source: 'WikiLint',
-				rule: 'lonely-bracket',
 				message: 'lonely "]" (lonely-bracket)',
 				severity: 'error',
 				from: 8,
@@ -122,8 +121,8 @@
 		await new wikiparse.Linter().monaco('http://a]'),
 		[
 			{
-				source: 'WikiLint(lonely-bracket)',
-				rule: 'lonely-bracket',
+				source: 'WikiLint',
+				code: 'lonely-bracket',
 				message: 'lonely "]"',
 				severity: 8,
 				startLineNumber: 1,

@@ -31,6 +31,7 @@
 	- [getAbsoluteIndex ✅](#getabsoluteindex)
 	- [getBoundingClientRect ✅](#getboundingclientrect)
 	- [is ✅](#is)
+	- [getLines ✅](#getlines)
 	- [isEqualNode](#isequalnode)
 	- [after](#after)
 	- [before](#before)
@@ -650,6 +651,29 @@ assert(!root.firstChild.is('link'));
 
 </details>
 
+## getLines
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.16.2*
+
+**returns**: `[string, number, number]`  
+Extract the source text, the start and end positions of each line.
+
+```js
+// getLines
+assert.deepStrictEqual(
+	Parser.parse('a\nb').getLines(),
+	[
+		['a', 0, 1],
+		['b', 2, 3],
+	],
+);
+```
+
+</details>
+
 ## isEqualNode
 
 <details>
@@ -1015,7 +1039,7 @@ Extract the source text of a line.
 
 ```js
 // getLine (main)
-assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
+assert.strictEqual(Parser.parse('a\nb').getLine(0), 'a');
 ```
 
 </details>

@@ -98,6 +98,7 @@ assert.strictEqual(message, '未闭合的HTML注释');
 
 **type**: [`LintError.Rule[]`](./types#linterror)  
 全部语法检查规则。
+
 </details>
 
 ## templateDir
@@ -109,6 +110,7 @@ assert.strictEqual(message, '未闭合的HTML注释');
 
 **type**: `string`  
 指定模板文件夹的绝对路径或相对于 WikiParser-Node 的路径，用于 [`Token.prototype.expand`](./Token#expand)。在 Windows 文件系统中，页面标题中的冒号（`:`）需要被替换为 [Unicode 冒号](https://en.wikipedia.org/wiki/Colon_%28letter%29)（`꞉`）。
+
 </details>
 
 ## conversionTable
@@ -164,6 +166,7 @@ assert.strictEqual(title.toString(), 'Project:首页#EN');
 
 **type**: `boolean`  
 是否输出警告信息，默认为 `true`。
+
 </details>
 
 ## debugging
@@ -173,6 +176,7 @@ assert.strictEqual(title.toString(), 'Project:首页#EN');
 
 **type**: `boolean`  
 是否输出调试信息，默认为 `false`。
+
 </details>
 
 # Methods

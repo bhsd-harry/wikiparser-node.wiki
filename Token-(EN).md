@@ -8,15 +8,15 @@
 	- [links](#links)
 	- [embeds](#embeds)
 - [Methods](#methods)
+	- [caretPositionFromIndex ✅](#caretpositionfromindex)
+	- [elementFromIndex ✅](#elementfromindex)
+	- [elementFromPoint ✅](#elementfrompoint)
 	- [safeReplaceWith](#safereplacewith)
 	- [createComment](#createcomment)
 	- [createElement](#createelement)
 	- [createTextNode](#createtextnode)
 	- [createRange](#createrange)
-	- [caretPositionFromIndex](#caretpositionfromindex)
 	- [caretPositionFromPoint](#caretpositionfrompoint)
-	- [elementFromIndex](#elementfromindex)
-	- [elementFromPoint](#elementfrompoint)
 	- [elementsFromIndex](#elementsfromindex)
 	- [elementsFromPoint](#elementsfrompoint)
 	- [isInterwiki](#isinterwiki)
@@ -123,6 +123,67 @@ assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
 </details>
 
 # Methods
+
+## caretPositionFromIndex
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `number` Character position  
+**returns**: `{offsetNode: AstNode, offset: number}`  
+Find the given position.
+
+```js
+// caretPositionFromIndex
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.caretPositionFromIndex(1), {
+	offsetNode: firstChild,
+	offset: 1,
+});
+```
+
+</details>
+
+## elementFromIndex
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `number` Character position  
+**returns**: `Token`  
+Find the outermost node at the given position.
+
+```js
+// elementFromIndex
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.elementFromIndex(1), firstChild);
+```
+
+</details>
+
+## elementFromPoint
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `number` Character column  
+**param**: `number` Character row  
+**returns**: `Token`  
+Find the outermost node at the given position.
+
+```js
+// elementFromPoint
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
+```
+
+</details>
 
 ## safeReplaceWith
 
@@ -233,28 +294,6 @@ assert.strictEqual(range.toString(), 'ex');
 
 </details>
 
-## caretPositionFromIndex
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Character position  
-**returns**: `{offsetNode: AstNode, offset: number}`  
-Find the given position.
-
-```js
-// caretPositionFromIndex (main)
-var root = Parser.parse('[[a]]'),
-	{firstChild} = root;
-assert.equal(firstChild, '[[a]]');
-assert.deepStrictEqual(root.caretPositionFromIndex(1), {
-	offsetNode: firstChild,
-	offset: 1,
-});
-```
-
-</details>
-
 ## caretPositionFromPoint
 
 <details>
@@ -278,52 +317,13 @@ assert.deepStrictEqual(root.caretPositionFromPoint(1, 0), {
 
 </details>
 
-## elementFromIndex
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Character position  
-**returns**: [`AstNode`](./AstNode-%28EN%29)  
-Find the outermost node at the given position.
-
-```js
-// elementFromIndex (main)
-var root = Parser.parse('[[a]]'),
-	{firstChild} = root;
-assert.equal(firstChild, '[[a]]');
-assert.strictEqual(root.elementFromIndex(1), firstChild);
-```
-
-</details>
-
-## elementFromPoint
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Character column  
-**param**: `number` Character row  
-**returns**: [`AstNode`](./AstNode-%28EN%29)  
-Find the outermost node at the given position.
-
-```js
-// elementFromPoint (main)
-var root = Parser.parse('[[a]]'),
-	{firstChild} = root;
-assert.equal(firstChild, '[[a]]');
-assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
-```
-
-</details>
-
 ## elementsFromIndex
 
 <details>
 	<summary>Expand</summary>
 
 **param**: `number` Character position  
-**returns**: [`AstNode[]`](./AstNode-%28EN%29)  
+**returns**: `Token[]`  
 Find all nodes at the given position.
 
 ```js
@@ -343,7 +343,7 @@ assert.deepStrictEqual(root.elementsFromIndex(1), [root, firstChild]);
 
 **param**: `number` Character column  
 **param**: `number` Character row  
-**returns**: [`AstNode[]`](./AstNode-%28EN%29)  
+**returns**: `Token[]`  
 Find all nodes at the given position.
 
 ```js

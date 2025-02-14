@@ -175,6 +175,7 @@ assert.equal(rule, '正體=>zh-hans:繁体');
 
 **param**: `string`  
 [setFrom](#setfrom) 方法的別名。
+
 </details>
 
 ## makeBidirectional

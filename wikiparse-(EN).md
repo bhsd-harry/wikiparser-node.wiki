@@ -66,9 +66,23 @@ Highlight text box.
 **param**: `Record<string, string>`  
 Set the language. The default language is English, and other preset languages include [Simplified Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json) and [Traditional Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json).
 
-```javascript
-const i18n = await (await fetch('https://bhsd-harry.github.io/wikiparser-node/i18n/zh-hans.json')).json();
-wikiparse.setI18N(i18n);
+```js
+// setI18N (browser)
+(async () => {
+	const wikitext = '{{';
+	assert.strictEqual(
+		(await wikiparse.lint(wikitext))[0].message,
+		'lonely "{"',
+	);
+	const i18n = await (await fetch(
+		'https://cdn.jsdelivr.net/npm/wikiparser-node/i18n/zh-hans.json',
+	)).json();
+	wikiparse.setI18N(i18n);
+	assert.strictEqual(
+		(await wikiparse.lint(wikitext))[0].message,
+		'孤立的"{"',
+	);
+})();
 ```
 
 </details>
@@ -82,7 +96,9 @@ wikiparse.setI18N(i18n);
 Set the parsing configuration. Preset configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) for the relevant content.
 
 ```javascript
-const config = await (await fetch('https://bhsd-harry.github.io/wikiparser-node/config/zhwiki.json')).json();
+const config = await (await fetch(
+	'https://cdn.jsdelivr.net/npm/wikiparser-node/config/zhwiki.json',
+)).json();
 wikiparse.setConfig(config);
 ```
 

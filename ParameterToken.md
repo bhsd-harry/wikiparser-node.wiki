@@ -90,6 +90,7 @@ assert.equal(anonymous, '1=b');
 
 **type**: `string`  
 参见 [`getValue`](#getvalue) 和 [`setValue`](#setvalue) 方法。
+
 </details>
 
 ## duplicated

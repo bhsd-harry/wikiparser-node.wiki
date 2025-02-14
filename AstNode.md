@@ -31,6 +31,7 @@
 	- [getAbsoluteIndex ✅](#getabsoluteindex)
 	- [getBoundingClientRect ✅](#getboundingclientrect)
 	- [is ✅](#is)
+	- [getLines ✅](#getlines)
 	- [isEqualNode](#isequalnode)
 	- [after](#after)
 	- [before](#before)
@@ -636,7 +637,7 @@ assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
 
 *加入的版本：1.10.0*
 
-**param**: `string` Node type  
+**param**: `string` 节点类型  
 **returns**: `boolean`  
 判断是否是指定类型的节点。
 
@@ -645,6 +646,29 @@ assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
 var root = Parser.parse('a');
 assert(root.is('root'));
 assert(!root.firstChild.is('link'));
+```
+
+</details>
+
+## getLines
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.16.2*
+
+**returns**: `[string, number, number]`  
+获取每一行的源文本和起止位置。
+
+```js
+// getLines
+assert.deepStrictEqual(
+	Parser.parse('a\nb').getLines(),
+	[
+		['a', 0, 1],
+		['b', 2, 3],
+	],
+);
 ```
 
 </details>
@@ -1013,7 +1037,7 @@ assert.strictEqual(root.firstChild, undefined);
 
 ```js
 // getLine (main)
-assert.strictEqual(Parser.parse('a\nb').getLine(1), 'b');
+assert.strictEqual(Parser.parse('a\nb').getLine(0), 'a');
 ```
 
 </details>
