@@ -656,7 +656,7 @@ assert(!root.firstChild.is('link'));
 <details>
 	<summary>✅ Expand</summary>
 
-*version added: 1.16.2*
+*version added: 1.16.3*
 
 **returns**: `[string, number, number]`  
 Extract the source text, the start and end positions of each line.

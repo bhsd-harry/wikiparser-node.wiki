@@ -655,7 +655,7 @@ assert(!root.firstChild.is('link'));
 <details>
 	<summary>✅ 展开</summary>
 
-*加入的版本：1.16.2*
+*加入的版本：1.16.3*
 
 **returns**: `[string, number, number]`  
 获取每一行的源文本和起止位置。

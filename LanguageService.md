@@ -187,11 +187,11 @@ assert.deepStrictEqual(
 	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 <Im
-{{{ a }}}
-[[ a ]]
+{{{ a }}}{{{1}}}
+[[ a ]][[:AA]]
 [[ : file : b ]]
 {{ #Ifexp
-{{ pagenamee }}
+{{ pagenamee }}{{PageNamee}}
 __T
 [Gi
 [[ file : c | Thumbnail | 100x100px ]]
@@ -199,7 +199,7 @@ __T
 <poem C
 <ref n
 <p Da
-{{ c | c | CC = }}
+{{ c | c= | CC = }}
 {| st
 `;
 	assert.deepStrictEqual(
@@ -234,14 +234,14 @@ __T
 		await lsp.provideCompletionItems(wikitext, {line: 2, character: 5}),
 		[
 			{
-				label: 'a',
+				label: '1',
 				kind: 'Variable',
 				textEdit: {
 					range: {
 						start: {line: 2, character: 4},
 						end: {line: 2, character: 5},
 					},
-					newText: 'a',
+					newText: '1',
 				},
 			},
 		],
@@ -251,14 +251,14 @@ __T
 			?.filter(({label}) => /^a/iu.test(label)),
 		[
 			{
-				label: 'A',
+				label: 'AA',
 				kind: 'Folder',
 				textEdit: {
 					range: {
 						start: {line: 3, character: 3},
 						end: {line: 3, character: 4},
 					},
-					newText: 'A',
+					newText: 'AA',
 				},
 			},
 		],
@@ -267,17 +267,6 @@ __T
 		(await lsp.provideCompletionItems(wikitext, {line: 4, character: 11}))
 			?.filter(({label}) => /^file:/iu.test(label)),
 		[
-			{
-				label: 'File:B',
-				kind: 'Folder',
-				textEdit: {
-					range: {
-						start: {line: 4, character: 5},
-						end: {line: 4, character: 11},
-					},
-					newText: 'File:B',
-				},
-			},
 			{
 				label: 'File:C',
 				kind: 'Folder',
@@ -324,14 +313,14 @@ __T
 				},
 			},
 			{
-				label: 'Pagenamee',
+				label: 'PageNamee',
 				kind: 'Folder',
 				textEdit: {
 					range: {
 						start: {line: 6, character: 3},
 						end: {line: 6, character: 12},
 					},
-					newText: 'Pagenamee',
+					newText: 'PageNamee',
 				},
 			},
 		],
@@ -411,17 +400,6 @@ __T
 						end: {line: 10, character: 15},
 					},
 					newText: '100x100px',
-				},
-			},
-			{
-				label: '100px',
-				kind: 'Unit',
-				textEdit: {
-					range: {
-						start: {line: 10, character: 14},
-						end: {line: 10, character: 15},
-					},
-					newText: '100px',
 				},
 			},
 		],
@@ -508,7 +486,7 @@ __T
 				kind: 'Variable',
 				textEdit: {
 					range: {
-						start: {line: 14, character: 6},
+						start: {line: 14, character: 7},
 						end: {line: 14, character: 8},
 					},
 					newText: 'CC',
@@ -1029,31 +1007,17 @@ News:e
 (async () => {
 	const lsp = Parser.createLanguageService({}),
 		wikitext = `
-{{{ a }}}
-{{{a|}}}
-{{ b }}
-{{ : template : b |b=}}
-{{ PAGENAME }}
-{{PAGENAME:c}}
-[[ file : d | thumb ]]
-[[ :file:d ]]
-{{ e | e = }}
-{{Template:E|e=}}
 <ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' />
-<b></b>
-<references group = f />
-[[file:g|thumbnail]]
-== h ==
-== i ==
+<ref name = f > </ref>
+<ref name = ' f ' />
 `;
 	assert.deepStrictEqual(
-		await lsp.provideDefinition(wikitext, {line: 12, character: 32}),
+		await lsp.provideDefinition(wikitext, {line: 3, character: 14}),
 		[
 			{
 				range: {
-					start: {line: 11, character: 22},
-					end: {line: 11, character: 23},
+					start: {line: 2, character: 15},
+					end: {line: 2, character: 16},
 				},
 			},
 		],
@@ -1079,18 +1043,11 @@ News:e
 	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{{ a }}}
-{{{a|}}}
 {{ b }}
-{{ : template : b |b=}}
 {{ PAGENAME }}
-{{PAGENAME:c}}
-[[ file : d | thumb ]]
 [[ :file:d ]]
 {{ e | e = }}
-{{Template:E|e=}}
 <ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' />
-<references group = f />
 `;
 	assert.deepStrictEqual(
 		await lsp.resolveRenameLocation(wikitext, {line: 1, character: 4}),
@@ -1100,45 +1057,45 @@ News:e
 		},
 	);
 	assert.deepStrictEqual(
+		await lsp.resolveRenameLocation(wikitext, {line: 2, character: 4}),
+		{
+			start: {line: 2, character: 2},
+			end: {line: 2, character: 5},
+		},
+	);
+	assert.deepStrictEqual(
 		await lsp.resolveRenameLocation(wikitext, {line: 3, character: 4}),
 		{
 			start: {line: 3, character: 2},
-			end: {line: 3, character: 5},
+			end: {line: 3, character: 12},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 5, character: 4}),
+		await lsp.resolveRenameLocation(wikitext, {line: 4, character: 4}),
 		{
-			start: {line: 5, character: 2},
-			end: {line: 5, character: 12},
+			start: {line: 4, character: 2},
+			end: {line: 4, character: 11},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 8, character: 4}),
+		await lsp.resolveRenameLocation(wikitext, {line: 5, character: 8}),
 		{
-			start: {line: 8, character: 2},
-			end: {line: 8, character: 11},
+			start: {line: 5, character: 6},
+			end: {line: 5, character: 9},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 9, character: 8}),
+		await lsp.resolveRenameLocation(wikitext, {line: 6, character: 23}),
 		{
-			start: {line: 9, character: 6},
-			end: {line: 9, character: 9},
+			start: {line: 6, character: 22},
+			end: {line: 6, character: 23},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 11, character: 23}),
+		await lsp.resolveRenameLocation(wikitext, {line: 6, character: 14}),
 		{
-			start: {line: 11, character: 22},
-			end: {line: 11, character: 23},
-		},
-	);
-	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 11, character: 14}),
-		{
-			start: {line: 11, character: 13},
-			end: {line: 11, character: 14},
+			start: {line: 6, character: 13},
+			end: {line: 6, character: 14},
 		},
 	);
 })();
@@ -1630,7 +1587,7 @@ Number of wiki pages.`,
 <details>
 	<summary>🌐 展开</summary>
 
-*加入的版本：1.16.2*
+*加入的版本：1.16.3*
 
 **param**: `string` 维基文本内容。  
 **returns**: [`Promise<InlayHint[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#inlayHint)  
