@@ -4,7 +4,7 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [name ✅](#name)
-	- [link](#link)
+	- [link ✅](#link)
 	- [fragment](#fragment)
 	- [interwiki](#interwiki)
 - [Methods](#methods)
@@ -49,17 +49,22 @@ assert.strictEqual(firstChild.name, 'Category:A_b');
 ## link
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: [`Title`](./Title)  
 完整链接。
 
 ```js
-// link (main)
+// link
 var {firstChild} = Parser.parse('[[a]]');
 assert.equal(firstChild.link, 'A');
+```
+
+```js
+// link (main)
+var {firstChild} = Parser.parse('[[a]]');
 firstChild.link = 'file:b';
-assert.equal(firstChild, '[[:file:b]]'); // 自动在开头添加':'
+assert.equal(firstChild, '[[:file:b]]'); // auto add ':' at the beginning
 assert.strictEqual(firstChild.name, 'File:B');
 
 ({firstChild} = Parser.parse('[[category:c]]'));

@@ -8,8 +8,8 @@
 	- [protocol](#protocol)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [getUrl ✅](#geturl)
 	- [cloneNode](#clonenode)
-	- [getUrl](#geturl)
 	- [setTarget](#settarget)
 	- [isParamValue](#isparamvalue)
 	- [escape](#escape)
@@ -131,6 +131,22 @@ assert.deepStrictEqual(firstChild.lint(), [
 
 </details>
 
+## getUrl
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: `URL`  
+获取网址。
+
+```js
+// getUrl
+var {firstChild} = Parser.parse('http://a');
+assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
+```
+
+</details>
+
 ## cloneNode
 
 <details>
@@ -143,22 +159,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 // cloneNode (main)
 var {firstChild} = Parser.parse('http://a');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
-```
-
-</details>
-
-## getUrl
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `URL`  
-获取网址。
-
-```js
-// getUrl (main)
-var {firstChild} = Parser.parse('http://a');
-assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
 ```
 
 </details>

@@ -13,11 +13,17 @@
 	- [hidden](#hidden)
 	- [clientHeight](#clientheight)
 	- [clientWidth](#clientwidth)
+	- [images](#images)
+	- [links](#links)
+	- [embeds](#embeds)
 - [Methods](#methods)
 	- [text ✅](#text)
 	- [closest ✅](#closest)
 	- [querySelector ✅](#queryselector)
 	- [querySelectorAll ✅](#queryselectorall)
+	- [caretPositionFromIndex ✅](#caretpositionfromindex)
+	- [elementFromIndex ✅](#elementfromindex)
+	- [elementFromPoint ✅](#elementfrompoint)
 	- [lint ✅](#lint)
 	- [print 🌐](#print)
 	- [json 🌐](#json)
@@ -32,6 +38,9 @@
 	- [getElementById](#getelementbyid)
 	- [getElementsByClassName](#getelementsbyclassname)
 	- [getElementsByTagName](#getelementsbytagname)
+	- [caretPositionFromPoint](#caretpositionfrompoint)
+	- [elementsFromIndex](#elementsfromindex)
+	- [elementsFromPoint](#elementsfrompoint)
 	- [prepend](#prepend)
 	- [removeChild](#removechild)
 	- [insertBefore](#insertbefore)
@@ -238,6 +247,69 @@ assert.strictEqual(root.clientWidth, undefined);
 
 </details>
 
+## images
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Token[]`  
+所有[图片节点](./FileToken)，只读。
+
+```js
+// images (main)
+var root = Parser.parse('[[file:a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[file:a]]');
+assert.deepStrictEqual(root.images, [firstChild]);
+```
+
+</details>
+
+## links
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Token[]`  
+所有[内链](./LinkToken)、[外链](./ExtLinkToken)、[自由外链](./MagicLinkToken)和[图片链接](./ImageParameterToken)，只读。
+
+```js
+// links (main)
+var root = Parser.parse('[[a]][//b]http://c[[file:d|link=e]]'),
+	{childNodes: [link, extLink, magicLink, {lastChild}]} = root;
+assert.equal(link, '[[a]]');
+assert.equal(extLink, '[//b]');
+assert.equal(magicLink, 'http://c');
+assert.equal(lastChild, 'link=e');
+assert.deepStrictEqual(root.links, [
+	link,
+	extLink,
+	magicLink,
+	lastChild,
+]);
+```
+
+</details>
+
+## embeds
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Token[]`  
+所有嵌入的[模板和模块](./TranscludeToken)，只读。
+
+```js
+// embeds (main)
+var root = Parser.parse('{{a}}{{#invoke:b|c}}'),
+	{firstChild, lastChild} = root;
+assert.equal(firstChild, '{{a}}');
+assert.equal(lastChild, '{{#invoke:b|c}}');
+assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
+```
+
+</details>
+
 # Methods
 
 ## text
@@ -323,6 +395,67 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 	firstChild,
 	lastChild,
 ]);
+```
+
+</details>
+
+## caretPositionFromIndex
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 字符位置  
+**returns**: `{offsetNode: AstNode, offset: number}`  
+找到给定位置。
+
+```js
+// caretPositionFromIndex
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.caretPositionFromIndex(1), {
+	offsetNode: firstChild,
+	offset: 1,
+});
+```
+
+</details>
+
+## elementFromIndex
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 字符位置  
+**returns**: `Token`  
+找到给定位置所在的最外层节点。
+
+```js
+// elementFromIndex
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.elementFromIndex(1), firstChild);
+```
+
+</details>
+
+## elementFromPoint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `number` 字符所在列  
+**param**: `number` 字符所在行  
+**returns**: `Token`  
+找到给定位置所在的最外层节点。
+
+```js
+// elementFromPoint
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 ```
 
 </details>
@@ -601,6 +734,68 @@ assert.deepStrictEqual(root.getElementsByTagName('i'), [
 	firstChild,
 	lastChild,
 ]);
+```
+
+</details>
+
+## caretPositionFromPoint
+
+<details>
+	<summary>展开</summary>
+
+**param**: `number` 字符所在列  
+**param**: `number` 字符所在行  
+**returns**: `{offsetNode: AstNode, offset: number}`  
+找到给定位置。
+
+```js
+// caretPositionFromPoint (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.caretPositionFromPoint(1, 0), {
+	offsetNode: firstChild,
+	offset: 1,
+});
+```
+
+</details>
+
+## elementsFromIndex
+
+<details>
+	<summary>展开</summary>
+
+**param**: `number` 字符位置  
+**returns**: `Token[]`  
+找到给定位置所在的所有节点。
+
+```js
+// elementsFromIndex (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.elementsFromIndex(1), [root, firstChild]);
+```
+
+</details>
+
+## elementsFromPoint
+
+<details>
+	<summary>展开</summary>
+
+**param**: `number` 字符行  
+**param**: `number` 字符列  
+**returns**: `Token[]`  
+找到给定位置所在的所有节点。
+
+```js
+// elementsFromPoint (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.elementsFromPoint(1, 0), [root, firstChild]);
 ```
 
 </details>

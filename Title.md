@@ -12,6 +12,7 @@
 	- [extension ✅](#extension)
 	- [interwiki](#interwiki)
 - [Methods](#methods)
+	- [getUrl ✅](#geturl)
 	- [getRedirection](#getredirection)
 	- [autoConvert](#autoconvert)
 	- [toSubjectPage](#tosubjectpage)
@@ -19,7 +20,6 @@
 	- [isTalkPage](#istalkpage)
 	- [toBasePage](#tobasepage)
 	- [toRootPage](#torootpage)
-	- [getUrl](#geturl)
 
 </details>
 
@@ -224,6 +224,36 @@ assert.equal(title, 'metawiki:Main_Page');
 
 # Methods
 
+## getUrl
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.10.0*
+
+**returns**: `string`  
+获取标题的 URL。
+
+```js
+// getUrl
+var title = Parser.normalizeTitle('?/a#b');
+assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
+title = Parser.normalizeTitle('#<');
+assert.strictEqual(title.getUrl(), '#%3C');
+title = Parser.normalizeTitle('');
+assert.strictEqual(title.getUrl(), '');
+```
+
+```js
+// getUrl (main)
+var title;
+Parser.redirects.set('C', 'D#C');
+title = Parser.normalizeTitle('C');
+assert.strictEqual(title.getUrl(), '/wiki/D#C');
+```
+
+</details>
+
 ## getRedirection
 
 <details>
@@ -356,31 +386,6 @@ assert.equal(title, 'A');
 var title = Parser.normalizeTitle('A/AA/AAA');
 title.toRootPage();
 assert.equal(title, 'A');
-```
-
-</details>
-
-## getUrl
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本：1.10.0*
-
-**returns**: `string`  
-获取标题的 URL。
-
-```js
-// getUrl (main)
-var title = Parser.normalizeTitle('?/a#b');
-assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
-Parser.redirects.set('C', 'D#C');
-title = Parser.normalizeTitle('C');
-assert.strictEqual(title.getUrl(), '/wiki/D#C');
-title = Parser.normalizeTitle('#<');
-assert.strictEqual(title.getUrl(), '#%3C');
-title = Parser.normalizeTitle('');
-assert.strictEqual(title.getUrl(), '');
 ```
 
 </details>

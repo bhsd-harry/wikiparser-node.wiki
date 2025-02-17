@@ -4,7 +4,7 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [name ✅](#name)
-	- [link](#link)
+	- [link ✅](#link)
 	- [fragment](#fragment)
 	- [interwiki](#interwiki)
 - [Methods](#methods)
@@ -49,15 +49,20 @@ assert.strictEqual(firstChild.name, 'Category:A_b');
 ## link
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: [`Title`](./Title-%28EN%29)  
 Full link target.
 
 ```js
-// link (main)
+// link
 var {firstChild} = Parser.parse('[[a]]');
 assert.equal(firstChild.link, 'A');
+```
+
+```js
+// link (main)
+var {firstChild} = Parser.parse('[[a]]');
 firstChild.link = 'file:b';
 assert.equal(firstChild, '[[:file:b]]'); // auto add ':' at the beginning
 assert.strictEqual(firstChild.name, 'File:B');

@@ -13,11 +13,17 @@
 	- [hidden](#hidden)
 	- [clientHeight](#clientheight)
 	- [clientWidth](#clientwidth)
+	- [images](#images)
+	- [links](#links)
+	- [embeds](#embeds)
 - [Methods](#methods)
 	- [text ✅](#text)
 	- [closest ✅](#closest)
 	- [querySelector ✅](#queryselector)
 	- [querySelectorAll ✅](#queryselectorall)
+	- [caretPositionFromIndex ✅](#caretpositionfromindex)
+	- [elementFromIndex ✅](#elementfromindex)
+	- [elementFromPoint ✅](#elementfrompoint)
 	- [lint ✅](#lint)
 	- [print 🌐](#print)
 	- [json 🌐](#json)
@@ -32,6 +38,9 @@
 	- [getElementById](#getelementbyid)
 	- [getElementsByClassName](#getelementsbyclassname)
 	- [getElementsByTagName](#getelementsbytagname)
+	- [caretPositionFromPoint](#caretpositionfrompoint)
+	- [elementsFromIndex](#elementsfromindex)
+	- [elementsFromPoint](#elementsfrompoint)
 	- [prepend](#prepend)
 	- [removeChild](#removechild)
 	- [insertBefore](#insertbefore)
@@ -238,6 +247,69 @@ assert.strictEqual(root.clientWidth, undefined);
 
 </details>
 
+## images
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `Token[]`  
+All [image nodes](./FileToken-%28EN%29), read-only.
+
+```js
+// images (main)
+var root = Parser.parse('[[file:a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[file:a]]');
+assert.deepStrictEqual(root.images, [firstChild]);
+```
+
+</details>
+
+## links
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `Token[]`  
+All [internal links](./LinkToken-%28EN%29), [external links](./ExtLinkToken-%28EN%29), [free external links](./MagicLinkToken-%28EN%29) and [image links](./ImageParameterToken-%28EN%29), read-only.
+
+```js
+// links (main)
+var root = Parser.parse('[[a]][//b]http://c[[file:d|link=e]]'),
+	{childNodes: [link, extLink, magicLink, {lastChild}]} = root;
+assert.equal(link, '[[a]]');
+assert.equal(extLink, '[//b]');
+assert.equal(magicLink, 'http://c');
+assert.equal(lastChild, 'link=e');
+assert.deepStrictEqual(root.links, [
+	link,
+	extLink,
+	magicLink,
+	lastChild,
+]);
+```
+
+</details>
+
+## embeds
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `Token[]`  
+All embedded [templates and modules](./TranscludeToken-%28EN%29), read-only.
+
+```js
+// embeds (main)
+var root = Parser.parse('{{a}}{{#invoke:b|c}}'),
+	{firstChild, lastChild} = root;
+assert.equal(firstChild, '{{a}}');
+assert.equal(lastChild, '{{#invoke:b|c}}');
+assert.deepStrictEqual(root.embeds, [firstChild, lastChild]);
+```
+
+</details>
+
 # Methods
 
 ## text
@@ -323,6 +395,67 @@ assert.deepStrictEqual(root.querySelectorAll('html'), [
 	firstChild,
 	lastChild,
 ]);
+```
+
+</details>
+
+## caretPositionFromIndex
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `number` Character position  
+**returns**: `{offsetNode: AstNode, offset: number}`  
+Find the given position.
+
+```js
+// caretPositionFromIndex
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.caretPositionFromIndex(1), {
+	offsetNode: firstChild,
+	offset: 1,
+});
+```
+
+</details>
+
+## elementFromIndex
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `number` Character position  
+**returns**: `Token`  
+Find the outermost node at the given position.
+
+```js
+// elementFromIndex
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.elementFromIndex(1), firstChild);
+```
+
+</details>
+
+## elementFromPoint
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `number` Character column  
+**param**: `number` Character row  
+**returns**: `Token`  
+Find the outermost node at the given position.
+
+```js
+// elementFromPoint
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 ```
 
 </details>
@@ -601,6 +734,68 @@ assert.deepStrictEqual(root.getElementsByTagName('i'), [
 	firstChild,
 	lastChild,
 ]);
+```
+
+</details>
+
+## caretPositionFromPoint
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `number` Character column  
+**param**: `number` Character row  
+**returns**: `{offsetNode: AstNode, offset: number}`  
+Find the given position.
+
+```js
+// caretPositionFromPoint (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.caretPositionFromPoint(1, 0), {
+	offsetNode: firstChild,
+	offset: 1,
+});
+```
+
+</details>
+
+## elementsFromIndex
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `number` Character position  
+**returns**: `Token[]`  
+Find all nodes at the given position.
+
+```js
+// elementsFromIndex (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.elementsFromIndex(1), [root, firstChild]);
+```
+
+</details>
+
+## elementsFromPoint
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `number` Character column  
+**param**: `number` Character row  
+**returns**: `Token[]`  
+Find all nodes at the given position.
+
+```js
+// elementsFromPoint (main)
+var root = Parser.parse('[[a]]'),
+	{firstChild} = root;
+assert.equal(firstChild, '[[a]]');
+assert.deepStrictEqual(root.elementsFromPoint(1, 0), [root, firstChild]);
 ```
 
 </details>

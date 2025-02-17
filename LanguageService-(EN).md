@@ -648,7 +648,7 @@ News:e
 					end: {line: 6, character: 24},
 				},
 				// eslint-disable-next-line @stylistic/max-len
-				target: 'https://mediawiki.org/wiki/Special%3ABooksources%2F1234567890',
+				target: 'https://mediawiki.org/wiki/Special%3ABookSources%2F1234567890',
 			},
 			{
 				range: {
@@ -706,7 +706,7 @@ News:e
 				},
 				target: 'https://a/',
 			},
-		];
+		].reverse();
 	Parser.getConfig();
 	Parser.config.articlePath = 'https://mediawiki.org/wiki/$1';
 	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
@@ -1410,7 +1410,8 @@ Request hover information at a given document position.
 		wikitext = `
 __NOTOC__
 {{ #LEN: }}
-{{ NUMBEROFPAGES }}
+{{ subst: NUMBEROFPAGES }}
+{{ = }}
 `;
 	assert.deepStrictEqual(
 		await lsp.provideHover(wikitext, {line: 1, character: 0}),
@@ -1426,7 +1427,7 @@ __NOTOC__
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 2, character: 7}),
+		await lsp.provideHover(wikitext, {line: 2, character: 2}),
 		{
 			contents: {
 				kind: 'markdown',
@@ -1441,7 +1442,7 @@ The #len function returns the length of the given string.`,
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 3, character: 4}),
+		await lsp.provideHover(wikitext, {line: 3, character: 10}),
 		{
 			contents: {
 				kind: 'markdown',
@@ -1451,8 +1452,38 @@ The #len function returns the length of the given string.`,
 Number of wiki pages.`,
 			},
 			range: {
+				start: {line: 3, character: 10},
+				end: {line: 3, character: 24},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideHover(wikitext, {line: 3, character: 2}),
+		{
+			contents: {
+				kind: 'markdown',
+				value: `- **{{ subst:** *xyz* **}}**
+
+In the wikitext, the tag is substituted by the content (single-level evaluation only), see [Help:Templates](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Templates#Usage).`,
+			},
+			range: {
 				start: {line: 3, character: 2},
-				end: {line: 3, character: 17},
+				end: {line: 3, character: 8},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideHover(wikitext, {line: 4, character: 0}),
+		{
+			contents: {
+				kind: 'markdown',
+				value: `Used to include an equal sign.
+
+See [help](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:ParserFunctions#Raw_equal_signs) for further explanation.`,
+			},
+			range: {
+				start: {line: 4, character: 0},
+				end: {line: 4, character: 7},
 			},
 		},
 	);
