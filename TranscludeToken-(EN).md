@@ -15,6 +15,7 @@
 	- [getArgs ✅](#getargs)
 	- [getDuplicatedArgs ✅](#getduplicatedargs)
 	- [getPossibleValues ✅](#getpossiblevalues)
+	- [getModule ✅](#getmodule)
 	- [cloneNode](#clonenode)
 	- [subst](#subst)
 	- [safesubst](#safesubst)
@@ -340,6 +341,26 @@ assert.equal(c, 'c');
 assert.deepStrictEqual(
 	firstChild.getPossibleValues(),
 	[b.lastChild, c.lastChild],
+);
+```
+
+</details>
+
+## getModule
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: `[string, string]`  
+Get the module name and the function name.
+
+```js
+// getModule
+var {firstChild} = Parser.parse('{{#invoke:a|b}}');
+assert.equal(firstChild, '{{#invoke:a|b}}');
+assert.deepStrictEqual(
+	firstChild.getModule(),
+	['Module:A', 'b'],
 );
 ```
 

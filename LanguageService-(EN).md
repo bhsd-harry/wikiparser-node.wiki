@@ -186,7 +186,7 @@ Compute completion items at a given cursor position.
 (async () => {
 	const lsp = Parser.createLanguageService({}),
 		wikitext = `
-<Im
+<Im </Im
 {{{ a }}}{{{1}}}
 [[ a ]][[:AA]]
 [[ : file : b ]]
@@ -226,6 +226,34 @@ __T
 						end: {line: 1, character: 3},
 					},
 					newText: 'img',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 1, character: 8}))
+			?.filter(({label}) => label.startsWith('im')),
+		[
+			{
+				label: 'imagemap',
+				kind: 'Class',
+				textEdit: {
+					range: {
+						start: {line: 1, character: 6},
+						end: {line: 1, character: 8},
+					},
+					newText: 'imagemap>',
+				},
+			},
+			{
+				label: 'img',
+				kind: 'Class',
+				textEdit: {
+					range: {
+						start: {line: 1, character: 6},
+						end: {line: 1, character: 8},
+					},
+					newText: 'img>',
 				},
 			},
 		],
@@ -748,7 +776,7 @@ Resolve references for the symbol denoted by the given document position.
 {{Template:E|e=}}
 <ref group = f name = f > </ref>
 <ref group = " f " extends = ' f ' />
-<b></b>
+<b ></b>
 <references group = f />
 [[file:g|thumbnail]]
 == h ==
@@ -840,7 +868,7 @@ Resolve references for the symbol denoted by the given document position.
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 11, character: 2}),
+		await lsp.provideReferences(wikitext, {line: 11, character: 4}),
 		[
 			{
 				range: {
@@ -862,13 +890,13 @@ Resolve references for the symbol denoted by the given document position.
 			{
 				range: {
 					start: {line: 13, character: 0},
-					end: {line: 13, character: 3},
+					end: {line: 13, character: 4},
 				},
 			},
 			{
 				range: {
-					start: {line: 13, character: 3},
-					end: {line: 13, character: 7},
+					start: {line: 13, character: 4},
+					end: {line: 13, character: 8},
 				},
 			},
 		],
@@ -1130,7 +1158,7 @@ Compute a change for a document-wide rename of a symbol.
 {{ e | e = }}
 {{Template:E|e=}}
 <ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' />
+<ref group = " f " extends = ' f ' /><ref name=f/>
 <references group = f />
 `;
 	assert.deepStrictEqual(
@@ -1314,7 +1342,7 @@ Compute a change for a document-wide rename of a symbol.
 Compute the syntax diagnostics for a given document.
 
 ```js
-// provideDiagnostics
+// provideDiagnostics (Node.js)
 (async () => {
 	const lsp = Parser.createLanguageService({}),
 		wikitext = `
@@ -1387,6 +1415,42 @@ http://a]
 	assert.deepStrictEqual(
 		await lsp.provideDiagnostics('[', false),
 		[],
+	);
+})();
+```
+
+```js
+// provideDiagnostics (browser)
+(async () => {
+	const lsp = Parser.createLanguageService({}),
+		wikitext = `
+http://a]
+</p>
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics(wikitext),
+		[
+			{
+				range: {
+					start: {line: 1, character: 8},
+					end: {line: 1, character: 9},
+				},
+				severity: 1,
+				source: 'WikiLint',
+				code: 'lonely-bracket',
+				message: 'lonely "]"',
+			},
+			{
+				range: {
+					start: {line: 2, character: 0},
+					end: {line: 2, character: 4},
+				},
+				severity: 1,
+				source: 'WikiLint',
+				code: 'unmatched-tag',
+				message: 'unmatched closing tag',
+			},
+		],
 	);
 })();
 ```
@@ -1508,7 +1572,7 @@ Request signature information of a magic word at a given cursor position. Once t
 	const lsp = Parser.createLanguageService({}),
 		wikitext = `
 {{ #invoke: a | b | c | d }}
-{{ PAGENAME }}
+{{ PAGENAME: }}
 {{ PAGESIZE: a | R }}
 `;
 	assert.deepStrictEqual(
@@ -1563,13 +1627,9 @@ Request signature information of a magic word at a given cursor position. Once t
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideSignatureHelp(wikitext, {line: 2, character: 11}),
+		await lsp.provideSignatureHelp(wikitext, {line: 2, character: 2}),
 		{
 			signatures: [
-				{
-					label: '{{PAGENAME}}',
-					parameters: [],
-				},
 				{
 					label: '{{PAGENAME:page name}}',
 					parameters: [{label: 'page name'}],
@@ -1730,7 +1790,7 @@ x {{a|
 ====== 4_<!--
 -->2 ====== 
 y }} z
-
+ 
 == 4 ==
 
 
@@ -1762,7 +1822,7 @@ y }} z
 						kind: 15,
 						range: {
 							start: {line: 7, character: 8},
-							end: {line: 19, character: 0},
+							end: {line: 19, character: 1},
 						},
 						selectionRange: {
 							start: {line: 7, character: 8},
@@ -1774,7 +1834,7 @@ y }} z
 								kind: 15,
 								range: {
 									start: {line: 11, character: 0},
-									end: {line: 19, character: 0},
+									end: {line: 19, character: 1},
 								},
 								selectionRange: {
 									start: {line: 11, character: 0},
@@ -1786,7 +1846,7 @@ y }} z
 										kind: 15,
 										range: {
 											start: {line: 16, character: 0},
-											end: {line: 19, character: 0},
+											end: {line: 19, character: 1},
 										},
 										selectionRange: {
 											start: {line: 16, character: 0},

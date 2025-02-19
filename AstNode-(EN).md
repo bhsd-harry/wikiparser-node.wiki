@@ -421,20 +421,26 @@ Font style.
 ```js
 // font (main)
 var {
-	childNodes: [, text],
-	lastChild: {lastChild},
-} = Parser.parse("''a'''\n'''''[//b c''d]");
+		childNodes: [, text],
+		lastChild,
+	} = Parser.parse("''a'''\n'''''[//b c''d]e"),
+	linkText = lastChild.previousSibling.lastChild;
 assert.equal(text, "a'");
-assert.equal(lastChild, "c''d");
+assert.equal(linkText, "c''d");
+assert.equal(lastChild, 'e');
 assert.deepStrictEqual(text.font, {
 	italic: true,
 	bold: false,
 });
-assert.deepStrictEqual(lastChild.firstChild.font, {
+assert.deepStrictEqual(linkText.firstChild.font, {
 	italic: true,
 	bold: true,
 });
-assert.deepStrictEqual(lastChild.lastChild.font, {
+assert.deepStrictEqual(linkText.lastChild.font, {
+	italic: false,
+	bold: true,
+});
+assert.deepStrictEqual(lastChild.font, {
 	italic: false,
 	bold: true,
 });
@@ -454,14 +460,17 @@ Whether it is bold.
 ```js
 // bold (main)
 var {
-	childNodes: [, text],
-	lastChild: {lastChild},
-} = Parser.parse("''a'''\n'''''[//b c''d]");
+		childNodes: [, text],
+		lastChild,
+	} = Parser.parse("''a'''\n'''''[//b c''d]e"),
+	linkText = lastChild.previousSibling.lastChild;
 assert.equal(text, "a'");
-assert.equal(lastChild, "c''d");
+assert.equal(linkText, "c''d");
+assert.equal(lastChild, 'e');
 assert(text.bold === false);
-assert(lastChild.firstChild.bold === true);
-assert(lastChild.lastChild.bold === true);
+assert(linkText.firstChild.bold === true);
+assert(linkText.lastChild.bold === true);
+assert(lastChild.bold === true);
 ```
 
 </details>
@@ -478,14 +487,17 @@ Whether it is italic.
 ```js
 // italic (main)
 var {
-	childNodes: [, text],
-	lastChild: {lastChild},
-} = Parser.parse("''a'''\n'''''[//b c''d]");
+		childNodes: [, text],
+		lastChild,
+	} = Parser.parse("''a'''\n'''''[//b c''d]e"),
+	linkText = lastChild.previousSibling.lastChild;
 assert.equal(text, "a'");
-assert.equal(lastChild, "c''d");
+assert.equal(linkText, "c''d");
+assert.equal(lastChild, 'e');
 assert(text.italic === true);
-assert(lastChild.firstChild.italic === true);
-assert(lastChild.lastChild.italic === false);
+assert(linkText.firstChild.italic === true);
+assert(linkText.lastChild.italic === false);
+assert(lastChild.italic === false);
 ```
 
 </details>
