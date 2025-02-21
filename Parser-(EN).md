@@ -197,12 +197,10 @@ Normalize the page title. Note that when using the default parsing configuration
 ```js
 // normalizeTitle
 var title = Parser.normalizeTitle('lang#參考資料', 10);
-assert.equal(title, 'Template:Lang#參考資料');
+assert.strictEqual(title.title, 'Template:Lang');
+assert.strictEqual(title.fragment, '參考資料');
 title = Parser.normalizeTitle('File:<');
-assert.deepStrictEqual({...title}, {
-	interwiki: '',
-	valid: false,
-});
+assert(!title.valid);
 ```
 
 ```js

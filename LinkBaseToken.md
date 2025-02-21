@@ -56,8 +56,8 @@ assert.strictEqual(firstChild.name, 'Category:A_b');
 
 ```js
 // link
-var {firstChild} = Parser.parse('[[a]]');
-assert.equal(firstChild.link, 'A');
+var {firstChild: {link}} = Parser.parse('[[a]]');
+assert.strictEqual(link.title, 'A');
 ```
 
 ```js

@@ -9,7 +9,7 @@
 	- [getAllRows ✅](#getallrows)
 	- [getNthRow ✅](#getnthrow)
 	- [getRowCount ✅](#getrowcount)
-	- [getNthCol ✅](#getnthcol)
+	- [getNthCol](#getnthcol)
 	- [close](#close)
 	- [cloneNode](#clonenode)
 	- [escape](#escape)
@@ -167,14 +167,14 @@ assert.strictEqual(firstChild.getRowCount(), 1);
 ## getNthCol
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
 **param**: `number` 列号  
 **returns**: [`TdToken`](./TdToken)  
 获取第 `n` 列。仅用于直接写在 `TableToken` 下的表格首行。
 
 ```js
-// getNthCol
+// getNthCol (main)
 var {firstChild} = Parser.parse('{|\n!a\n|}'),
 	td = firstChild.querySelector('td');
 assert.equal(firstChild, '{|\n!a\n|}');

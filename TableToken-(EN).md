@@ -9,7 +9,7 @@
 	- [getAllRows ✅](#getallrows)
 	- [getNthRow ✅](#getnthrow)
 	- [getRowCount ✅](#getrowcount)
-	- [getNthCol ✅](#getnthcol)
+	- [getNthCol](#getnthcol)
 	- [close](#close)
 	- [cloneNode](#clonenode)
 	- [escape](#escape)
@@ -167,14 +167,14 @@ assert.strictEqual(firstChild.getRowCount(), 1);
 ## getNthCol
 
 <details>
-	<summary>✅ Expand</summary>
+	<summary>Expand</summary>
 
 **param**: `number` Column number  
 **returns**: [`TdToken`](./TdToken-%28EN%29)  
 Get the `n`th column. Only for `TableToken` itself when used as a row.
 
 ```js
-// getNthCol
+// getNthCol (main)
 var {firstChild} = Parser.parse('{|\n!a\n|}'),
 	td = firstChild.querySelector('td');
 assert.equal(firstChild, '{|\n!a\n|}');

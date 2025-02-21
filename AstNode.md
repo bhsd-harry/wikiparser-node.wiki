@@ -467,10 +467,10 @@ var {
 assert.equal(text, "a'");
 assert.equal(linkText, "c''d");
 assert.equal(lastChild, 'e');
-assert(text.bold === false);
-assert(linkText.firstChild.bold === true);
-assert(linkText.lastChild.bold === true);
-assert(lastChild.bold === true);
+assert.strictEqual(text.bold, false);
+assert.strictEqual(linkText.firstChild.bold, true);
+assert.strictEqual(linkText.lastChild.bold, true);
+assert.strictEqual(lastChild.bold, true);
 ```
 
 </details>
@@ -494,10 +494,10 @@ var {
 assert.equal(text, "a'");
 assert.equal(linkText, "c''d");
 assert.equal(lastChild, 'e');
-assert(text.italic === true);
-assert(linkText.firstChild.italic === true);
-assert(linkText.lastChild.italic === false);
-assert(lastChild.italic === false);
+assert.strictEqual(text.italic, true);
+assert.strictEqual(linkText.firstChild.italic, true);
+assert.strictEqual(linkText.lastChild.italic, false);
+assert.strictEqual(lastChild.italic, false);
 ```
 
 </details>

@@ -3,7 +3,7 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [extension ✅](#extension)
+	- [extension](#extension)
 	- [name](#name)
 	- [link](#link)
 	- [size](#size)
@@ -43,7 +43,7 @@ File. This class inherits all the properties and methods of the [LinkBaseToken](
 ## extension
 
 <details>
-	<summary>✅ Expand</summary>
+	<summary>Expand</summary>
 
 *version added: 1.5.3*
 
@@ -51,7 +51,7 @@ File. This class inherits all the properties and methods of the [LinkBaseToken](
 File extension, read-only.
 
 ```js
-// extension
+// extension (main)
 var {firstChild} = Parser.parse('[[file:a.jpg]]');
 assert.strictEqual(firstChild.extension, 'jpg');
 ```

@@ -3,7 +3,7 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [extension ✅](#extension)
+	- [extension](#extension)
 	- [name](#name)
 	- [link](#link)
 	- [size](#size)
@@ -43,7 +43,7 @@
 ## extension
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
 *加入的版本：1.5.3*
 
@@ -51,7 +51,7 @@
 文件扩展名，只读。
 
 ```js
-// extension
+// extension (main)
 var {firstChild} = Parser.parse('[[file:a.jpg]]');
 assert.strictEqual(firstChild.extension, 'jpg');
 ```
