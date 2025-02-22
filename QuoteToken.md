@@ -2,6 +2,7 @@
 - [Properties](#properties)
 	- [bold ✅](#bold)
 	- [italic ✅](#italic)
+	- [closing](#closing)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
@@ -50,6 +51,24 @@ assert(firstChild.bold);
 // italic
 var {firstChild} = Parser.parse("''");
 assert(firstChild.italic);
+```
+
+</details>
+
+## closing
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.16.5*
+
+**type**: `{bold?: boolean, italic?: boolean}`  
+是否是闭合的 `<b>`/`<i>` 标签。
+
+```js
+// closing (main)
+var {firstChild} = Parser.parse("''");
+assert.deepStrictEqual(firstChild.closing, {italic: false});
 ```
 
 </details>

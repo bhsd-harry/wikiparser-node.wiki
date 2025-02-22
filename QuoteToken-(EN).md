@@ -2,6 +2,7 @@
 - [Properties](#properties)
 	- [bold ✅](#bold)
 	- [italic ✅](#italic)
+	- [closing](#closing)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
@@ -50,6 +51,24 @@ Whether it is italic.
 // italic
 var {firstChild} = Parser.parse("''");
 assert(firstChild.italic);
+```
+
+</details>
+
+## closing
+
+<details>
+	<summary>Expand</summary>
+
+*version added：1.16.5*
+
+**type**: `{bold?: boolean, italic?: boolean}`  
+Whether it is a closing `<b>`/`<i>` tag.
+
+```js
+// closing (main)
+var {firstChild} = Parser.parse("''");
+assert.deepStrictEqual(firstChild.closing, {italic: false});
 ```
 
 </details>

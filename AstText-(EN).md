@@ -574,10 +574,9 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var {lastChild} = Parser.parse("'''''<\n>");
-assert.equal(lastChild, '<\n>');
-assert.strictEqual(lastChild.toHtml(), '<i><b>&lt;</b></i>\n&gt;');
-assert.strictEqual(lastChild.toHtml(true), '<i><b>&lt; &gt;</b></i>');
+var {firstChild} = Parser.parse('<\n>');
+assert.strictEqual(firstChild.toHtml(), '&lt;\n&gt;');
+assert.strictEqual(firstChild.toHtml(true), '&lt; &gt;');
 ```
 
 </details>
