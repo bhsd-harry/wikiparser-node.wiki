@@ -162,8 +162,15 @@ assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
 ```js
 // title
 assert.strictEqual(
-	Parser.normalizeTitle('file:a _%26#x25;', 0, false, undefined, false, true)
-		.title,
+	Parser.normalizeTitle(
+		'file:a _%26#x25;',
+		0,
+		false,
+		undefined,
+		false,
+		false,
+		true,
+	).title,
 	'File:A_%',
 );
 ```

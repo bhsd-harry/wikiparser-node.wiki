@@ -114,7 +114,7 @@ assert.deepStrictEqual(h2.lint(), [
 	{
 		rule: 'parsing-order',
 		severity: 'error',
-		message: 'section header in a HTML tag',
+		message: 'section header in an HTML tag',
 		startLine: 1,
 		startCol: 0,
 		startIndex: 3,

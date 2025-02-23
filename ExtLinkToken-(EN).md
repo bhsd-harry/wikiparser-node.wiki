@@ -78,6 +78,6 @@ root = Parser.parse('[//a [[b]]c]');
 root.type = 'plain';
 assert.strictEqual(
 	root.toHtml(),
-	`<a rel="nofollow" class="external" href="https://a/"></a><a href="/wiki/B" title="B">b</a>c`,
+	`<a rel="nofollow" class="external" href="https://a/"></a>`,
 );
 ```
