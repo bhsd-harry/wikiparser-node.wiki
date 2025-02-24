@@ -9,6 +9,7 @@
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [findMatchingTag ✅](#findmatchingtag)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [replaceTag](#replacetag)
 	- [fix](#fix)
@@ -24,7 +25,8 @@
 
 HTML标签，未进行匹配。这个类混合了 [AttributesToken](./AttributesToken) 类的属性和方法，且继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -299,6 +301,35 @@ assert.equal(firstChild, '<p>');
 assert.equal(lastChild, '</p>');
 assert.strictEqual(firstChild.findMatchingTag(), lastChild);
 assert.strictEqual(lastChild.findMatchingTag(), firstChild);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var {lastChild} = Parser.parse(' <p>');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 4],
+	childNodes: [
+		{
+			range: [3, 3],
+			childNodes: [],
+			type: 'html-attrs',
+			name: 'p',
+		},
+	],
+	type: 'html',
+	name: 'p',
+	closing: false,
+	selfClosing: false,
+});
 ```
 
 </details>

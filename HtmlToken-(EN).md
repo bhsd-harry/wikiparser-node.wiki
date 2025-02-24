@@ -9,6 +9,7 @@
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [findMatchingTag ✅](#findmatchingtag)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [replaceTag](#replacetag)
 	- [fix](#fix)
@@ -24,7 +25,8 @@
 
 HTML tags, not matched. This class mixes the properties and methods of the [AttributesToken](./AttributesToken-%28EN%29) class, and inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -299,6 +301,35 @@ assert.equal(firstChild, '<p>');
 assert.equal(lastChild, '</p>');
 assert.strictEqual(firstChild.findMatchingTag(), lastChild);
 assert.strictEqual(lastChild.findMatchingTag(), firstChild);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var {lastChild} = Parser.parse(' <p>');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 4],
+	childNodes: [
+		{
+			range: [3, 3],
+			childNodes: [],
+			type: 'html-attrs',
+			name: 'p',
+		},
+	],
+	type: 'html',
+	name: 'p',
+	closing: false,
+	selfClosing: false,
+});
 ```
 
 </details>

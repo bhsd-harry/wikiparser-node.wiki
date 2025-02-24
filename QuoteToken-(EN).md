@@ -5,6 +5,7 @@
 	- [closing](#closing)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 
 # Other Languages
@@ -15,7 +16,8 @@
 
 Single quotes (italic or bold). This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -130,6 +132,32 @@ assert.deepStrictEqual(lastChild.lint(), [
 		],
 	},
 ]);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var {lastChild} = Parser.parse(" ''");
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 3],
+	childNodes: [
+		{
+			range: [1, 3],
+			data: "''",
+		},
+	],
+	type: 'quote',
+	bold: false,
+	italic: true,
+});
 ```
 
 </details>

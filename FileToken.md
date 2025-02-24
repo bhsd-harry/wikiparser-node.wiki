@@ -3,7 +3,7 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [extension](#extension)
+	- [extension 🌐](#extension)
 	- [name](#name)
 	- [link](#link)
 	- [size](#size)
@@ -15,6 +15,7 @@
 	- [getArgs ✅](#getargs)
 	- [getArg ✅](#getarg)
 	- [getValue ✅](#getvalue)
+	- [json 🌐](#json)
 	- [getFrameArgs](#getframeargs)
 	- [getHorizAlignArgs](#gethorizalignargs)
 	- [getVertAlignArgs](#getvertalignargs)
@@ -36,14 +37,15 @@
 
 文件。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
 ## extension
 
 <details>
-	<summary>展开</summary>
+	<summary>🌐 展开</summary>
 
 *加入的版本：1.5.3*
 
@@ -51,7 +53,7 @@
 文件扩展名，只读。
 
 ```js
-// extension (main)
+// extension (print)
 var {firstChild} = Parser.parse('[[file:a.jpg]]');
 assert.strictEqual(firstChild.extension, 'jpg');
 ```
@@ -381,6 +383,49 @@ assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 // getValue
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.strictEqual(firstChild.getValue('caption'), 'c');
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var {lastChild} = Parser.parse(' [[file:a.jpg|1px]]');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 19],
+	childNodes: [
+		{
+			range: [3, 13],
+			childNodes: [
+				{
+					range: [3, 13],
+					data: 'file:a.jpg',
+				},
+			],
+			type: 'link-target',
+		},
+		{
+			range: [14, 17],
+			childNodes: [
+				{
+					range: [14, 15],
+					data: '1',
+				},
+			],
+			type: 'image-parameter',
+			name: 'width',
+		},
+	],
+	type: 'file',
+	name: 'File:A.jpg',
+	extension: 'jpg',
+});
 ```
 
 </details>

@@ -5,10 +5,11 @@
 - [Properties](#properties)
 	- [name ✅](#name)
 	- [anon ✅](#anon)
+	- [duplicated 🌐](#duplicated)
 	- [value](#value)
-	- [duplicated](#duplicated)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [getValue](#getvalue)
 	- [setValue](#setvalue)
@@ -25,7 +26,8 @@
 
 模板或魔术字的参数。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -83,6 +85,35 @@ assert.equal(anonymous, '1=b');
 
 </details>
 
+## duplicated
+
+<details>
+	<summary>🌐 展开</summary>
+
+**type**: `boolean`  
+是否是重复参数。
+
+```js
+// duplicated (print)
+var root = Parser.parse('{{a|b|1=}}'),
+	[anonymous, named] = root.querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+assert.equal(named, '1=');
+assert(anonymous.duplicated);
+assert(named.duplicated);
+```
+
+```js
+// duplicated (main)
+var root = Parser.parse('{{a|b|1=}}'),
+	[anonymous] = root.querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+anonymous.duplicated = false;
+assert.equal(root, '{{a|b}}');
+```
+
+</details>
+
 ## value
 
 <details>
@@ -90,28 +121,6 @@ assert.equal(anonymous, '1=b');
 
 **type**: `string`  
 参见 [`getValue`](#getvalue) 和 [`setValue`](#setvalue) 方法。
-
-</details>
-
-## duplicated
-
-<details>
-	<summary>展开</summary>
-
-**type**: `boolean`  
-是否是重复参数。
-
-```js
-// duplicated (main)
-var root = Parser.parse('{{a|b|1=}}'),
-	[anonymous, named] = root.querySelectorAll('parameter');
-assert.equal(anonymous, 'b');
-assert.equal(named, '1=');
-assert(anonymous.duplicated);
-assert(named.duplicated);
-anonymous.duplicated = false;
-assert.equal(root, '{{a|b}}');
-```
 
 </details>
 
@@ -148,6 +157,50 @@ assert.deepStrictEqual(parameter.lint(), [
 		},
 	},
 ]);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var parameter = Parser.parse('{{a|1=|}}').querySelector('parameter');
+assert.equal(parameter, '1=');
+assert.deepStrictEqual(parameter.json(), {
+	range: [4, 6],
+	childNodes: [
+		{
+			range: [4, 5],
+			childNodes: [
+				{
+					range: [4, 5],
+					data: '1',
+				},
+			],
+			type: 'parameter-key',
+		},
+		{
+			range: [6, 6],
+			childNodes: [
+				{
+					range: [6, 6],
+					data: '',
+				},
+			],
+			type: 'parameter-value',
+		},
+	],
+	type: 'parameter',
+	name: '1',
+	anon: false,
+	duplicated: true,
+});
 ```
 
 </details>

@@ -9,6 +9,7 @@
 	- [getAllRows ✅](#getallrows)
 	- [getNthRow ✅](#getnthrow)
 	- [getRowCount ✅](#getrowcount)
+	- [json 🌐](#json)
 	- [getNthCol](#getnthcol)
 	- [close](#close)
 	- [cloneNode](#clonenode)
@@ -27,7 +28,8 @@
 
 表格。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -160,6 +162,43 @@ var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
 assert.equal(firstChild, '{|\n|a\n|-\n|}');
 // 表格首行可以直接写在 TableToken 下，没有内容的表格行是无效行。
 assert.strictEqual(firstChild.getRowCount(), 1);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var {lastChild} = Parser.parse(' {|');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 3],
+	childNodes: [
+		{
+			range: [1, 3],
+			childNodes: [
+				{
+					range: [1, 3],
+					data: '{|',
+				},
+			],
+			type: 'table-syntax',
+		},
+		{
+			range: [3, 3],
+			childNodes: [],
+			type: 'table-attrs',
+			name: 'table',
+		},
+	],
+	type: 'table',
+	closed: false,
+});
 ```
 
 </details>

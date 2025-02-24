@@ -1,8 +1,9 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [type ✅](#type)
-	- [sortkey](#sortkey)
+	- [sortkey 🌐](#sortkey)
 - [Methods](#methods)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [setSortkey](#setsortkey)
 	- [toHtml](#tohtml)
@@ -15,7 +16,8 @@
 
 分类。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -37,15 +39,20 @@ assert.strictEqual(firstChild.type, 'category');
 ## sortkey
 
 <details>
-	<summary>展开</summary>
+	<summary>🌐 展开</summary>
 
 **type**: `string`  
 分类关键字。
 
 ```js
-// sortkey (main)
+// sortkey (print)
 var {firstChild} = Parser.parse('[[category:a|&lt;&#124;&#x5d;]]');
 assert.strictEqual(firstChild.sortkey, '<|]');
+```
+
+```js
+// sortkey (main)
+var {firstChild} = Parser.parse('[[category:a|&lt;&#124;&#x5d;]]');
 firstChild.sortkey = 'b';
 assert.equal(firstChild, '[[category:a|b]]');
 ```
@@ -53,6 +60,48 @@ assert.equal(firstChild, '[[category:a|b]]');
 </details>
 
 # Methods
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var {lastChild} = Parser.parse(' [[category:a| ]]');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 17],
+	childNodes: [
+		{
+			range: [3, 13],
+			childNodes: [
+				{
+					range: [3, 13],
+					data: 'category:a',
+				},
+			],
+			type: 'link-target',
+		},
+		{
+			range: [14, 15],
+			childNodes: [
+				{
+					range: [14, 15],
+					data: ' ',
+				},
+			],
+			type: 'link-text',
+		},
+	],
+	type: 'category',
+	name: 'Category:A',
+	sortkey: ' ',
+});
+```
+
+</details>
 
 ## cloneNode
 

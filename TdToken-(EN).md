@@ -9,6 +9,7 @@
 	- [innerText](#innertext)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [json 🌐](#json)
 	- [isIndependent](#isindependent)
 	- [cloneNode](#clonenode)
 	- [toHtml](#tohtml)
@@ -23,7 +24,8 @@
 
 Table cell. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -152,6 +154,55 @@ assert.deepStrictEqual(td.lint(), [
 		},
 	},
 ]);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var th = Parser.parse('{|\n!').querySelector('td');
+assert.deepStrictEqual(th.json(), {
+	range: [2, 4],
+	childNodes: [
+		{
+			range: [2, 4],
+			childNodes: [
+				{
+					range: [2, 4],
+					data: '\n!',
+				},
+			],
+			type: 'table-syntax',
+		},
+		{
+			range: [4, 4],
+			childNodes: [],
+			type: 'table-attrs',
+			name: 'td',
+		},
+		{
+			range: [4, 4],
+			childNodes: [
+				{
+					range: [4, 4],
+					data: '',
+				},
+			],
+			type: 'td-inner',
+		},
+	],
+	type: 'td',
+	subtype: 'th',
+	rowspan: 1,
+	colspan: 1,
+});
 ```
 
 </details>

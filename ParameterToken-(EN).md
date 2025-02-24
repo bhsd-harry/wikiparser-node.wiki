@@ -5,10 +5,11 @@
 - [Properties](#properties)
 	- [name ✅](#name)
 	- [anon ✅](#anon)
+	- [duplicated 🌐](#duplicated)
 	- [value](#value)
-	- [duplicated](#duplicated)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [getValue](#getvalue)
 	- [setValue](#setvalue)
@@ -25,7 +26,8 @@
 
 Parameters of a template or magic word. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -83,6 +85,35 @@ assert.equal(anonymous, '1=b');
 
 </details>
 
+## duplicated
+
+<details>
+	<summary>🌐 Expand</summary>
+
+**type**: `boolean`  
+Whether the parameter is duplicated.
+
+```js
+// duplicated (print)
+var root = Parser.parse('{{a|b|1=}}'),
+	[anonymous, named] = root.querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+assert.equal(named, '1=');
+assert(anonymous.duplicated);
+assert(named.duplicated);
+```
+
+```js
+// duplicated (main)
+var root = Parser.parse('{{a|b|1=}}'),
+	[anonymous] = root.querySelectorAll('parameter');
+assert.equal(anonymous, 'b');
+anonymous.duplicated = false;
+assert.equal(root, '{{a|b}}');
+```
+
+</details>
+
 ## value
 
 <details>
@@ -90,28 +121,6 @@ assert.equal(anonymous, '1=b');
 
 **type**: `string`  
 See [`getValue`](#getvalue) and [`setValue`](#setvalue) methods.
-
-</details>
-
-## duplicated
-
-<details>
-	<summary>Expand</summary>
-
-**type**: `boolean`  
-Whether the parameter is duplicated.
-
-```js
-// duplicated (main)
-var root = Parser.parse('{{a|b|1=}}'),
-	[anonymous, named] = root.querySelectorAll('parameter');
-assert.equal(anonymous, 'b');
-assert.equal(named, '1=');
-assert(anonymous.duplicated);
-assert(named.duplicated);
-anonymous.duplicated = false;
-assert.equal(root, '{{a|b}}');
-```
 
 </details>
 
@@ -148,6 +157,50 @@ assert.deepStrictEqual(parameter.lint(), [
 		},
 	},
 ]);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var parameter = Parser.parse('{{a|1=|}}').querySelector('parameter');
+assert.equal(parameter, '1=');
+assert.deepStrictEqual(parameter.json(), {
+	range: [4, 6],
+	childNodes: [
+		{
+			range: [4, 5],
+			childNodes: [
+				{
+					range: [4, 5],
+					data: '1',
+				},
+			],
+			type: 'parameter-key',
+		},
+		{
+			range: [6, 6],
+			childNodes: [
+				{
+					range: [6, 6],
+					data: '',
+				},
+			],
+			type: 'parameter-value',
+		},
+	],
+	type: 'parameter',
+	name: '1',
+	anon: false,
+	duplicated: true,
+});
 ```
 
 </details>

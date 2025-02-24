@@ -4,6 +4,7 @@
 	- [innerText](#innertext)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [setLevel](#setlevel)
 	- [toHtml](#tohtml)
@@ -16,7 +17,8 @@
 
 Header of a section. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -200,6 +202,47 @@ assert.deepStrictEqual(h3.lint(), [
 		},
 	},
 ]);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var {lastChild} = Parser.parse('\n=a=');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 4],
+	childNodes: [
+		{
+			range: [2, 3],
+			childNodes: [
+				{
+					range: [2, 3],
+					data: 'a',
+				},
+			],
+			type: 'heading-title',
+		},
+		{
+			range: [4, 4],
+			childNodes: [
+				{
+					range: [4, 4],
+					data: '',
+				},
+			],
+			type: 'heading-trail',
+		},
+	],
+	type: 'heading',
+	level: 1,
+});
 ```
 
 </details>

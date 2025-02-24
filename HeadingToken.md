@@ -4,6 +4,7 @@
 	- [innerText](#innertext)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [setLevel](#setlevel)
 	- [toHtml](#tohtml)
@@ -16,7 +17,8 @@
 
 章节标题。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -200,6 +202,47 @@ assert.deepStrictEqual(h3.lint(), [
 		},
 	},
 ]);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var {lastChild} = Parser.parse('\n=a=');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 4],
+	childNodes: [
+		{
+			range: [2, 3],
+			childNodes: [
+				{
+					range: [2, 3],
+					data: 'a',
+				},
+			],
+			type: 'heading-title',
+		},
+		{
+			range: [4, 4],
+			childNodes: [
+				{
+					range: [4, 4],
+					data: '',
+				},
+			],
+			type: 'heading-trail',
+		},
+	],
+	type: 'heading',
+	level: 1,
+});
 ```
 
 </details>

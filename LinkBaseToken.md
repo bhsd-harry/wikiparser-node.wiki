@@ -5,11 +5,12 @@
 - [Properties](#properties)
 	- [name ✅](#name)
 	- [link ✅](#link)
-	- [fragment](#fragment)
+	- [fragment 🌐](#fragment)
 	- [interwiki](#interwiki)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [print 🌐](#print)
+	- [json 🌐](#json)
 	- [setTarget](#settarget)
 	- [setFragment](#setfragment)
 	- [setLinkText](#setlinktext)
@@ -78,16 +79,21 @@ assert.strictEqual(firstChild.name, 'Category:D');
 ## fragment
 
 <details>
-	<summary>展开</summary>
+	<summary>🌐 展开</summary>
 
 **type**: `string`  
 
 ```js
-// fragment (main)
+// fragment (print)
 var {firstChild} = Parser.parse('[[a#%7B%7D]]');
 assert.strictEqual(firstChild.fragment, '{}');
+```
+
+```js
+// fragment (main)
+var {firstChild} = Parser.parse('[[a#%7B%7D]]');
 firstChild.fragment = undefined;
-assert.equal(firstChild, '[[A]]'); // 自动规范化页面名
+assert.equal(firstChild, '[[A]]'); // auto normalize the target page name
 firstChild.fragment = 'b';
 assert.equal(firstChild, '[[A#b]]');
 ```
@@ -213,6 +219,38 @@ assert.equal(
 	firstChild.print(),
 	`<span class="wpb-link">[[<span class="wpb-link-target">a#b</span>|<span class="wpb-link-text">b</span>]]</span>`,
 );
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var {lastChild} = Parser.parse(' [[a#b]]');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 8],
+	childNodes: [
+		{
+			range: [3, 6],
+			childNodes: [
+				{
+					range: [3, 6],
+					data: 'a#b',
+				},
+			],
+			type: 'link-target',
+		},
+	],
+	type: 'link',
+	name: 'A',
+	fragment: 'b',
+});
 ```
 
 </details>

@@ -9,6 +9,7 @@
 	- [getAllRows ✅](#getallrows)
 	- [getNthRow ✅](#getnthrow)
 	- [getRowCount ✅](#getrowcount)
+	- [json 🌐](#json)
 	- [getNthCol](#getnthcol)
 	- [close](#close)
 	- [cloneNode](#clonenode)
@@ -27,7 +28,8 @@
 
 Table. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -160,6 +162,43 @@ var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
 assert.equal(firstChild, '{|\n|a\n|-\n|}');
 // The first row can be the table itself. Empty rows are not counted.
 assert.strictEqual(firstChild.getRowCount(), 1);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var {lastChild} = Parser.parse(' {|');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 3],
+	childNodes: [
+		{
+			range: [1, 3],
+			childNodes: [
+				{
+					range: [1, 3],
+					data: '{|',
+				},
+			],
+			type: 'table-syntax',
+		},
+		{
+			range: [3, 3],
+			childNodes: [],
+			type: 'table-attrs',
+			name: 'table',
+		},
+	],
+	type: 'table',
+	closed: false,
+});
 ```
 
 </details>

@@ -1,10 +1,12 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [indent 🌐](#indent)
 	- [dd](#dd)
 	- [dt](#dt)
 	- [ul](#ul)
 	- [ol](#ol)
 - [Methods](#methods)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
 
@@ -16,9 +18,28 @@
 
 List at the start of the line. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
+
+## indent
+
+**type**: `number`  
+Indentation.
+
+```js
+// indent (print)
+var {firstChild} = Parser.parse('::a');
+assert.equal(firstChild, '::');
+assert.strictEqual(firstChild.indent, 2);
+```
+
+```js
+// indent (main)
+var {firstChild} = Parser.parse('::a');
+firstChild.indent = 1;
+assert.equal(firstChild, ':');
+```
 
 ## dd
 
@@ -85,6 +106,26 @@ assert(firstChild.ol);
 </details>
 
 # Methods
+
+## json
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var {lastChild} = Parser.parse('\n:');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 2],
+	childNodes: [
+		{
+			range: [1, 2],
+			data: ':',
+		},
+	],
+	type: 'list',
+	indent: 1,
+});
+```
 
 ## cloneNode
 

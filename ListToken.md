@@ -1,10 +1,12 @@
 - [简介](#简介)
 - [Properties](#properties)
+	- [indent 🌐](#indent)
 	- [dd](#dd)
 	- [dt](#dt)
 	- [ul](#ul)
 	- [ol](#ol)
 - [Methods](#methods)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
 
@@ -16,9 +18,28 @@
 
 位于行首的列表。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
+
+## indent
+
+**type**: `number`  
+缩进数。
+
+```js
+// indent (print)
+var {firstChild} = Parser.parse('::a');
+assert.equal(firstChild, '::');
+assert.strictEqual(firstChild.indent, 2);
+```
+
+```js
+// indent (main)
+var {firstChild} = Parser.parse('::a');
+firstChild.indent = 1;
+assert.equal(firstChild, ':');
+```
 
 ## dd
 
@@ -85,6 +106,26 @@ assert(firstChild.ol);
 </details>
 
 # Methods
+
+## json
+
+以HTML格式输出。
+
+```js
+// json
+var {lastChild} = Parser.parse('\n:');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 2],
+	childNodes: [
+		{
+			range: [1, 2],
+			data: ':',
+		},
+	],
+	type: 'list',
+	indent: 1,
+});
+```
 
 ## cloneNode
 

@@ -3,10 +3,11 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [variant](#variant)
+	- [variant 🌐](#variant)
 	- [unidirectional](#unidirectional)
 	- [bidirectional](#bidirectional)
 - [Methods](#methods)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [noConvert](#noconvert)
 	- [setTo](#setto)
@@ -25,22 +26,27 @@
 
 单条转换规则。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
 ## variant
 
 <details>
-	<summary>展开</summary>
+	<summary>🌐 展开</summary>
 
 **type**: `string`  
 语言变体。
 
 ```js
-// variant (main)
+// variant (print)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 assert.strictEqual(rule.variant, 'zh-hans');
+```
+
+```js
+// variant (main)
+var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 rule.variant = 'zh-hant';
 assert.equal(rule, '繁體=>zh-hant:繁体');
 ```
@@ -84,6 +90,38 @@ assert.equal(rule, 'zh-hans:繁体');
 </details>
 
 # Methods
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var rule = Parser.parse('-{a}-').querySelector('converter-rule');
+assert.equal(rule, 'a');
+assert.deepStrictEqual(rule.json(), {
+	range: [2, 3],
+	childNodes: [
+		{
+			range: [2, 3],
+			childNodes: [
+				{
+					range: [2, 3],
+					data: 'a',
+				},
+			],
+			type: 'converter-rule-to',
+		},
+	],
+	type: 'converter-rule',
+	variant: '',
+});
+```
+
+</details>
 
 ## cloneNode
 

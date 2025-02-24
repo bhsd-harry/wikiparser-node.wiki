@@ -1,8 +1,9 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [type ✅](#type)
-	- [sortkey](#sortkey)
+	- [sortkey 🌐](#sortkey)
 - [Methods](#methods)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [setSortkey](#setsortkey)
 	- [toHtml](#tohtml)
@@ -15,7 +16,8 @@
 
 Category. This class inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -37,15 +39,20 @@ assert.strictEqual(firstChild.type, 'category');
 ## sortkey
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **type**: `string`  
 Sort key.
 
 ```js
-// sortkey (main)
+// sortkey (print)
 var {firstChild} = Parser.parse('[[category:a|&lt;&#124;&#x5d;]]');
 assert.strictEqual(firstChild.sortkey, '<|]');
+```
+
+```js
+// sortkey (main)
+var {firstChild} = Parser.parse('[[category:a|&lt;&#124;&#x5d;]]');
 firstChild.sortkey = 'b';
 assert.equal(firstChild, '[[category:a|b]]');
 ```
@@ -53,6 +60,48 @@ assert.equal(firstChild, '[[category:a|b]]');
 </details>
 
 # Methods
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var {lastChild} = Parser.parse(' [[category:a| ]]');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 17],
+	childNodes: [
+		{
+			range: [3, 13],
+			childNodes: [
+				{
+					range: [3, 13],
+					data: 'category:a',
+				},
+			],
+			type: 'link-target',
+		},
+		{
+			range: [14, 15],
+			childNodes: [
+				{
+					range: [14, 15],
+					data: ' ',
+				},
+			],
+			type: 'link-text',
+		},
+	],
+	type: 'category',
+	name: 'Category:A',
+	sortkey: ' ',
+});
+```
+
+</details>
 
 ## cloneNode
 

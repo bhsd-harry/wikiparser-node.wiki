@@ -7,6 +7,7 @@
 	- [name](#name)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [removeRedundant](#removeredundant)
 	- [setName](#setname)
@@ -22,7 +23,8 @@
 
 Template arguments wrapped in `{{{}}}`. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -131,6 +133,38 @@ assert.deepStrictEqual(include.lint(), [
 		],
 	},
 ]);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var {lastChild} = Parser.parse(' {{{a}}}');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 8],
+	childNodes: [
+		{
+			range: [4, 5],
+			childNodes: [
+				{
+					range: [4, 5],
+					data: 'a',
+				},
+			],
+			type: 'arg-name',
+		},
+	],
+	type: 'arg',
+	name: 'a',
+	default: false,
+});
 ```
 
 </details>

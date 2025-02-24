@@ -1,6 +1,6 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [indent](#indent)
+	- [indent 🌐](#indent)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 
@@ -12,7 +12,7 @@
 
 `:` which is at the same line with `;`. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -22,12 +22,17 @@ All of the following properties and methods are not available in the [Mini](./Ho
 Indentation.
 
 ```js
+// indent (print)
+var {lastChild} = Parser.parse(';;a::');
+assert.equal(lastChild, '::');
+assert.strictEqual(lastChild.indent, 2);
+```
+
+```js
 // indent (main)
-var {lastElementChild} = Parser.parse(';;a::b');
-assert.equal(lastElementChild, '::');
-assert.strictEqual(lastElementChild.indent, 2);
-lastElementChild.indent = 1;
-assert.equal(lastElementChild, ':');
+var {lastChild} = Parser.parse(';;a::');
+lastChild.indent = 1;
+assert.equal(lastChild, ':');
 ```
 
 # Methods

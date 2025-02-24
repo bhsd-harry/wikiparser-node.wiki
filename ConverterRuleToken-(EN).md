@@ -3,10 +3,11 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [variant](#variant)
+	- [variant 🌐](#variant)
 	- [unidirectional](#unidirectional)
 	- [bidirectional](#bidirectional)
 - [Methods](#methods)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [noConvert](#noconvert)
 	- [setTo](#setto)
@@ -25,22 +26,27 @@
 
 A single conversion rule. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
 ## variant
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **type**: `string`  
 The language variant.
 
 ```js
-// variant (main)
+// variant (print)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 assert.strictEqual(rule.variant, 'zh-hans');
+```
+
+```js
+// variant (main)
+var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
 rule.variant = 'zh-hant';
 assert.equal(rule, '繁體=>zh-hant:繁体');
 ```
@@ -84,6 +90,38 @@ assert.equal(rule, 'zh-hans:繁体');
 </details>
 
 # Methods
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var rule = Parser.parse('-{a}-').querySelector('converter-rule');
+assert.equal(rule, 'a');
+assert.deepStrictEqual(rule.json(), {
+	range: [2, 3],
+	childNodes: [
+		{
+			range: [2, 3],
+			childNodes: [
+				{
+					range: [2, 3],
+					data: 'a',
+				},
+			],
+			type: 'converter-rule-to',
+		},
+	],
+	type: 'converter-rule',
+	variant: '',
+});
+```
+
+</details>
 
 ## cloneNode
 

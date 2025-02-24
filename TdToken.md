@@ -9,6 +9,7 @@
 	- [innerText](#innertext)
 - [Methods](#methods)
 	- [lint ✅](#lint)
+	- [json 🌐](#json)
 	- [isIndependent](#isindependent)
 	- [cloneNode](#clonenode)
 	- [toHtml](#tohtml)
@@ -23,7 +24,8 @@
 
 表格单元格。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -152,6 +154,55 @@ assert.deepStrictEqual(td.lint(), [
 		},
 	},
 ]);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var th = Parser.parse('{|\n!').querySelector('td');
+assert.deepStrictEqual(th.json(), {
+	range: [2, 4],
+	childNodes: [
+		{
+			range: [2, 4],
+			childNodes: [
+				{
+					range: [2, 4],
+					data: '\n!',
+				},
+			],
+			type: 'table-syntax',
+		},
+		{
+			range: [4, 4],
+			childNodes: [],
+			type: 'table-attrs',
+			name: 'td',
+		},
+		{
+			range: [4, 4],
+			childNodes: [
+				{
+					range: [4, 4],
+					data: '',
+				},
+			],
+			type: 'td-inner',
+		},
+	],
+	type: 'td',
+	subtype: 'th',
+	rowspan: 1,
+	colspan: 1,
+});
 ```
 
 </details>

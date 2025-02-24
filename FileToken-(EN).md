@@ -3,7 +3,7 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [extension](#extension)
+	- [extension 🌐](#extension)
 	- [name](#name)
 	- [link](#link)
 	- [size](#size)
@@ -15,6 +15,7 @@
 	- [getArgs ✅](#getargs)
 	- [getArg ✅](#getarg)
 	- [getValue ✅](#getvalue)
+	- [json 🌐](#json)
 	- [getFrameArgs](#getframeargs)
 	- [getHorizAlignArgs](#gethorizalignargs)
 	- [getVertAlignArgs](#getvertalignargs)
@@ -36,14 +37,15 @@
 
 File. This class inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
 ## extension
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 *version added: 1.5.3*
 
@@ -51,7 +53,7 @@ File. This class inherits all the properties and methods of the [LinkBaseToken](
 File extension, read-only.
 
 ```js
-// extension (main)
+// extension (print)
 var {firstChild} = Parser.parse('[[file:a.jpg]]');
 assert.strictEqual(firstChild.extension, 'jpg');
 ```
@@ -381,6 +383,49 @@ Get effective value of the specified image parameter.
 // getValue
 var {firstChild} = Parser.parse('[[file:a|b|c]]');
 assert.strictEqual(firstChild.getValue('caption'), 'c');
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var {lastChild} = Parser.parse(' [[file:a.jpg|1px]]');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [1, 19],
+	childNodes: [
+		{
+			range: [3, 13],
+			childNodes: [
+				{
+					range: [3, 13],
+					data: 'file:a.jpg',
+				},
+			],
+			type: 'link-target',
+		},
+		{
+			range: [14, 17],
+			childNodes: [
+				{
+					range: [14, 15],
+					data: '1',
+				},
+			],
+			type: 'image-parameter',
+			name: 'width',
+		},
+	],
+	type: 'file',
+	name: 'File:A.jpg',
+	extension: 'jpg',
+});
 ```
 
 </details>

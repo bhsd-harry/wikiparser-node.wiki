@@ -1,6 +1,6 @@
 - [简介](#简介)
 - [Properties](#properties)
-	- [indent](#indent)
+	- [indent 🌐](#indent)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 
@@ -12,7 +12,7 @@
 
 与`;`位于同一行的`:`。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -22,12 +22,17 @@
 缩进数。
 
 ```js
+// indent (print)
+var {lastChild} = Parser.parse(';;a::');
+assert.equal(lastChild, '::');
+assert.strictEqual(lastChild.indent, 2);
+```
+
+```js
 // indent (main)
-var {lastElementChild} = Parser.parse(';;a::b');
-assert.equal(lastElementChild, '::');
-assert.strictEqual(lastElementChild.indent, 2);
-lastElementChild.indent = 1;
-assert.equal(lastElementChild, ':');
+var {lastChild} = Parser.parse(';;a::');
+lastChild.indent = 1;
+assert.equal(lastChild, ':');
 ```
 
 # Methods
