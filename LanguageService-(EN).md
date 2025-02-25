@@ -1564,7 +1564,7 @@ See [help](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:Pars
 **param**: `string` The wikitext content.  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
 **returns**: [`Promise<SignatureHelp | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#signatureHelp)  
-Request signature information of a magic word at a given cursor position. Once this method is called, the other methods will be disabled, vice versa.
+Request signature information of a magic word at a given cursor position.
 
 ```js
 // provideSignatureHelp (Node.js)
