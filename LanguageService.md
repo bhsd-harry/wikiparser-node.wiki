@@ -1564,7 +1564,7 @@ See [help](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:Pars
 **param**: `string` 维基文本内容。  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
 **returns**: [`Promise<SignatureHelp | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#signatureHelp)  
-在给定光标位置请求魔术字的签名信息。一旦调用了此方法，其他方法将被禁用，反之亦然。
+在给定光标位置请求魔术字的签名信息。
 
 ```js
 // provideSignatureHelp (Node.js)
