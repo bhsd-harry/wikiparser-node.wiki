@@ -225,7 +225,7 @@ assert.equal(title, 'zhwp:Template:Lang#參考資料');
 **param**: `boolean` Whether to be transcluded  
 **param**: `number | string | string[]` Maximum stage of parsing  
 **returns**: [`Token`](./Token-%28EN%29)  
-Parse wikitext.
+Parse wikitext. Note that the list elements (`ul`, `ol`, `dl`) will not be fully parsed, which needs [`Token.prototype.buildLists`](./Token-%28EN%29#buildlists) to be called.
 
 ```js
 // parse

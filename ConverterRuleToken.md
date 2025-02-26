@@ -104,20 +104,20 @@ var rule = Parser.parse('-{a}-').querySelector('converter-rule');
 assert.equal(rule, 'a');
 assert.deepStrictEqual(rule.json(), {
 	range: [2, 3],
+	type: 'converter-rule',
+	variant: '',
 	childNodes: [
 		{
 			range: [2, 3],
+			type: 'converter-rule-to',
 			childNodes: [
 				{
 					range: [2, 3],
 					data: 'a',
 				},
 			],
-			type: 'converter-rule-to',
 		},
 	],
-	type: 'converter-rule',
-	variant: '',
 });
 ```
 

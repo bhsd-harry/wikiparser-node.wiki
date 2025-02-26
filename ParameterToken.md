@@ -174,32 +174,32 @@ var parameter = Parser.parse('{{a|1=|}}').querySelector('parameter');
 assert.equal(parameter, '1=');
 assert.deepStrictEqual(parameter.json(), {
 	range: [4, 6],
+	type: 'parameter',
+	name: '1',
+	anon: false,
+	duplicated: true,
 	childNodes: [
 		{
 			range: [4, 5],
+			type: 'parameter-key',
 			childNodes: [
 				{
 					range: [4, 5],
 					data: '1',
 				},
 			],
-			type: 'parameter-key',
 		},
 		{
 			range: [6, 6],
+			type: 'parameter-value',
 			childNodes: [
 				{
 					range: [6, 6],
 					data: '',
 				},
 			],
-			type: 'parameter-value',
 		},
 	],
-	type: 'parameter',
-	name: '1',
-	anon: false,
-	duplicated: true,
 });
 ```
 

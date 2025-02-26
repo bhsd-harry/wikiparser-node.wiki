@@ -236,21 +236,21 @@ Save the syntax tree as JSON.
 var {lastChild} = Parser.parse(' [[a#b]]');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 8],
+	type: 'link',
+	name: 'A',
+	fragment: 'b',
 	childNodes: [
 		{
 			range: [3, 6],
+			type: 'link-target',
 			childNodes: [
 				{
 					range: [3, 6],
 					data: 'a#b',
 				},
 			],
-			type: 'link-target',
 		},
 	],
-	type: 'link',
-	name: 'A',
-	fragment: 'b',
 });
 ```
 

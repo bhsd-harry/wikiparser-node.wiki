@@ -492,20 +492,20 @@ assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 // json
 assert.deepStrictEqual(Parser.parse('<!-- a -->').json(), {
 	range: [0, 10],
+	type: 'root',
 	childNodes: [
 		{
 			range: [0, 10],
+			type: 'comment',
+			closed: true,
 			childNodes: [
 				{
 					range: [4, 7],
 					data: ' a ',
 				},
 			],
-			closed: true,
-			type: 'comment',
 		},
 	],
-	type: 'root',
 });
 ```
 

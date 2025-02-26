@@ -399,32 +399,32 @@ Save the syntax tree as JSON.
 var {lastChild} = Parser.parse(' [[file:a.jpg|1px]]');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 19],
+	type: 'file',
+	name: 'File:A.jpg',
+	extension: 'jpg',
 	childNodes: [
 		{
 			range: [3, 13],
+			type: 'link-target',
 			childNodes: [
 				{
 					range: [3, 13],
 					data: 'file:a.jpg',
 				},
 			],
-			type: 'link-target',
 		},
 		{
 			range: [14, 17],
+			type: 'image-parameter',
+			name: 'width',
 			childNodes: [
 				{
 					range: [14, 15],
 					data: '1',
 				},
 			],
-			type: 'image-parameter',
-			name: 'width',
 		},
 	],
-	type: 'file',
-	name: 'File:A.jpg',
-	extension: 'jpg',
 });
 ```
 

@@ -148,15 +148,15 @@ assert.deepStrictEqual(lastChild.lint(), [
 var {lastChild} = Parser.parse(" ''");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 3],
+	type: 'quote',
+	bold: false,
+	italic: true,
 	childNodes: [
 		{
 			range: [1, 3],
 			data: "''",
 		},
 	],
-	type: 'quote',
-	bold: false,
-	italic: true,
 });
 ```
 

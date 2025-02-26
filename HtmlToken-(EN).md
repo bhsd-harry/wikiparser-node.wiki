@@ -317,18 +317,18 @@ Save the syntax tree as JSON.
 var {lastChild} = Parser.parse(' <p>');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 4],
-	childNodes: [
-		{
-			range: [3, 3],
-			childNodes: [],
-			type: 'html-attrs',
-			name: 'p',
-		},
-	],
 	type: 'html',
 	name: 'p',
 	closing: false,
 	selfClosing: false,
+	childNodes: [
+		{
+			range: [3, 3],
+			type: 'html-attrs',
+			name: 'p',
+			childNodes: [],
+		},
+	],
 });
 ```
 

@@ -218,30 +218,30 @@ assert.deepStrictEqual(h3.lint(), [
 var {lastChild} = Parser.parse('\n=a=');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 4],
+	type: 'heading',
+	level: 1,
 	childNodes: [
 		{
 			range: [2, 3],
+			type: 'heading-title',
 			childNodes: [
 				{
 					range: [2, 3],
 					data: 'a',
 				},
 			],
-			type: 'heading-title',
 		},
 		{
 			range: [4, 4],
+			type: 'heading-trail',
 			childNodes: [
 				{
 					range: [4, 4],
 					data: '',
 				},
 			],
-			type: 'heading-trail',
 		},
 	],
-	type: 'heading',
-	level: 1,
 });
 ```
 

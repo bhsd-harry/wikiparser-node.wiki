@@ -222,7 +222,7 @@ assert.equal(title, 'zhwp:Template:Lang#參考資料');
 **param**: `boolean` 是否嵌入  
 **param**: `number | string | string[]` 解析阶段  
 **returns**: [`Token`](./Token)  
-解析维基文本。
+解析维基文本。注意列表元素（`<ul>`、`<ol>`、`<dl>`）不会被完全解析，而是额外需要调用 [`Token.prototype.buildLists`](./Token#buildlists) 方法。
 
 ```js
 // parse

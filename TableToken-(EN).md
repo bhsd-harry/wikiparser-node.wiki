@@ -178,26 +178,26 @@ Save the syntax tree as JSON.
 var {lastChild} = Parser.parse(' {|');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 3],
+	type: 'table',
+	closed: false,
 	childNodes: [
 		{
 			range: [1, 3],
+			type: 'table-syntax',
 			childNodes: [
 				{
 					range: [1, 3],
 					data: '{|',
 				},
 			],
-			type: 'table-syntax',
 		},
 		{
 			range: [3, 3],
-			childNodes: [],
 			type: 'table-attrs',
 			name: 'table',
+			childNodes: [],
 		},
 	],
-	type: 'table',
-	closed: false,
 });
 ```
 

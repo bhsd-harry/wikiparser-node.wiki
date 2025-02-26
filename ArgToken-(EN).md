@@ -149,21 +149,21 @@ Save the syntax tree as JSON.
 var {lastChild} = Parser.parse(' {{{a}}}');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 8],
+	type: 'arg',
+	name: 'a',
+	default: false,
 	childNodes: [
 		{
 			range: [4, 5],
+			type: 'arg-name',
 			childNodes: [
 				{
 					range: [4, 5],
 					data: 'a',
 				},
 			],
-			type: 'arg-name',
 		},
 	],
-	type: 'arg',
-	name: 'a',
-	default: false,
 });
 ```
 

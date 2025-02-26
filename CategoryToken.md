@@ -73,31 +73,31 @@ assert.equal(firstChild, '[[category:a|b]]');
 var {lastChild} = Parser.parse(' [[category:a| ]]');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 17],
+	type: 'category',
+	name: 'Category:A',
+	sortkey: ' ',
 	childNodes: [
 		{
 			range: [3, 13],
+			type: 'link-target',
 			childNodes: [
 				{
 					range: [3, 13],
 					data: 'category:a',
 				},
 			],
-			type: 'link-target',
 		},
 		{
 			range: [14, 15],
+			type: 'link-text',
 			childNodes: [
 				{
 					range: [14, 15],
 					data: ' ',
 				},
 			],
-			type: 'link-text',
 		},
 	],
-	type: 'category',
-	name: 'Category:A',
-	sortkey: ' ',
 });
 ```
 

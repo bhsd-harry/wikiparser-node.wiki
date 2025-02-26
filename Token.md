@@ -372,3 +372,107 @@ assert.strictEqual(
 ```
 
 </details>
+
+## buildLists
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.17.0*
+
+构建所有 `list-range` 节点。
+
+```js
+// buildLists (main)
+var root = Parser.parse(';*#;a:b:c');
+root.buildLists();
+assert.deepStrictEqual(
+	root.json(),
+	{
+		range: [0, 9],
+		type: 'root',
+		childNodes: [
+			{
+				range: [0, 3],
+				type: 'list',
+				childNodes: [
+					{
+						range: [0, 3],
+						data: ';*#',
+					},
+				],
+			},
+			{
+				range: [3, 7],
+				type: 'list-range',
+				childNodes: [
+					{
+						range: [3, 4],
+						type: 'list',
+						childNodes: [
+							{
+								range: [3, 4],
+								data: ';',
+							},
+						],
+					},
+					{
+						range: [4, 5],
+						type: 'list-range',
+						childNodes: [
+							{
+								range: [4, 5],
+								data: 'a',
+							},
+						],
+					},
+					{
+						range: [5, 6],
+						type: 'dd',
+						indent: 1,
+						childNodes: [
+							{
+								range: [5, 6],
+								data: ':',
+							},
+						],
+					},
+					{
+						range: [6, 7],
+						type: 'list-range',
+						childNodes: [
+							{
+								range: [6, 7],
+								data: 'b',
+							},
+						],
+					},
+				],
+			},
+			{
+				range: [7, 8],
+				type: 'dd',
+				indent: 1,
+				childNodes: [
+					{
+						range: [7, 8],
+						data: ':',
+					},
+				],
+			},
+			{
+				range: [8, 9],
+				type: 'list-range',
+				childNodes: [
+					{
+						range: [8, 9],
+						data: 'c',
+					},
+				],
+			},
+		],
+	},
+);
+```
+
+</details>

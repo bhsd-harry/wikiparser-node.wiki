@@ -116,14 +116,14 @@ assert(firstChild.ol);
 var {lastChild} = Parser.parse('\n:');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 2],
+	type: 'list',
+	indent: 1,
 	childNodes: [
 		{
 			range: [1, 2],
 			data: ':',
 		},
 	],
-	type: 'list',
-	indent: 1,
 });
 ```
 

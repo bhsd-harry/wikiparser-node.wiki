@@ -170,38 +170,38 @@ assert.deepStrictEqual(td.lint(), [
 var th = Parser.parse('{|\n!').querySelector('td');
 assert.deepStrictEqual(th.json(), {
 	range: [2, 4],
+	type: 'td',
+	subtype: 'th',
+	rowspan: 1,
+	colspan: 1,
 	childNodes: [
 		{
 			range: [2, 4],
+			type: 'table-syntax',
 			childNodes: [
 				{
 					range: [2, 4],
 					data: '\n!',
 				},
 			],
-			type: 'table-syntax',
 		},
 		{
 			range: [4, 4],
-			childNodes: [],
 			type: 'table-attrs',
 			name: 'td',
+			childNodes: [],
 		},
 		{
 			range: [4, 4],
+			type: 'td-inner',
 			childNodes: [
 				{
 					range: [4, 4],
 					data: '',
 				},
 			],
-			type: 'td-inner',
 		},
 	],
-	type: 'td',
-	subtype: 'th',
-	rowspan: 1,
-	colspan: 1,
 });
 ```
 
