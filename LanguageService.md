@@ -120,7 +120,7 @@ assert.strictEqual(lsp.provideDiagnostics, undefined);
 				},
 				color: {red: 1, green: 0, blue: 0, alpha: 1},
 			},
-		],
+		].reverse(),
 	);
 })();
 ```
@@ -797,7 +797,7 @@ News:e
 					end: {line: 2, character: 4},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 3, character: 4}),
@@ -814,7 +814,7 @@ News:e
 					end: {line: 4, character: 18},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 5, character: 4}),
@@ -831,7 +831,7 @@ News:e
 					end: {line: 6, character: 10},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 7, character: 4}),
@@ -848,7 +848,7 @@ News:e
 					end: {line: 8, character: 11},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 9, character: 8}),
@@ -865,7 +865,7 @@ News:e
 					end: {line: 10, character: 15},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 11, character: 4}),
@@ -882,7 +882,7 @@ News:e
 					end: {line: 12, character: 37},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 13, character: 2}),
@@ -899,7 +899,7 @@ News:e
 					end: {line: 13, character: 8},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 11, character: 6}),
@@ -922,7 +922,7 @@ News:e
 					end: {line: 14, character: 17},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 15, character: 10}),
@@ -939,7 +939,7 @@ News:e
 					end: {line: 15, character: 18},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 16, character: 4}),
@@ -956,7 +956,7 @@ News:e
 					end: {line: 17, character: 7},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 16, character: 1}),
@@ -973,7 +973,7 @@ News:e
 					end: {line: 17, character: 7},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 11, character: 23}),
@@ -990,7 +990,7 @@ News:e
 					end: {line: 12, character: 33},
 				},
 			},
-		],
+		].reverse(),
 	);
 	assert.deepStrictEqual(
 		await lsp.provideReferences(wikitext, {line: 11, character: 14}),
@@ -1013,7 +1013,7 @@ News:e
 					end: {line: 14, character: 21},
 				},
 			},
-		],
+		].reverse(),
 	);
 })();
 ```
@@ -1180,7 +1180,7 @@ News:e
 						},
 						newText: 'x',
 					},
-				],
+				].reverse(),
 			},
 		},
 	);
@@ -1203,7 +1203,7 @@ News:e
 						},
 						newText: 'x',
 					},
-				],
+				].reverse(),
 			},
 		},
 	);
@@ -1230,7 +1230,7 @@ News:e
 						},
 						newText: 'PAGENAMEE',
 					},
-				],
+				].reverse(),
 			},
 		},
 	);
@@ -1269,7 +1269,7 @@ News:e
 						},
 						newText: 'x',
 					},
-				],
+				].reverse(),
 			},
 		},
 	);
@@ -1292,7 +1292,7 @@ News:e
 						},
 						newText: 'x',
 					},
-				],
+				].reverse(),
 			},
 		},
 	);
@@ -1322,7 +1322,7 @@ News:e
 						},
 						newText: 'x',
 					},
-				],
+				].reverse(),
 			},
 		},
 	);
@@ -1705,7 +1705,7 @@ See [help](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:Pars
 				kind: 2,
 				label: '1=',
 			},
-		],
+		].reverse(),
 	);
 })();
 ```

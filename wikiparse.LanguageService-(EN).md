@@ -65,7 +65,7 @@ List all color references found in the document. Only hex and rgb(a) colors are 
 				},
 				color: {red: 0, green: 0, blue: 1, alpha: 0.5},
 			},
-		],
+		].reverse(),
 	);
 })();
 ```
