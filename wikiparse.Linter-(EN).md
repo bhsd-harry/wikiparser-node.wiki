@@ -84,6 +84,7 @@ Similar to [queue](#queue) method, but the result has been converted to the form
 		[
 			{
 				source: 'WikiLint',
+				rule: 'lonely-bracket',
 				message: 'lonely "]" (lonely-bracket)',
 				severity: 'error',
 				from: 8,

@@ -199,6 +199,17 @@ assert.deepStrictEqual(i.lint(), [
 ]);
 assert.deepStrictEqual(big.lint(), [
 	{
+		rule: 'obsolete-tag',
+		severity: 'warning',
+		message: 'obsolete HTML tag',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 20,
+		endIndex: 20,
+	},
+	{
 		rule: 'unmatched-tag',
 		severity: 'error',
 		message: 'unmatched closing tag',
@@ -215,17 +226,6 @@ assert.deepStrictEqual(big.lint(), [
 				text: '',
 			},
 		],
-	},
-	{
-		rule: 'obsolete-tag',
-		severity: 'warning',
-		message: 'obsolete HTML tag',
-		startLine: 0,
-		startCol: 14,
-		startIndex: 14,
-		endLine: 0,
-		endCol: 20,
-		endIndex: 20,
 	},
 ]);
 assert.deepStrictEqual(i2.lint(), [

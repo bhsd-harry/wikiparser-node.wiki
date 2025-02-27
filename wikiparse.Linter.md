@@ -84,6 +84,7 @@
 		[
 			{
 				source: 'WikiLint',
+				rule: 'lonely-bracket',
 				message: 'lonely "]" (lonely-bracket)',
 				severity: 'error',
 				from: 8,
