@@ -199,8 +199,8 @@ __T
 <poem C
 <ref n
 <p Da
-{{ c | c= | CC = }}
-{| st
+{{ c | ca= | CC = }}
+{| style=
 `;
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(wikitext, {line: 1, character: 3}))
@@ -535,6 +535,87 @@ __T
 						end: {line: 15, character: 5},
 					},
 					newText: 'style',
+				},
+			},
+		],
+	);
+})();
+```
+
+```js
+// provideCompletionItems (Node.js)
+(async () => {
+	const lsp = Parser.createLanguageService({}),
+		wikitext = `<p style=user-select:none;us>
+<templatedata>{"d":""}</templatedata>`;
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 0, character: 11}))
+			?.filter(({label}) => label.startsWith('us'))
+			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
+		[
+			{
+				label: 'user-select',
+				kind: 10,
+				textEdit: {
+					range: {
+						start: {line: 0, character: 9},
+						end: {line: 0, character: 20},
+					},
+					newText: 'user-select',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 0, character: 28}))
+			?.filter(({label}) => label.startsWith('us'))
+			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
+		[
+			{
+				label: 'user-select',
+				kind: 10,
+				textEdit: {
+					range: {
+						start: {line: 0, character: 26},
+						end: {line: 0, character: 28},
+					},
+					newText: 'user-select:$0;',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 0, character: 21}))
+			?.filter(({label}) => label.startsWith('n'))
+			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
+		[
+			{
+				label: 'none',
+				kind: 12,
+				textEdit: {
+					range: {
+						start: {line: 0, character: 21},
+						end: {line: 0, character: 25},
+					},
+					newText: 'none',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 1, character: 17}))
+			?.filter(({label}) => label.startsWith('d'))
+			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
+		[
+			{
+				label: 'description',
+				kind: 10,
+				textEdit: {
+					range: {
+						start: {line: 1, character: 15},
+						end: {line: 1, character: 18},
+					},
+					newText: '"description"',
 				},
 			},
 		],
@@ -1416,6 +1497,51 @@ http://a]
 		await lsp.provideDiagnostics('[', false),
 		[],
 	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('<templatedata>a</templatedata>'),
+		[
+			{
+				range: {
+					start: {line: 0, character: 14},
+					end: {line: 0, character: 15},
+				},
+				severity: 1,
+				source: 'json',
+				code: 0,
+				message: 'Expected a JSON object, array or literal.',
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('<templatedata>1</templatedata>'),
+		[
+			{
+				range: {
+					start: {line: 0, character: 14},
+					end: {line: 0, character: 15},
+				},
+				severity: 2,
+				source: 'json',
+				message: 'Incorrect type. Expected "object".',
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('<br style="">'),
+		[
+			{
+				range: {
+					start: {line: 0, character: 11},
+					end: {line: 0, character: 11},
+				},
+				severity: 2,
+				source: 'css',
+				code: 'emptyRules',
+				message: 'Do not use empty rulesets',
+				data: [],
+			},
+		],
+	);
 })();
 ```
 
@@ -1476,6 +1602,8 @@ __NOTOC__
 {{ #LEN: }}
 {{ subst: NUMBEROFPAGES }}
 {{ = }}
+<p style=box-sizing:border-box>
+<templatedata>{"description":null}</templatedata>
 `;
 	assert.deepStrictEqual(
 		await lsp.provideHover(wikitext, {line: 1, character: 0}),
@@ -1548,6 +1676,35 @@ See [help](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:Pars
 			range: {
 				start: {line: 4, character: 0},
 				end: {line: 4, character: 7},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideHover(wikitext, {line: 5, character: 11}),
+		{
+			contents: {
+				kind: 'markdown',
+				value: String.raw`Specifies the behavior of the 'width' and 'height' properties\.
+
+(Edge 12, Firefox 29, Safari 5, Chrome 10, IE 8, Opera 7)
+
+Syntax: content\-box | border\-box
+
+[MDN Reference](https://developer.mozilla.org/docs/Web/CSS/box-sizing)`,
+			},
+			range: {
+				start: {line: 5, character: 9},
+				end: {line: 5, character: 30},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideHover(wikitext, {line: 6, character: 17}),
+		{
+			contents: [`A brief description of the template. **It must be in plain text.** Once filled, it can be displayed as caption when editing a single template and perhaps in search results when users pick one of many. The default is \`null\`.`],
+			range: {
+				start: {line: 6, character: 15},
+				end: {line: 6, character: 28},
 			},
 		},
 	);

@@ -16,6 +16,7 @@
 	- [setValue](#setvalue)
 	- [rename](#rename)
 	- [toHtml](#tohtml)
+	- [css](#css)
 
 </details>
 
@@ -346,6 +347,26 @@ assert.strictEqual(style.toHtml(), '');
 assert.strictEqual(tabindex.toHtml(), '');
 assert.strictEqual(id.toHtml(), 'id="a_b"');
 assert.strictEqual(title.toHtml(), 'title="c &quot;"');
+```
+
+</details>
+
+## css
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.17.1*
+
+**returns**: `string | undefined`  
+Get the value of a style property.
+
+```js
+// css (main)
+var root = Parser.parse(`<p style="left: 0;">`),
+	style = root.querySelector('html-attr');
+assert.equal(style, 'style="left: 0;"');
+assert.strictEqual(style.css('left'), '0');
 ```
 
 </details>
