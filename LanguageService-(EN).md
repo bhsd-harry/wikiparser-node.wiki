@@ -686,6 +686,30 @@ y }} z
 })();
 ```
 
+```js
+// provideFoldingRanges (Node.js)
+(async () => {
+	const lsp = Parser.createLanguageService({}),
+		wikitext = `
+{{a|
+<templatedata>{
+	"paramOrder": [
+		"a",
+		"b"
+	]
+}</templatedata>
+}}`;
+	assert.deepStrictEqual(
+		await lsp.provideFoldingRanges(wikitext),
+		[
+			{startLine: 1, endLine: 7, kind: 'region'},
+			{startLine: 3, endLine: 5, kind: 'array'},
+			{startLine: 2, endLine: 6, kind: 'object'},
+		],
+	);
+})();
+```
+
 </details>
 
 ## provideLinks

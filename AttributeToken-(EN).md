@@ -358,15 +358,23 @@ assert.strictEqual(title.toHtml(), 'title="c &quot;"');
 
 *version added: 1.17.1*
 
+**param**: `string` property name  
+**param**: `string | undefined` property value (optional)  
 **returns**: `string | undefined`  
 Get the value of a style property.
 
 ```js
 // css (main)
-var root = Parser.parse(`<p style="left: 0;">`),
+var root = Parser.parse(`<p style=margin:0;padding:0>`),
 	style = root.querySelector('html-attr');
-assert.equal(style, 'style="left: 0;"');
-assert.strictEqual(style.css('left'), '0');
+assert.equal(style, 'style=margin:0;padding:0');
+assert.strictEqual(style.css('margin'), '0');
+style.css('margin', '0 0');
+assert.equal(style, 'style="margin:0 0;padding:0"');
+style.css('margin', '');
+assert.equal(style, 'style="padding:0"');
+style.css('left', '0');
+assert.equal(style, 'style="padding:0; left: 0"');
 ```
 
 </details>

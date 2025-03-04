@@ -358,15 +358,23 @@ assert.strictEqual(title.toHtml(), 'title="c &quot;"');
 
 *加入的版本：1.17.1*
 
+**param**: `string` 属性名  
+**param**: `string | undefined` 属性值（可选）  
 **returns**: `string | undefined`  
 获取某一样式属性的值。
 
 ```js
 // css (main)
-var root = Parser.parse(`<p style="left: 0;">`),
+var root = Parser.parse(`<p style=margin:0;padding:0>`),
 	style = root.querySelector('html-attr');
-assert.equal(style, 'style="left: 0;"');
-assert.strictEqual(style.css('left'), '0');
+assert.equal(style, 'style=margin:0;padding:0');
+assert.strictEqual(style.css('margin'), '0');
+style.css('margin', '0 0');
+assert.equal(style, 'style="margin:0 0;padding:0"');
+style.css('margin', '');
+assert.equal(style, 'style="padding:0"');
+style.css('left', '0');
+assert.equal(style, 'style="padding:0; left: 0"');
 ```
 
 </details>
