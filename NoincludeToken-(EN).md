@@ -25,7 +25,7 @@ NoincludeToken is invisible, read-only.
 // hidden (main)
 var {firstChild} = Parser.parse('<noinclude>');
 assert.equal(firstChild, '<noinclude>');
-assert(firstChild.hidden);
+assert.ok(firstChild.hidden);
 ```
 
 # Methods

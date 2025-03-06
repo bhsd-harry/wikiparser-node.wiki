@@ -49,7 +49,7 @@ Whether the tag is self-closing.
 // selfClosing
 var {firstChild} = Parser.parse('<ref/>');
 assert.equal(firstChild, '<ref/>');
-assert(firstChild.selfClosing);
+assert.ok(firstChild.selfClosing);
 firstChild.selfClosing = false;
 assert.equal(firstChild, '<ref></ref>');
 ```

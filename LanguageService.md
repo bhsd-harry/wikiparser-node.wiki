@@ -2,6 +2,8 @@
 	<summary>目录</summary>
 
 - [简介](#简介)
+- [Properties](#properties)
+	- [include 🌐](#include)
 - [Methods](#methods)
 	- [destroy](#destroy)
 	- [provideDocumentColors 🌐](#providedocumentcolors)
@@ -33,6 +35,46 @@ LanguageService 对象由 [Parser.createLanguageService](./Parser#createlanguage
 以下所有属性和方法在 [Mini](./Home#mini) 版本中均可用。
 
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
+
+# Properties
+
+## include
+
+<details>
+	<summary>🌐 展开</summary>
+
+**type**: `boolean`  
+是否作为嵌入解析，默认为 `true`。
+
+```js
+// include
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `<includeonly>
+{
+</includeonly>`;
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics(wikitext),
+		[
+			{
+				range: {
+					start: {line: 1, character: 0},
+					end: {line: 1, character: 1},
+				},
+				severity: 2,
+				source: 'WikiLint',
+				code: 'lonely-bracket',
+				message: 'lonely "{"',
+				data: [],
+			},
+		],
+	);
+	lsp.include = false;
+	assert.deepStrictEqual(await lsp.provideDiagnostics(wikitext), []);
+})();
+```
+
+</details>
 
 # Methods
 

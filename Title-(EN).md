@@ -45,14 +45,16 @@ Whether the title is valid according to the [MediaWiki rules](https://www.mediaw
 
 ```js
 // valid
-assert(!Parser.normalizeTitle('').valid);
-assert(!Parser.normalizeTitle('<').valid);
-assert(!Parser.normalizeTitle('&#60;').valid);
-assert(!Parser.normalizeTitle('%3C', 0, false, undefined, false, true).valid);
-assert(!Parser.normalizeTitle('#a').valid);
-assert(Parser.normalizeTitle('a#a<').valid);
-assert(!Parser.normalizeTitle('&amp;nbsp;').valid);
-assert(
+assert.ok(!Parser.normalizeTitle('').valid);
+assert.ok(!Parser.normalizeTitle('<').valid);
+assert.ok(!Parser.normalizeTitle('&#60;').valid);
+assert.ok(
+	!Parser.normalizeTitle('%3C', 0, false, undefined, false, true).valid,
+);
+assert.ok(!Parser.normalizeTitle('#a').valid);
+assert.ok(Parser.normalizeTitle('a#a<').valid);
+assert.ok(!Parser.normalizeTitle('&amp;nbsp;').valid);
+assert.ok(
 	!Parser.normalizeTitle('&#x25;25', 0, false, undefined, false, true).valid,
 );
 ```
@@ -354,7 +356,7 @@ Whether it is a talk page.
 ```js
 // isTalkPage (main)
 var title = Parser.normalizeTitle('file talk:a.jpg');
-assert(title.isTalkPage());
+assert.ok(title.isTalkPage());
 ```
 
 </details>

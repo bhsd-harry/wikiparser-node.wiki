@@ -64,7 +64,7 @@ assert.equal(rule, '繁體=>zh-hant:繁体');
 ```js
 // unidirectional (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
-assert(rule.unidirectional);
+assert.ok(rule.unidirectional);
 rule.unidirectional = false;
 assert.equal(rule, 'zh-hans:繁体');
 ```
@@ -82,7 +82,7 @@ assert.equal(rule, 'zh-hans:繁体');
 ```js
 // bidirectional (main)
 var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
-assert(!rule.bidirectional);
+assert.ok(!rule.bidirectional);
 rule.bidirectional = true;
 assert.equal(rule, 'zh-hans:繁体');
 ```

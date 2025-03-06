@@ -523,7 +523,7 @@ assert.equal(firstChild, '[[file:b]]');
 ```js
 // hasArg (main)
 var {firstChild} = Parser.parse('[[file:a|b]]');
-assert(firstChild.hasArg('caption'));
+assert.ok(firstChild.hasArg('caption'));
 ```
 
 </details>

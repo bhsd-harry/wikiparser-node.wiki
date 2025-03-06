@@ -45,7 +45,7 @@ Whether the table is closed.
 // closed
 var {firstChild} = Parser.parse('{|\n!a');
 assert.equal(firstChild, '{|\n!a');
-assert(!firstChild.closed);
+assert.ok(!firstChild.closed);
 ```
 
 ```js

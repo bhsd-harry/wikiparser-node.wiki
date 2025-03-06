@@ -52,7 +52,7 @@ assert.equal(firstChild, ':');
 ```js
 // dd (main)
 var {firstChild} = Parser.parse(':');
-assert(firstChild.dd);
+assert.ok(firstChild.dd);
 ```
 
 </details>
@@ -68,7 +68,7 @@ assert(firstChild.dd);
 ```js
 // dt (main)
 var {firstChild} = Parser.parse(';');
-assert(firstChild.dt);
+assert.ok(firstChild.dt);
 ```
 
 </details>
@@ -84,7 +84,7 @@ assert(firstChild.dt);
 ```js
 // ul (main)
 var {firstChild} = Parser.parse('*');
-assert(firstChild.ul);
+assert.ok(firstChild.ul);
 ```
 
 </details>
@@ -100,7 +100,7 @@ assert(firstChild.ul);
 ```js
 // ol (main)
 var {firstChild} = Parser.parse('#');
-assert(firstChild.ol);
+assert.ok(firstChild.ol);
 ```
 
 </details>

@@ -201,7 +201,7 @@ var [thumbnail, width] = Parser.parse('[[file:a|thumb|100px]]')
 	.querySelectorAll('image-parameter');
 assert.equal(thumbnail, 'thumb');
 assert.equal(width, '100px');
-assert(thumbnail.getValue());
+assert.ok(thumbnail.getValue());
 assert.strictEqual(width.getValue(), '100');
 ```
 

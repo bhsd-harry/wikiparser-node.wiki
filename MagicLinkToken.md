@@ -192,7 +192,7 @@ assert.equal(firstChild, 'https://b');
 // isParamValue (main)
 var link = Parser.parse('{{a|http://a}}').querySelector('free-ext-link');
 assert.equal(link, 'http://a');
-assert(link.isParamValue());
+assert.ok(link.isParamValue());
 ```
 
 </details>

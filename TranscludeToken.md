@@ -101,7 +101,7 @@ assert.strictEqual(firstChild.name, 'Template:B');
 // duplication (main)
 var {firstChild} = Parser.parse('{{a|b|1=b}}');
 assert.equal(firstChild, '{{a|b|1=b}}');
-assert(firstChild.duplication);
+assert.ok(firstChild.duplication);
 ```
 
 </details>
@@ -139,8 +139,8 @@ assert.equal(firstChild, '{{subst:a}}');
 var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
 assert.equal(firstChild, '{{a}}');
 assert.equal(lastChild, '{{!}}');
-assert(firstChild.isTemplate());
-assert(!lastChild.isTemplate());
+assert.ok(firstChild.isTemplate());
+assert.ok(!lastChild.isTemplate());
 ```
 
 </details>
@@ -432,7 +432,7 @@ assert.equal(firstChild, '{{safesubst:a}}');
 // hasArg (main)
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
-assert(firstChild.hasArg(1));
+assert.ok(firstChild.hasArg(1));
 ```
 
 </details>

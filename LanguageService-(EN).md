@@ -2,6 +2,8 @@
 	<summary>Table of Contents</summary>
 
 - [Introduction](#introduction)
+- [Properties](#properties)
+	- [include](#include 🌐)
 - [Methods](#methods)
 	- [destroy](#destroy)
 	- [provideDocumentColors 🌐](#providedocumentcolors)
@@ -33,6 +35,46 @@ The LanguageService object is created by the [Parser.createLanguageService](./Pa
 All of the following properties and methods are available in the [Mini](./Home-%28EN%29#mini) version.
 
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
+
+# Properties
+
+## include
+
+<details>
+	<summary>🌐 Expand</summary>
+
+**type**: `boolean`  
+Whether to parse for transclusion, default is `true`.
+
+```js
+// include
+(async () => {
+	var lsp = Parser.createLanguageService({}),
+		wikitext = `<includeonly>
+{
+</includeonly>`;
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics(wikitext),
+		[
+			{
+				range: {
+					start: {line: 1, character: 0},
+					end: {line: 1, character: 1},
+				},
+				severity: 2,
+				source: 'WikiLint',
+				code: 'lonely-bracket',
+				message: 'lonely "{"',
+				data: [],
+			},
+		],
+	);
+	lsp.include = false;
+	assert.deepStrictEqual(await lsp.provideDiagnostics(wikitext), []);
+})();
+```
+
+</details>
 
 # Methods
 

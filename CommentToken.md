@@ -31,7 +31,7 @@ HTML 注释。这个类继承了 [Token](./Token) 类的全部属性和方法，
 // closed
 var {firstChild} = Parser.parse('<!--');
 assert.equal(firstChild, '<!--');
-assert(!firstChild.closed);
+assert.ok(!firstChild.closed);
 firstChild.closed = true;
 assert.equal(firstChild, '<!---->');
 ```
@@ -74,7 +74,7 @@ CommentToken 不可见，只读。
 // hidden (main)
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
-assert(firstChild.hidden);
+assert.ok(firstChild.hidden);
 ```
 
 </details>

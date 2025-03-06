@@ -310,7 +310,7 @@ firstChild.setLinkText();
 assert.equal(firstChild, '[[a]]');
 firstChild.setLinkText('{{b}}');
 assert.equal(firstChild, '[[a|{{b}}]]');
-assert(firstChild.querySelector('template#Template:B'));
+assert.ok(firstChild.querySelector('template#Template:B'));
 firstChild.setLinkText('c');
 assert.equal(firstChild, '[[a|c]]');
 ```

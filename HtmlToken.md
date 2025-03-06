@@ -59,7 +59,7 @@ assert.strictEqual(firstChild.name, 'b');
 // closing
 var {firstChild} = Parser.parse('<b>');
 assert.equal(firstChild, '<b>');
-assert(!firstChild.closing);
+assert.ok(!firstChild.closing);
 ```
 
 ```js
@@ -83,7 +83,7 @@ assert.equal(firstChild, '</b>');
 // selfClosing
 var {firstChild} = Parser.parse('<br/>');
 assert.equal(firstChild, '<br/>');
-assert(firstChild.selfClosing);
+assert.ok(firstChild.selfClosing);
 ```
 
 ```js

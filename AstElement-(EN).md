@@ -201,8 +201,8 @@ Whether the node is invisible, read-only.
 var {firstChild, lastChild} = Parser.parse('<!--a-->__nocc__');
 assert.equal(firstChild, '<!--a-->');
 assert.equal(lastChild, '__nocc__');
-assert(firstChild.hidden);
-assert(lastChild.hidden);
+assert.ok(firstChild.hidden);
+assert.ok(lastChild.hidden);
 ```
 
 </details>
@@ -640,7 +640,7 @@ Check if it matches the [selector](./Selector-%28EN%29).
 ```js
 // matches (main)
 var {firstChild} = Parser.parse('<br/>');
-assert(firstChild.matches('root > :is(#br[selfClosing])'));
+assert.ok(firstChild.matches('root > :is(#br[selfClosing])'));
 ```
 
 </details>

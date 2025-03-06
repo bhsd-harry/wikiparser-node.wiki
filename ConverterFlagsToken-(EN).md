@@ -194,10 +194,10 @@ Whether it has a specific conversion flag.
 ```js
 // hasFlag (main)
 var flags = Parser.parse('-{R|}-').querySelector('converter-flags');
-assert(flags.hasFlag('R'));
+assert.ok(flags.hasFlag('R'));
 flags.firstChild.replaceChildren('H');
-assert(!flags.hasFlag('R'));
-assert(flags.hasFlag('H'));
+assert.ok(!flags.hasFlag('R'));
+assert.ok(flags.hasFlag('H'));
 ```
 
 </details>
@@ -214,7 +214,7 @@ Whether it has a specific effective conversion flag.
 ```js
 // hasEffectiveFlag (main)
 var flags = Parser.parse('-{}-').querySelector('converter-flags');
-assert(flags.hasEffectiveFlag('S'));
+assert.ok(flags.hasEffectiveFlag('S'));
 ```
 
 </details>

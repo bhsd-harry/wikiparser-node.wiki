@@ -113,7 +113,7 @@ assert.deepStrictEqual(
 	root.querySelectorAll('html[style*=TOP i]'),
 	[firstChild],
 );
-assert(firstChild.matches('[name!=P]'));
+assert.ok(firstChild.matches('[name!=P]'));
 assert.deepStrictEqual(
 	root.querySelectorAll('[name=P i]'),
 	[firstChild, attrs],
@@ -132,7 +132,7 @@ assert.deepStrictEqual(
 );
 ({firstChild} = Parser.parse('__INDEX__'));
 assert.equal(firstChild, '__INDEX__');
-assert(firstChild.matches('[pattern="^INDEX$"]'));
+assert.ok(firstChild.matches('[pattern="^INDEX$"]'));
 ```
 
 </details>
@@ -185,7 +185,7 @@ var root = Parser.parse('<poem>[[a]]{{b}}</poem>{{c}}'),
 	template = root.querySelector('template');
 assert.equal(template, '{{b}}');
 assert.deepStrictEqual(root.querySelectorAll('link ~ template'), [template]);
-assert(!root.matches('* ~ root'));
+assert.ok(!root.matches('* ~ root'));
 ```
 
 </details>
@@ -220,7 +220,7 @@ Similar to CSS and jQuery pseudo selector.
 ```js
 // root (main)
 var root = Parser.parse('');
-assert(root.matches(':root'));
+assert.ok(root.matches(':root'));
 ```
 
 </details>
@@ -389,7 +389,7 @@ var root = Parser.parse('<!-- -->__nocc__'),
 	{firstChild, lastChild} = root;
 assert.equal(firstChild, '<!-- -->');
 assert.equal(lastChild, '__nocc__');
-assert(root.matches(':hidden'));
+assert.ok(root.matches(':hidden'));
 assert.deepStrictEqual(
 	root.querySelectorAll(':hidden'),
 	[firstChild, lastChild],
@@ -406,7 +406,7 @@ assert.deepStrictEqual(
 ```js
 // visible (main)
 var root = Parser.parse(' ');
-assert(root.matches(':visible'));
+assert.ok(root.matches(':visible'));
 ```
 
 </details>
@@ -419,7 +419,7 @@ assert(root.matches(':visible'));
 ```js
 // only-whitespace (main)
 var root = Parser.parse(' ');
-assert(root.matches(':only-whitespace'));
+assert.ok(root.matches(':only-whitespace'));
 ```
 
 </details>
@@ -490,8 +490,8 @@ var root = Parser.parse('{|\na\n|}<gallery>b|1px</gallery>'),
 	b = root.querySelector('image-parameter');
 assert.equal(a, '\na');
 assert.equal(b, '1px');
-assert(!a.matches(':valid'));
-assert(!b.matches(':valid'));
+assert.ok(!a.matches(':valid'));
+assert.ok(!b.matches(':valid'));
 ```
 
 </details>
@@ -509,9 +509,9 @@ var root = Parser.parse('{{{a}}}\n=b='),
 assert.equal(a, 'a');
 assert.equal(b, 'b');
 // Not applicable to the root
-assert(!root.matches(':required'));
-assert(a.matches(':required'));
-assert(b.matches(':required'));
+assert.ok(!root.matches(':required'));
+assert.ok(a.matches(':required'));
+assert.ok(b.matches(':required'));
 ```
 
 </details>
@@ -528,7 +528,7 @@ var root = Parser.parse('{{{|a}}}'),
 	{lastChild} = firstChild;
 assert.equal(lastChild, 'a');
 // Not applicable to the root
-assert(!root.matches(':optional'));
+assert.ok(!root.matches(':optional'));
 assert.deepStrictEqual(
 	root.querySelectorAll(':optional'),
 	[firstChild, lastChild],
@@ -548,7 +548,7 @@ assert.deepStrictEqual(
 // scope (main)
 var root = Parser.parse('[[a]]'),
 	{firstChild} = root;
-assert(firstChild.matches(':scope'));
+assert.ok(firstChild.matches(':scope'));
 assert.deepStrictEqual(root.querySelectorAll(':is(:scope > *)'), [firstChild]);
 ```
 
@@ -579,7 +579,7 @@ assert.deepStrictEqual(
 ```js
 // not (main)
 var root = Parser.parse('');
-assert(root.matches(':not(arg, * + *)'));
+assert.ok(root.matches(':not(arg, * + *)'));
 ```
 
 </details>
@@ -592,10 +592,10 @@ assert(root.matches(':not(arg, * + *)'));
 ```js
 // nth-child (main)
 var {lastChild} = Parser.parse('[[a]]<ref/>');
-assert(lastChild.matches(':nth-child(2)'));
-assert(lastChild.matches(':nth-child(even)'));
-assert(lastChild.matches(':nth-child(2n)'));
-assert(lastChild.matches(':nth-child(:4:2)'));
+assert.ok(lastChild.matches(':nth-child(2)'));
+assert.ok(lastChild.matches(':nth-child(even)'));
+assert.ok(lastChild.matches(':nth-child(2n)'));
+assert.ok(lastChild.matches(':nth-child(:4:2)'));
 ```
 
 </details>
@@ -608,10 +608,10 @@ assert(lastChild.matches(':nth-child(:4:2)'));
 ```js
 // nth-of-type (main)
 var {lastChild} = Parser.parse('[[a]]<ref/>');
-assert(lastChild.matches(':nth-of-type(1)'));
-assert(lastChild.matches(':nth-of-type(odd)'));
-assert(lastChild.matches(':nth-of-type(-2n+3)'));
-assert(lastChild.matches(':nth-of-type(1:)'));
+assert.ok(lastChild.matches(':nth-of-type(1)'));
+assert.ok(lastChild.matches(':nth-of-type(odd)'));
+assert.ok(lastChild.matches(':nth-of-type(-2n+3)'));
+assert.ok(lastChild.matches(':nth-of-type(1:)'));
 ```
 
 </details>
@@ -624,10 +624,10 @@ assert(lastChild.matches(':nth-of-type(1:)'));
 ```js
 // nth-last-child (main)
 var {firstChild} = Parser.parse('<ref/>[[a]]');
-assert(firstChild.matches(':nth-last-child(2)'));
-assert(firstChild.matches(':nth-last-child(even)'));
-assert(firstChild.matches(':nth-last-child(2n-2)'));
-assert(firstChild.matches(':nth-last-child(:3)'));
+assert.ok(firstChild.matches(':nth-last-child(2)'));
+assert.ok(firstChild.matches(':nth-last-child(even)'));
+assert.ok(firstChild.matches(':nth-last-child(2n-2)'));
+assert.ok(firstChild.matches(':nth-last-child(:3)'));
 ```
 
 </details>
@@ -640,10 +640,10 @@ assert(firstChild.matches(':nth-last-child(:3)'));
 ```js
 // nth-last-of-type (main)
 var {firstChild} = Parser.parse('<ref/>[[a]]');
-assert(firstChild.matches(':nth-last-of-type(1)'));
-assert(firstChild.matches(':nth-last-of-type(odd)'));
-assert(firstChild.matches(':nth-last-of-type(3n+1)'));
-assert(firstChild.matches(':nth-last-of-type(:)'));
+assert.ok(firstChild.matches(':nth-last-of-type(1)'));
+assert.ok(firstChild.matches(':nth-last-of-type(odd)'));
+assert.ok(firstChild.matches(':nth-last-of-type(3n+1)'));
+assert.ok(firstChild.matches(':nth-last-of-type(:)'));
 ```
 
 </details>
@@ -674,7 +674,7 @@ var root = Parser.parse('<ref>[[a]]</ref>'),
 	inner = attrs.nextSibling;
 assert.equal(attrs, '');
 assert.equal(inner, '[[a]]');
-assert(root.matches(':has(#A, #B)'));
+assert.ok(root.matches(':has(#A, #B)'));
 assert.deepStrictEqual(root.querySelectorAll(':has(+ ext-inner)'), [attrs]);
 assert.deepStrictEqual(root.querySelectorAll(':has(> link)'), [inner]);
 assert.deepStrictEqual(
@@ -696,11 +696,11 @@ var root = Parser.parse('<poem lang="en"><p lang="zh-cn"><b></poem>'),
 	[p, b] = root.querySelectorAll('html');
 assert.equal(p, '<p lang="zh-cn">');
 assert.equal(b, '<b>');
-assert(p.matches(':lang(zh)'));
-assert(p.matches(':lang(zh-CN)'));
-assert(!p.matches(':lang(en)'));
-assert(b.matches(':lang(en)'));
-assert(!root.matches(':lang(en)'));
+assert.ok(p.matches(':lang(zh)'));
+assert.ok(p.matches(':lang(zh-CN)'));
+assert.ok(!p.matches(':lang(en)'));
+assert.ok(b.matches(':lang(en)'));
+assert.ok(!root.matches(':lang(en)'));
 ```
 
 </details>
@@ -722,7 +722,7 @@ assert.deepStrictEqual(
 	root.querySelectorAll(':regex("name, /^A{2,}$/i")'),
 	[firstChild],
 );
-assert(lastChild.matches(String.raw`:regex("id, /\p{L}/u")`));
+assert.ok(lastChild.matches(String.raw`:regex("id, /\p{L}/u")`));
 ```
 
 </details>

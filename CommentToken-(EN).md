@@ -31,7 +31,7 @@ Whether the comment is closed.
 // closed
 var {firstChild} = Parser.parse('<!--');
 assert.equal(firstChild, '<!--');
-assert(!firstChild.closed);
+assert.ok(!firstChild.closed);
 firstChild.closed = true;
 assert.equal(firstChild, '<!---->');
 ```
@@ -74,7 +74,7 @@ CommentToken is invisible, read-only.
 // hidden (main)
 var {firstChild} = Parser.parse('<!--a-->');
 assert.equal(firstChild, '<!--a-->');
-assert(firstChild.hidden);
+assert.ok(firstChild.hidden);
 ```
 
 </details>

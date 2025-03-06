@@ -56,7 +56,7 @@ Whether the tag is closed.
 // closed
 var {firstChild} = Parser.parse('<includeonly>a');
 assert.equal(firstChild, '<includeonly>a');
-assert(!firstChild.closed);
+assert.ok(!firstChild.closed);
 firstChild.closed = true;
 assert.equal(firstChild, '<includeonly>a</includeonly>');
 ```
@@ -75,7 +75,7 @@ Whether the tag is self-closing.
 // selfClosing
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert(!firstChild.selfClosing);
+assert.ok(!firstChild.selfClosing);
 firstChild.selfClosing = true;
 assert.equal(firstChild, '<includeonly/>');
 ```
@@ -118,7 +118,7 @@ IncludeToken is invisible, read-only.
 // hidden (main)
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert(firstChild.hidden);
+assert.ok(firstChild.hidden);
 ```
 
 </details>

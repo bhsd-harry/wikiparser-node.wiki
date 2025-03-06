@@ -197,7 +197,7 @@ var title = Parser.normalizeTitle('lang#參考資料', 10);
 assert.strictEqual(title.title, 'Template:Lang');
 assert.strictEqual(title.fragment, '參考資料');
 title = Parser.normalizeTitle('File:<');
-assert(!title.valid);
+assert.ok(!title.valid);
 ```
 
 ```js

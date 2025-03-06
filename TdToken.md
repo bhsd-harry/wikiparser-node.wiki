@@ -220,8 +220,8 @@ assert.deepStrictEqual(th.json(), {
 var [a, b] = Parser.parse('{|\n!a||b\n|}').querySelectorAll('td');
 assert.equal(a, '\n!a');
 assert.equal(b, '||b');
-assert(a.isIndependent());
-assert(!b.isIndependent());
+assert.ok(a.isIndependent());
+assert.ok(!b.isIndependent());
 ```
 
 </details>

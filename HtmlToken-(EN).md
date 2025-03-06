@@ -59,7 +59,7 @@ Whether the tag is a closing tag.
 // closing
 var {firstChild} = Parser.parse('<b>');
 assert.equal(firstChild, '<b>');
-assert(!firstChild.closing);
+assert.ok(!firstChild.closing);
 ```
 
 ```js
@@ -83,7 +83,7 @@ Whether the tag is self-closing.
 // selfClosing
 var {firstChild} = Parser.parse('<br/>');
 assert.equal(firstChild, '<br/>');
-assert(firstChild.selfClosing);
+assert.ok(firstChild.selfClosing);
 ```
 
 ```js

@@ -80,7 +80,7 @@ Whether the quotes are matched.
 // balanced
 var attr = Parser.parse('<p id="a>').querySelector('html-attr');
 assert.equal(attr, 'id="a');
-assert(!attr.balanced);
+assert.ok(!attr.balanced);
 ```
 
 ```js

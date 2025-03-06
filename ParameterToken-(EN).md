@@ -72,8 +72,8 @@ var [anonymous, named] = Parser.parse('{{a|b|c=}}')
 	.querySelectorAll('parameter');
 assert.equal(anonymous, 'b');
 assert.equal(named, 'c=');
-assert(anonymous.anon);
-assert(!named.anon);
+assert.ok(anonymous.anon);
+assert.ok(!named.anon);
 ```
 
 ```js
@@ -99,8 +99,8 @@ var root = Parser.parse('{{a|b|1=}}'),
 	[anonymous, named] = root.querySelectorAll('parameter');
 assert.equal(anonymous, 'b');
 assert.equal(named, '1=');
-assert(anonymous.duplicated);
-assert(named.duplicated);
+assert.ok(anonymous.duplicated);
+assert.ok(named.duplicated);
 ```
 
 ```js

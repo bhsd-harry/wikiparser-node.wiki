@@ -70,7 +70,7 @@ assert.equal(attrs, ' lang="zh"');
 try {
 	firstChild.lastChild.replaceWith(attrs);
 } catch (e) {
-	assert(e instanceof Error);
+	assert.ok(e instanceof Error);
 	assert.equal(e.message, 'HtmlToken cannot insert child nodes!');
 }
 firstChild.lastChild.safeReplaceWith(attrs);

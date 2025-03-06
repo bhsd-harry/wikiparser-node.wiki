@@ -239,9 +239,9 @@ var root = Parser.parse('[[a]]b'),
 assert.equal(lastChild, 'b');
 range.setStart(root, 1);
 range.setEnd(root, 1);
-assert(range.collapsed);
+assert.ok(range.collapsed);
 range.setEnd(lastChild, 0);
-assert(!range.collapsed);
+assert.ok(!range.collapsed);
 ```
 
 </details>
@@ -487,12 +487,12 @@ var root = Parser.parse('abcd'),
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 3);
 assert.equal(range, 'bc');
-assert(!range.isPointInRange(firstChild, 0));
-assert(range.isPointInRange(firstChild, 2));
-assert(!range.isPointInRange(firstChild, 4));
+assert.ok(!range.isPointInRange(firstChild, 0));
+assert.ok(range.isPointInRange(firstChild, 2));
+assert.ok(!range.isPointInRange(firstChild, 4));
 range.selectNodeContents(firstChild);
-assert(!range.isPointInRange(root, 0));
-assert(!range.isPointInRange(root, 1));
+assert.ok(!range.isPointInRange(root, 0));
+assert.ok(!range.isPointInRange(root, 1));
 ```
 
 </details>
@@ -568,7 +568,7 @@ assert.strictEqual(range.startOffset, 2);
 assert.strictEqual(range.endContainer, root);
 assert.strictEqual(range.endOffset, 2);
 range.setStart(firstChild, 0);
-assert(range, 'b[[c]]');
+assert.ok(range, 'b[[c]]');
 range.deleteContents();
 assert.equal(root, '');
 assert.strictEqual(range.startContainer, root);

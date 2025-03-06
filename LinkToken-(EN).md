@@ -76,8 +76,8 @@ Whether the link is a self-link.
 var {firstChild, lastChild} = Parser.parse('[[a#a]][[##]]');
 assert.equal(firstChild, '[[a#a]]');
 assert.equal(lastChild, '[[##]]');
-assert(!firstChild.selfLink);
-assert(lastChild.selfLink);
+assert.ok(!firstChild.selfLink);
+assert.ok(lastChild.selfLink);
 firstChild.selfLink = true;
 assert.equal(firstChild, '[[#a]]');
 ```

@@ -297,12 +297,12 @@ assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
 // isConnected (main)
 var root = Parser.parse('a'),
 	{firstChild} = root;
-assert(root.isConnected);
-assert(firstChild.isConnected);
+assert.ok(root.isConnected);
+assert.ok(firstChild.isConnected);
 firstChild.remove();
-assert(!firstChild.isConnected);
+assert.ok(!firstChild.isConnected);
 root.append(firstChild);
-assert(firstChild.isConnected);
+assert.ok(firstChild.isConnected);
 ```
 
 </details>
@@ -323,10 +323,10 @@ var root = Parser.parse('a[[b]]\n'),
 assert.equal(firstChild, 'a');
 assert.equal(firstElementChild, '[[b]]');
 assert.equal(lastChild, 'b');
-assert(root.eof);
-assert(!firstChild.eof);
-assert(firstElementChild.eof); // 忽略末尾的空白字符
-assert(lastChild.eof);
+assert.ok(root.eof);
+assert.ok(!firstChild.eof);
+assert.ok(firstElementChild.eof); // 忽略末尾的空白字符
+assert.ok(lastChild.eof);
 ```
 
 </details>
@@ -656,8 +656,8 @@ assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
 ```js
 // is
 var root = Parser.parse('a');
-assert(root.is('root'));
-assert(!root.firstChild.is('link'));
+assert.ok(root.is('root'));
+assert.ok(!root.firstChild.is('link'));
 ```
 
 </details>
@@ -704,12 +704,12 @@ var a = Parser.parse('[[a]]'),
 	f = Parser.parse('[[a]]', true);
 assert.equal(d, '[[a]]');
 assert.equal(e, '[[a]]');
-assert(a.isEqualNode(b));
-assert(!a.isEqualNode(c));
-assert(!a.isEqualNode(d));
-assert(!a.isEqualNode(e));
-assert(a.isEqualNode(f));
-assert(!d.isEqualNode(e));
+assert.ok(a.isEqualNode(b));
+assert.ok(!a.isEqualNode(c));
+assert.ok(!a.isEqualNode(d));
+assert.ok(!a.isEqualNode(e));
+assert.ok(a.isEqualNode(f));
+assert.ok(!d.isEqualNode(e));
 ```
 
 </details>
@@ -802,9 +802,9 @@ assert.equal(root, 'bc');
 // contains (main)
 var root = Parser.parse('a'),
 	{firstChild} = root;
-assert(root.contains(root));
-assert(root.contains(firstChild));
-assert(!firstChild.contains(root));
+assert.ok(root.contains(root));
+assert.ok(root.contains(firstChild));
+assert.ok(!firstChild.contains(root));
 ```
 
 </details>
@@ -1010,12 +1010,12 @@ var root = Parser.parse('[[a]]b'),
 assert.equal(firstElementChild, '[[a]]');
 assert.equal(firstChild, 'a');
 assert.strictEqual(root.compareDocumentPosition(root), 0);
-assert(root.compareDocumentPosition(firstChild) < 0);
-assert(firstChild.compareDocumentPosition(root) > 0);
-assert(firstElementChild.compareDocumentPosition(lastChild) < 0);
-assert(lastChild.compareDocumentPosition(firstElementChild) > 0);
-assert(firstChild.compareDocumentPosition(lastChild) < 0);
-assert(lastChild.compareDocumentPosition(firstChild) > 0);
+assert.ok(root.compareDocumentPosition(firstChild) < 0);
+assert.ok(firstChild.compareDocumentPosition(root) > 0);
+assert.ok(firstElementChild.compareDocumentPosition(lastChild) < 0);
+assert.ok(lastChild.compareDocumentPosition(firstElementChild) > 0);
+assert.ok(firstChild.compareDocumentPosition(lastChild) < 0);
+assert.ok(lastChild.compareDocumentPosition(firstChild) > 0);
 ```
 
 </details>

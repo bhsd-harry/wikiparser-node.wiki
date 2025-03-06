@@ -1,7 +1,21 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Methods](#methods)
 	- [provideDocumentColors](#providedocumentcolors)
 	- [provideColorPresentations](#providecolorpresentations)
+	- [provideCompletionItems](#providecompletionitems)
+	- [provideFoldingRanges](#providefoldingranges)
+	- [provideLinks](#providelinks)
+	- [provideReferences](#providereferences)
+	- [provideDefinition](#providedefinition)
+	- [resolveRenameLocation](#resolverenamelocation)
+	- [provideRenameEdits](#providerenameedits)
+	- [provideDiagnostics](#providediagnostics)
+	- [provideInlayHints](#provideinlayhints)
+
+</details>
 
 # Other Languages
 
@@ -112,6 +126,423 @@
 				textEdit: {range, newText: '#00e600'},
 			},
 		],
+	);
+})();
+```
+
+</details>
+
+## provideCompletionItems
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<CompletionItem[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem)  
+计算给定光标位置的自动补全项。
+
+```js
+// provideCompletionItems (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService();
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems('<Im', {line: 0, character: 3}))
+			?.filter(({label}) => label.startsWith('im')),
+		[
+			{
+				label: 'imagemap',
+				kind: 'Class',
+				textEdit: {
+					range: {
+						start: {line: 0, character: 1},
+						end: {line: 0, character: 3},
+					},
+					newText: 'imagemap',
+				},
+			},
+			{
+				label: 'img',
+				kind: 'Class',
+				textEdit: {
+					range: {
+						start: {line: 0, character: 1},
+						end: {line: 0, character: 3},
+					},
+					newText: 'img',
+				},
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideFoldingRanges
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**returns**: [`Promise<FoldingRange[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#foldingRange)  
+返回在给定文档中找到的所有折叠范围。
+
+```js
+// provideFoldingRanges (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService(),
+		wikitext = `
+<!--
+
+-->= 1 =
+
+<!-- -->
+
+<!-- -->== 2 ==
+
+
+
+===== 3 ===== <!--
+
+--> 
+
+x {{a|
+====== 4_<!--
+-->2 ====== 
+y }} z
+
+== 4 ==
+
+
+= 4 =
+
+ : {|
+|
+=== 4 ===
+ |} x
+
+`;
+	assert.deepStrictEqual(
+		await lsp.provideFoldingRanges(wikitext),
+		[
+			{startLine: 15, endLine: 17, kind: 'region'},
+			{startLine: 7, endLine: 19, kind: 'region'},
+			{startLine: 11, endLine: 19, kind: 'region'},
+			{startLine: 17, endLine: 19, kind: 'region'},
+			{startLine: 3, endLine: 22, kind: 'region'},
+			{startLine: 20, endLine: 22, kind: 'region'},
+			{startLine: 25, endLine: 27, kind: 'region'},
+			{startLine: 23, endLine: 30, kind: 'region'},
+			{startLine: 27, endLine: 30, kind: 'region'},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideLinks
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**returns**: [`Promise<DocumentLink[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentLink)  
+请求文档中链接的位置。
+
+```js
+// provideLinks (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService();
+	assert.deepStrictEqual(
+		await lsp.provideLinks('RFC 1'),
+		[
+			{
+				range: {
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 5},
+				},
+				target: 'https://tools.ietf.org/html/rfc1',
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## provideReferences
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<Omit<Location, 'uri'>[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#location)  
+找出文档给定位置处符号的引用。
+
+```js
+// provideReferences (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService(),
+		wikitext = `
+{{{ a }}}
+{{{a|}}}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideReferences(wikitext, {line: 1, character: 4}),
+		[
+			{
+				range: {
+					start: {line: 1, character: 3},
+					end: {line: 1, character: 6},
+				},
+			},
+			{
+				range: {
+					start: {line: 2, character: 3},
+					end: {line: 2, character: 4},
+				},
+			},
+		].reverse(),
+	);
+})();
+```
+
+</details>
+
+## provideDefinition
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<Omit<Location, 'uri'>[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#location)  
+找出文档给定位置处符号的定义。
+
+```js
+// provideDefinition (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService(),
+		wikitext = `
+<ref group = f name = f > </ref>
+<ref name = f > </ref>
+<ref name = ' f ' />
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDefinition(wikitext, {line: 3, character: 14}),
+		[
+			{
+				range: {
+					start: {line: 2, character: 15},
+					end: {line: 2, character: 16},
+				},
+			},
+		],
+	);
+})();
+```
+
+</details>
+
+## resolveRenameLocation
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<Range | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range)  
+测试给定位置的变量更名操作的有效性。
+
+```js
+// resolveRenameLocation (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService();
+	assert.deepStrictEqual(
+		await lsp.resolveRenameLocation('{{{ a }}}', {line: 0, character: 4}),
+		{
+			start: {line: 0, character: 3},
+			end: {line: 0, character: 6},
+		},
+	);
+})();
+```
+
+</details>
+
+## provideRenameEdits
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**param**: `string` 新的变量名。  
+**returns**: [`Promise<WorkspaceEdit | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#workspaceEdit)  
+计算对符号进行文档范围重命名的更改。
+
+```js
+// provideRenameEdits (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService(),
+		wikitext = `
+{{{ a }}}
+{{{a|}}}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideRenameEdits(wikitext, {line: 1, character: 4}, 'x'),
+		{
+			changes: {
+				'': [
+					{
+						range: {
+							start: {line: 1, character: 3},
+							end: {line: 1, character: 6},
+						},
+						newText: 'x',
+					},
+					{
+						range: {
+							start: {line: 2, character: 3},
+							end: {line: 2, character: 4},
+						},
+						newText: 'x',
+					},
+				].reverse(),
+			},
+		},
+	);
+})();
+```
+
+</details>
+
+## provideDiagnostics
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**param**: `boolean` 是否包含警告。  
+**returns**: [`Promise<Diagnostic[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic)  
+对给定文档进行语法诊断。
+
+```js
+// provideDiagnostics (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService(),
+		wikitext = `
+http://a]
+</p>
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics(wikitext),
+		[
+			{
+				range: {
+					start: {line: 1, character: 8},
+					end: {line: 1, character: 9},
+				},
+				severity: 1,
+				source: 'WikiLint',
+				code: 'lonely-bracket',
+				message: 'lonely "]"',
+				data: [
+					{
+						range: {
+							start: {line: 1, character: 0},
+							end: {line: 1, character: 0},
+						},
+						newText: '[',
+						title: 'Fix: left bracket',
+						fix: true,
+					},
+				],
+			},
+			{
+				range: {
+					start: {line: 2, character: 0},
+					end: {line: 2, character: 4},
+				},
+				severity: 1,
+				source: 'WikiLint',
+				code: 'unmatched-tag',
+				message: 'unmatched closing tag',
+				data: [
+					{
+						range: {
+							start: {line: 2, character: 0},
+							end: {line: 2, character: 4},
+						},
+						newText: '',
+						title: 'Suggestion: remove',
+						fix: false,
+					},
+				],
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('['),
+		[
+			{
+				range: {
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 1},
+				},
+				severity: 2,
+				source: 'WikiLint',
+				code: 'lonely-bracket',
+				message: 'lonely "["',
+				data: [],
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('[', false),
+		[],
+	);
+})();
+```
+
+</details>
+
+## provideInlayHints
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.16.3*
+
+**param**: `string` 维基文本内容。  
+**returns**: [`Promise<InlayHint[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#inlayHint)  
+计算给定文档的内联提示，这些提示可能会在编辑器中与其他文本一起呈现。
+
+```js
+// provideInlayHints (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService(),
+		wikitext = `
+{{a|b=|c}}
+{{#invoke:a|b|c}}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideInlayHints(wikitext),
+		[
+			{
+				position: {line: 1, character: 7},
+				kind: 2,
+				label: '1=',
+			},
+			{
+				position: {line: 2, character: 14},
+				kind: 2,
+				label: '1=',
+			},
+		].reverse(),
 	);
 })();
 ```

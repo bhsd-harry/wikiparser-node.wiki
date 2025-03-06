@@ -25,7 +25,7 @@
 ```js
 // noConvert (main)
 var {firstChild} = Parser.parse('-{x}-');
-assert(firstChild.noConvert);
+assert.ok(firstChild.noConvert);
 ```
 
 # Methods

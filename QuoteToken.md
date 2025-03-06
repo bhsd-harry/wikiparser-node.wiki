@@ -34,7 +34,7 @@
 ```js
 // bold
 var {firstChild} = Parser.parse("'''");
-assert(firstChild.bold);
+assert.ok(firstChild.bold);
 ```
 
 </details>
@@ -52,7 +52,7 @@ assert(firstChild.bold);
 ```js
 // italic
 var {firstChild} = Parser.parse("''");
-assert(firstChild.italic);
+assert.ok(firstChild.italic);
 ```
 
 </details>
