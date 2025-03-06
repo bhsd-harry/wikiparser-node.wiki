@@ -9,7 +9,8 @@
 	- [value](#value)
 - [Methods](#methods)
 	- [lint ✅](#lint)
-	- [getValue](#getvalue)
+	- [getValue ✅](#getvalue)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [escape](#escape)
 	- [close](#close)
@@ -224,10 +225,53 @@ assert.deepStrictEqual(style.lint(), [
 获取属性值。
 
 ```js
-// getValue (main)
+// getValue
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 assert.strictEqual(attr.getValue(), 'a');
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var attr = Parser.parse('<p id=a>').querySelector('html-attr');
+assert.equal(attr, 'id=a');
+assert.deepStrictEqual(attr.json(), {
+	range: [3, 7],
+	type: 'html-attr',
+	name: 'id',
+	tag: 'p',
+	childNodes: [
+		{
+			range: [3, 5],
+			type: 'attr-key',
+			childNodes: [
+				{
+					range: [3, 5],
+					data: 'id',
+				},
+			],
+		},
+		{
+			range: [6, 7],
+			type: 'attr-value',
+			childNodes: [
+				{
+					range: [6, 7],
+					data: 'a',
+				},
+			],
+		},
+	],
+});
 ```
 
 </details>

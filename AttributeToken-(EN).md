@@ -9,7 +9,8 @@
 	- [value](#value)
 - [Methods](#methods)
 	- [lint ✅](#lint)
-	- [getValue](#getvalue)
+	- [getValue ✅](#getvalue)
+	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [escape](#escape)
 	- [close](#close)
@@ -28,7 +29,8 @@
 
 A single attribute of extension tags, HTML tags and tables. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
 
@@ -224,10 +226,53 @@ assert.deepStrictEqual(style.lint(), [
 Get the value of the attribute.
 
 ```js
-// getValue (main)
+// getValue
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 assert.strictEqual(attr.getValue(), 'a');
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 Expand</summary>
+
+Save the syntax tree as JSON.
+
+```js
+// json
+var attr = Parser.parse('<p id=a>').querySelector('html-attr');
+assert.equal(attr, 'id=a');
+assert.deepStrictEqual(attr.json(), {
+	range: [3, 7],
+	type: 'html-attr',
+	name: 'id',
+	tag: 'p',
+	childNodes: [
+		{
+			range: [3, 5],
+			type: 'attr-key',
+			childNodes: [
+				{
+					range: [3, 5],
+					data: 'id',
+				},
+			],
+		},
+		{
+			range: [6, 7],
+			type: 'attr-value',
+			childNodes: [
+				{
+					range: [6, 7],
+					data: 'a',
+				},
+			],
+		},
+	],
+});
 ```
 
 </details>

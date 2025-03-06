@@ -1447,7 +1447,7 @@ Compute a change for a document-wide rename of a symbol.
 Compute the syntax diagnostics for a given document.
 
 ```js
-// provideDiagnostics (Node.js)
+// provideDiagnostics
 (async () => {
 	const lsp = Parser.createLanguageService({}),
 		wikitext = `
@@ -1521,6 +1521,13 @@ http://a]
 		await lsp.provideDiagnostics('[', false),
 		[],
 	);
+})();
+```
+
+```js
+// provideDiagnostics (Node.js)
+(async () => {
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
 		await lsp.provideDiagnostics('<templatedata>a</templatedata>'),
 		[
@@ -1566,39 +1573,28 @@ http://a]
 			},
 		],
 	);
-})();
-```
-
-```js
-// provideDiagnostics (browser)
-(async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-http://a]
-</p>
-`;
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics(wikitext),
+		await lsp.provideDiagnostics('<br style=left:0;left:1>'),
 		[
 			{
 				range: {
-					start: {line: 1, character: 8},
-					end: {line: 1, character: 9},
+					start: {line: 0, character: 10},
+					end: {line: 0, character: 14},
 				},
 				severity: 1,
-				source: 'WikiLint',
-				code: 'lonely-bracket',
-				message: 'lonely "]"',
+				source: 'Stylelint',
+				code: 'declaration-block-no-duplicate-properties',
+				message: 'Unexpected duplicate "left"',
 			},
 			{
 				range: {
-					start: {line: 2, character: 0},
-					end: {line: 2, character: 4},
+					start: {line: 0, character: 22},
+					end: {line: 0, character: 23},
 				},
 				severity: 1,
-				source: 'WikiLint',
-				code: 'unmatched-tag',
-				message: 'unmatched closing tag',
+				source: 'Stylelint',
+				code: 'declaration-property-value-no-unknown',
+				message: 'Unexpected unknown value "1" for property "left"',
 			},
 		],
 	);
