@@ -379,7 +379,7 @@ assert.strictEqual(
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.17.0*
+*version added: 1.17.1*
 
 Build all `list-range` tokens.
 

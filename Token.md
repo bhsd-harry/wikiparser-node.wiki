@@ -378,7 +378,7 @@ assert.strictEqual(
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.17.0*
+*加入的版本：1.17.1*
 
 构建所有 `list-range` 节点。
 
