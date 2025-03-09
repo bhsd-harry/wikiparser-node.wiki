@@ -4,6 +4,7 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [include 🌐](#include)
+	- [lilypond](#lilypond)
 - [Methods](#methods)
 	- [destroy](#destroy)
 	- [provideDocumentColors 🌐](#providedocumentcolors)
@@ -73,6 +74,16 @@ LanguageService 对象由 [Parser.createLanguageService](./Parser#createlanguage
 	assert.deepStrictEqual(await lsp.provideDiagnostics(wikitext), []);
 })();
 ```
+
+</details>
+
+## lilypond
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+LilyPond 路径。
 
 </details>
 
@@ -352,7 +363,8 @@ __T
 	);
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(wikitext, {line: 5, character: 9}))
-			?.filter(({label}) => /^#ifexp/iu.test(label)),
+			?.filter(({label}) => /^#ifexp/iu.test(label))
+			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
 				label: '#ifexpr',
@@ -369,7 +381,8 @@ __T
 	);
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(wikitext, {line: 6, character: 12}))
-			?.filter(({label}) => /^pagenamee/iu.test(label)),
+			?.filter(({label}) => /^pagenamee/iu.test(label))
+			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
 				label: 'PAGENAMEE',
@@ -397,7 +410,8 @@ __T
 	);
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(wikitext, {line: 7, character: 3}))
-			?.filter(({label}) => /^__t/iu.test(label)),
+			?.filter(({label}) => /^__t/iu.test(label))
+			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
 				label: '__toc__',
@@ -588,8 +602,11 @@ __T
 // provideCompletionItems (Node.js)
 (async () => {
 	const lsp = Parser.createLanguageService({}),
-		wikitext = `<p style=user-select:none;us>
-<templatedata>{"d":""}</templatedata>`;
+		wikitext = String.raw`<p style=user-select:none;us>
+<templatedata>{"d":""}</templatedata>
+__T
+{{ #Ifexp
+<score>\rel</score>`;
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(wikitext, {line: 0, character: 11}))
 			?.filter(({label}) => label.startsWith('us'))
@@ -658,6 +675,71 @@ __T
 						end: {line: 1, character: 18},
 					},
 					newText: '"description"',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 2, character: 3}))
+			?.filter(({label}) => /^__t/iu.test(label)),
+		[
+			{
+				label: '__toc__',
+				kind: 'Constant',
+				textEdit: {
+					range: {
+						start: {line: 2, character: 0},
+						end: {line: 2, character: 3},
+					},
+					newText: '__toc__',
+				},
+				documentation: {
+					kind: 'markdown',
+					value: `Places a table of contents at the word's current position (overriding \`__NOTOC__\`). If this is used multiple times, the table of contents will appear at the first word's position.`,
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 3, character: 9}))
+			?.filter(({label}) => /^#ifexp/iu.test(label)),
+		[
+			{
+				label: '#ifexpr',
+				kind: 'Function',
+				textEdit: {
+					range: {
+						start: {line: 3, character: 3},
+						end: {line: 3, character: 9},
+					},
+					newText: '#ifexpr',
+				},
+				documentation: {
+					kind: 'markdown',
+					value: `This function evaluates a mathematical expression and returns one of two strings depending on the boolean value of the result.
+
+The \`expression\` input is evaluated exactly as for \`#expr\`, with the same operators being available. The output is then evaluated as a boolean expression.
+
+An empty input expression evaluates to \`false\`.
+
+An empty or wrong input expression (an error message is treated as an empty string; it is not equal to zero, so we get \`value if true\`).`,
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 4, character: 11}))
+			?.filter(({label}) => /^\\rel/iu.test(label)),
+		[
+			{
+				label: String.raw`\relative`,
+				kind: 'Function',
+				textEdit: {
+					range: {
+						start: {line: 4, character: 7},
+						end: {line: 4, character: 11},
+					},
+					newText: String.raw`\relative`,
 				},
 			},
 		],
@@ -1568,6 +1650,7 @@ http://a]
 
 ```js
 // provideDiagnostics (Node.js)
+var {execSync} = require('child_process');
 (async () => {
 	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
@@ -1640,6 +1723,52 @@ http://a]
 			},
 		],
 	);
+	try {
+		lsp.lilypond = execSync('which lilypond', {encoding: 'utf8'}).trim();
+		assert.deepStrictEqual(
+			await lsp.provideDiagnostics("<score raw>{ c'4 e'5 g' }</score>"),
+			[
+				{
+					range: {
+						start: {line: 0, character: 19},
+						end: {line: 0, character: 19},
+					},
+					severity: 1,
+					source: 'LilyPond',
+					message: 'not a duration',
+				},
+			],
+		);
+		assert.deepStrictEqual(
+			await lsp.provideDiagnostics(String.raw`<score>\score {
+\relative c'
+}</score>`),
+			[
+				{
+					range: {
+						start: {line: 0, character: 7},
+						end: {line: 0, character: 7},
+					},
+					severity: 1,
+					source: 'LilyPond',
+					message: String.raw`Missing music in \score`,
+				},
+				{
+					range: {
+						start: {line: 0, character: 7},
+						end: {line: 0, character: 7},
+					},
+					severity: 1,
+					source: 'LilyPond',
+					message: String.raw`syntax error, unexpected \score, expecting '}'`,
+				},
+			],
+		);
+	} catch (e) {
+		if (e instanceof assert.AssertionError) {
+			throw e;
+		}
+	}
 })();
 ```
 

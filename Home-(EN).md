@@ -49,21 +49,21 @@ npm i wikilint
 You can download the code via CDN, for example:
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle.lsp.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
 <!-- Excluding the language services -->
 <script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle.min.js"></script>
 <!-- ECMAScript 2016 (ES7) and excluding the language services -->
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle.es7.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle-es7.min.js"></script>
 ```
 
 or
 
 ```html
-<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.lsp.js"></script>
+<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
 <!-- Excluding the language services -->
 <script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.min.js"></script>
 <!-- ECMAScript 2016 (ES7) and excluding the language services -->
-<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.es7.js"></script>
+<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle-es7.min.js"></script>
 ```
 
 For more browser extensions, please refer to the corresponding [documentation](./Browser-%28EN%29).
