@@ -81,7 +81,6 @@ assert.strictEqual(title.ns, 10);
 ```js
 // ns (main)
 var title;
-Parser.config = 'zhwiki';
 Parser.getConfig();
 Parser.config.interwiki.push('mw');
 title = Parser.normalizeTitle('mw:File:a');
@@ -220,7 +219,6 @@ Interwiki prefix of the title. Note that it does not contain `:` and will be emp
 // interwiki (main)
 var title;
 assert.strictEqual(Parser.normalizeTitle('mw:Main Page', 0).interwiki, '');
-Parser.config = 'zhwiki';
 Parser.getConfig();
 Parser.config.interwiki.push('mw', 'metawiki');
 title = Parser.normalizeTitle('mw:Main Page');
@@ -268,7 +266,7 @@ assert.strictEqual(title.getUrl(), '/wiki/D#C');
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.12.0*
+*version added: 1.12.2*
 
 **returns**: `[boolean, string]`  
 Check if the title is a redirection and get the target title.

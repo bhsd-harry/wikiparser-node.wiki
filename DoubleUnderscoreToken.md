@@ -1,6 +1,6 @@
 - [简介](#简介)
 - [Properties](#properties)
-	- [name](#name)
+	- [name ✅](#name)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
 
@@ -12,7 +12,7 @@
 
 状态开关。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
 
@@ -22,7 +22,7 @@
 小写的状态开关名，只读。
 
 ```js
-// name (main)
+// name
 var {firstChild} = Parser.parse('__NOTOC__');
 assert.equal(firstChild, '__NOTOC__');
 assert.strictEqual(firstChild.name, 'notoc');

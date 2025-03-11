@@ -143,8 +143,6 @@ Set inter-language link.
 ```js
 // setLangLink (main)
 var firstChild;
-// Interwiki prefixes depend on the specific settings of each MediaWiki site
-Parser.config = 'moegirl';
 Parser.getConfig();
 Parser.config.interwiki.push('en');
 ({firstChild} = Parser.parse('[[a]]'));

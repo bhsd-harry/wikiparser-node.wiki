@@ -81,7 +81,6 @@ assert.strictEqual(title.ns, 10);
 ```js
 // ns (main)
 var title;
-Parser.config = 'zhwiki';
 Parser.getConfig();
 Parser.config.interwiki.push('mw');
 title = Parser.normalizeTitle('mw:File:a');
@@ -220,7 +219,6 @@ assert.equal(title, 'A.json');
 // interwiki (main)
 var title;
 assert.strictEqual(Parser.normalizeTitle('mw:Main Page', 0).interwiki, '');
-Parser.config = 'zhwiki';
 Parser.getConfig();
 Parser.config.interwiki.push('mw', 'metawiki');
 title = Parser.normalizeTitle('mw:Main Page');
@@ -268,7 +266,7 @@ assert.strictEqual(title.getUrl(), '/wiki/D#C');
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.12.0*
+*加入的版本：1.12.2*
 
 **returns**: `[boolean, string]`  
 检测标题是否是一个重定向，并获取目标标题。

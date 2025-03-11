@@ -143,7 +143,6 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```js
 // setLangLink (main)
 var firstChild;
-Parser.config = 'moegirl'; // 跨语言链接依赖每个MediaWiki站点具体的设定
 Parser.getConfig();
 Parser.config.interwiki.push('en');
 ({firstChild} = Parser.parse('[[a]]'));

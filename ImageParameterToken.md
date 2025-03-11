@@ -14,6 +14,7 @@
 	- [getValue ✅](#getvalue)
 	- [cloneNode](#clonenode)
 	- [setValue](#setvalue)
+	- [getUrl](#geturl)
 
 </details>
 
@@ -242,6 +243,26 @@ thumbnail.setValue(false);
 width.setValue('x100');
 assert.strictEqual(thumbnail.parentNode, undefined);
 assert.equal(width, 'x100px');
+```
+
+</details>
+
+## getUrl
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.11.0*
+
+**returns**: `string` URL  
+图片链接。
+
+```js
+// getUrl (main)
+var link = Parser.parse('[[file:a|link=//a]]')
+	.querySelector('image-parameter');
+assert.equal(link, 'link=//a');
+assert.strictEqual(link.getUrl(), 'https://a/');
 ```
 
 </details>

@@ -111,7 +111,6 @@ assert.equal(firstChild, '[[A#b]]');
 ```js
 // interwiki (main)
 var firstChild;
-Parser.config = 'moegirl'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 Parser.getConfig();
 Parser.config.interwiki.push('zhwp', 'enwp');
 ({firstChild} = Parser.parse('[[zhwp:a#b]]'));
@@ -328,7 +327,6 @@ assert.equal(firstChild, '[[a|c]]');
 ```js
 // toHtml (main)
 var firstChild, lastChild;
-Parser.config = 'enwiki';
 Parser.getConfig();
 Parser.config.interwiki.push('mw');
 ({firstChild, lastChild} = Parser.parse('[[mw:"?| c ]][[ #< ]]'));

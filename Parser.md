@@ -203,8 +203,6 @@ assert.ok(!title.valid);
 ```js
 // normalizeTitle (main)
 var title;
-// 跨维基前缀依赖每个MediaWiki站点具体的设定
-Parser.config = 'moegirl';
 Parser.getConfig();
 Parser.config.interwiki.push('zhwp');
 title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
@@ -271,7 +269,6 @@ assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
 
 ```js
 // isInterwiki (main)
-Parser.config = 'zhwiki'; // 跨维基前缀依赖每个MediaWiki站点具体的设定
 Parser.getConfig();
 Parser.config.interwiki.push('mw');
 assert.deepStrictEqual(

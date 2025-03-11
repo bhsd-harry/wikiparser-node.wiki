@@ -2,6 +2,7 @@
 - [Properties](#properties)
 	- [level ✅](#level)
 	- [innerText](#innertext)
+	- [id](#id)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
@@ -54,6 +55,25 @@ assert.equal(firstChild, '==a==');
 assert.strictEqual(firstChild.innerText, 'a');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '==b==');
+```
+
+</details>
+
+## id
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.12.4*
+
+**type**: `string`  
+标题的id属性，只读。
+
+```js
+// id (main)
+var {firstChild} = Parser.parse('==a==');
+assert.equal(firstChild, '==a==');
+assert.strictEqual(firstChild.id, 'a');
 ```
 
 </details>

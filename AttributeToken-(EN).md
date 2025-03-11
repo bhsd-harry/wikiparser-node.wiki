@@ -119,7 +119,8 @@ xml:lang=zh
 tabindex="1"
 align=center
 style="cursor:url('cursor.png')>`)
-	.querySelectorAll('html-attr');
+		.querySelectorAll('html-attr'),
+	attr;
 assert.equal(lang, 'xml:lang=zh');
 assert.equal(tabindex, 'tabindex="1"');
 assert.equal(align, 'align=center');
@@ -211,6 +212,22 @@ assert.deepStrictEqual(style.lint(), [
 		endLine: 4,
 		endCol: 31,
 		endIndex: 72,
+	},
+]);
+
+attr = Parser.parse('<p dir=unknown>').querySelector('html-attr');
+assert.equal(attr, 'dir=unknown');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'illegal-attr',
+		severity: 'warning',
+		message: 'illegal attribute value',
+		startLine: 0,
+		startCol: 7,
+		startIndex: 7,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
 	},
 ]);
 ```

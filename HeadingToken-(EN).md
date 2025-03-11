@@ -2,6 +2,7 @@
 - [Properties](#properties)
 	- [level ✅](#level)
 	- [innerText](#innertext)
+	- [id](#id)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
@@ -54,6 +55,25 @@ assert.equal(firstChild, '==a==');
 assert.strictEqual(firstChild.innerText, 'a');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '==b==');
+```
+
+</details>
+
+## id
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.12.4*
+
+**type**: `string`  
+The id attribute of the header, read-only.
+
+```js
+// id (main)
+var {firstChild} = Parser.parse('==a==');
+assert.equal(firstChild, '==a==');
+assert.strictEqual(firstChild.id, 'a');
 ```
 
 </details>

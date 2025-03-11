@@ -20,6 +20,7 @@
 	- [solveConst](#solveconst)
 	- [flatten](#flatten)
 	- [toHtml](#tohtml)
+	- [buildLists](#buildlists)
 
 </details>
 

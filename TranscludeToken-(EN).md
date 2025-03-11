@@ -351,6 +351,8 @@ assert.deepStrictEqual(
 <details>
 	<summary>✅ Expand</summary>
 
+*version added: 1.16.4*
+
 **returns**: `[string, string]`  
 Get the module name and the function name.
 

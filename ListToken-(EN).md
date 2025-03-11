@@ -24,6 +24,8 @@ List at the start of the line. This class inherits all the properties and method
 
 ## indent
 
+*version added: 1.16.5*
+
 **type**: `number`  
 Indentation.
 

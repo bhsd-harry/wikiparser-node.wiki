@@ -206,8 +206,6 @@ assert.ok(!title.valid);
 ```js
 // normalizeTitle (main)
 var title;
-// Interwiki prefixes depend on the specific settings of each MediaWiki site
-Parser.config = 'moegirl';
 Parser.getConfig();
 Parser.config.interwiki.push('zhwp');
 title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
@@ -274,8 +272,6 @@ Determine whether it is an [interwiki link](https://www.mediawiki.org/wiki/Manua
 
 ```js
 // isInterwiki (main)
-// Interwiki prefixes depend on the specific settings of each MediaWiki site
-Parser.config = 'zhwiki';
 Parser.getConfig();
 Parser.config.interwiki.push('mw');
 assert.deepStrictEqual(

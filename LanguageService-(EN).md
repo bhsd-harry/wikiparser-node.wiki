@@ -22,6 +22,7 @@
 	- [provideInlayHints 🌐](#provideinlayhints)
 	- [provideCodeAction](#providecodeaction)
 	- [provideDocumentSymbols](#providedocumentsymbols)
+	- [setTargetWikipedia](#settargetwikipedia)
 
 </details>
 
@@ -43,6 +44,8 @@ All of the following properties and methods are available in the [Mini](./Home-%
 
 <details>
 	<summary>🌐 Expand</summary>
+
+*version added: 1.17.1*
 
 **type**: `boolean`  
 Whether to parse for transclusion, default is `true`.
@@ -178,6 +181,25 @@ List all color references found in the document.
 })();
 ```
 
+```js
+// provideDocumentColors (Node.js)
+(async () => {
+	const lsp = Parser.createLanguageService({});
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(() => [], '{|style=color:red'),
+		[
+			{
+				range: {
+					start: {line: 0, character: 14},
+					end: {line: 0, character: 17},
+				},
+				color: {red: 1, green: 0, blue: 0, alpha: 1},
+			},
+		],
+	);
+})();
+```
+
 </details>
 
 ## provideColorPresentations
@@ -253,7 +275,7 @@ __T
 <ref n
 <p Da
 {{ c | ca= | CC = }}
-{| style=
+{| style="" dir=l
 `;
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(wikitext, {line: 1, character: 3}))
@@ -591,6 +613,23 @@ __T
 						end: {line: 15, character: 5},
 					},
 					newText: 'style',
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 15, character: 17}))
+			?.filter(({label}) => label.startsWith('l')),
+		[
+			{
+				label: 'ltr',
+				kind: 'Value',
+				textEdit: {
+					range: {
+						start: {line: 15, character: 16},
+						end: {line: 15, character: 17},
+					},
+					newText: 'ltr',
 				},
 			},
 		],
@@ -1899,6 +1938,32 @@ Syntax: content\-box | border\-box
 			},
 		},
 	);
+	assert.deepStrictEqual(
+		await lsp.provideHover(wikitext, {line: 5, character: 1}),
+		{
+			contents: {
+				kind: 'markdown',
+				value: 'The p element represents a paragraph.',
+			},
+			range: {
+				start: {line: 5, character: 0},
+				end: {line: 5, character: 2},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.provideHover(wikitext, {line: 5, character: 3}),
+		{
+			contents: {
+				kind: 'markdown',
+				value: `Contains [CSS](https://developer.mozilla.org/docs/Web/CSS) styling declarations to be applied to the element. Note that it is recommended for styles to be defined in a separate file or files. This attribute and the [\`<style>\`](https://developer.mozilla.org/docs/Web/HTML/Element/style "The HTML <style> element contains style information for a document, or part of a document.") element have mainly the purpose of allowing for quick styling, for example for testing purposes.`,
+			},
+			range: {
+				start: {line: 5, character: 3},
+				end: {line: 5, character: 8},
+			},
+		},
+	);
 })();
 ```
 
@@ -2246,6 +2311,30 @@ y }} z
 				],
 			},
 		],
+	);
+})();
+```
+
+</details>
+
+## setTargetWikipedia
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.18.1*
+
+**param**: `string` The URL of the target Wikipedia.  
+Update the parser configuration to target a specific **Wikipedia**. Not applicable to other MediaWiki sites.
+
+```js
+// setTargetWikipedia (Node.js)
+(async () => {
+	const lsp = Parser.createLanguageService({});
+	await lsp.setTargetWikipedia('https://en.wikipedia.org');
+	assert.strictEqual(
+		lsp.config.articlePath,
+		'https://en.wikipedia.org/wiki/',
 	);
 })();
 ```

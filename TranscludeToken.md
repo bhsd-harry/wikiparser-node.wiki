@@ -351,6 +351,8 @@ assert.deepStrictEqual(
 <details>
 	<summary>✅ 展开</summary>
 
+*加入的版本：1.16.4*
+
 **returns**: `[string, string]`  
 获取模块名和函数名。
 
