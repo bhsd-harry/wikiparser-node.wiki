@@ -29,10 +29,13 @@ Parse configuration.
 **property**: `nsid` namespace IDs  
 **type**: `Record<string, number>`  
 
+**property**: `functionHook` parser functions  
+**type**: `string[]`  
+
 **property**: `variable` variables  
 **type**: `string[]`  
 
-**property**: `parserFunction` parser functions  
+**property**: `parserFunction` variables or parser functions  
 **type**: `[Record<string, string>, Record<string, string>, string[], string[]]`  
 
 **property**: `doubleUnderscore` behavior switches  

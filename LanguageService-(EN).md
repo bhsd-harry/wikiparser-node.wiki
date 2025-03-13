@@ -913,6 +913,7 @@ News:e
 <q cite = "HTTPS://G/G">
 [[file:a|link=a]]
 [[file:a|link=//a]]
+{{filepath: h }}
 `,
 		results = [
 			{
@@ -1013,6 +1014,13 @@ News:e
 					end: {line: 12, character: 17},
 				},
 				target: 'https://a/',
+			},
+			{
+				range: {
+					start: {line: 13, character: 11},
+					end: {line: 13, character: 14},
+				},
+				target: 'https://mediawiki.org/wiki/File%3AH',
 			},
 		].reverse();
 	Parser.getConfig();
@@ -1352,7 +1360,6 @@ Test the validity of a rename operation at a given location.
 		wikitext = `
 {{{ a }}}
 {{ b }}
-{{ PAGENAME }}
 [[ :file:d ]]
 {{ e | e = }}
 <ref group = f name = f > </ref>
@@ -1375,35 +1382,28 @@ Test the validity of a rename operation at a given location.
 		await lsp.resolveRenameLocation(wikitext, {line: 3, character: 4}),
 		{
 			start: {line: 3, character: 2},
-			end: {line: 3, character: 12},
+			end: {line: 3, character: 11},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 4, character: 4}),
+		await lsp.resolveRenameLocation(wikitext, {line: 4, character: 8}),
 		{
-			start: {line: 4, character: 2},
-			end: {line: 4, character: 11},
+			start: {line: 4, character: 6},
+			end: {line: 4, character: 9},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 5, character: 8}),
+		await lsp.resolveRenameLocation(wikitext, {line: 5, character: 23}),
 		{
-			start: {line: 5, character: 6},
-			end: {line: 5, character: 9},
+			start: {line: 5, character: 22},
+			end: {line: 5, character: 23},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 6, character: 23}),
+		await lsp.resolveRenameLocation(wikitext, {line: 5, character: 14}),
 		{
-			start: {line: 6, character: 22},
-			end: {line: 6, character: 23},
-		},
-	);
-	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 6, character: 14}),
-		{
-			start: {line: 6, character: 13},
-			end: {line: 6, character: 14},
+			start: {line: 5, character: 13},
+			end: {line: 5, character: 14},
 		},
 	);
 })();
@@ -1431,8 +1431,6 @@ Compute a change for a document-wide rename of a symbol.
 {{{a|}}}
 {{ b }}
 {{ : template : b |b=}}
-{{ PAGENAME }}
-{{PAGENAME:c}}
 [[ file : d | thumb ]]
 [[ :file:d ]]
 {{ e | e = }}
@@ -1488,41 +1486,14 @@ Compute a change for a document-wide rename of a symbol.
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(
-			wikitext,
-			{line: 5, character: 4},
-			'PAGENAMEE',
-		),
+		await lsp.provideRenameEdits(wikitext, {line: 6, character: 4}, 'x'),
 		{
 			changes: {
 				'': [
-					{
-						range: {
-							start: {line: 5, character: 2},
-							end: {line: 5, character: 12},
-						},
-						newText: 'PAGENAMEE',
-					},
 					{
 						range: {
 							start: {line: 6, character: 2},
-							end: {line: 6, character: 10},
-						},
-						newText: 'PAGENAMEE',
-					},
-				].reverse(),
-			},
-		},
-	);
-	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 8, character: 4}, 'x'),
-		{
-			changes: {
-				'': [
-					{
-						range: {
-							start: {line: 8, character: 2},
-							end: {line: 8, character: 11},
+							end: {line: 6, character: 11},
 						},
 						newText: 'x',
 					},
@@ -1531,21 +1502,21 @@ Compute a change for a document-wide rename of a symbol.
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 9, character: 8}, 'x'),
+		await lsp.provideRenameEdits(wikitext, {line: 7, character: 8}, 'x'),
 		{
 			changes: {
 				'': [
 					{
 						range: {
-							start: {line: 9, character: 6},
-							end: {line: 9, character: 9},
+							start: {line: 7, character: 6},
+							end: {line: 7, character: 9},
 						},
 						newText: 'x',
 					},
 					{
 						range: {
-							start: {line: 10, character: 13},
-							end: {line: 10, character: 14},
+							start: {line: 8, character: 13},
+							end: {line: 8, character: 14},
 						},
 						newText: 'x',
 					},
@@ -1554,21 +1525,21 @@ Compute a change for a document-wide rename of a symbol.
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 11, character: 23}, 'x'),
+		await lsp.provideRenameEdits(wikitext, {line: 9, character: 23}, 'x'),
 		{
 			changes: {
 				'': [
 					{
 						range: {
-							start: {line: 11, character: 22},
-							end: {line: 11, character: 23},
+							start: {line: 9, character: 22},
+							end: {line: 9, character: 23},
 						},
 						newText: 'x',
 					},
 					{
 						range: {
-							start: {line: 12, character: 30},
-							end: {line: 12, character: 33},
+							start: {line: 10, character: 30},
+							end: {line: 10, character: 33},
 						},
 						newText: 'x',
 					},
@@ -1577,28 +1548,28 @@ Compute a change for a document-wide rename of a symbol.
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 11, character: 14}, 'x'),
+		await lsp.provideRenameEdits(wikitext, {line: 9, character: 14}, 'x'),
 		{
 			changes: {
 				'': [
 					{
 						range: {
-							start: {line: 11, character: 13},
-							end: {line: 11, character: 14},
+							start: {line: 9, character: 13},
+							end: {line: 9, character: 14},
 						},
 						newText: 'x',
 					},
 					{
 						range: {
-							start: {line: 12, character: 14},
-							end: {line: 12, character: 17},
+							start: {line: 10, character: 14},
+							end: {line: 10, character: 17},
 						},
 						newText: 'x',
 					},
 					{
 						range: {
-							start: {line: 13, character: 20},
-							end: {line: 13, character: 21},
+							start: {line: 11, character: 20},
+							end: {line: 11, character: 21},
 						},
 						newText: 'x',
 					},

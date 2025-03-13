@@ -29,10 +29,13 @@
 **property**: `nsid` 命名空间编号  
 **type**: `Record<string, number>`  
 
+**property**: `functionHook` 解析器函数名  
+**type**: `string[]`  
+
 **property**: `variable` 变量名  
 **type**: `string[]`  
 
-**property**: `parserFunction` 解析器函数  
+**property**: `parserFunction` 变量或解析器函数  
 **type**: `[Record<string, string>, Record<string, string>, string[], string[]]`  
 
 **property**: `doubleUnderscore` 状态开关  
