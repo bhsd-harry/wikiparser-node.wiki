@@ -184,16 +184,28 @@ assert.strictEqual(lsp.provideDiagnostics, undefined);
 ```js
 // provideDocumentColors (Node.js)
 (async () => {
+	const rgba = (await import('color-rgba')).default;
 	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		await lsp.provideDocumentColors(() => [], '{|style=color:red'),
+		await lsp.provideDocumentColors(
+			rgba,
+			`<p style="color:<!---->blue">
+{|style=color:red`,
+		),
 		[
 			{
 				range: {
-					start: {line: 0, character: 14},
-					end: {line: 0, character: 17},
+					start: {line: 1, character: 14},
+					end: {line: 1, character: 17},
 				},
 				color: {red: 1, green: 0, blue: 0, alpha: 1},
+			},
+			{
+				range: {
+					start: {line: 0, character: 23},
+					end: {line: 0, character: 27},
+				},
+				color: {red: 0, green: 0, blue: 1, alpha: 1},
 			},
 		],
 	);
