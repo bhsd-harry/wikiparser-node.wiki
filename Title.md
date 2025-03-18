@@ -3,23 +3,23 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [valid ✅](#valid)
-	- [ns ✅](#ns)
+	- [extension ✅](#extension)
 	- [fragment ✅](#fragment)
+	- [interwiki](#interwiki)
 	- [main ✅](#main)
+	- [ns ✅](#ns)
 	- [prefix ✅](#prefix)
 	- [title ✅](#title)
-	- [extension ✅](#extension)
-	- [interwiki](#interwiki)
+	- [valid ✅](#valid)
 - [Methods](#methods)
-	- [getUrl ✅](#geturl)
-	- [getRedirection](#getredirection)
 	- [autoConvert](#autoconvert)
-	- [toSubjectPage](#tosubjectpage)
-	- [toTalkPage](#totalkpage)
+	- [getRedirection](#getredirection)
+	- [getUrl ✅](#geturl)
 	- [isTalkPage](#istalkpage)
 	- [toBasePage](#tobasepage)
 	- [toRootPage](#torootpage)
+	- [toSubjectPage](#tosubjectpage)
+	- [toTalkPage](#totalkpage)
 
 </details>
 
@@ -35,58 +35,30 @@ Title 对象由 [Parser.normalizeTitle](./Parser#normalizetitle) 方法生成，
 
 # Properties
 
-## valid
+## extension
 
 <details>
 	<summary>✅ 展开</summary>
 
-**type**: `boolean`  
-标题是否符合 [MediaWiki 规则](https://www.mediawiki.org/wiki/Manual:PAGENAMEE_encoding)。
+*加入的版本：1.1.0*
+
+**type**: `string | undefined`  
+小写的扩展名。
 
 ```js
-// valid
-assert.ok(!Parser.normalizeTitle('').valid);
-assert.ok(!Parser.normalizeTitle('<').valid);
-assert.ok(!Parser.normalizeTitle('&#60;').valid);
-assert.ok(
-	!Parser.normalizeTitle('%3C', 0, false, undefined, false, true).valid,
-);
-assert.ok(!Parser.normalizeTitle('#a').valid);
-assert.ok(Parser.normalizeTitle('a#a<').valid);
-assert.ok(!Parser.normalizeTitle('&amp;nbsp;').valid);
-assert.ok(
-	!Parser.normalizeTitle('&#x25;25', 0, false, undefined, false, true).valid,
-);
-```
-
-</details>
-
-## ns
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `number`  
-[命名空间](https://www.mediawiki.org/wiki/Help:Namespaces)编号。
-
-```js
-// ns
-var title;
-assert.strictEqual(Parser.normalizeTitle(':File:a').ns, 6);
-assert.strictEqual(Parser.normalizeTitle('File:a', 10).ns, 6);
-title = Parser.normalizeTitle('A', 10);
-assert.strictEqual(title.ns, 10);
+// extension
+assert.strictEqual(Parser.normalizeTitle('A.CSS').extension, 'css');
 ```
 
 ```js
-// ns (main)
-var title;
-Parser.getConfig();
-Parser.config.interwiki.push('mw');
-title = Parser.normalizeTitle('mw:File:a');
-assert.strictEqual(title.ns, 6);
-title.ns = 0;
-assert.equal(title, 'mw:A');
+// extension (main)
+var title = Parser.normalizeTitle('A.CSS');
+title.extension = 'JS';
+assert.equal(title, 'A.JS');
+title.extension = undefined;
+assert.equal(title, 'A');
+title.extension = 'json';
+assert.equal(title, 'A.json');
 ```
 
 </details>
@@ -101,10 +73,8 @@ assert.equal(title, 'mw:A');
 
 ```js
 // fragment
-var title;
 assert.strictEqual(Parser.normalizeTitle('Wikitext').fragment, undefined);
-title = Parser.normalizeTitle('#%3C');
-assert.strictEqual(title.fragment, '<');
+assert.strictEqual(Parser.normalizeTitle('#  %3C ').fragment, '_<');
 ```
 
 ```js
@@ -115,94 +85,6 @@ title.fragment = 'a%20 b&nbsp;';
 assert.equal(title, 'A#a_b');
 title.fragment = undefined;
 assert.equal(title, 'A');
-```
-
-</details>
-
-## main
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `string`  
-不含命名空间的标题主体部分。注意首字母将大写且下划线被替换为空格。
-
-```js
-// main
-var title = Parser.normalizeTitle('template:birth_ date');
-assert.strictEqual(title.main, 'Birth date');
-title.main = 'birth_month';
-assert.strictEqual(title.main, 'Birth month');
-```
-
-</details>
-
-## prefix
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `string`  
-命名空间标准前缀，只读。
-
-```js
-// prefix
-assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
-```
-
-</details>
-
-## title
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `string`  
-规范的完整标题，只读。注意首字母将大写且空格被替换为下划线。
-
-```js
-// title
-assert.strictEqual(
-	Parser.normalizeTitle(
-		'file:a _%26#x25;',
-		0,
-		false,
-		undefined,
-		false,
-		false,
-		true,
-	).title,
-	'File:A_%',
-);
-```
-
-</details>
-
-## extension
-
-<details>
-	<summary>✅ 展开</summary>
-
-*加入的版本：1.1.0*
-
-**type**: `string | undefined`  
-小写的扩展名。
-
-```js
-// extension
-var title = Parser.normalizeTitle('A.CSS');
-assert.strictEqual(title.extension, 'css');
-```
-
-```js
-// extension (main)
-var title = Parser.normalizeTitle('A.CSS');
-title.extension = 'js';
-assert.equal(title, 'A.js');
-title.extension = undefined;
-assert.equal(title, 'A');
-title.extension = 'json';
-assert.equal(title, 'A.json');
 ```
 
 </details>
@@ -229,7 +111,180 @@ assert.equal(title, 'metawiki:Main_Page');
 
 </details>
 
+## main
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string`  
+不含命名空间的标题主体部分。注意首字母将大写且下划线被替换为空格。
+
+```js
+// main
+var title = Parser.normalizeTitle('template:birth_ date:mm');
+assert.strictEqual(title.main, 'Birth date:mm');
+title.main = 'birth_month';
+assert.strictEqual(title.main, 'Birth month');
+```
+
+</details>
+
+## ns
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `number`  
+[命名空间](https://www.mediawiki.org/wiki/Help:Namespaces)编号。
+
+```js
+// ns
+assert.strictEqual(Parser.normalizeTitle(':File:a', 10).ns, 6);
+assert.strictEqual(Parser.normalizeTitle('File:a', 10).ns, 6);
+assert.strictEqual(Parser.normalizeTitle('A', 10).ns, 10);
+assert.strictEqual(Parser.normalizeTitle('../a', 10).ns, 0);
+```
+
+```js
+// ns (main)
+var title;
+Parser.getConfig();
+Parser.config.interwiki.push('mw');
+title = Parser.normalizeTitle('mw:File:a');
+assert.strictEqual(title.ns, 6);
+title.ns = 0;
+assert.equal(title, 'mw:A');
+```
+
+</details>
+
+## prefix
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string`  
+命名空间标准前缀，只读。
+
+```js
+// prefix
+assert.strictEqual(Parser.normalizeTitle('A').prefix, '');
+assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
+```
+
+```js
+// prefix (main)
+Parser.getConfig();
+Parser.config.interwiki.push('mw');
+assert.strictEqual(Parser.normalizeTitle('mw:user:a').prefix, 'User:');
+```
+
+</details>
+
+## title
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string`  
+规范的完整标题，只读。注意首字母将大写且空格被替换为下划线。
+
+```js
+// title
+assert.strictEqual(
+	Parser.normalizeTitle('user talk:a b').title,
+	'User_talk:A_b',
+);
+```
+
+```js
+// title (main)
+Parser.conversionTable.set('漢', '汉');
+assert.strictEqual(Parser.normalizeTitle('漢').title, '汉');
+Parser.redirects.set('汉', 'Chinese#Chinese');
+assert.strictEqual(Parser.normalizeTitle('漢').title, 'Chinese');
+Parser.config.interwiki.push('mw');
+assert.strictEqual(Parser.normalizeTitle('mw:a').title, 'mw:A');
+```
+
+</details>
+
+## valid
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `boolean`  
+标题是否符合 [MediaWiki 规则](https://www.mediawiki.org/wiki/Manual:PAGENAMEE_encoding)。
+
+```js
+// valid
+assert.ok(!Parser.normalizeTitle('').valid);
+assert.ok(!Parser.normalizeTitle('#a').valid);
+assert.ok(!Parser.normalizeTitle('<').valid);
+assert.ok(!Parser.normalizeTitle('&#60;').valid);
+assert.ok(!Parser.normalizeTitle('%3c').valid);
+assert.ok(Parser.normalizeTitle('a#a<').valid);
+assert.ok(!Parser.normalizeTitle('&amp;nbsp;').valid);
+assert.ok(!Parser.normalizeTitle('&#x25;25').valid);
+assert.ok(!Parser.normalizeTitle('::a').valid);
+assert.ok(Parser.normalizeTitle(':a').valid);
+assert.ok(!Parser.normalizeTitle('./a').valid);
+assert.ok(!Parser.normalizeTitle('a/..').valid);
+assert.ok(Parser.normalizeTitle('../a').valid);
+assert.ok(!Parser.normalizeTitle('<nowiki/>a').valid);
+assert.ok(Parser.normalizeTitle('{{a}}').valid);
+assert.ok(!Parser.normalizeTitle('{{!}}').valid);
+```
+
+</details>
+
 # Methods
+
+## autoConvert
+
+<details>
+	<summary>展开</summary>
+
+执行单向转换。这会修改 [`main`](#main) 属性。
+
+```js
+// autoConvert (main)
+var title;
+Parser.conversionTable.set('頁', '页');
+Parser.conversionTable.set('首頁', 'Main page');
+title = Parser.normalizeTitle('首頁');
+title.autoConvert();
+assert.strictEqual(title.main, 'Main page');
+```
+
+</details>
+
+## getRedirection
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.12.2*
+
+**returns**: `[boolean, string]`  
+检测标题是否是一个重定向，并获取目标标题。
+
+```js
+// getRedirection (main)
+var title;
+Parser.redirects.set('File:A', 'File:B');
+title = Parser.normalizeTitle('media:a');
+assert.deepStrictEqual(title.getRedirection(), [true, 'Media:B']);
+Parser.conversionTable.set('漢', '汉');
+Parser.redirects.set('汉', 'Chinese#Chinese');
+title = Parser.normalizeTitle('漢');
+assert.deepStrictEqual(title.getRedirection(), [true, 'Chinese']);
+title = Parser.normalizeTitle('c');
+assert.deepStrictEqual(title.getRedirection(), [false, 'C']);
+```
+
+</details>
 
 ## getUrl
 
@@ -261,87 +316,6 @@ assert.strictEqual(title.getUrl(), '/wiki/D#C');
 
 </details>
 
-## getRedirection
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本：1.12.2*
-
-**returns**: `[boolean, string]`  
-检测标题是否是一个重定向，并获取目标标题。
-
-```js
-// getRedirection (main)
-var title;
-Parser.redirects.set('File:A', 'File:B');
-title = Parser.normalizeTitle('media:a');
-assert.deepStrictEqual(title.getRedirection(), [true, 'Media:B']);
-Parser.conversionTable.set('漢', '汉');
-Parser.redirects.set('汉', 'Chinese');
-title = Parser.normalizeTitle('漢');
-assert.deepStrictEqual(title.getRedirection(), [true, 'Chinese']);
-title = Parser.normalizeTitle('c');
-assert.deepStrictEqual(title.getRedirection(), [false, 'C']);
-```
-
-</details>
-
-## autoConvert
-
-<details>
-	<summary>展开</summary>
-
-执行单向转换。这会修改 [`main`](#main) 属性。
-
-```js
-// autoConvert (main)
-var title;
-Parser.conversionTable.set('頁', '页');
-Parser.conversionTable.set('首頁', 'Main page');
-title = Parser.normalizeTitle('首頁');
-title.autoConvert();
-assert.strictEqual(title.main, 'Main page');
-```
-
-</details>
-
-## toSubjectPage
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本：1.1.0*
-
-切换为主页面。
-
-```js
-// toSubjectPage (main)
-var title = Parser.normalizeTitle('file talk:a.jpg');
-title.toSubjectPage();
-assert.equal(title, 'File:A.jpg');
-```
-
-</details>
-
-## toTalkPage
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本：1.1.0*
-
-切换为讨论页面。
-
-```js
-// toTalkPage (main)
-var title = Parser.normalizeTitle('file:a.jpg');
-title.toTalkPage();
-assert.equal(title, 'File_talk:A.jpg');
-```
-
-</details>
-
 ## isTalkPage
 
 <details>
@@ -355,6 +329,8 @@ assert.equal(title, 'File_talk:A.jpg');
 // isTalkPage (main)
 var title = Parser.normalizeTitle('file talk:a.jpg');
 assert.ok(title.isTalkPage());
+title = Parser.normalizeTitle('file:a.jpg');
+assert.ok(!title.isTalkPage());
 ```
 
 </details>
@@ -393,6 +369,42 @@ assert.equal(title, 'A');
 var title = Parser.normalizeTitle('A/AA/AAA');
 title.toRootPage();
 assert.equal(title, 'A');
+```
+
+</details>
+
+## toSubjectPage
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.1.0*
+
+切换为主页面。
+
+```js
+// toSubjectPage (main)
+var title = Parser.normalizeTitle('file talk:a.jpg');
+title.toSubjectPage();
+assert.equal(title, 'File:A.jpg');
+```
+
+</details>
+
+## toTalkPage
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.1.0*
+
+切换为讨论页面。
+
+```js
+// toTalkPage (main)
+var title = Parser.normalizeTitle('file:a.jpg');
+title.toTalkPage();
+assert.equal(title, 'File_talk:A.jpg');
 ```
 
 </details>

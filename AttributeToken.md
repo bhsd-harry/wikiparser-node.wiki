@@ -426,7 +426,7 @@ assert.strictEqual(title.toHtml(), 'title="c &quot;"');
 
 ```js
 // css (main)
-var root = Parser.parse(`<p style=margin:0;padding:0>`),
+var root = Parser.parse('<p style=margin:0;padding:0>'),
 	style = root.querySelector('html-attr');
 assert.equal(style, 'style=margin:0;padding:0');
 assert.strictEqual(style.css('margin'), '0');

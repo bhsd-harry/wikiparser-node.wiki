@@ -4,20 +4,21 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [config ✅](#config)
+	- [conversionTable](#conversiontable)
+	- [debugging](#debugging)
 	- [i18n ✅](#i18n)
+	- [redirects](#redirects)
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
-	- [conversionTable](#conversiontable)
-	- [redirects](#redirects)
+	- [templates](#templates)
 	- [viewOnly](#viewonly)
 	- [warning](#warning)
-	- [debugging](#debugging)
 - [Methods](#methods)
+	- [createLanguageService ✅](#createlanguageservice)
+	- [getConfig ✅](#getconfig)
+	- [isInterwiki](#isinterwiki)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
-	- [getConfig ✅](#getconfig)
-	- [createLanguageService ✅](#createlanguageservice)
-	- [isInterwiki](#isinterwiki)
 
 </details>
 
@@ -70,6 +71,32 @@ assert.deepStrictEqual(Parser.getConfig(), config);
 
 </details>
 
+## conversionTable
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `Map<string, string>`  
+Used to define unidirectional [language variant conversion](https://zh.wikipedia.org/wiki/Help:AC).
+
+```js
+// conversionTable (main)
+Parser.conversionTable.set('頁', '页');
+assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
+```
+
+</details>
+
+## debugging
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `boolean`  
+Whether to output debugging messages, defaults to `false`.
+
+</details>
+
 ## i18n
 
 <details>
@@ -87,6 +114,25 @@ assert.strictEqual(message, '未闭合的HTML注释');
 Parser.i18n = './i18n/zh-hans'; // Equivalent to the above using relative paths
 [{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
+```
+
+</details>
+
+## redirects
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `Map<string, string>`  
+Used to define [redirects](https://www.mediawiki.org/wiki/Help:Redirects). Note that the page name must be capitalized and spaces must be replaced with underscores.
+
+```js
+// redirects (main)
+var title;
+Parser.redirects.set('main_page', 'project : 首页#EN');
+title = Parser.normalizeTitle('main page');
+assert.strictEqual(title.title, 'Project:首页');
+assert.equal(title, 'Project:首页#EN');
 ```
 
 </details>
@@ -115,37 +161,20 @@ The absolute path or relative path to the directory of templates used by [`Token
 
 </details>
 
-## conversionTable
+## templates
 
 <details>
 	<summary>Expand</summary>
 
-**type**: `Map<string, string>`  
-Used to define unidirectional [language variant conversion](https://zh.wikipedia.org/wiki/Help:AC).
-
-```js
-// conversionTable (main)
-Parser.conversionTable.set('頁', '页');
-assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
-```
-
-</details>
-
-## redirects
-
-<details>
-	<summary>Expand</summary>
+*version added: 1.10.0*
 
 **type**: `Map<string, string>`  
-Used to define [redirects](https://www.mediawiki.org/wiki/Help:Redirects). Note that the page name must be capitalized and spaces must be replaced with underscores.
+Instead of [`Parser.templateDir`](#templatedir), the templates can also be manually added to this map. The key is the title of the template, and the value is the wikitext of the template.
 
 ```js
-// redirects (main)
-var title;
-Parser.redirects = new Map([['main_page', 'project : 首页#EN']]);
-title = Parser.normalizeTitle('main page');
-assert.strictEqual(title.title, 'Project:首页');
-assert.strictEqual(title.toString(), 'Project:首页#EN');
+// templates (main)
+Parser.templates.set('template:a', '1');
+assert.equal(Parser.parse('{{a}}').expand(), '1');
 ```
 
 </details>
@@ -172,17 +201,56 @@ Whether to output warning messages, defaults to `true`.
 
 </details>
 
-## debugging
+# Methods
+
+## createLanguageService
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.16.1*
+
+**param**: `object` The document object  
+**returns**: [`LanguageService`](./LanguageService-%28EN%29)  
+Create a language service task. Note that calling this method will automatically set [`viewOnly`](#viewonly) to `true`.
+
+</details>
+
+## getConfig
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: [`Config`](./types-%28EN%29#config)  
+Get the parsing configurations.
+
+</details>
+
+## isInterwiki
 
 <details>
 	<summary>Expand</summary>
 
-**type**: `boolean`  
-Whether to output debugging messages, defaults to `false`.
+**param**: `string` Interwiki link  
+**returns**: `RegExpExecArray | null`  
+Determine whether it is an [interwiki link](https://www.mediawiki.org/wiki/Manual:Interwiki). Note that when using the default parsing configurations, no interwiki information will be included.
+
+```js
+// isInterwiki (main)
+Parser.getConfig();
+Parser.config.interwiki.push('mw');
+assert.deepStrictEqual(
+	Parser.isInterwiki('mw :Main Page'),
+	Object.assign(['mw :', 'mw'], {
+		index: 0,
+		input: 'mw :Main Page',
+		groups: undefined,
+		indices: Object.assign([[0, 4], [0, 2]], {groups: undefined}),
+	}),
+);
+```
 
 </details>
-
-# Methods
 
 ## normalizeTitle
 
@@ -208,7 +276,7 @@ assert.ok(!title.valid);
 var title;
 Parser.getConfig();
 Parser.config.interwiki.push('zhwp');
-title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
+title = Parser.normalizeTitle('zhwp : 模板 : lang#參考資料');
 assert.equal(title, 'zhwp:Template:Lang#參考資料');
 ```
 
@@ -236,52 +304,13 @@ assert.equal(Parser.parse(wikitext, false, 'template').lastChild, ' [[b]] ');
 assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
 ```
 
-</details>
-
-## getConfig
-
-<details>
-	<summary>✅ Expand</summary>
-
-**returns**: [`Config`](./types-%28EN%29#config)  
-Get the parsing configurations.
-
-</details>
-
-## createLanguageService
-
-<details>
-	<summary>✅ Expand</summary>
-
-*version added: 1.16.1*
-
-**param**: `object` The document object  
-**returns**: [`LanguageService`](./LanguageService-%28EN%29)  
-Create a language service task. Note that calling this method will automatically set [`viewOnly`](#viewonly) to `true`.
-
-</details>
-
-## isInterwiki
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` Interwiki link  
-**returns**: `RegExpExecArray | null`  
-Determine whether it is an [interwiki link](https://www.mediawiki.org/wiki/Manual:Interwiki). Note that when using the default parsing configurations, no interwiki information will be included.
-
 ```js
-// isInterwiki (main)
-Parser.getConfig();
-Parser.config.interwiki.push('mw');
-assert.deepStrictEqual(
-	Parser.isInterwiki('mw :Main Page'),
-	Object.assign(['mw :', 'mw'], {
-		index: 0,
-		input: 'mw :Main Page',
-		groups: undefined,
-		indices: Object.assign([[0, 4], [0, 2]], {groups: undefined}),
-	}),
+// parse (main)
+var wikitext = '*a';
+assert.strictEqual(Parser.parse(wikitext).lastChild.type, 'text');
+assert.strictEqual(
+	Parser.parse(wikitext, false, 'list-range').lastChild.type,
+	'list-range',
 );
 ```
 

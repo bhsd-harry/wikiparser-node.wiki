@@ -157,7 +157,7 @@ var root = Parser.parse('text'),
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 3);
-assert.strictEqual(range.toString(), 'ex');
+assert.equal(range, 'ex');
 ```
 
 </details>
@@ -368,7 +368,7 @@ Parser.templates.set('Template:Dt', ';');
 root = Parser.parse('{{dt}}{{dt}}a:b');
 assert.strictEqual(
 	root.toHtml(),
-	`<dl><dt></dt>\n<dt>a</dt>\n<dd>b</dd></dl>`,
+	'<dl><dt></dt>\n<dt>a</dt>\n<dd>b</dd></dl>',
 );
 ```
 

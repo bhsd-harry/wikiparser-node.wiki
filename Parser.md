@@ -4,20 +4,21 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [config ✅](#config)
+	- [conversionTable](#conversiontable)
+	- [debugging](#debugging)
 	- [i18n ✅](#i18n)
+	- [redirects](#redirects)
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
-	- [conversionTable](#conversiontable)
-	- [redirects](#redirects)
+	- [templates](#templates)
 	- [viewOnly](#viewonly)
 	- [warning](#warning)
-	- [debugging](#debugging)
 - [Methods](#methods)
+	- [createLanguageService ✅](#createlanguageservice)
+	- [getConfig ✅](#getconfig)
+	- [isInterwiki](#isinterwiki)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
-	- [getConfig ✅](#getconfig)
-	- [createLanguageService ✅](#createlanguageservice)
-	- [isInterwiki](#isinterwiki)
 
 </details>
 
@@ -68,6 +69,32 @@ assert.deepStrictEqual(Parser.getConfig(), config);
 
 </details>
 
+## conversionTable
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Map<string, string>`  
+用于设置单向[语言变体转换](https://zh.wikipedia.org/wiki/Help:AC)。
+
+```js
+// conversionTable (main)
+Parser.conversionTable.set('頁', '页');
+assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
+```
+
+</details>
+
+## debugging
+
+<details>
+	<summary>展开</summary>
+
+**type**: `boolean`  
+是否输出调试信息，默认为 `false`。
+
+</details>
+
 ## i18n
 
 <details>
@@ -85,6 +112,25 @@ assert.strictEqual(message, '未闭合的HTML注释');
 Parser.i18n = './i18n/zh-hans'; // 使用相对路径也是等效的
 [{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
+```
+
+</details>
+
+## redirects
+
+<details>
+	<summary>展开</summary>
+
+**type**: `Map<string, string>`  
+用于设置[重定向](https://www.mediawiki.org/wiki/Help:Redirects)。注意页面名称必须首字母大写且空格需替换为下划线。
+
+```js
+// redirects (main)
+var title;
+Parser.redirects.set('main_page', 'project : 首页#EN');
+title = Parser.normalizeTitle('main page');
+assert.strictEqual(title.title, 'Project:首页');
+assert.equal(title, 'Project:首页#EN');
 ```
 
 </details>
@@ -113,37 +159,20 @@ assert.strictEqual(message, '未闭合的HTML注释');
 
 </details>
 
-## conversionTable
+## templates
 
 <details>
 	<summary>展开</summary>
 
-**type**: `Map<string, string>`  
-用于设置单向[语言变体转换](https://zh.wikipedia.org/wiki/Help:AC)。
-
-```js
-// conversionTable (main)
-Parser.conversionTable.set('頁', '页');
-assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
-```
-
-</details>
-
-## redirects
-
-<details>
-	<summary>展开</summary>
+*加入的版本：1.10.0*
 
 **type**: `Map<string, string>`  
-用于设置[重定向](https://www.mediawiki.org/wiki/Help:Redirects)。注意页面名称必须首字母大写且空格需替换为下划线。
+除了使用 [`Parser.templateDir`](#templatedir) 外，也可以手动添加模板到这个 Map 对象中，以模板的标题为键，以模板的维基文本为值。
 
 ```js
-// redirects (main)
-var title;
-Parser.redirects = new Map([['main_page', 'project : 首页#EN']]);
-title = Parser.normalizeTitle('main page');
-assert.strictEqual(title.title, 'Project:首页');
-assert.strictEqual(title.toString(), 'Project:首页#EN');
+// templates (main)
+Parser.templates.set('template:a', '1');
+assert.equal(Parser.parse('{{a}}').expand(), '1');
 ```
 
 </details>
@@ -169,17 +198,56 @@ assert.strictEqual(title.toString(), 'Project:首页#EN');
 
 </details>
 
-## debugging
+# Methods
+
+## createLanguageService
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.16.1*
+
+**param**: `object` 文档对象  
+**returns**: [`LanguageService`](./LanguageService)  
+创建一个语言服务任务。注意调用这个方法会自动将 [`viewOnly`](#viewonly) 设置为 `true`。
+
+</details>
+
+## getConfig
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: [`Config`](./types#config)  
+获取解析设置。
+
+</details>
+
+## isInterwiki
 
 <details>
 	<summary>展开</summary>
 
-**type**: `boolean`  
-是否输出调试信息，默认为 `false`。
+**param**: `string` 链接标题  
+**returns**: `RegExpExecArray | null`  
+是否是[跨维基链接](https://www.mediawiki.org/wiki/Manual:Interwiki)。注意使用默认的解析设置时不会包含任何跨维基的信息。
+
+```js
+// isInterwiki (main)
+Parser.getConfig();
+Parser.config.interwiki.push('mw');
+assert.deepStrictEqual(
+	Parser.isInterwiki('mw :Main Page'),
+	Object.assign(['mw :', 'mw'], {
+		index: 0,
+		input: 'mw :Main Page',
+		groups: undefined,
+		indices: Object.assign([[0, 4], [0, 2]], {groups: undefined}),
+	}),
+);
+```
 
 </details>
-
-# Methods
 
 ## normalizeTitle
 
@@ -205,7 +273,7 @@ assert.ok(!title.valid);
 var title;
 Parser.getConfig();
 Parser.config.interwiki.push('zhwp');
-title = Parser.normalizeTitle('zhwp:模板:lang#參考資料');
+title = Parser.normalizeTitle('zhwp : 模板 : lang#參考資料');
 assert.equal(title, 'zhwp:Template:Lang#參考資料');
 ```
 
@@ -233,52 +301,13 @@ assert.equal(Parser.parse(wikitext, false, 'template').lastChild, ' [[b]] ');
 assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
 ```
 
-</details>
-
-## getConfig
-
-<details>
-	<summary>✅ 展开</summary>
-
-**returns**: [`Config`](./types#config)  
-获取解析设置。
-
-</details>
-
-## createLanguageService
-
-<details>
-	<summary>✅ 展开</summary>
-
-*加入的版本：1.16.1*
-
-**param**: `object` 文档对象  
-**returns**: [`LanguageService`](./LanguageService)  
-创建一个语言服务任务。注意调用这个方法会自动将 [`viewOnly`](#viewonly) 设置为 `true`。
-
-</details>
-
-## isInterwiki
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` 链接标题  
-**returns**: `RegExpExecArray | null`  
-是否是[跨维基链接](https://www.mediawiki.org/wiki/Manual:Interwiki)。注意使用默认的解析设置时不会包含任何跨维基的信息。
-
 ```js
-// isInterwiki (main)
-Parser.getConfig();
-Parser.config.interwiki.push('mw');
-assert.deepStrictEqual(
-	Parser.isInterwiki('mw :Main Page'),
-	Object.assign(['mw :', 'mw'], {
-		index: 0,
-		input: 'mw :Main Page',
-		groups: undefined,
-		indices: Object.assign([[0, 4], [0, 2]], {groups: undefined}),
-	}),
+// parse (main)
+var wikitext = '*a';
+assert.strictEqual(Parser.parse(wikitext).lastChild.type, 'text');
+assert.strictEqual(
+	Parser.parse(wikitext, false, 'list-range').lastChild.type,
+	'list-range',
 );
 ```
 

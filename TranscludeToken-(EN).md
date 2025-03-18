@@ -155,7 +155,7 @@ Report potential grammar errors.
 
 ```js
 // lint
-var [a, b] = Parser.parse(`{{#invoke:[a]}}{{#invoke:b#b|b|b=1|b=2}}`)
+var [a, b] = Parser.parse('{{#invoke:[a]}}{{#invoke:b#b|b|b=1|b=2}}')
 	.querySelectorAll('magic-word');
 assert.equal(a, '{{#invoke:[a]}}');
 assert.equal(b, '{{#invoke:b#b|b|b=1|b=2}}');
@@ -684,14 +684,16 @@ Escape tables in template.
 
 ```js
 // escapeTables (main)
-var root = Parser.parse('{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}'),
+var root = Parser.parse('{{a|\n{|\n|-\n|rowspan=2|d\n|}\n}}'),
 	{firstChild} = root;
-assert.equal(firstChild, '{{a|b=c\n{|\n|-\n|rowspan=2|d\n|}\n}}');
+assert.equal(firstChild, '{{a|\n{|\n|-\n|rowspan=2|d\n|}\n}}');
+assert.strictEqual(firstChild.length, 7);
 firstChild.escapeTables();
 assert.equal(
-	root.toString(),
-	'{{a|b=c\n{{{!}}\n{{!}}-\n{{!}}rowspan=2{{!}}d\n{{!}}}\n}}',
+	root,
+	'{{a|\n{{{!}}\n{{!}}-\n{{!}}rowspan{{=}}2{{!}}d\n{{!}}}\n}}',
 );
+assert.strictEqual(root.firstChild.length, 2);
 ```
 
 </details>

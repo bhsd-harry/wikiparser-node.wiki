@@ -1,14 +1,38 @@
 - [Interfaces](#interfaces)
+	- [AST](#ast)
 	- [Config ✅](#config)
 	- [LintError ✅](#linterror)
 	- [LintError.Fix ✅](#linterrorfix)
-	- [AST](#ast)
 
 # Other Languages
 
 - [简体中文](./types)
 
 # Interfaces
+
+## AST
+
+<details>
+	<summary>Expand</summary>
+
+AST in JSON format.
+
+**property**: `range` start and end indices  
+**type**: `[number, number]`  
+
+**property**: `type` token type, unavailable for text nodes  
+**type**: `string | undefined`  
+
+**property**: `name` token name if available  
+**type**: `string | undefined`  
+
+**property**: `childNodes` array of child nodes, unavailable for text nodes  
+**type**: `AST[] | undefined`  
+
+**property**: `data` data of text nodes  
+**type**: `string | undefined`  
+
+</details>
 
 ## Config
 
@@ -29,10 +53,10 @@ Parse configuration.
 **property**: `nsid` namespace IDs  
 **type**: `Record<string, number>`  
 
-**property**: `functionHook` parser functions  
+**property**: `variable` variables  
 **type**: `string[]`  
 
-**property**: `variable` variables  
+**property**: `functionHook` parser functions  
 **type**: `string[]`  
 
 **property**: `parserFunction` variables or parser functions  
@@ -44,6 +68,9 @@ Parse configuration.
 **property**: `protocol` external link protocol  
 **type**: `string`  
 
+**property**: `interwiki` interwiki prefixes  
+**type**: `string[]`  
+
 **property**: `img` image parameters  
 **type**: `Record<string, string>`  
 
@@ -53,17 +80,14 @@ Parse configuration.
 **property**: `variants` language variants  
 **type**: `string[]`  
 
-**property**: `interwiki` interwiki prefixes  
-**type**: `string[]`  
+**property**: `articlePath` [`$wgArticlePath`](https://www.mediawiki.org/wiki/Manual:$wgArticlePath), optional  
+**type**: `string`  
 
 **property**: `conversionTable` unidirectional conversion table, optional  
 **type**: `[string, string][]`  
 
 **property**: `redirects` redirects, optional  
 **type**: `[string, string][]`  
-
-**property**: `articlePath` [`$wgArticlePath`](https://www.mediawiki.org/wiki/Manual:$wgArticlePath), optional  
-**type**: `string`  
 
 </details>
 
@@ -124,29 +148,5 @@ Fix suggestion for grammar error.
 
 **property**: `desc` description  
 **type**: `string`  
-
-</details>
-
-## AST
-
-<details>
-	<summary>Expand</summary>
-
-AST in JSON format.
-
-**property**: `range` start and end indices  
-**type**: `[number, number]`  
-
-**property**: `type` token type  
-**type**: `string | undefined`  
-
-**property**: `name` token name  
-**type**: `string | undefined`  
-
-**property**: `childNodes` array of child nodes  
-**type**: `AST[] | undefined`  
-
-**property**: `data` data of text node  
-**type**: `string | undefined`  
 
 </details>

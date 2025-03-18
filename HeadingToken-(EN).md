@@ -317,7 +317,7 @@ Convert to HTML.
 var {firstChild} = Parser.parse("= '' a  b '' =");
 assert.strictEqual(
 	firstChild.toHtml(),
-	`<div class="mw-heading mw-heading1"><h1 id="a_b"><i> a  b </i></h1></div>`,
+	'<div class="mw-heading mw-heading1"><h1 id="a_b"><i> a  b </i></h1></div>',
 );
 ```
 

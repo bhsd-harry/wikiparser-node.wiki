@@ -167,13 +167,12 @@ Save the syntax tree as JSON.
 
 ```js
 // json
-var th = Parser.parse('{|\n!').querySelector('td');
+var th = Parser.parse('{|\n!rowspan=2|').querySelector('td');
 assert.deepStrictEqual(th.json(), {
-	range: [2, 4],
+	range: [2, 14],
 	type: 'td',
 	subtype: 'th',
-	rowspan: 1,
-	colspan: 1,
+	rowspan: 2,
 	childNodes: [
 		{
 			range: [2, 4],
@@ -186,17 +185,46 @@ assert.deepStrictEqual(th.json(), {
 			],
 		},
 		{
-			range: [4, 4],
+			range: [4, 13],
 			type: 'table-attrs',
 			name: 'td',
-			childNodes: [],
+			childNodes: [
+				{
+					range: [4, 13],
+					type: 'table-attr',
+					name: 'rowspan',
+					tag: 'td',
+					childNodes: [
+						{
+							range: [4, 11],
+							type: 'attr-key',
+							childNodes: [
+								{
+									range: [4, 11],
+									data: 'rowspan',
+								},
+							],
+						},
+						{
+							range: [12, 13],
+							type: 'attr-value',
+							childNodes: [
+								{
+									range: [12, 13],
+									data: '2',
+								},
+							],
+						},
+					],
+				},
+			],
 		},
 		{
-			range: [4, 4],
+			range: [14, 14],
 			type: 'td-inner',
 			childNodes: [
 				{
-					range: [4, 4],
+					range: [14, 14],
 					data: '',
 				},
 			],

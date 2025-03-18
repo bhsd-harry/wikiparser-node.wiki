@@ -1,0 +1,98 @@
+This is an internal document. For visitors, you can now go back to the [home page](./Home).
+
+```js
+// getConfig (Node.js)
+var config = {
+	doubleUnderscore: [
+		[],
+		[],
+		{toc: 'toc'},
+		{INDEX: 'INDEX'},
+	],
+};
+Parser.config = 'default';
+assert.deepStrictEqual(
+	Parser.getConfig(config),
+	{
+		doubleUnderscore: [
+			['toc'],
+			['INDEX'],
+			{toc: 'toc'},
+			{INDEX: 'INDEX'},
+		],
+		excludes: [],
+	},
+);
+assert.strictEqual(Parser.config, 'default');
+```
+
+```js
+// conversionTable (main)
+var config = {
+	doubleUnderscore: [],
+	conversionTable: [['a', 'b']],
+};
+Parser.getConfig(config);
+assert.deepStrictEqual(Parser.conversionTable, new Map([['a', 'b']]));
+```
+
+```js
+// redirects (main)
+var config = {
+	doubleUnderscore: [],
+	redirects: [['a', 'b']],
+};
+Parser.getConfig(config);
+assert.deepStrictEqual([...Parser.redirects], [['A', 'B']]);
+```
+
+```js
+// msg
+assert.strictEqual(Parser.msg('$1', 'a'), 'a');
+```
+
+```js
+// normalizeTitle
+var title = Parser.normalizeTitle(
+	`<noinclude>a</noinclude><includeonly>b</includeonly>#{{{c||c}}}<!--d-->[[e]]`,
+);
+assert.strictEqual(title.title, 'A');
+assert.strictEqual(title.fragment, '{{{c|}}}[[e]]');
+assert.strictEqual(
+	Parser.normalizeTitle('%25', 0, false, undefined, {decode: true}).title,
+	'%',
+);
+title = Parser.normalizeTitle('&#x25;25', 0, false, undefined, {decode: true});
+assert.ok(!title.valid);
+assert.strictEqual(title.title, '%25');
+title = Parser.normalizeTitle('%26amp;', 0, false, undefined, {decode: true});
+assert.ok(title.valid);
+assert.strictEqual(title.title, '&');
+```
+
+```js
+// normalizeTitle (main)
+var title;
+Parser.redirects.set('A', 'B b#<');
+title = Parser.normalizeTitle('a');
+assert.strictEqual(title.toString(), 'B_b#<');
+assert.strictEqual(title.toString(true), 'B b#<');
+```
+
+```js
+// partialParse
+(async () => {
+	var wikitext = 'a',
+		token = Parser.partialParse(wikitext, () => wikitext);
+	wikitext = '';
+	assert.strictEqual((await token).getAttribute('stage'), 1);
+})();
+```
+
+```js
+// require (main)
+var {Token} = require('../src/index');
+Parser.parse('');
+assert.strictEqual(Parser.require('Token'), Token);
+assert.strictEqual(Parser.require('./src/index').Token, Token);
+```

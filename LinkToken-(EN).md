@@ -197,7 +197,7 @@ assert.equal(b, '[[:user: b  （b）| b ]]');
 c.pipeTrick();
 assert.equal(c, '[[:talk: c (c), c| c]]');
 d.pipeTrick();
-assert.equal(d.toString(), '[[:help: d  (d) | d  (d) ]]');
+assert.equal(d, '[[:help: d  (d) | d  (d) ]]');
 ```
 
 </details>

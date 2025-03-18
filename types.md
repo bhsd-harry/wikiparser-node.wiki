@@ -1,14 +1,38 @@
 - [Interfaces](#interfaces)
+	- [AST](#ast)
 	- [Config ✅](#config)
 	- [LintError ✅](#linterror)
 	- [LintError.Fix ✅](#linterrorfix)
-	- [AST](#ast)
 
 # Other Languages
 
 - [English](./types-%28EN%29)
 
 # Interfaces
+
+## AST
+
+<details>
+	<summary>展开</summary>
+
+JSON 格式的 AST。
+
+**property**: `range` 起始和结束位置  
+**type**: `[number, number]`  
+
+**property**: `type` 节点类型，文本节点无此属性  
+**type**: `string | undefined`  
+
+**property**: `name` 节点名，如果存在  
+**type**: `string | undefined`  
+
+**property**: `childNodes` 子节点数组，文本节点无此属性  
+**type**: `AST[] | undefined`  
+
+**property**: `data` 文本节点内容  
+**type**: `string | undefined`  
+
+</details>
 
 ## Config
 
@@ -29,10 +53,10 @@
 **property**: `nsid` 命名空间编号  
 **type**: `Record<string, number>`  
 
-**property**: `functionHook` 解析器函数名  
+**property**: `variable` 变量名  
 **type**: `string[]`  
 
-**property**: `variable` 变量名  
+**property**: `functionHook` 解析器函数名  
 **type**: `string[]`  
 
 **property**: `parserFunction` 变量或解析器函数  
@@ -44,6 +68,9 @@
 **property**: `protocol` 外部链接协议  
 **type**: `string`  
 
+**property**: `interwiki` 跨维基前缀  
+**type**: `string[]`  
+
 **property**: `img` 图片参数  
 **type**: `Record<string, string>`  
 
@@ -53,17 +80,14 @@
 **property**: `variants` 语言变体  
 **type**: `string[]`  
 
-**property**: `interwiki` 跨维基前缀  
-**type**: `string[]`  
+**property**: `articlePath` [`$wgArticlePath`](https://www.mediawiki.org/wiki/Manual:$wgArticlePath)，可选  
+**type**: `string`  
 
 **property**: `conversionTable` 单向转换表，可选  
 **type**: `[string, string][]`  
 
 **property**: `redirects` 重定向，可选  
 **type**: `[string, string][]`  
-
-**property**: `articlePath` [`$wgArticlePath`](https://www.mediawiki.org/wiki/Manual:$wgArticlePath)，可选  
-**type**: `string`  
 
 </details>
 
@@ -124,29 +148,5 @@
 
 **property**: `desc` 描述  
 **type**: `string`  
-
-</details>
-
-## AST
-
-<details>
-	<summary>展开</summary>
-
-JSON 格式的 AST。
-
-**property**: `range` 起始和结束位置  
-**type**: `[number, number]`  
-
-**property**: `type` 节点类型  
-**type**: `string | undefined`  
-
-**property**: `name` 节点名  
-**type**: `string | undefined`  
-
-**property**: `childNodes` 子节点数组  
-**type**: `AST[] | undefined`  
-
-**property**: `data` 文本节点内容  
-**type**: `string | undefined`  
 
 </details>
