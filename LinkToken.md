@@ -144,7 +144,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 // setLangLink (main)
 var firstChild;
 Parser.getConfig();
-Parser.config.interwiki.push('en');
+Parser.config.interwiki = ['en'];
 ({firstChild} = Parser.parse('[[a]]'));
 firstChild.setLangLink('en', 'b#c');
 assert.equal(firstChild, '[[en:b#c]]');

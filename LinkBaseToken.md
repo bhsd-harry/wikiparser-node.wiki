@@ -112,7 +112,7 @@ assert.equal(firstChild, '[[A#b]]');
 // interwiki (main)
 var firstChild;
 Parser.getConfig();
-Parser.config.interwiki.push('zhwp', 'enwp');
+Parser.config.interwiki = ['zhwp', 'enwp'];
 ({firstChild} = Parser.parse('[[zhwp:a#b]]'));
 assert.strictEqual(firstChild.interwiki, 'zhwp');
 firstChild.interwiki = 'enwp';
@@ -328,7 +328,7 @@ assert.equal(firstChild, '[[a|c]]');
 // toHtml (main)
 var firstChild, lastChild;
 Parser.getConfig();
-Parser.config.interwiki.push('mw');
+Parser.config.interwiki = ['mw'];
 ({firstChild, lastChild} = Parser.parse('[[mw:"?| c ]][[ #< ]]'));
 assert.strictEqual(
 	firstChild.toHtml(),

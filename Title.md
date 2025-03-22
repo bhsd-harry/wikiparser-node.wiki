@@ -102,7 +102,7 @@ assert.equal(title, 'A');
 var title;
 assert.strictEqual(Parser.normalizeTitle('mw:Main Page', 0).interwiki, '');
 Parser.getConfig();
-Parser.config.interwiki.push('mw', 'metawiki');
+Parser.config.interwiki = ['mw', 'metawiki'];
 title = Parser.normalizeTitle('mw:Main Page');
 assert.strictEqual(title.interwiki, 'mw');
 title.interwiki = 'metawiki';
@@ -149,7 +149,7 @@ assert.strictEqual(Parser.normalizeTitle('../a', 10).ns, 0);
 // ns (main)
 var title;
 Parser.getConfig();
-Parser.config.interwiki.push('mw');
+Parser.config.interwiki = ['mw'];
 title = Parser.normalizeTitle('mw:File:a');
 assert.strictEqual(title.ns, 6);
 title.ns = 0;
@@ -175,7 +175,7 @@ assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
 ```js
 // prefix (main)
 Parser.getConfig();
-Parser.config.interwiki.push('mw');
+Parser.config.interwiki = ['mw'];
 assert.strictEqual(Parser.normalizeTitle('mw:user:a').prefix, 'User:');
 ```
 
@@ -203,7 +203,7 @@ Parser.conversionTable.set('漢', '汉');
 assert.strictEqual(Parser.normalizeTitle('漢').title, '汉');
 Parser.redirects.set('汉', 'Chinese#Chinese');
 assert.strictEqual(Parser.normalizeTitle('漢').title, 'Chinese');
-Parser.config.interwiki.push('mw');
+Parser.config.interwiki = ['mw'];
 assert.strictEqual(Parser.normalizeTitle('mw:a').title, 'mw:A');
 ```
 

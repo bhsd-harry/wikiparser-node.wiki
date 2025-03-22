@@ -235,7 +235,7 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 ```js
 // isInterwiki (main)
 Parser.getConfig();
-Parser.config.interwiki.push('mw');
+Parser.config.interwiki = ['mw'];
 assert.deepStrictEqual(
 	Parser.isInterwiki('mw :Main Page'),
 	Object.assign(['mw :', 'mw'], {
@@ -272,7 +272,7 @@ assert.ok(!title.valid);
 // normalizeTitle (main)
 var title;
 Parser.getConfig();
-Parser.config.interwiki.push('zhwp');
+Parser.config.interwiki = ['zhwp'];
 title = Parser.normalizeTitle('zhwp : 模板 : lang#參考資料');
 assert.equal(title, 'zhwp:Template:Lang#參考資料');
 ```
