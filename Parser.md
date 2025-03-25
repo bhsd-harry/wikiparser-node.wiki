@@ -15,6 +15,7 @@
 	- [warning](#warning)
 - [Methods](#methods)
 	- [createLanguageService ✅](#createlanguageservice)
+	- [fetchConfig](#fetchconfig)
 	- [getConfig ✅](#getconfig)
 	- [isInterwiki](#isinterwiki)
 	- [normalizeTitle ✅](#normalizetitle)
@@ -210,6 +211,21 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 **param**: `object` 文档对象  
 **returns**: [`LanguageService`](./LanguageService)  
 创建一个语言服务任务。注意调用这个方法会自动将 [`viewOnly`](#viewonly) 设置为 `true`。
+
+</details>
+
+## fetchConfig
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.18.4*
+
+**param**: `string` 网站别名  
+**param**: `string` 脚本路径  
+**returns**: [`Promise<Config>`](./types#config)  
+Fetch the parsing configurations for the specified MediaWiki site with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed.
+获取安装了 [CodeMirror 扩展](https://mediawiki.org/wiki/Extension:CodeMirror) 的指定 MediaWiki 站点的解析设置。
 
 </details>
 

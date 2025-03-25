@@ -15,6 +15,7 @@
 	- [warning](#warning)
 - [Methods](#methods)
 	- [createLanguageService ✅](#createlanguageservice)
+	- [fetchConfig](#fetchconfig)
 	- [getConfig ✅](#getconfig)
 	- [isInterwiki](#isinterwiki)
 	- [normalizeTitle ✅](#normalizetitle)
@@ -213,6 +214,20 @@ Whether to output warning messages, defaults to `true`.
 **param**: `object` The document object  
 **returns**: [`LanguageService`](./LanguageService-%28EN%29)  
 Create a language service task. Note that calling this method will automatically set [`viewOnly`](#viewonly) to `true`.
+
+</details>
+
+## fetchConfig
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.18.4*
+
+**param**: `string` The site nickname  
+**param**: `string` The script path  
+**returns**: [`Promise<Config>`](./types-%28EN%29#config)  
+Fetch the parsing configurations for the specified MediaWiki site with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed.
 
 </details>
 
