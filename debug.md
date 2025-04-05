@@ -1,7 +1,7 @@
 This is an internal document. For visitors, you can now go back to the [home page](./Home).
 
 ```js
-// Shadow.run
+// Shadow.run (Node.js)
 var {Shadow} = require('../util/debug'),
 	{Token} = require('../src/index');
 var token = Shadow.run(() => new Token());
@@ -21,7 +21,7 @@ assert.strictEqual(Shadow.rev, rev + 1);
 ```
 
 ```js
-// setChildNodes
+// setChildNodes (Node.js)
 var {setChildNodes} = require('../util/debug'),
 	{Token} = require('../src/index'),
 	{AstText} = require('../lib/text');
@@ -69,7 +69,7 @@ assert.strictEqual(b.nextSibling, undefined);
 ```
 
 ```js
-// mixin
+// mixin (Node.js)
 var {attributesParent} = require('../mixin/attributesParent'),
 	{hiddenToken} = require('../mixin/hidden'),
 	{Token} = require('../src/index');

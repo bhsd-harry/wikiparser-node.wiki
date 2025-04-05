@@ -1,7 +1,7 @@
 This is an internal document. For visitors, you can now go back to the [home page](./Home).
 
 ```js
-// escapeRegExp
+// escapeRegExp (Node.js)
 var {escapeRegExp} = require('../util/string');
 assert.deepStrictEqual(
 	new RegExp(escapeRegExp(String.raw`\{}()|.?*+^$[]`), 'u'),
@@ -10,7 +10,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// decodeHtmlBasic
+// decodeHtmlBasic (Node.js)
 var {decodeHtmlBasic} = require('../util/string');
 assert.strictEqual(decodeHtmlBasic('&#123;'), '{');
 assert.strictEqual(decodeHtmlBasic('&#x7B;'), '{');
@@ -24,7 +24,7 @@ assert.strictEqual(decodeHtmlBasic('&QUOT;'), '"');
 ```
 
 ```js
-// decodeHtml
+// decodeHtml (Node.js)
 var {decodeHtml} = require('../util/string');
 assert.strictEqual(decodeHtml('&#123;'), '{');
 assert.strictEqual(decodeHtml('&#x7B;'), '{');
@@ -39,7 +39,7 @@ assert.strictEqual(decodeHtml('&apos;'), "'");
 ```
 
 ```js
-// decodeNumber
+// decodeNumber (Node.js)
 var {decodeNumber} = require('../util/string');
 assert.strictEqual(decodeNumber('&#123;'), '{');
 assert.strictEqual(decodeNumber('&#x7B;'), '{');

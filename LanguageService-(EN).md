@@ -1745,6 +1745,22 @@ var {execSync} = require('child_process');
 			},
 		],
 	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('<math>#</math>'),
+		[
+			{
+				range: {
+					start: {line: 0, character: 6},
+					end: {line: 0, character: 7},
+				},
+				severity: 1,
+				source: 'MathJax',
+				code: 'CantUseHash1',
+				message:
+					"You can't use 'macro parameter character #' in math mode",
+			},
+		],
+	);
 	try {
 		lsp.lilypond = execSync('which lilypond', {encoding: 'utf8'}).trim();
 		assert.deepStrictEqual(

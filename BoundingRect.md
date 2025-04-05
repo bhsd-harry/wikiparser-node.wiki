@@ -1,7 +1,7 @@
 This is an internal document. For visitors, you can now go back to the [home page](./Home).
 
 ```js
-// BoundingRect
+// BoundingRect (Node.js)
 var {BoundingRect} = require('../lib/rect');
 var token = Parser.parse('{{a\n|b=1\n}}').querySelector('parameter'),
 	rect = new BoundingRect(token, 5);
