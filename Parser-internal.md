@@ -3,6 +3,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 ```js
 // getConfig (Node.js)
 var config = {
+	ext: [],
 	doubleUnderscore: [
 		[],
 		[],
@@ -14,6 +15,7 @@ Parser.config = 'default';
 assert.deepStrictEqual(
 	Parser.getConfig(config),
 	{
+		ext: [],
 		doubleUnderscore: [
 			['toc'],
 			['INDEX'],
@@ -29,6 +31,7 @@ assert.strictEqual(Parser.config, 'default');
 ```js
 // conversionTable (main)
 var config = {
+	ext: [],
 	doubleUnderscore: [],
 	conversionTable: [['a', 'b']],
 };
@@ -39,6 +42,7 @@ assert.deepStrictEqual(Parser.conversionTable, new Map([['a', 'b']]));
 ```js
 // redirects (main)
 var config = {
+	ext: [],
 	doubleUnderscore: [],
 	redirects: [['a', 'b']],
 };

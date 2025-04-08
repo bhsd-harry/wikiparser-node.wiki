@@ -657,7 +657,8 @@ __T
 <templatedata>{"d":""}</templatedata>
 __T
 {{ #Ifexp
-<score>\rel</score>`;
+<score>\rel</score>
+<math chem>\ce</math>`;
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(wikitext, {line: 0, character: 11}))
 			?.filter(({label}) => label.startsWith('us'))
@@ -791,6 +792,34 @@ An empty or wrong input expression (an error message is treated as an empty stri
 						end: {line: 4, character: 11},
 					},
 					newText: String.raw`\relative`,
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(wikitext, {line: 5, character: 14}))
+			?.filter(({label}) => /^\\ce/iu.test(label)),
+		[
+			{
+				label: String.raw`\centerdot`,
+				kind: 'Function',
+				textEdit: {
+					range: {
+						start: {line: 5, character: 11},
+						end: {line: 5, character: 14},
+					},
+					newText: String.raw`\centerdot`,
+				},
+			},
+			{
+				label: String.raw`\ce`,
+				kind: 'Function',
+				textEdit: {
+					range: {
+						start: {line: 5, character: 11},
+						end: {line: 5, character: 14},
+					},
+					newText: String.raw`\ce`,
 				},
 			},
 		],
@@ -1746,12 +1775,23 @@ var {execSync} = require('child_process');
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics('<math>#</math>'),
+		await lsp.provideDiagnostics(String.raw`<math>#\ce</math>`),
 		[
 			{
 				range: {
+					start: {line: 0, character: 7},
+					end: {line: 0, character: 10},
+				},
+				severity: 2,
+				source: 'MathJax',
+				code: 'UnknownMacro',
+				message:
+					String.raw`Unknown macro "\ce"`,
+			},
+			{
+				range: {
 					start: {line: 0, character: 6},
-					end: {line: 0, character: 7},
+					end: {line: 0, character: 10},
 				},
 				severity: 1,
 				source: 'MathJax',
