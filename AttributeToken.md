@@ -60,9 +60,13 @@ assert.strictEqual(attr.name, 'name');
 
 ```js
 // tag
-var attr = Parser.parse('<REF name=a/>').querySelector('ext-attr');
-assert.equal(attr, 'name=a');
-assert.strictEqual(attr.tag, 'ref');
+var extAttr = Parser.parse('<REF name=a/>').querySelector('ext-attr'),
+	tableAttr = Parser.parse('{|\n!id = "b"|').querySelector('td')
+		.querySelector('table-attr');
+assert.equal(extAttr, 'name=a');
+assert.strictEqual(extAttr.tag, 'ref');
+assert.equal(tableAttr, 'id = "b"');
+assert.strictEqual(tableAttr.tag, 'th');
 ```
 
 </details>

@@ -3,7 +3,6 @@
 	- [type ✅](#type)
 - [Methods](#methods)
 	- [text ✅](#text)
-	- [lint ✅](#lint)
 	- [print 🌐](#print)
 	- [cloneNode](#clonenode)
 	- [toHtml](#tohtml)
@@ -51,40 +50,6 @@ assert.strictEqual(firstChild.type, 'redirect');
 // text
 var {firstChild} = Parser.parse('#redirect [[a]]');
 assert.strictEqual(firstChild.text(), '');
-```
-
-</details>
-
-## lint
-
-<details>
-	<summary>✅ 展开</summary>
-
-**returns**: [`LintError[]`](./types#linterror)  
-报告潜在语法错误。
-
-```js
-// lint
-var {firstChild} = Parser.parse('#redirect [[a|b]]');
-assert.equal(firstChild, '#redirect [[a|b]]');
-assert.deepStrictEqual(firstChild.lint(), [
-	{
-		rule: 'no-ignored',
-		severity: 'error',
-		message: 'useless link text',
-		startLine: 0,
-		startCol: 13,
-		startIndex: 13,
-		endLine: 0,
-		endCol: 15,
-		endIndex: 15,
-		fix: {
-			range: [13, 15],
-			text: '',
-			desc: 'remove',
-		},
-	},
-]);
 ```
 
 </details>

@@ -187,13 +187,13 @@ assert.deepStrictEqual(th.json(), {
 		{
 			range: [4, 13],
 			type: 'table-attrs',
-			name: 'td',
+			name: 'th',
 			childNodes: [
 				{
 					range: [4, 13],
 					type: 'table-attr',
 					name: 'rowspan',
-					tag: 'td',
+					tag: 'th',
 					childNodes: [
 						{
 							range: [4, 11],

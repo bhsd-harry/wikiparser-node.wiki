@@ -73,7 +73,7 @@ assert.equal(lastChild, '[[a|b]]');
 assert.deepStrictEqual(lastChild.lint(), [
 	{
 		rule: 'no-ignored',
-		severity: 'error',
+		severity: 'warning',
 		message: 'useless link text',
 		startLine: 0,
 		startCol: 13,

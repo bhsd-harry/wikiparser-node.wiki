@@ -48,9 +48,11 @@ The name of the tag in lowercase, read-only.
 
 ```js
 // name
-var attrs = Parser.parse('<REF/>').querySelector('ext-attrs');
-assert.equal(attrs, '');
-assert.strictEqual(attrs.name, 'ref');
+var extAttrs = Parser.parse('<REF/>').querySelector('ext-attrs'),
+	tableAttrs = Parser.parse('{|\n!').querySelector('td')
+		.querySelector('table-attrs');
+assert.strictEqual(extAttrs.name, 'ref');
+assert.strictEqual(tableAttrs.name, 'th');
 ```
 
 </details>

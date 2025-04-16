@@ -102,7 +102,7 @@ var root, lastChild, linkText, attrValue;
 assert.deepStrictEqual(Parser.parse('<a>\n0<c<b').firstChild.lint(), [
 	{
 		rule: 'tag-like',
-		severity: 'error',
+		severity: 'warning',
 		message: 'lonely "<"',
 		startLine: 0,
 		startCol: 0,
@@ -266,7 +266,7 @@ assert.deepStrictEqual(linkText.firstChild.lint(), [
 assert.deepStrictEqual(lastChild.lint(), [
 	{
 		rule: 'lonely-bracket',
-		severity: 'error',
+		severity: 'warning',
 		message: 'lonely "]"',
 		startLine: 0,
 		startCol: 7,
@@ -336,7 +336,7 @@ assert.deepStrictEqual(
 	[
 		{
 			rule: 'lonely-http',
-			severity: 'error',
+			severity: 'warning',
 			message: 'lonely "PMID"',
 			startLine: 0,
 			startCol: 0,
@@ -359,7 +359,7 @@ assert.deepStrictEqual(
 		},
 		{
 			rule: 'lonely-http',
-			severity: 'error',
+			severity: 'warning',
 			message: 'lonely "RFC"',
 			startLine: 1,
 			startCol: 0,
@@ -377,7 +377,7 @@ assert.deepStrictEqual(
 		},
 		{
 			rule: 'lonely-http',
-			severity: 'error',
+			severity: 'warning',
 			message: 'lonely "ISBN"',
 			startLine: 2,
 			startCol: 0,
