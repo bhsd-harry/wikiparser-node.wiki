@@ -11,7 +11,7 @@
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
 	- [templates](#templates)
-	- [viewOnly](#viewonly)
+	- [viewOnly 🌐](#viewonly)
 	- [warning](#warning)
 - [Methods](#methods)
 	- [createLanguageService ✅](#createlanguageservice)
@@ -31,7 +31,8 @@
 
 The main entry point of the program is an object called `Parser`. Typically, the first step in all operations is to generate a complete syntax tree via the [Parser.parse](#parse) method, then query and modify the syntax tree to output the wikitext.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```javascript
 const Parser = require('wikiparser-node'); // CommonJS
@@ -183,7 +184,7 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 ## viewOnly
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
 *version added: 1.9.0*
 

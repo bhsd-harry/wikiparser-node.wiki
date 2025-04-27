@@ -11,7 +11,7 @@
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
 	- [templates](#templates)
-	- [viewOnly](#viewonly)
+	- [viewOnly 🌐](#viewonly)
 	- [warning](#warning)
 - [Methods](#methods)
 	- [createLanguageService ✅](#createlanguageservice)
@@ -31,7 +31,8 @@
 
 程序的主入口是个名为 `Parser` 的对象。通常情况下，所有操作的第一步都是通过 [Parser.parse](#parse) 方法生成一个完整的语法树，然后再对语法树进行查询和修改，最后输出维基文本。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 ```javascript
 const Parser = require('wikiparser-node'); // CommonJS
@@ -181,7 +182,7 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 ## viewOnly
 
 <details>
-	<summary>展开</summary>
+	<summary>🌐 展开</summary>
 
 *加入的版本：1.9.0*
 
