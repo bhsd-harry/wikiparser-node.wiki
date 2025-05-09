@@ -90,7 +90,7 @@ assert.equal(noinclude, '{{{a|b}}}');
 assert.deepStrictEqual(noinclude.lint(), [
 	{
 		rule: 'no-arg',
-		severity: 'error',
+		severity: 'warning',
 		message: 'unexpected template argument',
 		startLine: 0,
 		startCol: 0,

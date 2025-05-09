@@ -162,14 +162,14 @@ assert.deepStrictEqual(Parser.parse('{ {{}- { }{[[a]]}').firstChild.lint(), [
 	},
 	{
 		rule: 'lonely-bracket',
-		severity: 'error',
-		message: 'lonely "}"',
+		severity: 'warning',
+		message: 'lonely "}-"',
 		startLine: 0,
 		startCol: 4,
 		startIndex: 4,
 		endLine: 0,
-		endCol: 5,
-		endIndex: 5,
+		endCol: 6,
+		endIndex: 6,
 	},
 ]);
 

@@ -184,7 +184,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 	},
 	{
 		rule: 'no-ignored',
-		severity: 'error',
+		severity: 'warning',
 		message: 'useless fragment',
 		startLine: 0,
 		startCol: 2,
