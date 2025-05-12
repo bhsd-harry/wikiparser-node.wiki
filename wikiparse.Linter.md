@@ -46,7 +46,7 @@
 			{
 				rule: 'no-arg',
 				message: 'unexpected template argument',
-				severity: 'error',
+				severity: 'warning',
 				startIndex: 0,
 				startLine: 0,
 				startCol: 0,
