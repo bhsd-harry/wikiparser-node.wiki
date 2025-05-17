@@ -154,11 +154,13 @@ assert.deepStrictEqual(h2.lint(), [
 		endLine: 1,
 		endCol: 4,
 		endIndex: 7,
-		fix: {
-			desc: 'close',
-			range: [8, 8],
-			text: "''",
-		},
+		suggestions: [
+			{
+				desc: 'close',
+				range: [8, 8],
+				text: "''",
+			},
+		],
 	},
 ]);
 assert.deepStrictEqual(h1.lint(), [

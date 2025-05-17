@@ -1648,8 +1648,8 @@ http://a]
 							end: {line: 1, character: 0},
 						},
 						newText: '[',
-						title: 'Fix: left bracket',
-						fix: true,
+						title: 'Suggestion: left bracket',
+						fix: false,
 					},
 				],
 			},
@@ -2186,10 +2186,10 @@ http://a]
 		lsp.provideCodeAction(diagnostics),
 		[
 			{
-				title: 'Fix: left bracket',
+				title: 'Suggestion: left bracket',
 				kind: 'quickfix',
 				diagnostics: [diagnostics[0]],
-				isPreferred: true,
+				isPreferred: false,
 				edit: {
 					changes: {'': diagnostics[0].data},
 				},
