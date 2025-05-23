@@ -52,8 +52,8 @@ npm i wikilint
 <script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
 <!-- 不含 Language Service 功能 -->
 <script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle.min.js"></script>
-<!-- ECMAScript 2016 (ES7) 版本且不含 Language Service 功能 -->
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle-es7.min.js"></script>
+<!-- ECMAScript 2017 (ES8) 版本且不含 Language Service 功能 -->
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle-es8.min.js"></script>
 ```
 
 或
@@ -62,8 +62,8 @@ npm i wikilint
 <script src="//unpkg.com/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
 <!-- 不含 Language Service 功能 -->
 <script src="//unpkg.com/wikiparser-node@browser/bundle/bundle.min.js"></script>
-<!-- ECMAScript 2016 (ES7) 版本且不含 Language Service 功能 -->
-<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle-es7.min.js"></script>
+<!-- ECMAScript 2017 (ES8) 版本且不含 Language Service 功能 -->
+<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle-es8.min.js"></script>
 ```
 
 更多浏览器端可用的插件请查阅对应[文档](./Browser)。

@@ -10,14 +10,14 @@ assert.strictEqual(Shadow.running, false);
 ```
 
 ```js
-// Shadow.rev (main)
-var {Shadow} = require('../util/debug');
-var {rev} = Shadow;
-assert.ok(!Parser.viewOnly);
-Parser.viewOnly = true;
-assert.strictEqual(Shadow.rev, rev);
-Parser.viewOnly = false;
-assert.strictEqual(Shadow.rev, rev + 1);
+// isToken (Node.js)
+var {isToken} = require('../util/debug'),
+	{Token} = require('../src/index');
+var isPlain = isToken('plain'),
+	isRoot = isToken('root'),
+	token = new Token();
+assert.ok(isPlain(token));
+assert.strictEqual(isRoot(token), false);
 ```
 
 ```js
@@ -50,6 +50,14 @@ assert.strictEqual(a.nextSibling, d);
 assert.strictEqual(c.nextSibling, undefined);
 assert.strictEqual(d.nextSibling, e);
 assert.strictEqual(e.nextSibling, c);
+
+removed = setChildNodes(token, 0, 4, [b]);
+assert.equal(token, 'b');
+assert.deepStrictEqual(removed, [a, d, e, c]);
+assert.deepStrictEqual(token.childNodes, [b]);
+assert.strictEqual(b.parentNode, token);
+assert.strictEqual(b.previousSibling, undefined);
+assert.strictEqual(b.nextSibling, undefined);
 ```
 
 ```js
@@ -66,6 +74,14 @@ setChildNodes(token, 1, 1);
 assert.strictEqual(b.parentNode, undefined);
 assert.strictEqual(b.previousSibling, undefined);
 assert.strictEqual(b.nextSibling, undefined);
+
+setChildNodes(token, 0, 2);
+assert.strictEqual(a.parentNode, undefined);
+assert.strictEqual(c.parentNode, undefined);
+assert.strictEqual(a.previousSibling, undefined);
+assert.strictEqual(c.previousSibling, undefined);
+assert.strictEqual(a.nextSibling, undefined);
+assert.strictEqual(c.nextSibling, undefined);
 ```
 
 ```js

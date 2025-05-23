@@ -1,6 +1,40 @@
 This is an internal document. For visitors, you can now go back to the [home page](./Home).
 
 ```js
+// trimLc (Node.js)
+var {trimLc} = require('../util/string');
+assert.strictEqual(trimLc('  A  '), 'a');
+```
+
+```js
+// restore (Node.js)
+var {restore} = require('../util/string');
+var stack = ['x', 'y', 'z'];
+assert.strictEqual(
+	restore('\x000\x7F\x001\x7F\x002\x7F', stack),
+	'xyz',
+);
+```
+
+```js
+// tidy (Node.js)
+var {tidy} = require('../util/string');
+assert.strictEqual(
+	tidy('\x00\x7Fa\r\nb'),
+	'a\nb',
+);
+```
+
+```js
+// removeComment (Node.js)
+var {removeComment} = require('../util/string');
+assert.strictEqual(
+	removeComment('\x000c\x7F\x001n\x7F\x002t\x7F'),
+	'\x002t\x7F',
+);
+```
+
+```js
 // escapeRegExp (Node.js)
 var {escapeRegExp} = require('../util/string');
 assert.deepStrictEqual(
@@ -46,6 +80,12 @@ assert.strictEqual(decodeNumber('&#x7B;'), '{');
 ```
 
 ```js
+// noWrap (Node.js)
+var {noWrap} = require('../util/string');
+assert.strictEqual(noWrap('a\nb'), String.raw`a\nb`);
+```
+
+```js
 // escape (main)
 var {escape} = require('../util/string');
 assert.strictEqual(escape('&<>'), '&amp;&lt;&gt;');
@@ -55,6 +95,15 @@ assert.strictEqual(escape('&<>'), '&amp;&lt;&gt;');
 // encode (main)
 var {encode} = require('../util/string');
 assert.strictEqual(encode('x<x>x[x]x#x|x='), 'x%3Cx%3Ex%5Bx%5Dx%23x%7Cx%3D');
+```
+
+```js
+// normalizeSpace (main)
+var {normalizeSpace} = require('../util/string'),
+	{Token} = require('../src/index');
+var token = new Token('a\n\nb');
+normalizeSpace(token);
+assert.equal(token, 'a b');
 ```
 
 ```js
@@ -79,6 +128,12 @@ assert.strictEqual(sanitizeId('&"'), '&amp;&quot;');
 // sanitizeAlt (main)
 var {sanitizeAlt} = require('../util/string');
 assert.strictEqual(sanitizeAlt(`<b> '  " </b>`), "' &quot;");
+```
+
+```js
+// newline (main)
+var {newline} = require('../util/string');
+assert.strictEqual(newline('a\nb'), 'a&#10;b');
 ```
 
 ```js

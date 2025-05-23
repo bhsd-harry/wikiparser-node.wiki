@@ -300,6 +300,9 @@ Get the URL of the title.
 // getUrl
 var title = Parser.normalizeTitle('?/a#b');
 assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
+Parser.config.articlePath = '/wiki';
+title = Parser.normalizeTitle('?/a#b');
+assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
 title = Parser.normalizeTitle('#<');
 assert.strictEqual(title.getUrl(), '#%3C');
 title = Parser.normalizeTitle('');

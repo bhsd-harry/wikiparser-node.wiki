@@ -5,6 +5,7 @@
 - [Properties](#properties)
 	- [modifier ✅](#modifier)
 	- [name](#name)
+	- [module](#module)
 	- [duplication](#duplication)
 - [Methods](#methods)
 	- [setModifier ✅](#setmodifier)
@@ -85,6 +86,27 @@ assert.strictEqual(firstChild.name, 'Template:A');
 assert.strictEqual(lastChild.name, '!');
 firstChild.firstChild.setText('b', 0);
 assert.strictEqual(firstChild.name, 'Template:B');
+```
+
+</details>
+
+## module
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string | undefined`  
+模块名（含名字空间），只读。
+
+```js
+// module (main)
+var {firstChild, lastChild} = Parser.parse('{{#invoke:a|b}}{{c}}');
+assert.equal(firstChild, '{{#invoke:a|b}}');
+assert.equal(lastChild, '{{c}}');
+assert.strictEqual(firstChild.module, 'Module:A');
+assert.strictEqual(lastChild.module, undefined);
+firstChild.childNodes[1].setText('b', 0);
+assert.strictEqual(firstChild.module, 'Module:B');
 ```
 
 </details>

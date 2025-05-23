@@ -6,6 +6,7 @@ var {BoundingRect} = require('../lib/rect');
 var token = Parser.parse('{{a\n|b=1\n}}').querySelector('parameter'),
 	rect = new BoundingRect(token, 5);
 assert.equal(token, 'b=1\n');
+assert.strictEqual(rect.start, 5);
 assert.strictEqual(rect.top, 1);
 assert.strictEqual(rect.left, 1);
 ```

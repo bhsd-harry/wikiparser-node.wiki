@@ -1,26 +1,87 @@
 This is an internal document. For visitors, you can now go back to the [home page](./Home).
 
 ```js
+// viewOnly (main)
+var {Shadow} = require('../util/debug');
+var {rev} = Shadow;
+assert.strictEqual(Parser.viewOnly, false);
+Parser.viewOnly = false;
+assert.strictEqual(Shadow.rev, rev);
+Parser.viewOnly = true;
+assert.strictEqual(Shadow.rev, rev);
+Parser.viewOnly = true;
+assert.strictEqual(Shadow.rev, rev);
+Parser.viewOnly = false;
+assert.strictEqual(Shadow.rev, rev + 1);
+```
+
+```js
+// lintCSS (Node.js)
+var wikitext = '<br style=x>';
+Parser.lintCSS = false;
+assert.deepStrictEqual(Parser.parse(wikitext).lint(), []);
+Parser.lintCSS = true;
+assert.deepStrictEqual(
+	Parser.parse(wikitext).lint(),
+	[
+		{
+			rule: 'invalid-css',
+			message: 'semi-colon expected',
+			severity: 'error',
+			startIndex: 11,
+			endIndex: 11,
+			startLine: 0,
+			endLine: 0,
+			startCol: 11,
+			endCol: 11,
+			code: 'css-semicolonexpected',
+		},
+		{
+			rule: 'invalid-css',
+			message: 'colon expected',
+			severity: 'error',
+			startIndex: 11,
+			endIndex: 11,
+			startLine: 0,
+			endLine: 0,
+			startCol: 11,
+			endCol: 11,
+			code: 'css-colonexpected',
+		},
+	],
+);
+```
+
+```js
 // getConfig (Node.js)
 var config = {
-	ext: [],
 	doubleUnderscore: [
 		[],
 		[],
 		{toc: 'toc'},
 		{INDEX: 'INDEX'},
 	],
+	ext: ['translate'],
+	parserFunction: [{}, {}],
+	variable: [],
 };
 Parser.config = 'default';
 assert.deepStrictEqual(
 	Parser.getConfig(config),
 	{
-		ext: [],
 		doubleUnderscore: [
 			['toc'],
 			['INDEX'],
 			{toc: 'toc'},
 			{INDEX: 'INDEX'},
+		],
+		ext: ['translate'],
+		variable: ['translationlanguage'],
+		parserFunction: [
+			{},
+			{
+				TRANSLATIONLANGUAGE: 'translationlanguage',
+			},
 		],
 		excludes: [],
 	},
