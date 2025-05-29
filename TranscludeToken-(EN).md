@@ -95,6 +95,8 @@ assert.strictEqual(firstChild.name, 'Template:B');
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.21.0*
+
 **type**: `string | undefined`  
 Name of module (with namespace), read-only.
 

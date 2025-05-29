@@ -122,61 +122,96 @@ assert.strictEqual(lsp.provideDiagnostics, undefined);
 // provideDocumentColors
 (async () => {
 	const rgba = (await import('color-rgba')).default;
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-<p style="color: rgba(255, 0, 0, .7)">
-<poem style="color: #00ff00ff"/>
-{{#tag:font|color=#f000}}
-{{color|rgb(0 0 255 / 50%)}}
-{{color|1=hsla(0, 100%, 50%, 0.5)}}
-{{{|hsl(0deg 100 50)}}}
-`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		await lsp.provideDocumentColors(rgba, wikitext),
+		await lsp.provideDocumentColors(
+			rgba,
+			'<p style="color: rgba(255, 0, 0, .7)">',
+		),
 		[
 			{
 				range: {
-					start: {line: 1, character: 17},
-					end: {line: 1, character: 36},
+					start: {line: 0, character: 17},
+					end: {line: 0, character: 36},
 				},
 				color: {red: 1, green: 0, blue: 0, alpha: 0.7},
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
+			rgba,
+			'<poem style="color: #00ff00ff"/>',
+		),
+		[
 			{
 				range: {
-					start: {line: 2, character: 20},
-					end: {line: 2, character: 29},
+					start: {line: 0, character: 20},
+					end: {line: 0, character: 29},
 				},
 				color: {red: 0, green: 1, blue: 0, alpha: 1},
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
+			rgba,
+			'{{#tag:font|color=#f000}}',
+		),
+		[
 			{
 				range: {
-					start: {line: 3, character: 18},
-					end: {line: 3, character: 23},
+					start: {line: 0, character: 18},
+					end: {line: 0, character: 23},
 				},
 				color: {red: 1, green: 0, blue: 0, alpha: 0},
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
+			rgba,
+			'{{color|rgb(0 0 255 / 50%)}}',
+		),
+		[
 			{
 				range: {
-					start: {line: 4, character: 8},
-					end: {line: 4, character: 26},
+					start: {line: 0, character: 8},
+					end: {line: 0, character: 26},
 				},
 				color: {red: 0, green: 0, blue: 1, alpha: 0.5},
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
+			rgba,
+			'{{color|1=hsla(0, 100%, 50%, 0.5)}}',
+		),
+		[
 			{
 				range: {
-					start: {line: 5, character: 10},
-					end: {line: 5, character: 33},
+					start: {line: 0, character: 10},
+					end: {line: 0, character: 33},
 				},
 				color: {red: 1, green: 0, blue: 0, alpha: 0.5},
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
+			rgba,
+			'{{{|hsl(0deg 100 50)}}}',
+		),
+		[
 			{
 				range: {
-					start: {line: 6, character: 4},
-					end: {line: 6, character: 20},
+					start: {line: 0, character: 4},
+					end: {line: 0, character: 20},
 				},
 				color: {red: 1, green: 0, blue: 0, alpha: 1},
 			},
-		].reverse(),
+		],
 	);
 })();
 ```
@@ -189,23 +224,30 @@ assert.strictEqual(lsp.provideDiagnostics, undefined);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
 			rgba,
-			`<p style="color:<!---->blue">
-{|style=color:red`,
+			'<p style="color:<!---->blue">',
 		),
 		[
-			{
-				range: {
-					start: {line: 1, character: 14},
-					end: {line: 1, character: 17},
-				},
-				color: {red: 1, green: 0, blue: 0, alpha: 1},
-			},
 			{
 				range: {
 					start: {line: 0, character: 23},
 					end: {line: 0, character: 27},
 				},
 				color: {red: 0, green: 0, blue: 1, alpha: 1},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
+			rgba,
+			'{|style=color:red',
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 14},
+					end: {line: 0, character: 17},
+				},
+				color: {red: 1, green: 0, blue: 0, alpha: 1},
 			},
 		],
 	);
@@ -271,26 +313,9 @@ assert.deepStrictEqual(
 ```js
 // provideCompletionItems
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-<Im </Im
-{{{ a }}}{{{1}}}
-[[ a ]][[:AA]]
-[[ : file : b ]]
-{{ #Ifexp
-{{ pagenamee }}{{PageNamee}}
-__T
-[Gi
-[[ file : c | Thumbnail | 100x100px ]]
-[[ file : c | 100px ]]
-<poem C
-<ref n
-<p Da
-{{ c | ca= | CC = }}
-{| style="" dir=l
-`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 1, character: 3}))
+		(await lsp.provideCompletionItems('<Im', {line: 0, character: 3}))
 			?.filter(({label}) => label.startsWith('im')),
 		[
 			{
@@ -298,8 +323,8 @@ __T
 				kind: 'Class',
 				textEdit: {
 					range: {
-						start: {line: 1, character: 1},
-						end: {line: 1, character: 3},
+						start: {line: 0, character: 1},
+						end: {line: 0, character: 3},
 					},
 					newText: 'imagemap',
 				},
@@ -309,8 +334,8 @@ __T
 				kind: 'Class',
 				textEdit: {
 					range: {
-						start: {line: 1, character: 1},
-						end: {line: 1, character: 3},
+						start: {line: 0, character: 1},
+						end: {line: 0, character: 3},
 					},
 					newText: 'img',
 				},
@@ -318,7 +343,7 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 1, character: 8}))
+		(await lsp.provideCompletionItems('</Im', {line: 0, character: 4}))
 			?.filter(({label}) => label.startsWith('im')),
 		[
 			{
@@ -326,8 +351,8 @@ __T
 				kind: 'Class',
 				textEdit: {
 					range: {
-						start: {line: 1, character: 6},
-						end: {line: 1, character: 8},
+						start: {line: 0, character: 2},
+						end: {line: 0, character: 4},
 					},
 					newText: 'imagemap>',
 				},
@@ -337,8 +362,8 @@ __T
 				kind: 'Class',
 				textEdit: {
 					range: {
-						start: {line: 1, character: 6},
-						end: {line: 1, character: 8},
+						start: {line: 0, character: 2},
+						end: {line: 0, character: 4},
 					},
 					newText: 'img>',
 				},
@@ -346,15 +371,18 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideCompletionItems(wikitext, {line: 2, character: 5}),
+		await lsp.provideCompletionItems(
+			'{{{ a }}}{{{1}}}',
+			{line: 0, character: 5},
+		),
 		[
 			{
 				label: '1',
 				kind: 'Variable',
 				textEdit: {
 					range: {
-						start: {line: 2, character: 4},
-						end: {line: 2, character: 5},
+						start: {line: 0, character: 4},
+						end: {line: 0, character: 5},
 					},
 					newText: '1',
 				},
@@ -362,16 +390,18 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 3, character: 4}))
-			?.filter(({label}) => /^a/iu.test(label)),
+		(await lsp.provideCompletionItems(
+			'[[ a ]][[:AA]]',
+			{line: 0, character: 4},
+		))?.filter(({label}) => /^a/iu.test(label)),
 		[
 			{
 				label: 'AA',
 				kind: 'Folder',
 				textEdit: {
 					range: {
-						start: {line: 3, character: 3},
-						end: {line: 3, character: 4},
+						start: {line: 0, character: 3},
+						end: {line: 0, character: 4},
 					},
 					newText: 'AA',
 				},
@@ -379,16 +409,18 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 4, character: 11}))
-			?.filter(({label}) => /^file:/iu.test(label)),
+		(await lsp.provideCompletionItems(
+			'[[ : file : b ]][[ file : c | 100px ]]',
+			{line: 0, character: 11},
+		))?.filter(({label}) => /^file:/iu.test(label)),
 		[
 			{
 				label: 'File:C',
 				kind: 'Folder',
 				textEdit: {
 					range: {
-						start: {line: 4, character: 5},
-						end: {line: 4, character: 11},
+						start: {line: 0, character: 5},
+						end: {line: 0, character: 11},
 					},
 					newText: 'File:C',
 				},
@@ -396,8 +428,10 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 5, character: 9}))
-			?.filter(({label}) => /^#ifexp/iu.test(label))
+		(await lsp.provideCompletionItems(
+			'{{ #Ifexp',
+			{line: 0, character: 9},
+		))?.filter(({label}) => /^#ifexp/iu.test(label))
 			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
@@ -405,8 +439,8 @@ __T
 				kind: 'Function',
 				textEdit: {
 					range: {
-						start: {line: 5, character: 3},
-						end: {line: 5, character: 9},
+						start: {line: 0, character: 3},
+						end: {line: 0, character: 9},
 					},
 					newText: '#ifexpr',
 				},
@@ -414,8 +448,10 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 6, character: 12}))
-			?.filter(({label}) => /^pagenamee/iu.test(label))
+		(await lsp.provideCompletionItems(
+			'{{ pagenamee }}{{PageNamee}}',
+			{line: 0, character: 12},
+		))?.filter(({label}) => /^pagenamee/iu.test(label))
 			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
@@ -423,8 +459,8 @@ __T
 				kind: 'Function',
 				textEdit: {
 					range: {
-						start: {line: 6, character: 3},
-						end: {line: 6, character: 12},
+						start: {line: 0, character: 3},
+						end: {line: 0, character: 12},
 					},
 					newText: 'PAGENAMEE',
 				},
@@ -434,8 +470,8 @@ __T
 				kind: 'Folder',
 				textEdit: {
 					range: {
-						start: {line: 6, character: 3},
-						end: {line: 6, character: 12},
+						start: {line: 0, character: 3},
+						end: {line: 0, character: 12},
 					},
 					newText: 'PageNamee',
 				},
@@ -443,7 +479,7 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 7, character: 3}))
+		(await lsp.provideCompletionItems('__T', {line: 0, character: 3}))
 			?.filter(({label}) => /^__t/iu.test(label))
 			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
@@ -452,8 +488,8 @@ __T
 				kind: 'Constant',
 				textEdit: {
 					range: {
-						start: {line: 7, character: 0},
-						end: {line: 7, character: 3},
+						start: {line: 0, character: 0},
+						end: {line: 0, character: 3},
 					},
 					newText: '__toc__',
 				},
@@ -461,7 +497,7 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 8, character: 3}))
+		(await lsp.provideCompletionItems('[Gi', {line: 0, character: 3}))
 			?.filter(({label}) => label.startsWith('gi')),
 		[
 			{
@@ -469,8 +505,8 @@ __T
 				kind: 'Reference',
 				textEdit: {
 					range: {
-						start: {line: 8, character: 1},
-						end: {line: 8, character: 3},
+						start: {line: 0, character: 1},
+						end: {line: 0, character: 3},
 					},
 					newText: 'git://',
 				},
@@ -478,16 +514,18 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 9, character: 20}))
-			?.filter(({label}) => label.startsWith('thumbn')),
+		(await lsp.provideCompletionItems(
+			'[[ file : c | Thumbnail | 100x100px ]]',
+			{line: 0, character: 20},
+		))?.filter(({label}) => label.startsWith('thumbn')),
 		[
 			{
 				label: 'thumbnail',
 				kind: 'Property',
 				textEdit: {
 					range: {
-						start: {line: 9, character: 14},
-						end: {line: 9, character: 20},
+						start: {line: 0, character: 14},
+						end: {line: 0, character: 20},
 					},
 					newText: 'thumbnail',
 				},
@@ -497,8 +535,8 @@ __T
 				kind: 'Property',
 				textEdit: {
 					range: {
-						start: {line: 9, character: 14},
-						end: {line: 9, character: 20},
+						start: {line: 0, character: 14},
+						end: {line: 0, character: 20},
 					},
 					newText: 'thumbnail=',
 				},
@@ -506,16 +544,19 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 10, character: 15}))
-			?.filter(({label}) => label.startsWith('1')),
+		(await lsp.provideCompletionItems(
+			`[[ file : c | Thumbnail | 100x100px ]]
+[[ file : c | 100px ]]`,
+			{line: 1, character: 15},
+		))?.filter(({label}) => label.startsWith('1')),
 		[
 			{
 				label: '100x100px',
 				kind: 'Unit',
 				textEdit: {
 					range: {
-						start: {line: 10, character: 14},
-						end: {line: 10, character: 15},
+						start: {line: 1, character: 14},
+						end: {line: 1, character: 15},
 					},
 					newText: '100x100px',
 				},
@@ -523,7 +564,7 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 11, character: 7}))
+		(await lsp.provideCompletionItems('<poem C', {line: 0, character: 7}))
 			?.filter(({label}) => label.startsWith('c')),
 		[
 			{
@@ -531,8 +572,8 @@ __T
 				kind: 'Field',
 				textEdit: {
 					range: {
-						start: {line: 11, character: 6},
-						end: {line: 11, character: 7},
+						start: {line: 0, character: 6},
+						end: {line: 0, character: 7},
 					},
 					newText: 'compact',
 				},
@@ -542,8 +583,8 @@ __T
 				kind: 'Property',
 				textEdit: {
 					range: {
-						start: {line: 11, character: 6},
-						end: {line: 11, character: 7},
+						start: {line: 0, character: 6},
+						end: {line: 0, character: 7},
 					},
 					newText: 'class',
 				},
@@ -551,7 +592,7 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 12, character: 6}))
+		(await lsp.provideCompletionItems('<ref n', {line: 0, character: 6}))
 			?.filter(({label}) => label.startsWith('n')),
 		[
 			{
@@ -559,8 +600,8 @@ __T
 				kind: 'Field',
 				textEdit: {
 					range: {
-						start: {line: 12, character: 5},
-						end: {line: 12, character: 6},
+						start: {line: 0, character: 5},
+						end: {line: 0, character: 6},
 					},
 					newText: 'name',
 				},
@@ -568,7 +609,7 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 13, character: 5}))
+		(await lsp.provideCompletionItems('<p Da', {line: 0, character: 5}))
 			?.filter(({label}) => label.startsWith('da')),
 		[
 			{
@@ -576,8 +617,8 @@ __T
 				kind: 'Property',
 				textEdit: {
 					range: {
-						start: {line: 13, character: 3},
-						end: {line: 13, character: 5},
+						start: {line: 0, character: 3},
+						end: {line: 0, character: 5},
 					},
 					newText: 'datatype',
 				},
@@ -587,8 +628,8 @@ __T
 				kind: 'Variable',
 				textEdit: {
 					range: {
-						start: {line: 13, character: 3},
-						end: {line: 13, character: 5},
+						start: {line: 0, character: 3},
+						end: {line: 0, character: 5},
 					},
 					newText: 'data-',
 				},
@@ -596,16 +637,18 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 14, character: 8}))
-			?.filter(({label}) => /^c/iu.test(label)),
+		(await lsp.provideCompletionItems(
+			'{{ c | ca= | CC = }}',
+			{line: 0, character: 8},
+		))?.filter(({label}) => /^c/iu.test(label)),
 		[
 			{
 				label: 'CC',
 				kind: 'Variable',
 				textEdit: {
 					range: {
-						start: {line: 14, character: 7},
-						end: {line: 14, character: 8},
+						start: {line: 0, character: 7},
+						end: {line: 0, character: 8},
 					},
 					newText: 'CC',
 				},
@@ -613,16 +656,18 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 15, character: 5}))
-			?.filter(({label}) => label.startsWith('st')),
+		(await lsp.provideCompletionItems(
+			'{| style="" dir=l',
+			{line: 0, character: 5},
+		))?.filter(({label}) => label.startsWith('st')),
 		[
 			{
 				label: 'style',
 				kind: 'Property',
 				textEdit: {
 					range: {
-						start: {line: 15, character: 3},
-						end: {line: 15, character: 5},
+						start: {line: 0, character: 3},
+						end: {line: 0, character: 5},
 					},
 					newText: 'style',
 				},
@@ -630,16 +675,18 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 15, character: 17}))
-			?.filter(({label}) => label.startsWith('l')),
+		(await lsp.provideCompletionItems(
+			'{| style="" dir=l',
+			{line: 0, character: 17},
+		))?.filter(({label}) => label.startsWith('l')),
 		[
 			{
 				label: 'ltr',
 				kind: 'Value',
 				textEdit: {
 					range: {
-						start: {line: 15, character: 16},
-						end: {line: 15, character: 17},
+						start: {line: 0, character: 16},
+						end: {line: 0, character: 17},
 					},
 					newText: 'ltr',
 				},
@@ -652,16 +699,12 @@ __T
 ```js
 // provideCompletionItems (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = String.raw`<p style=user-select:none;us>
-<templatedata>{"d":""}</templatedata>
-__T
-{{ #Ifexp
-<score>\rel</score>
-<math chem>\ce</math>`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 0, character: 11}))
-			?.filter(({label}) => label.startsWith('us'))
+		(await lsp.provideCompletionItems(
+			'<p style=user-select:none;us>',
+			{line: 0, character: 11},
+		))?.filter(({label}) => label.startsWith('us'))
 			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
@@ -678,8 +721,10 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 0, character: 28}))
-			?.filter(({label}) => label.startsWith('us'))
+		(await lsp.provideCompletionItems(
+			'<p style=user-select:none;us>',
+			{line: 0, character: 28},
+		))?.filter(({label}) => label.startsWith('us'))
 			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
@@ -696,8 +741,10 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 0, character: 21}))
-			?.filter(({label}) => label.startsWith('n'))
+		(await lsp.provideCompletionItems(
+			'<p style=user-select:none;us>',
+			{line: 0, character: 21},
+		))?.filter(({label}) => label.startsWith('n'))
 			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
@@ -714,8 +761,10 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 1, character: 17}))
-			?.filter(({label}) => label.startsWith('d'))
+		(await lsp.provideCompletionItems(
+			'<templatedata>{"d":""}</templatedata>',
+			{line: 0, character: 17},
+		))?.filter(({label}) => label.startsWith('d'))
 			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
@@ -723,8 +772,8 @@ __T
 				kind: 10,
 				textEdit: {
 					range: {
-						start: {line: 1, character: 15},
-						end: {line: 1, character: 18},
+						start: {line: 0, character: 15},
+						end: {line: 0, character: 18},
 					},
 					newText: '"description"',
 				},
@@ -732,7 +781,7 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 2, character: 3}))
+		(await lsp.provideCompletionItems('__T', {line: 0, character: 3}))
 			?.filter(({label}) => /^__t/iu.test(label)),
 		[
 			{
@@ -740,8 +789,8 @@ __T
 				kind: 'Constant',
 				textEdit: {
 					range: {
-						start: {line: 2, character: 0},
-						end: {line: 2, character: 3},
+						start: {line: 0, character: 0},
+						end: {line: 0, character: 3},
 					},
 					newText: '__toc__',
 				},
@@ -753,16 +802,18 @@ __T
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 3, character: 9}))
-			?.filter(({label}) => /^#ifexp/iu.test(label)),
+		(await lsp.provideCompletionItems(
+			'{{ #Ifexp',
+			{line: 0, character: 9},
+		))?.filter(({label}) => /^#ifexp/iu.test(label)),
 		[
 			{
 				label: '#ifexpr',
 				kind: 'Function',
 				textEdit: {
 					range: {
-						start: {line: 3, character: 3},
-						end: {line: 3, character: 9},
+						start: {line: 0, character: 3},
+						end: {line: 0, character: 9},
 					},
 					newText: '#ifexpr',
 				},
@@ -780,16 +831,18 @@ An empty or wrong input expression (an error message is treated as an empty stri
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 4, character: 11}))
-			?.filter(({label}) => /^\\rel/iu.test(label)),
+		(await lsp.provideCompletionItems(
+			String.raw`<score>\rel</score>`,
+			{line: 0, character: 11},
+		))?.filter(({label}) => /^\\rel/iu.test(label)),
 		[
 			{
 				label: String.raw`\relative`,
 				kind: 'Function',
 				textEdit: {
 					range: {
-						start: {line: 4, character: 7},
-						end: {line: 4, character: 11},
+						start: {line: 0, character: 7},
+						end: {line: 0, character: 11},
 					},
 					newText: String.raw`\relative`,
 				},
@@ -797,16 +850,18 @@ An empty or wrong input expression (an error message is treated as an empty stri
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(wikitext, {line: 5, character: 14}))
-			?.filter(({label}) => /^\\ce/iu.test(label)),
+		(await lsp.provideCompletionItems(
+			String.raw`<math chem>\ce</math>`,
+			{line: 0, character: 14},
+		))?.filter(({label}) => /^\\ce/iu.test(label)),
 		[
 			{
 				label: String.raw`\centerdot`,
 				kind: 'Function',
 				textEdit: {
 					range: {
-						start: {line: 5, character: 11},
-						end: {line: 5, character: 14},
+						start: {line: 0, character: 11},
+						end: {line: 0, character: 14},
 					},
 					newText: String.raw`\centerdot`,
 				},
@@ -816,8 +871,8 @@ An empty or wrong input expression (an error message is treated as an empty stri
 				kind: 'Function',
 				textEdit: {
 					range: {
-						start: {line: 5, character: 11},
-						end: {line: 5, character: 14},
+						start: {line: 0, character: 11},
+						end: {line: 0, character: 14},
 					},
 					newText: String.raw`\ce`,
 				},
@@ -895,20 +950,17 @@ y }} z
 (async () => {
 	const lsp = Parser.createLanguageService({}),
 		wikitext = `
-{{a|
 <templatedata>{
 	"paramOrder": [
 		"a",
 		"b"
 	]
-}</templatedata>
-}}`;
+}</templatedata>`;
 	assert.deepStrictEqual(
 		await lsp.provideFoldingRanges(wikitext),
 		[
-			{startLine: 1, endLine: 7, kind: 'region'},
-			{startLine: 3, endLine: 5, kind: 'array'},
-			{startLine: 2, endLine: 6, kind: 'object'},
+			{startLine: 2, endLine: 4, kind: 'array'},
+			{startLine: 1, endLine: 5, kind: 'object'},
 		],
 	);
 })();
@@ -971,7 +1023,7 @@ News:e
 					start: {line: 4, character: 0},
 					end: {line: 4, character: 5},
 				},
-				target: 'https://tools.ietf.org/html/rfc1',
+				target: 'https://datatracker.ietf.org/doc/html/rfc1',
 			},
 			{
 				range: {
@@ -1079,255 +1131,289 @@ News:e
 ```js
 // provideReferences
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-{{{ a }}}
-{{{a|}}}
-{{ b }}
-{{ : template : b |b=}}
-{{ PAGENAME }}
-{{PAGENAME:c}}
-[[ file : d | thumb ]]
-[[ :file:d ]]
-{{ e | e = }}
-{{Template:E|e=}}
-<ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' />
-<b ></b>
-<references group = f />
-[[file:g|thumbnail]]
-== h ==
-== i ==
-`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 1, character: 4}),
+		await lsp.provideReferences(
+			`{{{ a }}}
+{{{a|}}}`,
+			{line: 0, character: 4},
+		),
 		[
+			{
+				range: {
+					start: {line: 0, character: 3},
+					end: {line: 0, character: 6},
+				},
+			},
 			{
 				range: {
 					start: {line: 1, character: 3},
-					end: {line: 1, character: 6},
-				},
-			},
-			{
-				range: {
-					start: {line: 2, character: 3},
-					end: {line: 2, character: 4},
+					end: {line: 1, character: 4},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 3, character: 4}),
+		await lsp.provideReferences(
+			`{{ b }}
+{{ : template : b |b=}}`,
+			{line: 0, character: 4},
+		),
 		[
 			{
 				range: {
-					start: {line: 3, character: 2},
-					end: {line: 3, character: 5},
+					start: {line: 0, character: 2},
+					end: {line: 0, character: 5},
 				},
 			},
 			{
 				range: {
-					start: {line: 4, character: 2},
-					end: {line: 4, character: 18},
+					start: {line: 1, character: 2},
+					end: {line: 1, character: 18},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 5, character: 4}),
+		await lsp.provideReferences(
+			`{{ PAGENAME }}
+{{PAGENAME:c}}`,
+			{line: 0, character: 4},
+		),
 		[
 			{
 				range: {
-					start: {line: 5, character: 2},
-					end: {line: 5, character: 12},
+					start: {line: 0, character: 2},
+					end: {line: 0, character: 12},
 				},
 			},
 			{
 				range: {
-					start: {line: 6, character: 2},
-					end: {line: 6, character: 10},
+					start: {line: 1, character: 2},
+					end: {line: 1, character: 10},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 7, character: 4}),
+		await lsp.provideReferences(
+			`[[ file : d | thumb ]]
+[[ :file:d ]]`,
+			{line: 0, character: 4},
+		),
 		[
 			{
 				range: {
-					start: {line: 7, character: 2},
-					end: {line: 7, character: 12},
+					start: {line: 0, character: 2},
+					end: {line: 0, character: 12},
 				},
 			},
 			{
 				range: {
-					start: {line: 8, character: 2},
-					end: {line: 8, character: 11},
+					start: {line: 1, character: 2},
+					end: {line: 1, character: 11},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 9, character: 8}),
+		await lsp.provideReferences(
+			`{{ e | e = }}
+{{Template:E|e=}}`,
+			{line: 0, character: 8},
+		),
 		[
 			{
 				range: {
-					start: {line: 9, character: 6},
-					end: {line: 9, character: 11},
+					start: {line: 0, character: 6},
+					end: {line: 0, character: 11},
 				},
 			},
 			{
 				range: {
-					start: {line: 10, character: 13},
-					end: {line: 10, character: 15},
+					start: {line: 1, character: 13},
+					end: {line: 1, character: 15},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 11, character: 4}),
+		await lsp.provideReferences(
+			`<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' />`,
+			{line: 0, character: 4},
+		),
 		[
 			{
 				range: {
-					start: {line: 11, character: 0},
-					end: {line: 11, character: 32},
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 32},
 				},
 			},
 			{
 				range: {
-					start: {line: 12, character: 0},
-					end: {line: 12, character: 37},
+					start: {line: 1, character: 0},
+					end: {line: 1, character: 37},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 13, character: 2}),
+		await lsp.provideReferences(
+			'<b ></b>',
+			{line: 0, character: 2},
+		),
 		[
 			{
 				range: {
-					start: {line: 13, character: 0},
-					end: {line: 13, character: 4},
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 4},
 				},
 			},
 			{
 				range: {
-					start: {line: 13, character: 4},
-					end: {line: 13, character: 8},
+					start: {line: 0, character: 4},
+					end: {line: 0, character: 8},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 11, character: 6}),
+		await lsp.provideReferences(
+			`<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' />
+<references group = f />`,
+			{line: 0, character: 6},
+		),
 		[
 			{
 				range: {
-					start: {line: 11, character: 5},
-					end: {line: 11, character: 10},
+					start: {line: 0, character: 5},
+					end: {line: 0, character: 10},
 				},
 			},
 			{
 				range: {
-					start: {line: 12, character: 5},
-					end: {line: 12, character: 10},
+					start: {line: 1, character: 5},
+					end: {line: 1, character: 10},
 				},
 			},
 			{
 				range: {
-					start: {line: 14, character: 12},
-					end: {line: 14, character: 17},
+					start: {line: 2, character: 12},
+					end: {line: 2, character: 17},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 15, character: 10}),
+		await lsp.provideReferences(
+			`[[ file : d | thumb ]]
+[[file:g|thumbnail]]`,
+			{line: 1, character: 10},
+		),
 		[
 			{
 				range: {
-					start: {line: 7, character: 13},
-					end: {line: 7, character: 20},
+					start: {line: 0, character: 13},
+					end: {line: 0, character: 20},
 				},
 			},
 			{
 				range: {
-					start: {line: 15, character: 9},
-					end: {line: 15, character: 18},
+					start: {line: 1, character: 9},
+					end: {line: 1, character: 18},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 16, character: 4}),
+		await lsp.provideReferences(
+			`== h ==
+== i ==`,
+			{line: 0, character: 4},
+		),
 		[
 			{
 				range: {
-					start: {line: 16, character: 0},
-					end: {line: 16, character: 7},
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 7},
 				},
 			},
 			{
 				range: {
-					start: {line: 17, character: 0},
-					end: {line: 17, character: 7},
+					start: {line: 1, character: 0},
+					end: {line: 1, character: 7},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 16, character: 1}),
+		await lsp.provideReferences(
+			`== h ==
+== i ==`,
+			{line: 0, character: 1},
+		),
 		[
 			{
 				range: {
-					start: {line: 16, character: 0},
-					end: {line: 16, character: 7},
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 7},
 				},
 			},
 			{
 				range: {
-					start: {line: 17, character: 0},
-					end: {line: 17, character: 7},
+					start: {line: 1, character: 0},
+					end: {line: 1, character: 7},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 11, character: 23}),
+		await lsp.provideReferences(
+			`<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' />`,
+			{line: 0, character: 23},
+		),
 		[
 			{
 				range: {
-					start: {line: 11, character: 22},
-					end: {line: 11, character: 23},
+					start: {line: 0, character: 22},
+					end: {line: 0, character: 23},
 				},
 			},
 			{
 				range: {
-					start: {line: 12, character: 30},
-					end: {line: 12, character: 33},
+					start: {line: 1, character: 30},
+					end: {line: 1, character: 33},
 				},
 			},
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideReferences(wikitext, {line: 11, character: 14}),
+		await lsp.provideReferences(
+			`<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' />
+<references group = f />`,
+			{line: 0, character: 14},
+		),
 		[
 			{
 				range: {
-					start: {line: 11, character: 13},
-					end: {line: 11, character: 14},
+					start: {line: 0, character: 13},
+					end: {line: 0, character: 14},
 				},
 			},
 			{
 				range: {
-					start: {line: 12, character: 14},
-					end: {line: 12, character: 17},
+					start: {line: 1, character: 14},
+					end: {line: 1, character: 17},
 				},
 			},
 			{
 				range: {
-					start: {line: 14, character: 20},
-					end: {line: 14, character: 21},
+					start: {line: 2, character: 20},
+					end: {line: 2, character: 21},
 				},
 			},
 		].reverse(),
@@ -1385,54 +1471,59 @@ News:e
 ```js
 // resolveRenameLocation
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-{{{ a }}}
-{{ b }}
-[[ :file:d ]]
-{{ e | e = }}
-<ref group = f name = f > </ref>
-`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 1, character: 4}),
+		await lsp.resolveRenameLocation('{{{ a }}}', {line: 0, character: 4}),
 		{
-			start: {line: 1, character: 3},
-			end: {line: 1, character: 6},
+			start: {line: 0, character: 3},
+			end: {line: 0, character: 6},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 2, character: 4}),
+		await lsp.resolveRenameLocation('{{ b }}', {line: 0, character: 4}),
 		{
-			start: {line: 2, character: 2},
-			end: {line: 2, character: 5},
+			start: {line: 0, character: 2},
+			end: {line: 0, character: 5},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 3, character: 4}),
+		await lsp.resolveRenameLocation(
+			'[[ :file:d ]]',
+			{line: 0, character: 4},
+		),
 		{
-			start: {line: 3, character: 2},
-			end: {line: 3, character: 11},
+			start: {line: 0, character: 2},
+			end: {line: 0, character: 11},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 4, character: 8}),
+		await lsp.resolveRenameLocation(
+			'{{ e | e = }}',
+			{line: 0, character: 8},
+		),
 		{
-			start: {line: 4, character: 6},
-			end: {line: 4, character: 9},
+			start: {line: 0, character: 6},
+			end: {line: 0, character: 9},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 5, character: 23}),
+		await lsp.resolveRenameLocation(
+			'<ref group = f name = f > </ref>',
+			{line: 0, character: 23},
+		),
 		{
-			start: {line: 5, character: 22},
-			end: {line: 5, character: 23},
+			start: {line: 0, character: 22},
+			end: {line: 0, character: 23},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation(wikitext, {line: 5, character: 14}),
+		await lsp.resolveRenameLocation(
+			'<ref group = f name = f > </ref>',
+			{line: 0, character: 14},
+		),
 		{
-			start: {line: 5, character: 13},
-			end: {line: 5, character: 14},
+			start: {line: 0, character: 13},
+			end: {line: 0, character: 14},
 		},
 	);
 })();
@@ -1454,36 +1545,28 @@ News:e
 ```js
 // provideRenameEdits
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-{{{ a }}}
-{{{a|}}}
-{{ b }}
-{{ : template : b |b=}}
-[[ file : d | thumb ]]
-[[ :file:d ]]
-{{ e | e = }}
-{{Template:E|e=}}
-<ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' /><ref name=f/>
-<references group = f />
-`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 1, character: 4}, 'x'),
+		await lsp.provideRenameEdits(
+			`{{{ a }}}
+{{{a|}}}`,
+			{line: 0, character: 4},
+			'x',
+		),
 		{
 			changes: {
 				'': [
+					{
+						range: {
+							start: {line: 0, character: 3},
+							end: {line: 0, character: 6},
+						},
+						newText: 'x',
+					},
 					{
 						range: {
 							start: {line: 1, character: 3},
-							end: {line: 1, character: 6},
-						},
-						newText: 'x',
-					},
-					{
-						range: {
-							start: {line: 2, character: 3},
-							end: {line: 2, character: 4},
+							end: {line: 1, character: 4},
 						},
 						newText: 'x',
 					},
@@ -1492,21 +1575,26 @@ News:e
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 3, character: 4}, 'x'),
+		await lsp.provideRenameEdits(
+			`{{ b }}
+{{ : template : b |b=}}`,
+			{line: 0, character: 4},
+			'x',
+		),
 		{
 			changes: {
 				'': [
 					{
 						range: {
-							start: {line: 3, character: 2},
-							end: {line: 3, character: 5},
+							start: {line: 0, character: 2},
+							end: {line: 0, character: 5},
 						},
 						newText: 'x',
 					},
 					{
 						range: {
-							start: {line: 4, character: 2},
-							end: {line: 4, character: 18},
+							start: {line: 1, character: 2},
+							end: {line: 1, character: 18},
 						},
 						newText: 'x',
 					},
@@ -1515,14 +1603,19 @@ News:e
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 6, character: 4}, 'x'),
+		await lsp.provideRenameEdits(
+			`[[ :file:d ]]
+[[ file : d | thumb ]]`,
+			{line: 0, character: 4},
+			'x',
+		),
 		{
 			changes: {
 				'': [
 					{
 						range: {
-							start: {line: 6, character: 2},
-							end: {line: 6, character: 11},
+							start: {line: 0, character: 2},
+							end: {line: 0, character: 11},
 						},
 						newText: 'x',
 					},
@@ -1531,21 +1624,26 @@ News:e
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 7, character: 8}, 'x'),
+		await lsp.provideRenameEdits(
+			`{{ e | e = }}
+{{Template:E|e=}}`,
+			{line: 0, character: 8},
+			'x',
+		),
 		{
 			changes: {
 				'': [
 					{
 						range: {
-							start: {line: 7, character: 6},
-							end: {line: 7, character: 9},
+							start: {line: 0, character: 6},
+							end: {line: 0, character: 9},
 						},
 						newText: 'x',
 					},
 					{
 						range: {
-							start: {line: 8, character: 13},
-							end: {line: 8, character: 14},
+							start: {line: 1, character: 13},
+							end: {line: 1, character: 14},
 						},
 						newText: 'x',
 					},
@@ -1554,21 +1652,26 @@ News:e
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 9, character: 23}, 'x'),
+		await lsp.provideRenameEdits(
+			`<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' /><ref name=f/>`,
+			{line: 0, character: 23},
+			'x',
+		),
 		{
 			changes: {
 				'': [
 					{
 						range: {
-							start: {line: 9, character: 22},
-							end: {line: 9, character: 23},
+							start: {line: 0, character: 22},
+							end: {line: 0, character: 23},
 						},
 						newText: 'x',
 					},
 					{
 						range: {
-							start: {line: 10, character: 30},
-							end: {line: 10, character: 33},
+							start: {line: 1, character: 30},
+							end: {line: 1, character: 33},
 						},
 						newText: 'x',
 					},
@@ -1577,28 +1680,34 @@ News:e
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 9, character: 14}, 'x'),
+		await lsp.provideRenameEdits(
+			`<ref group = f name = f > </ref>
+<ref group = " f " extends = ' f ' /><ref name=f/>
+<references group = f />`,
+			{line: 0, character: 14},
+			'x',
+		),
 		{
 			changes: {
 				'': [
 					{
 						range: {
-							start: {line: 9, character: 13},
-							end: {line: 9, character: 14},
+							start: {line: 0, character: 13},
+							end: {line: 0, character: 14},
 						},
 						newText: 'x',
 					},
 					{
 						range: {
-							start: {line: 10, character: 14},
-							end: {line: 10, character: 17},
+							start: {line: 1, character: 14},
+							end: {line: 1, character: 17},
 						},
 						newText: 'x',
 					},
 					{
 						range: {
-							start: {line: 11, character: 20},
-							end: {line: 11, character: 21},
+							start: {line: 2, character: 20},
+							end: {line: 2, character: 21},
 						},
 						newText: 'x',
 					},
@@ -1624,18 +1733,14 @@ News:e
 ```js
 // provideDiagnostics
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-http://a]
-</p>
-`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics(wikitext),
+		await lsp.provideDiagnostics('http://a]'),
 		[
 			{
 				range: {
-					start: {line: 1, character: 8},
-					end: {line: 1, character: 9},
+					start: {line: 0, character: 8},
+					end: {line: 0, character: 9},
 				},
 				severity: 1,
 				source: 'WikiLint',
@@ -1644,8 +1749,8 @@ http://a]
 				data: [
 					{
 						range: {
-							start: {line: 1, character: 0},
-							end: {line: 1, character: 0},
+							start: {line: 0, character: 0},
+							end: {line: 0, character: 0},
 						},
 						newText: '[',
 						title: 'Suggestion: left bracket',
@@ -1653,24 +1758,29 @@ http://a]
 					},
 				],
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('</br>'),
+		[
 			{
 				range: {
-					start: {line: 2, character: 0},
-					end: {line: 2, character: 4},
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 5},
 				},
 				severity: 1,
 				source: 'WikiLint',
 				code: 'unmatched-tag',
-				message: 'unmatched closing tag',
+				message: 'tag that is both closing and self-closing',
 				data: [
 					{
 						range: {
-							start: {line: 2, character: 0},
-							end: {line: 2, character: 4},
+							start: {line: 0, character: 1},
+							end: {line: 0, character: 2},
 						},
 						newText: '',
-						title: 'Suggestion: remove',
-						fix: false,
+						title: 'Fix: open',
+						fix: true,
 					},
 				],
 			},
@@ -1720,12 +1830,14 @@ var {execSync} = require('child_process');
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics('<templatedata>1</templatedata>'),
+		await lsp.provideDiagnostics(`<mapframe>[
+0, // comment
+]</mapframe>`),
 		[
 			{
 				range: {
-					start: {line: 0, character: 14},
-					end: {line: 0, character: 15},
+					start: {line: 0, character: 10},
+					end: {line: 2, character: 1},
 				},
 				severity: 2,
 				source: 'json',
@@ -1734,12 +1846,58 @@ var {execSync} = require('child_process');
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics('<br style="">'),
+		await lsp.provideDiagnostics(`<maplink>{
+"type":"Point",
+"type":"Feature"
+}</maplink>`),
 		[
 			{
 				range: {
-					start: {line: 0, character: 11},
-					end: {line: 0, character: 11},
+					start: {line: 1, character: 0},
+					end: {line: 1, character: 6},
+				},
+				severity: 2,
+				source: 'json',
+				code: 520,
+				message: 'Duplicate object key',
+			},
+			{
+				range: {
+					start: {line: 2, character: 0},
+					end: {line: 2, character: 6},
+				},
+				severity: 2,
+				source: 'json',
+				code: 520,
+				message: 'Duplicate object key',
+			},
+			{
+				range: {
+					start: {line: 0, character: 9},
+					end: {line: 0, character: 10},
+				},
+				severity: 2,
+				source: 'json',
+				message: 'Missing property "geometry".',
+			},
+			{
+				range: {
+					start: {line: 0, character: 9},
+					end: {line: 0, character: 10},
+				},
+				severity: 2,
+				source: 'json',
+				message: 'Missing property "properties".',
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('<poem style=""/>'),
+		[
+			{
+				range: {
+					start: {line: 0, character: 13},
+					end: {line: 0, character: 13},
 				},
 				severity: 2,
 				source: 'css',
@@ -1865,30 +2023,22 @@ var {execSync} = require('child_process');
 ```js
 // provideHover (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-__NOTOC__
-{{ #LEN: }}
-{{ subst: NUMBEROFPAGES }}
-{{ = }}
-<p style=box-sizing:border-box>
-<templatedata>{"description":null}</templatedata>
-`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 1, character: 0}),
+		await lsp.provideHover('__NOTOC__', {line: 0, character: 0}),
 		{
 			contents: {
 				kind: 'markdown',
 				value: 'Hides the table of contents (TOC).',
 			},
 			range: {
-				start: {line: 1, character: 0},
-				end: {line: 1, character: 9},
+				start: {line: 0, character: 0},
+				end: {line: 0, character: 9},
 			},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 2, character: 2}),
+		await lsp.provideHover('{{ #LEN: }}', {line: 0, character: 2}),
 		{
 			contents: {
 				kind: 'markdown',
@@ -1897,13 +2047,16 @@ __NOTOC__
 The #len function returns the length of the given string.`,
 			},
 			range: {
-				start: {line: 2, character: 2},
-				end: {line: 2, character: 7},
+				start: {line: 0, character: 2},
+				end: {line: 0, character: 7},
 			},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 3, character: 10}),
+		await lsp.provideHover(
+			'{{ subst: NUMBEROFPAGES }}',
+			{line: 0, character: 10},
+		),
 		{
 			contents: {
 				kind: 'markdown',
@@ -1913,13 +2066,16 @@ The #len function returns the length of the given string.`,
 Number of wiki pages.`,
 			},
 			range: {
-				start: {line: 3, character: 10},
-				end: {line: 3, character: 24},
+				start: {line: 0, character: 10},
+				end: {line: 0, character: 24},
 			},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 3, character: 2}),
+		await lsp.provideHover(
+			'{{ subst: NUMBEROFPAGES }}',
+			{line: 0, character: 2},
+		),
 		{
 			contents: {
 				kind: 'markdown',
@@ -1928,13 +2084,13 @@ Number of wiki pages.`,
 In the wikitext, the tag is substituted by the content (single-level evaluation only), see [Help:Templates](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Templates#Usage).`,
 			},
 			range: {
-				start: {line: 3, character: 2},
-				end: {line: 3, character: 8},
+				start: {line: 0, character: 2},
+				end: {line: 0, character: 8},
 			},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 4, character: 0}),
+		await lsp.provideHover('{{ = }}', {line: 0, character: 0}),
 		{
 			contents: {
 				kind: 'markdown',
@@ -1943,13 +2099,16 @@ In the wikitext, the tag is substituted by the content (single-level evaluation 
 See [help](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:ParserFunctions#Raw_equal_signs) for further explanation.`,
 			},
 			range: {
-				start: {line: 4, character: 0},
-				end: {line: 4, character: 7},
+				start: {line: 0, character: 0},
+				end: {line: 0, character: 7},
 			},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 5, character: 11}),
+		await lsp.provideHover(
+			'<p style=box-sizing:border-box>',
+			{line: 0, character: 11},
+		),
 		{
 			contents: {
 				kind: 'markdown',
@@ -1962,44 +2121,53 @@ Syntax: content\-box | border\-box
 [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/box-sizing)`,
 			},
 			range: {
-				start: {line: 5, character: 9},
-				end: {line: 5, character: 30},
+				start: {line: 0, character: 9},
+				end: {line: 0, character: 30},
 			},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 6, character: 17}),
+		await lsp.provideHover(
+			'<templatedata>{"description":null}</templatedata>',
+			{line: 0, character: 17},
+		),
 		{
 			contents: [`A brief description of the template. **It must be in plain text.** Once filled, it can be displayed as caption when editing a single template and perhaps in search results when users pick one of many. The default is \`null\`.`],
 			range: {
-				start: {line: 6, character: 15},
-				end: {line: 6, character: 28},
+				start: {line: 0, character: 15},
+				end: {line: 0, character: 28},
 			},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 5, character: 1}),
+		await lsp.provideHover(
+			'<p style=box-sizing:border-box>',
+			{line: 0, character: 1},
+		),
 		{
 			contents: {
 				kind: 'markdown',
 				value: 'The p element represents a paragraph.',
 			},
 			range: {
-				start: {line: 5, character: 0},
-				end: {line: 5, character: 2},
+				start: {line: 0, character: 0},
+				end: {line: 0, character: 2},
 			},
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideHover(wikitext, {line: 5, character: 3}),
+		await lsp.provideHover(
+			'<p style=box-sizing:border-box>',
+			{line: 0, character: 3},
+		),
 		{
 			contents: {
 				kind: 'markdown',
 				value: `Contains [CSS](https://developer.mozilla.org/docs/Web/CSS) styling declarations to be applied to the element. Note that it is recommended for styles to be defined in a separate file or files. This attribute and the [\`<style>\`](https://developer.mozilla.org/docs/Web/HTML/Element/style "The HTML <style> element contains style information for a document, or part of a document.") element have mainly the purpose of allowing for quick styling, for example for testing purposes.`,
 			},
 			range: {
-				start: {line: 5, character: 3},
-				end: {line: 5, character: 8},
+				start: {line: 0, character: 3},
+				end: {line: 0, character: 8},
 			},
 		},
 	);
@@ -2021,14 +2189,12 @@ Syntax: content\-box | border\-box
 ```js
 // provideSignatureHelp (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-{{ #invoke: a | b | c | d }}
-{{ PAGENAME: }}
-{{ PAGESIZE: a | R }}
-`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		await lsp.provideSignatureHelp(wikitext, {line: 1, character: 12}),
+		await lsp.provideSignatureHelp(
+			'{{ #invoke: a | b | c | d }}',
+			{line: 0, character: 12},
+		),
 		{
 			signatures: [
 				{
@@ -2045,7 +2211,10 @@ Syntax: content\-box | border\-box
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideSignatureHelp(wikitext, {line: 1, character: 16}),
+		await lsp.provideSignatureHelp(
+			'{{ #invoke: a | b | c | d }}',
+			{line: 0, character: 16},
+		),
 		{
 			signatures: [
 				{
@@ -2062,7 +2231,10 @@ Syntax: content\-box | border\-box
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideSignatureHelp(wikitext, {line: 1, character: 25}),
+		await lsp.provideSignatureHelp(
+			'{{ #invoke: a | b | c | d }}',
+			{line: 0, character: 25},
+		),
 		{
 			signatures: [
 				{
@@ -2079,7 +2251,10 @@ Syntax: content\-box | border\-box
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideSignatureHelp(wikitext, {line: 2, character: 2}),
+		await lsp.provideSignatureHelp(
+			'{{ PAGENAME: }}',
+			{line: 0, character: 2},
+		),
 		{
 			signatures: [
 				{
@@ -2091,7 +2266,10 @@ Syntax: content\-box | border\-box
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideSignatureHelp(wikitext, {line: 3, character: 13}),
+		await lsp.provideSignatureHelp(
+			'{{ PAGESIZE: a | R }}',
+			{line: 0, character: 13},
+		),
 		{
 			signatures: [
 				{
@@ -2106,7 +2284,10 @@ Syntax: content\-box | border\-box
 		},
 	);
 	assert.deepStrictEqual(
-		await lsp.provideSignatureHelp(wikitext, {line: 3, character: 17}),
+		await lsp.provideSignatureHelp(
+			'{{ PAGESIZE: a | R }}',
+			{line: 0, character: 17},
+		),
 		{
 			signatures: [
 				{
@@ -2139,21 +2320,22 @@ Syntax: content\-box | border\-box
 ```js
 // provideInlayHints
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-{{a|b=|c}}
-{{#invoke:a|b|c}}
-`;
+	const lsp = Parser.createLanguageService({});
 	assert.deepStrictEqual(
-		await lsp.provideInlayHints(wikitext),
+		await lsp.provideInlayHints('{{a|b=|c}}'),
 		[
 			{
-				position: {line: 1, character: 7},
+				position: {line: 0, character: 7},
 				kind: 2,
 				label: '1=',
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideInlayHints('{{#invoke:a|b|c}}'),
+		[
 			{
-				position: {line: 2, character: 14},
+				position: {line: 0, character: 14},
 				kind: 2,
 				label: '1=',
 			},
@@ -2176,12 +2358,8 @@ Syntax: content\-box | border\-box
 ```js
 // provideCodeAction (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({}),
-		wikitext = `
-http://a]
-</p>
-`,
-		diagnostics = await lsp.provideDiagnostics(wikitext);
+	const lsp = Parser.createLanguageService({});
+	let diagnostics = await lsp.provideDiagnostics('http://a]');
 	assert.deepStrictEqual(
 		lsp.provideCodeAction(diagnostics),
 		[
@@ -2194,13 +2372,19 @@ http://a]
 					changes: {'': diagnostics[0].data},
 				},
 			},
+		],
+	);
+	diagnostics = await lsp.provideDiagnostics('</br>');
+	assert.deepStrictEqual(
+		lsp.provideCodeAction(diagnostics),
+		[
 			{
-				title: 'Suggestion: remove',
+				title: 'Fix: open',
 				kind: 'quickfix',
-				diagnostics: [diagnostics[1]],
-				isPreferred: false,
+				diagnostics: [diagnostics[0]],
+				isPreferred: true,
 				edit: {
-					changes: {'': diagnostics[1].data},
+					changes: {'': diagnostics[0].data},
 				},
 			},
 		],

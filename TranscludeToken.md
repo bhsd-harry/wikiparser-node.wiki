@@ -95,6 +95,8 @@ assert.strictEqual(firstChild.name, 'Template:B');
 <details>
 	<summary>展开</summary>
 
+*加入的版本：1.21.0*
+
 **type**: `string | undefined`  
 模块名（含名字空间），只读。
 

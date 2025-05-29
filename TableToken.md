@@ -323,7 +323,13 @@ assert.strictEqual(firstChild.getNextRow(), tr);
 var {firstChild} = Parser.parse('{|id=t\na\nb\n|c\n|-\nd\ne\n|-\n|f\n|}');
 assert.strictEqual(
 	firstChild.toHtml(),
-	`a b d e<table id="t">\n<tbody><tr>\n<td>c\n</td></tr><tr>\n<td>f\n</td></tr></tbody></table>`,
+	`a b d e<table id="t">
+<tbody><tr>
+<td>c
+</td></tr>
+<tr>
+<td>f
+</td></tr></tbody></table>`,
 );
 ```
 

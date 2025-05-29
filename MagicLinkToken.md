@@ -246,7 +246,7 @@ assert.strictEqual(
 ({firstChild} = Parser.parse('RFC 1'));
 assert.strictEqual(
 	firstChild.toHtml(),
-	`<a rel="nofollow" class="external" href="https://tools.ietf.org/html/rfc1">RFC 1</a>`,
+	`<a rel="nofollow" class="external" href="https://datatracker.ietf.org/doc/html/rfc1">RFC 1</a>`,
 );
 ```
 

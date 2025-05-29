@@ -41,45 +41,62 @@ List all color references found in the document. Only hex and rgb(a) colors are 
 ```js
 // provideDocumentColors (browser)
 (async () => {
-	const lsp = new wikiparse.LanguageService(),
-		wikitext = `
-<p style="color: rgba(255, 0, 0, .7)">
-<poem style="color: #00ff00ff"/>
-{{#tag:font|color=#f000}}
-{{color|rgb(0 0 255 / 50%)}}
-`;
+	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		await lsp.provideDocumentColors(wikitext),
+		await lsp.provideDocumentColors(
+			'<p style="color: rgba(255, 0, 0, .7)">',
+		),
 		[
 			{
 				range: {
-					start: {line: 1, character: 17},
-					end: {line: 1, character: 36},
+					start: {line: 0, character: 17},
+					end: {line: 0, character: 36},
 				},
 				color: {red: 1, green: 0, blue: 0, alpha: 0.7},
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
+			'<poem style="color: #00ff00ff"/>',
+		),
+		[
 			{
 				range: {
-					start: {line: 2, character: 20},
-					end: {line: 2, character: 29},
+					start: {line: 0, character: 20},
+					end: {line: 0, character: 29},
 				},
 				color: {red: 0, green: 1, blue: 0, alpha: 1},
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
+			'{{#tag:font|color=#f000}}',
+		),
+		[
 			{
 				range: {
-					start: {line: 3, character: 18},
-					end: {line: 3, character: 23},
+					start: {line: 0, character: 18},
+					end: {line: 0, character: 23},
 				},
 				color: {red: 1, green: 0, blue: 0, alpha: 0},
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
+			'{{color|rgb(0 0 255 / 50%)}}',
+		),
+		[
 			{
 				range: {
-					start: {line: 4, character: 8},
-					end: {line: 4, character: 26},
+					start: {line: 0, character: 8},
+					end: {line: 0, character: 26},
 				},
 				color: {red: 0, green: 0, blue: 1, alpha: 0.5},
 			},
-		].reverse(),
+		],
 	);
 })();
 ```
@@ -263,7 +280,7 @@ Request the location of links in a document.
 					start: {line: 0, character: 0},
 					end: {line: 0, character: 5},
 				},
-				target: 'https://tools.ietf.org/html/rfc1',
+				target: 'https://datatracker.ietf.org/doc/html/rfc1',
 			},
 		],
 	);
@@ -433,18 +450,14 @@ Compute the syntax diagnostics for a given document.
 ```js
 // provideDiagnostics (browser)
 (async () => {
-	const lsp = new wikiparse.LanguageService(),
-		wikitext = `
-http://a]
-</p>
-`;
+	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics(wikitext),
+		await lsp.provideDiagnostics('http://a]'),
 		[
 			{
 				range: {
-					start: {line: 1, character: 8},
-					end: {line: 1, character: 9},
+					start: {line: 0, character: 8},
+					end: {line: 0, character: 9},
 				},
 				severity: 1,
 				source: 'WikiLint',
@@ -453,8 +466,8 @@ http://a]
 				data: [
 					{
 						range: {
-							start: {line: 1, character: 0},
-							end: {line: 1, character: 0},
+							start: {line: 0, character: 0},
+							end: {line: 0, character: 0},
 						},
 						newText: '[',
 						title: 'Suggestion: left bracket',
@@ -462,10 +475,15 @@ http://a]
 					},
 				],
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('</p>'),
+		[
 			{
 				range: {
-					start: {line: 2, character: 0},
-					end: {line: 2, character: 4},
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 4},
 				},
 				severity: 1,
 				source: 'WikiLint',
@@ -474,8 +492,8 @@ http://a]
 				data: [
 					{
 						range: {
-							start: {line: 2, character: 0},
-							end: {line: 2, character: 4},
+							start: {line: 0, character: 0},
+							end: {line: 0, character: 4},
 						},
 						newText: '',
 						title: 'Suggestion: remove',
@@ -524,21 +542,22 @@ Compute inlay hints for a given document tuple that may be rendered in the edito
 ```js
 // provideInlayHints (browser)
 (async () => {
-	const lsp = new wikiparse.LanguageService(),
-		wikitext = `
-{{a|b=|c}}
-{{#invoke:a|b|c}}
-`;
+	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		await lsp.provideInlayHints(wikitext),
+		await lsp.provideInlayHints('{{a|b=|c}}'),
 		[
 			{
-				position: {line: 1, character: 7},
+				position: {line: 0, character: 7},
 				kind: 2,
 				label: '1=',
 			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideInlayHints('{{#invoke:a|b|c}}'),
+		[
 			{
-				position: {line: 2, character: 14},
+				position: {line: 0, character: 14},
 				kind: 2,
 				label: '1=',
 			},
