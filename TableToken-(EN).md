@@ -106,6 +106,62 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 16,
 	},
 ]);
+assert.deepStrictEqual(
+	Parser.parse('{|\n{{#switch:|1=!|2={{!}}|3={{!-}}|4=<td></td>}}\n|}')
+		.lint(),
+	[],
+);
+assert.deepStrictEqual(
+	Parser.parse('{|\n{{{a|a}}}\n|-\n{{{b|!}}}\n|-\n{{{c}}}|\n|}', true)
+		.lint(),
+	[
+		{
+			rule: 'fostered-content',
+			severity: 'error',
+			message: 'content to be moved out from the table',
+			startLine: 1,
+			startCol: 0,
+			startIndex: 3,
+			endLine: 1,
+			endCol: 9,
+			endIndex: 12,
+		},
+	],
+);
+assert.deepStrictEqual(
+	Parser.parse('{|\n{{#if:|{{x}}|{{#invoke:y|y}}}}\n|}')
+		.lint(),
+	[
+		{
+			rule: 'fostered-content',
+			severity: 'warning',
+			message: 'content to be moved out from the table',
+			startLine: 1,
+			startCol: 0,
+			startIndex: 3,
+			endLine: 1,
+			endCol: 30,
+			endIndex: 33,
+		},
+	],
+);
+assert.deepStrictEqual(
+	Parser.parse('{|\n{{#if:|x}}\n|}')
+		.lint(),
+	[
+		{
+			rule: 'fostered-content',
+			severity: 'error',
+			message: 'content to be moved out from the table',
+			startLine: 1,
+			startCol: 0,
+			startIndex: 3,
+			endLine: 1,
+			endCol: 10,
+			endIndex: 13,
+		},
+	],
+);
 ```
 
 </details>
