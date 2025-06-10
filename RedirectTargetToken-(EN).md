@@ -1,13 +1,11 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [type ✅](#type)
 	- [innerText](#innertext)
+	- [type ✅](#type)
 - [Methods](#methods)
 	- [lint ✅](#lint)
-	- [cloneNode](#clonenode)
-	- [setTarget](#settarget)
-	- [setFragment](#setfragment)
 	- [setLinkText](#setlinktext)
+	- [setTarget](#settarget)
 
 # Other Languages
 
@@ -20,22 +18,6 @@ The target of redirect. This class inherits all the properties and methods of th
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
-
-## type
-
-<details>
-	<summary>✅ Expand</summary>
-
-**type**: `'redirect-target'`  
-
-```js
-// type
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
-assert.equal(lastChild, '[[a]]');
-assert.strictEqual(lastChild.type, 'redirect-target');
-```
-
-</details>
 
 ## innerText
 
@@ -52,6 +34,22 @@ Link text, read-only.
 var {firstChild: {lastChild}} = Parser.parse('#redirect [[a_b#a_b|b]]');
 assert.equal(lastChild, '[[a_b#a_b|b]]');
 assert.strictEqual(lastChild.innerText, 'A b#a_b');
+```
+
+</details>
+
+## type
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `'redirect-target'`  
+
+```js
+// type
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
+assert.equal(lastChild, '[[a]]');
+assert.strictEqual(lastChild.type, 'redirect-target');
 ```
 
 </details>
@@ -92,19 +90,20 @@ assert.deepStrictEqual(lastChild.lint(), [
 
 </details>
 
-## cloneNode
+## setLinkText
 
 <details>
 	<summary>Expand</summary>
 
-**param**: `this`  
-Deep clone the node.
+**param**: `string`  
+Remove the useless displayed link text.
 
 ```js
-// cloneNode (main)
+// setLinkText (main)
 var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
 assert.equal(lastChild, '[[a|b]]');
-assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
+lastChild.setLinkText();
+assert.equal(lastChild, '[[a]]');
 ```
 
 </details>
@@ -125,45 +124,6 @@ lastChild.setTarget('b');
 assert.equal(lastChild, '[[b]]');
 lastChild.setTarget('category:c');
 assert.equal(lastChild, '[[category:c]]');
-```
-
-</details>
-
-## setFragment
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string`  
-Set fragment.
-
-```js
-// setFragment (main)
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a#a]]');
-assert.equal(lastChild, '[[a#a]]');
-lastChild.setFragment();
-// this method will normalize the target page name
-assert.equal(lastChild, '[[A]]');
-lastChild.setFragment('b');
-assert.equal(lastChild, '[[A#b]]');
-```
-
-</details>
-
-## setLinkText
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string`  
-Remove the useless displayed link text.
-
-```js
-// setLinkText (main)
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
-assert.equal(lastChild, '[[a|b]]');
-lastChild.setLinkText();
-assert.equal(lastChild, '[[a]]');
 ```
 
 </details>

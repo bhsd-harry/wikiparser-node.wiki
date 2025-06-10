@@ -1,12 +1,10 @@
 - [简介](#简介)
 - [Properties](#properties)
-	- [type ✅](#type)
 	- [sortkey 🌐](#sortkey)
+	- [type ✅](#type)
 - [Methods](#methods)
 	- [json 🌐](#json)
-	- [cloneNode](#clonenode)
 	- [setSortkey](#setsortkey)
-	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -20,21 +18,6 @@
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
-
-## type
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `'category'`  
-
-```js
-// type
-var {firstChild} = Parser.parse('[[category:a]]');
-assert.strictEqual(firstChild.type, 'category');
-```
-
-</details>
 
 ## sortkey
 
@@ -52,9 +35,26 @@ assert.strictEqual(firstChild.sortkey, '<|]');
 
 ```js
 // sortkey (main)
-var {firstChild} = Parser.parse('[[category:a|&lt;&#124;&#x5d;]]');
+var {firstChild} = Parser.parse('[[category:a]]');
 firstChild.sortkey = 'b';
 assert.equal(firstChild, '[[category:a|b]]');
+firstChild.sortkey = undefined;
+assert.equal(firstChild, '[[category:a]]');
+```
+
+</details>
+
+## type
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `'category'`  
+
+```js
+// type
+var {firstChild} = Parser.parse('[[category:a]]');
+assert.strictEqual(firstChild.type, 'category');
 ```
 
 </details>
@@ -103,22 +103,6 @@ assert.deepStrictEqual(lastChild.json(), {
 
 </details>
 
-## cloneNode
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `this`  
-深拷贝节点。
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('[[category:a#b|c]]');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
-```
-
-</details>
-
 ## setSortkey
 
 <details>
@@ -126,23 +110,5 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 **param**: `string` 排序关键字  
 设置排序关键字。[`LinkBaseToken.prototype.setLinkText`](./LinkBaseToken#setlinktext) 方法的别名。
-
-</details>
-
-## toHtml
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本：1.10.0*
-
-**returns**: `string`  
-转换为 HTML。
-
-```js
-// toHtml (main)
-var {firstChild} = Parser.parse('[[category:a]]');
-assert.strictEqual(firstChild.toHtml(), '');
-```
 
 </details>

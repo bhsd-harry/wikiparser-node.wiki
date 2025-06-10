@@ -3,15 +3,14 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [type ✅](#type)
 	- [innerText](#innertext)
 	- [selfLink](#selflink)
+	- [type ✅](#type)
 - [Methods](#methods)
-	- [lint ✅](#lint)
-	- [cloneNode](#clonenode)
-	- [setLangLink](#setlanglink)
 	- [asSelfLink](#asselflink)
+	- [lint ✅](#lint)
 	- [pipeTrick](#pipetrick)
+	- [setLangLink](#setlanglink)
 
 </details>
 
@@ -26,21 +25,6 @@
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
-
-## type
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `'link'`  
-
-```js
-// type
-var {firstChild} = Parser.parse('[[:category:a]]');
-assert.strictEqual(firstChild.type, 'link');
-```
-
-</details>
 
 ## innerText
 
@@ -73,18 +57,50 @@ assert.equal(firstChild, '[[ : %3f |d]]');
 
 ```js
 // selfLink (main)
-var {firstChild, lastChild} = Parser.parse('[[a#a]][[##]]');
-assert.equal(firstChild, '[[a#a]]');
-assert.equal(lastChild, '[[##]]');
+var {firstChild} = Parser.parse('[[a#a]]');
 assert.ok(!firstChild.selfLink);
-assert.ok(lastChild.selfLink);
 firstChild.selfLink = true;
 assert.equal(firstChild, '[[#a]]');
+assert.ok(!Parser.parse('[[#]]').firstChild.selfLink);
+```
+
+</details>
+
+## type
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `'link'`  
+
+```js
+// type
+var {firstChild} = Parser.parse('[[:category:a]]');
+assert.strictEqual(firstChild.type, 'link');
 ```
 
 </details>
 
 # Methods
+
+## asSelfLink
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string`  
+修改为到自身的链接。
+
+```js
+// asSelfLink (main)
+var {firstChild} = Parser.parse('[[a#b]]');
+firstChild.asSelfLink();
+assert.equal(firstChild, '[[#b]]');
+firstChild.asSelfLink('[');
+assert.equal(firstChild, '[[#%5B]]');
+```
+
+</details>
 
 ## lint
 
@@ -115,18 +131,27 @@ assert.deepStrictEqual(link.lint(), [
 
 </details>
 
-## cloneNode
+## pipeTrick
 
 <details>
 	<summary>展开</summary>
 
-**returns**: `this`  
-深拷贝节点。
+自动生成管道符后的链接文字。
 
 ```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('[[a#b|c]]');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+// pipeTrick (main)
+var {firstChild} = Parser.parse('[[:file: a  (a)]]');
+firstChild.pipeTrick();
+assert.equal(firstChild, '[[:file: a  (a)| a ]]');
+({firstChild} = Parser.parse('[[:user: b  （b）]]'));
+firstChild.pipeTrick();
+assert.equal(firstChild, '[[:user: b  （b）| b ]]');
+({firstChild} = Parser.parse('[[:talk: c (c), c]]'));
+firstChild.pipeTrick();
+assert.equal(firstChild, '[[:talk: c (c), c| c]]');
+({firstChild} = Parser.parse('[[:help: d  (d) ]]'));
+firstChild.pipeTrick();
+assert.equal(firstChild, '[[:help: d  (d) | d  (d) ]]');
 ```
 
 </details>
@@ -150,54 +175,6 @@ firstChild.setLangLink('en', 'b#c');
 assert.equal(firstChild, '[[en:b#c]]');
 firstChild.setLangLink('en', ':file:d');
 assert.equal(firstChild, '[[en:file:d]]');
-```
-
-</details>
-
-## asSelfLink
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string`  
-修改为到自身的链接。
-
-```js
-// asSelfLink (main)
-var {firstChild} = Parser.parse('[[a#b]]');
-firstChild.asSelfLink();
-assert.equal(firstChild, '[[#b]]');
-firstChild.asSelfLink('[');
-assert.equal(firstChild, '[[#%5B]]');
-```
-
-</details>
-
-## pipeTrick
-
-<details>
-	<summary>展开</summary>
-
-自动生成管道符后的链接文字。
-
-```js
-// pipeTrick (main)
-var {children: [a, b, c, d]} = Parser.parse(`[[:file: a  (a)]]
-[[:user: b  （b）]]
-[[:talk: c (c), c]]
-[[:help: d  (d) ]]`);
-assert.equal(a, '[[:file: a  (a)]]');
-assert.equal(b, '[[:user: b  （b）]]');
-assert.equal(c, '[[:talk: c (c), c]]');
-assert.equal(d, '[[:help: d  (d) ]]');
-a.pipeTrick();
-assert.equal(a, '[[:file: a  (a)| a ]]');
-b.pipeTrick();
-assert.equal(b, '[[:user: b  （b）| b ]]');
-c.pipeTrick();
-assert.equal(c, '[[:talk: c (c), c| c]]');
-d.pipeTrick();
-assert.equal(d, '[[:help: d  (d) | d  (d) ]]');
 ```
 
 </details>

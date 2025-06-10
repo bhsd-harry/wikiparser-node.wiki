@@ -4,7 +4,7 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [default ✅](#default)
-	- [name](#name)
+	- [name ✅](#name)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
@@ -55,17 +55,22 @@ assert.equal(firstChild, '{{{a|b}}}');
 ## name
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `string`  
 Name of the argument, read-only.
 
 ```js
+// name
+var {firstChild} = Parser.parse('{{{a}}}');
+assert.equal(firstChild, '{{{a}}}');
+assert.strictEqual(firstChild.name, 'a');
+```
+
+```js
 // name (main)
 var {firstChild} = Parser.parse('{{{a}}}'),
 	argName = firstChild.firstChild;
-assert.equal(firstChild, '{{{a}}}');
-assert.strictEqual(firstChild.name, 'a');
 argName.replaceChildren('b');
 assert.strictEqual(firstChild.name, 'b');
 ```

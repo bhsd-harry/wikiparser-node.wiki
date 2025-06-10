@@ -2,9 +2,9 @@
 - [Properties](#properties)
 	- [type ✅](#type)
 - [Methods](#methods)
-	- [text ✅](#text)
-	- [print 🌐](#print)
 	- [cloneNode](#clonenode)
+	- [lint ✅](#lint)
+	- [print 🌐](#print)
 	- [toHtml](#tohtml)
 
 # Other Languages
@@ -38,18 +38,50 @@ assert.strictEqual(firstChild.type, 'redirect');
 
 # Methods
 
-## text
+## cloneNode
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `this`  
+Deep clone the node.
+
+```js
+// cloneNode (main)
+var {firstChild} = Parser.parse('#redirect [[a|b]]');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## lint
 
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `string`  
-Redirect is invisible.
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
+Report potential grammar errors.
 
 ```js
-// text
-var {firstChild} = Parser.parse('#redirect [[a]]');
-assert.strictEqual(firstChild.text(), '');
+// lint
+assert.deepStrictEqual(Parser.parse('#redirect [[a|b]]').firstChild.lint(), [
+	{
+		rule: 'no-ignored',
+		severity: 'warning',
+		message: 'useless link text',
+		startLine: 0,
+		startCol: 13,
+		startIndex: 13,
+		endLine: 0,
+		endCol: 15,
+		endIndex: 15,
+		fix: {
+			range: [13, 15],
+			text: '',
+			desc: 'remove',
+		},
+	},
+]);
 ```
 
 </details>
@@ -65,28 +97,13 @@ Output in HTML format.
 ```js
 // print
 var {firstChild} = Parser.parse('\n#redirect [[a]]\n');
+assert.equal(firstChild, '\n#redirect [[a]]\n');
 assert.equal(
 	firstChild.print(),
 	`<span class="wpb-redirect">
 <span class="wpb-redirect-syntax">#redirect </span><span class="wpb-redirect-target">[[<span class="wpb-link-target">a</span>]]</span>
 </span>`,
 );
-```
-
-</details>
-
-## cloneNode
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `this`  
-Deep clone the node.
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('#redirect [[a|b]]');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
 </details>

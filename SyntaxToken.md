@@ -2,8 +2,8 @@
 - [Properties](#properties)
 	- [type ✅](#type)
 - [Methods](#methods)
-	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
+	- [lint ✅](#lint)
 
 # Other Languages
 
@@ -27,7 +27,8 @@
 
 ```js
 // type
-var {firstChild: {firstChild}} = Parser.parse('#redirect [[a]]');
+var {firstChild: {firstChild}} = Parser.parse('#redirect [[a]]'),
+	lastChild;
 assert.equal(firstChild, '#redirect ');
 assert.strictEqual(firstChild.type, 'redirect-syntax');
 
@@ -38,28 +39,19 @@ assert.strictEqual(firstChild.type, 'magic-word-name');
 ({firstChild: {firstChild}} = Parser.parse('{|'));
 assert.equal(firstChild, '{|');
 assert.strictEqual(firstChild.type, 'table-syntax');
+
+({firstChild: {lastChild}} = Parser.parse('==a== '));
+assert.equal(lastChild, ' ');
+assert.strictEqual(lastChild.type, 'heading-trail');
+
+({firstChild: {firstChild}} = Parser.parse('<translate nowrap></translate>'));
+assert.equal(firstChild, ' nowrap');
+assert.strictEqual(firstChild.type, 'translate-attr');
 ```
 
 </details>
 
 # Methods
-
-## lint
-
-<details>
-	<summary>✅ 展开</summary>
-
-**returns**: [`LintError[]`](./types#linterror)  
-报告潜在语法错误。
-
-```js
-// lint
-var {firstChild: {firstChild}} = Parser.parse('{|\n|}');
-assert.equal(firstChild, '{|');
-assert.deepStrictEqual(firstChild.lint(), []);
-```
-
-</details>
 
 ## cloneNode
 
@@ -74,6 +66,23 @@ assert.deepStrictEqual(firstChild.lint(), []);
 var {firstChild: {firstChild}} = Parser.parse('{|');
 assert.equal(firstChild, '{|');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: [`LintError[]`](./types#linterror)  
+报告潜在语法错误。
+
+```js
+// lint
+var {firstChild: {firstChild}} = Parser.parse('{|\n|}');
+assert.equal(firstChild, '{|');
+assert.deepStrictEqual(firstChild.lint(), []);
 ```
 
 </details>

@@ -209,7 +209,6 @@ assert.strictEqual(attrs.getAttr('showthumbnails'), true);
 	<summary>✅ Expand</summary>
 
 **returns**: [`LintError[]`](./types-%28EN%29#linterror)  
-
 Report potential grammar errors.
 
 ```js

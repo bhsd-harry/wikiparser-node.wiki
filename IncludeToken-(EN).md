@@ -130,8 +130,6 @@ assert.ok(firstChild.hidden);
 <details>
 	<summary>✅ Expand</summary>
 
-*version added: 1.3.2*
-
 **returns**: [`LintError[]`](./types-%28EN%29#linterror)  
 Report potential grammar errors.
 

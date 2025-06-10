@@ -1,10 +1,10 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [type ✅](#type)
 	- [innerText](#innertext)
+	- [type ✅](#type)
 - [Methods](#methods)
-	- [print 🌐](#print)
 	- [cloneNode](#clonenode)
+	- [print 🌐](#print)
 
 # Other Languages
 
@@ -18,6 +18,26 @@ Content wrapped in `<onlyinclude>` and `</onlyinclude>`. Only available when tra
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
+
+## innerText
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string`  
+The text content of the tag.
+
+```js
+// innerText (main)
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
+assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = '[[a]]';
+assert.equal(firstChild, '<onlyinclude>[[a]]</onlyinclude>');
+assert.strictEqual(firstChild.firstChild.type, 'link');
+```
+
+</details>
 
 ## type
 
@@ -35,22 +55,23 @@ assert.strictEqual(firstChild.type, 'onlyinclude');
 
 </details>
 
-## innerText
+# Methods
 
-**type**: `string`  
-The text content of the tag.
+## cloneNode
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `this`  
+Deep clone the node.
 
 ```js
-// innerText (main)
+// cloneNode (main)
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
-assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
-assert.strictEqual(firstChild.innerText, 'a');
-firstChild.innerText = '[[a]]';
-assert.equal(firstChild, '<onlyinclude>[[a]]</onlyinclude>');
-assert.strictEqual(firstChild.firstChild.type, 'link');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
-# Methods
+</details>
 
 ## print
 
@@ -70,14 +91,3 @@ assert.equal(
 ```
 
 </details>
-
-## cloneNode
-
-**returns**: `this`  
-Deep clone the node.
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
-```

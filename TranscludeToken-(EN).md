@@ -4,8 +4,9 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [modifier ✅](#modifier)
-	- [name](#name)
-	- [module](#module)
+	- [name ✅](#name)
+	- [module ✅](#module)
+	- [function ✅](#function)
 	- [duplication](#duplication)
 - [Methods](#methods)
 	- [setModifier ✅](#setmodifier)
@@ -16,7 +17,7 @@
 	- [getArgs ✅](#getargs)
 	- [getDuplicatedArgs ✅](#getduplicatedargs)
 	- [getPossibleValues ✅](#getpossiblevalues)
-	- [getModule ✅](#getmodule)
+	- [getModule](#getmodule)
 	- [cloneNode](#clonenode)
 	- [subst](#subst)
 	- [safesubst](#safesubst)
@@ -72,18 +73,23 @@ assert.strictEqual(magicWord.modifier, 'subst:');
 ## name
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `string`  
 Name of template (with namespace) or magic word, read-only.
 
 ```js
-// name (main)
+// name
 var {firstChild, lastChild} = Parser.parse('{{a}}{{!}}');
 assert.equal(firstChild, '{{a}}');
 assert.equal(lastChild, '{{!}}');
 assert.strictEqual(firstChild.name, 'Template:A');
 assert.strictEqual(lastChild.name, '!');
+```
+
+```js
+// name (main)
+var {firstChild} = Parser.parse('{{a}}');
 firstChild.firstChild.setText('b', 0);
 assert.strictEqual(firstChild.name, 'Template:B');
 ```
@@ -93,7 +99,7 @@ assert.strictEqual(firstChild.name, 'Template:B');
 ## module
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 *version added: 1.21.0*
 
@@ -101,7 +107,7 @@ assert.strictEqual(firstChild.name, 'Template:B');
 Name of module (with namespace), read-only.
 
 ```js
-// module (main)
+// module
 var {firstChild, lastChild} = Parser.parse('{{#invoke:a|b}}{{c}}');
 assert.equal(firstChild, '{{#invoke:a|b}}');
 assert.equal(lastChild, '{{c}}');
@@ -109,6 +115,29 @@ assert.strictEqual(firstChild.module, 'Module:A');
 assert.strictEqual(lastChild.module, undefined);
 firstChild.childNodes[1].setText('b', 0);
 assert.strictEqual(firstChild.module, 'Module:B');
+```
+
+</details>
+
+## function
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.21.2*
+
+**type**: `string | undefined`  
+Name of module function, read-only.
+
+```js
+// function
+var {firstChild, lastChild} = Parser.parse('{{#invoke:a|b}}{{c}}');
+assert.equal(firstChild, '{{#invoke:a|b}}');
+assert.equal(lastChild, '{{c}}');
+assert.strictEqual(firstChild.function, 'b');
+assert.strictEqual(lastChild.function, undefined);
+firstChild.childNodes[2].setText('a', 0);
+assert.strictEqual(firstChild.function, 'a');
 ```
 
 </details>
@@ -373,7 +402,7 @@ assert.deepStrictEqual(
 ## getModule
 
 <details>
-	<summary>✅ Expand</summary>
+	<summary>Expand</summary>
 
 *version added: 1.16.4*
 
@@ -381,7 +410,7 @@ assert.deepStrictEqual(
 Get the module name and the function name.
 
 ```js
-// getModule
+// getModule (main)
 var {firstChild} = Parser.parse('{{#invoke:a|b}}');
 assert.equal(firstChild, '{{#invoke:a|b}}');
 assert.deepStrictEqual(

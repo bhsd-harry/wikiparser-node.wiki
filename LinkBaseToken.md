@@ -3,17 +3,18 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [name ✅](#name)
-	- [link ✅](#link)
 	- [fragment 🌐](#fragment)
 	- [interwiki](#interwiki)
+	- [link ✅](#link)
+	- [name ✅](#name)
 - [Methods](#methods)
+	- [cloneNode](#clonenode)
+	- [json 🌐](#json)
 	- [lint ✅](#lint)
 	- [print 🌐](#print)
-	- [json 🌐](#json)
-	- [setTarget](#settarget)
 	- [setFragment](#setfragment)
 	- [setLinkText](#setlinktext)
+	- [setTarget](#settarget)
 	- [toHtml](#tohtml)
 
 </details>
@@ -31,18 +32,47 @@
 
 # Properties
 
-## name
+## fragment
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>🌐 展开</summary>
 
 **type**: `string`  
-规范化的目标页面名称，只读。
 
 ```js
-// name
-var {firstChild} = Parser.parse('[[category:a b]]');
-assert.strictEqual(firstChild.name, 'Category:A_b');
+// fragment (print)
+var {firstChild} = Parser.parse('[[a#%7B%7D]]');
+assert.strictEqual(firstChild.fragment, '{}');
+```
+
+```js
+// fragment (main)
+var {firstChild} = Parser.parse('[[a#]]');
+firstChild.fragment = undefined;
+assert.equal(firstChild, '[[A]]'); // auto normalize the target page name
+firstChild.fragment = 'b';
+assert.equal(firstChild, '[[A#b]]');
+```
+
+</details>
+
+## interwiki
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+跨维基前缀。
+
+```js
+// interwiki (main)
+var firstChild;
+Parser.getConfig();
+Parser.config.interwiki = ['zhwp', 'enwp'];
+({firstChild} = Parser.parse('[[zhwp:a#b]]'));
+assert.strictEqual(firstChild.interwiki, 'zhwp');
+firstChild.interwiki = 'enwp';
+assert.equal(firstChild, '[[enwp:A#b]]');
 ```
 
 </details>
@@ -76,52 +106,93 @@ assert.strictEqual(firstChild.name, 'Category:D');
 
 </details>
 
-## fragment
+## name
 
 <details>
-	<summary>🌐 展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string`  
+规范化的目标页面名称，只读。
 
 ```js
-// fragment (print)
-var {firstChild} = Parser.parse('[[a#%7B%7D]]');
-assert.strictEqual(firstChild.fragment, '{}');
-```
-
-```js
-// fragment (main)
-var {firstChild} = Parser.parse('[[a#%7B%7D]]');
-firstChild.fragment = undefined;
-assert.equal(firstChild, '[[A]]'); // auto normalize the target page name
-firstChild.fragment = 'b';
-assert.equal(firstChild, '[[A#b]]');
-```
-
-</details>
-
-## interwiki
-
-<details>
-	<summary>展开</summary>
-
-**type**: `string`  
-跨维基前缀。
-
-```js
-// interwiki (main)
-var firstChild;
-Parser.getConfig();
-Parser.config.interwiki = ['zhwp', 'enwp'];
-({firstChild} = Parser.parse('[[zhwp:a#b]]'));
-assert.strictEqual(firstChild.interwiki, 'zhwp');
-firstChild.interwiki = 'enwp';
-assert.equal(firstChild, '[[enwp:A#b]]');
+// name
+var {firstChild} = Parser.parse('[[category:a b]]');
+assert.strictEqual(firstChild.name, 'Category:A_b');
 ```
 
 </details>
 
 # Methods
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**param**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode (main)
+var {firstChild} = Parser.parse('[[a|b]]');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+以HTML格式输出。
+
+```js
+// json
+var root = Parser.parse('#redirect [[c#d]]\n[[a#b]]'),
+	target = root.querySelector('redirect-target'),
+	{lastChild} = root;
+assert.equal(target, '[[c#d]]');
+assert.deepStrictEqual(target.json(), {
+	range: [10, 17],
+	type: 'redirect-target',
+	name: 'C',
+	fragment: 'd',
+	childNodes: [
+		{
+			range: [12, 15],
+			type: 'link-target',
+			childNodes: [
+				{
+					range: [12, 15],
+					data: 'c#d',
+				},
+			],
+		},
+	],
+});
+assert.equal(lastChild, '[[a#b]]');
+assert.deepStrictEqual(lastChild.json(), {
+	range: [18, 25],
+	type: 'link',
+	name: 'A',
+	fragment: 'b',
+	childNodes: [
+		{
+			range: [20, 23],
+			type: 'link-target',
+			childNodes: [
+				{
+					range: [20, 23],
+					data: 'a#b',
+				},
+			],
+		},
+	],
+});
+```
+
+</details>
 
 ## lint
 
@@ -133,8 +204,7 @@ assert.equal(firstChild, '[[enwp:A#b]]');
 
 ```js
 // lint
-var {firstChild} = Parser.parse('[[category:%61{{lj|a}}#b|c|]]');
-assert.deepStrictEqual(firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse('[[{{x}}]]').firstChild.lint(), [
 	{
 		rule: 'unknown-page',
 		severity: 'warning',
@@ -143,45 +213,49 @@ assert.deepStrictEqual(firstChild.lint(), [
 		startCol: 2,
 		startIndex: 2,
 		endLine: 0,
-		endCol: 24,
-		endIndex: 24,
+		endCol: 7,
+		endIndex: 7,
 	},
+]);
+assert.deepStrictEqual(Parser.parse('[[%3F]]').firstChild.lint(), [
 	{
 		rule: 'url-encoding',
-		severity: 'error',
+		severity: 'warning',
 		message: 'unnecessary URL encoding in an internal link',
 		startLine: 0,
 		startCol: 2,
 		startIndex: 2,
 		endLine: 0,
-		endCol: 24,
-		endIndex: 24,
-		suggestions: [
-			{
-				desc: 'decode',
-				range: [2, 24],
-				text: 'category:a{{lj|a}}#b',
-			},
-		],
+		endCol: 5,
+		endIndex: 5,
+		fix: {
+			desc: 'decode',
+			range: [2, 5],
+			text: '?',
+		},
 	},
+]);
+assert.deepStrictEqual(Parser.parse('[[a|A|]]').firstChild.lint(), [
 	{
 		rule: 'pipe-like',
 		severity: 'warning',
 		message: 'additional "|" in the link text',
 		startLine: 0,
-		startCol: 25,
-		startIndex: 25,
+		startCol: 4,
+		startIndex: 4,
 		endLine: 0,
-		endCol: 27,
-		endIndex: 27,
+		endCol: 6,
+		endIndex: 6,
 		suggestions: [
 			{
 				desc: 'escape',
-				range: [25, 27],
-				text: 'c&#124;',
+				range: [4, 6],
+				text: 'A&#124;',
 			},
 		],
 	},
+]);
+assert.deepStrictEqual(Parser.parse('[[category:a#b]]').firstChild.lint(), [
 	{
 		rule: 'no-ignored',
 		severity: 'warning',
@@ -190,10 +264,10 @@ assert.deepStrictEqual(firstChild.lint(), [
 		startCol: 2,
 		startIndex: 2,
 		endLine: 0,
-		endCol: 24,
-		endIndex: 24,
+		endCol: 14,
+		endIndex: 14,
 		fix: {
-			range: [22, 24],
+			range: [12, 14],
 			text: '',
 			desc: 'remove',
 		},
@@ -222,57 +296,6 @@ assert.equal(
 
 </details>
 
-## json
-
-<details>
-	<summary>🌐 展开</summary>
-
-以HTML格式输出。
-
-```js
-// json
-var {lastChild} = Parser.parse(' [[a#b]]');
-assert.deepStrictEqual(lastChild.json(), {
-	range: [1, 8],
-	type: 'link',
-	name: 'A',
-	fragment: 'b',
-	childNodes: [
-		{
-			range: [3, 6],
-			type: 'link-target',
-			childNodes: [
-				{
-					range: [3, 6],
-					data: 'a#b',
-				},
-			],
-		},
-	],
-});
-```
-
-</details>
-
-## setTarget
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string`  
-设置链接目标。
-
-```js
-// setTarget (main)
-var {firstChild} = Parser.parse('[[a]]');
-firstChild.setTarget('b');
-assert.equal(firstChild, '[[b]]');
-firstChild.setTarget('category:c');
-assert.equal(firstChild, '[[:category:c]]'); // 自动在开头添加':'
-```
-
-</details>
-
 ## setFragment
 
 <details>
@@ -286,8 +309,8 @@ assert.equal(firstChild, '[[:category:c]]'); // 自动在开头添加':'
 var {firstChild} = Parser.parse('[[a#a]]');
 firstChild.setFragment();
 assert.equal(firstChild, '[[A]]'); // 这个方法会同时规范化页面名
-firstChild.setFragment('b');
-assert.equal(firstChild, '[[A#b]]');
+firstChild.setFragment(']');
+assert.equal(firstChild, '[[A#%5D]]');
 ```
 
 </details>
@@ -314,6 +337,25 @@ assert.equal(firstChild, '[[a|c]]');
 
 </details>
 
+## setTarget
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string`  
+设置链接目标。
+
+```js
+// setTarget (main)
+var {firstChild} = Parser.parse('[[a]]');
+firstChild.setTarget('b');
+assert.equal(firstChild, '[[b]]');
+firstChild.setTarget('<!---->category:c');
+assert.equal(firstChild, '[[:<!---->category:c]]'); // 自动在开头添加':'
+```
+
+</details>
+
 ## toHtml
 
 <details>
@@ -326,17 +368,23 @@ assert.equal(firstChild, '[[a|c]]');
 
 ```js
 // toHtml (main)
-var firstChild, lastChild;
 Parser.getConfig();
 Parser.config.interwiki = ['mw'];
-({firstChild, lastChild} = Parser.parse('[[mw:"?| c ]][[ #< ]]'));
 assert.strictEqual(
-	firstChild.toHtml(),
-	'<a class="extiw" href="/wiki/mw%3A%22%3F" title="mw:&quot;?"> c </a>',
+	Parser.parse('[[mw:"| c ]]').firstChild.toHtml(),
+	'<a class="extiw" href="/wiki/mw%3A%22" title="mw:&quot;"> c </a>',
 );
 assert.strictEqual(
-	lastChild.toHtml(),
+	Parser.parse('[[ #< ]]').firstChild.toHtml(),
 	'<a href="#%3C">#&lt; </a>',
+);
+assert.strictEqual(
+	Parser.parse('[[ media : a ]]').firstChild.toHtml(),
+	'<a href="/wiki/Media%3AA" title="A">media : a </a>',
+);
+assert.strictEqual(
+	Parser.parse('[[category:a]]').firstChild.toHtml(),
+	'',
 );
 ```
 

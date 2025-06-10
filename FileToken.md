@@ -4,7 +4,7 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [extension ✅](#extension)
-	- [name](#name)
+	- [name ✅](#name)
 	- [link](#link)
 	- [size](#size)
 	- [width](#width)
@@ -63,15 +63,20 @@ assert.strictEqual(firstChild.extension, 'jpg');
 ## name
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string`  
 文件页面名，只读。
 
 ```js
-// name (main)
+// name
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.strictEqual(firstChild.name, 'File:A');
+```
+
+```js
+// name (main)
+var {firstChild} = Parser.parse('[[file:a]]');
 firstChild.firstChild.setText('file:b', 0);
 assert.strictEqual(firstChild.name, 'File:B');
 ```

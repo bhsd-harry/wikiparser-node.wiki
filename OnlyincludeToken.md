@@ -1,10 +1,10 @@
 - [简介](#简介)
 - [Properties](#properties)
-	- [type ✅](#type)
 	- [innerText](#innertext)
+	- [type ✅](#type)
 - [Methods](#methods)
-	- [print 🌐](#print)
 	- [cloneNode](#clonenode)
+	- [print 🌐](#print)
 
 # Other Languages
 
@@ -18,6 +18,26 @@
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
+
+## innerText
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string`  
+内部wikitext。
+
+```js
+// innerText (main)
+var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
+assert.strictEqual(firstChild.innerText, 'a');
+firstChild.innerText = '[[a]]';
+assert.equal(firstChild, '<onlyinclude>[[a]]</onlyinclude>');
+assert.strictEqual(firstChild.firstChild.type, 'link');
+```
+
+</details>
 
 ## type
 
@@ -35,22 +55,23 @@ assert.strictEqual(firstChild.type, 'onlyinclude');
 
 </details>
 
-## innerText
+# Methods
 
-**type**: `string`  
-内部wikitext。
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
 
 ```js
-// innerText (main)
+// cloneNode (main)
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
-assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
-assert.strictEqual(firstChild.innerText, 'a');
-firstChild.innerText = '[[a]]';
-assert.equal(firstChild, '<onlyinclude>[[a]]</onlyinclude>');
-assert.strictEqual(firstChild.firstChild.type, 'link');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
-# Methods
+</details>
 
 ## print
 
@@ -70,14 +91,3 @@ assert.equal(
 ```
 
 </details>
-
-## cloneNode
-
-**returns**: `this`  
-深拷贝节点。
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
-```

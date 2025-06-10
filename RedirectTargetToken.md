@@ -1,13 +1,11 @@
 - [简介](#简介)
 - [Properties](#properties)
-	- [type ✅](#type)
 	- [innerText](#innertext)
+	- [type ✅](#type)
 - [Methods](#methods)
 	- [lint ✅](#lint)
-	- [cloneNode](#clonenode)
-	- [setTarget](#settarget)
-	- [setFragment](#setfragment)
 	- [setLinkText](#setlinktext)
+	- [setTarget](#settarget)
 
 # Other Languages
 
@@ -20,22 +18,6 @@
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
-
-## type
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `'redirect-target'`  
-
-```js
-// type
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
-assert.equal(lastChild, '[[a]]');
-assert.strictEqual(lastChild.type, 'redirect-target');
-```
-
-</details>
 
 ## innerText
 
@@ -52,6 +34,22 @@ assert.strictEqual(lastChild.type, 'redirect-target');
 var {firstChild: {lastChild}} = Parser.parse('#redirect [[a_b#a_b|b]]');
 assert.equal(lastChild, '[[a_b#a_b|b]]');
 assert.strictEqual(lastChild.innerText, 'A b#a_b');
+```
+
+</details>
+
+## type
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `'redirect-target'`  
+
+```js
+// type
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
+assert.equal(lastChild, '[[a]]');
+assert.strictEqual(lastChild.type, 'redirect-target');
 ```
 
 </details>
@@ -92,19 +90,20 @@ assert.deepStrictEqual(lastChild.lint(), [
 
 </details>
 
-## cloneNode
+## setLinkText
 
 <details>
 	<summary>展开</summary>
 
-**param**: `this`  
-深拷贝节点。
+**param**: `string`  
+移除无效的链接显示文字。
 
 ```js
-// cloneNode (main)
+// setLinkText (main)
 var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
 assert.equal(lastChild, '[[a|b]]');
-assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
+lastChild.setLinkText();
+assert.equal(lastChild, '[[a]]');
 ```
 
 </details>
@@ -125,44 +124,6 @@ lastChild.setTarget('b');
 assert.equal(lastChild, '[[b]]');
 lastChild.setTarget('category:c');
 assert.equal(lastChild, '[[category:c]]');
-```
-
-</details>
-
-## setFragment
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string`  
-设置fragment。
-
-```js
-// setFragment (main)
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a#a]]');
-assert.equal(lastChild, '[[a#a]]');
-lastChild.setFragment();
-assert.equal(lastChild, '[[A]]'); // 这个方法会同时规范化页面名
-lastChild.setFragment('b');
-assert.equal(lastChild, '[[A#b]]');
-```
-
-</details>
-
-## setLinkText
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string`  
-移除无效的链接显示文字。
-
-```js
-// setLinkText (main)
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
-assert.equal(lastChild, '[[a|b]]');
-lastChild.setLinkText();
-assert.equal(lastChild, '[[a]]');
 ```
 
 </details>

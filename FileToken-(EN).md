@@ -4,7 +4,7 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [extension ✅](#extension)
-	- [name](#name)
+	- [name ✅](#name)
 	- [link](#link)
 	- [size](#size)
 	- [width](#width)
@@ -63,15 +63,20 @@ assert.strictEqual(firstChild.extension, 'jpg');
 ## name
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `string`  
 File name，read-only.
 
 ```js
-// name (main)
+// name
 var {firstChild} = Parser.parse('[[file:a]]');
 assert.strictEqual(firstChild.name, 'File:A');
+```
+
+```js
+// name (main)
+var {firstChild} = Parser.parse('[[file:a]]');
 firstChild.firstChild.setText('file:b', 0);
 assert.strictEqual(firstChild.name, 'File:B');
 ```

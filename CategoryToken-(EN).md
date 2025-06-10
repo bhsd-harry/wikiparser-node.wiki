@@ -1,12 +1,10 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [type ✅](#type)
 	- [sortkey 🌐](#sortkey)
+	- [type ✅](#type)
 - [Methods](#methods)
 	- [json 🌐](#json)
-	- [cloneNode](#clonenode)
 	- [setSortkey](#setsortkey)
-	- [toHtml](#tohtml)
 
 # Other Languages
 
@@ -20,21 +18,6 @@ Category. This class inherits all the properties and methods of the [LinkBaseTok
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
-
-## type
-
-<details>
-	<summary>✅ Expand</summary>
-
-**type**: `'category'`  
-
-```js
-// type
-var {firstChild} = Parser.parse('[[category:a]]');
-assert.strictEqual(firstChild.type, 'category');
-```
-
-</details>
 
 ## sortkey
 
@@ -52,9 +35,26 @@ assert.strictEqual(firstChild.sortkey, '<|]');
 
 ```js
 // sortkey (main)
-var {firstChild} = Parser.parse('[[category:a|&lt;&#124;&#x5d;]]');
+var {firstChild} = Parser.parse('[[category:a]]');
 firstChild.sortkey = 'b';
 assert.equal(firstChild, '[[category:a|b]]');
+firstChild.sortkey = undefined;
+assert.equal(firstChild, '[[category:a]]');
+```
+
+</details>
+
+## type
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `'category'`  
+
+```js
+// type
+var {firstChild} = Parser.parse('[[category:a]]');
+assert.strictEqual(firstChild.type, 'category');
 ```
 
 </details>
@@ -103,22 +103,6 @@ assert.deepStrictEqual(lastChild.json(), {
 
 </details>
 
-## cloneNode
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `this`  
-Deep clone the node.
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('[[category:a#b|c]]');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
-```
-
-</details>
-
 ## setSortkey
 
 <details>
@@ -126,23 +110,5 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 **param**: `string` sort key  
 Set the sort key. Alias of [`LinkBaseToken.prototype.setLinkText`](./LinkBaseToken-%28EN%29#setlinktext).
-
-</details>
-
-## toHtml
-
-<details>
-	<summary>Expand</summary>
-
-*version added: 1.10.0*
-
-**returns**: `string`  
-Convert to HTML.
-
-```js
-// toHtml (main)
-var {firstChild} = Parser.parse('[[category:a]]');
-assert.strictEqual(firstChild.toHtml(), '');
-```
 
 </details>

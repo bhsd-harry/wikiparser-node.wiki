@@ -69,50 +69,53 @@ assert.equal(firstChild, '{|\n!a\n|}');
 
 ```js
 // lint
-var {firstChild} = Parser.parse('{|\na\n|a\n|-\n|b||c');
-assert.equal(firstChild, '{|\na\n|a\n|-\n|b||c');
-assert.deepStrictEqual(firstChild.lint(), [
-	{
-		rule: 'fostered-content',
-		severity: 'error',
-		message: 'content to be moved out from the table',
-		startLine: 1,
-		startCol: 0,
-		startIndex: 3,
-		endLine: 1,
-		endCol: 1,
-		endIndex: 4,
-	},
-	{
-		rule: 'unclosed-table',
-		severity: 'error',
-		message: 'unclosed table',
-		startLine: 0,
-		startCol: 0,
-		startIndex: 0,
-		endLine: 0,
-		endCol: 2,
-		endIndex: 2,
-	},
-	{
-		rule: 'table-layout',
-		severity: 'warning',
-		message: 'inconsistent table layout',
-		startLine: 3,
-		startCol: 0,
-		startIndex: 8,
-		endLine: 4,
-		endCol: 5,
-		endIndex: 16,
-	},
-]);
+assert.deepStrictEqual(
+	Parser.parse('{|\na\n|a\n|-\n|b||c').firstChild.lint(),
+	[
+		{
+			rule: 'fostered-content',
+			severity: 'error',
+			message: 'content to be moved out from the table',
+			startLine: 1,
+			startCol: 0,
+			startIndex: 3,
+			endLine: 1,
+			endCol: 1,
+			endIndex: 4,
+		},
+		{
+			rule: 'unclosed-table',
+			severity: 'error',
+			message: 'unclosed table',
+			startLine: 0,
+			startCol: 0,
+			startIndex: 0,
+			endLine: 0,
+			endCol: 2,
+			endIndex: 2,
+		},
+		{
+			rule: 'table-layout',
+			severity: 'warning',
+			message: 'inconsistent table layout',
+			startLine: 3,
+			startCol: 0,
+			startIndex: 8,
+			endLine: 4,
+			endCol: 5,
+			endIndex: 16,
+		},
+	],
+);
 assert.deepStrictEqual(
 	Parser.parse('{|\n{{#switch:|1=!|2={{!}}|3={{!-}}|4=<td></td>}}\n|}')
+		.firstChild
 		.lint(),
 	[],
 );
 assert.deepStrictEqual(
 	Parser.parse('{|\n{{{a|a}}}\n|-\n{{{b|!}}}\n|-\n{{{c}}}|\n|}', true)
+		.firstChild
 		.lint(),
 	[
 		{
@@ -129,8 +132,7 @@ assert.deepStrictEqual(
 	],
 );
 assert.deepStrictEqual(
-	Parser.parse('{|\n{{#if:|{{x}}|{{#invoke:y|y}}}}\n|}')
-		.lint(),
+	Parser.parse('{|\n{{#if:|{{x}}|{{#invoke:y|y}}}}\n|}').firstChild.lint(),
 	[
 		{
 			rule: 'fostered-content',
@@ -145,23 +147,19 @@ assert.deepStrictEqual(
 		},
 	],
 );
-assert.deepStrictEqual(
-	Parser.parse('{|\n{{#if:|x}}\n|}')
-		.lint(),
-	[
-		{
-			rule: 'fostered-content',
-			severity: 'error',
-			message: 'content to be moved out from the table',
-			startLine: 1,
-			startCol: 0,
-			startIndex: 3,
-			endLine: 1,
-			endCol: 10,
-			endIndex: 13,
-		},
-	],
-);
+assert.deepStrictEqual(Parser.parse('{|\n{{#if:|x}}\n|}').firstChild.lint(), [
+	{
+		rule: 'fostered-content',
+		severity: 'error',
+		message: 'content to be moved out from the table',
+		startLine: 1,
+		startCol: 0,
+		startIndex: 3,
+		endLine: 1,
+		endCol: 10,
+		endIndex: 13,
+	},
+]);
 ```
 
 </details>
@@ -383,6 +381,7 @@ assert.strictEqual(
 <tbody><tr>
 <td>c
 </td></tr>
+
 <tr>
 <td>f
 </td></tr></tbody></table>`,
