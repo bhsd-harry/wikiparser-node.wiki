@@ -23,13 +23,13 @@ If you are using WikiParser-Node through [extensions](#extensions), skip this se
 You can download the code through CDN, such as:
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node"></script>
 ```
 
 or
 
 ```html
-<script src="//unpkg.com/wikiparser-node@browser"></script>
+<script src="//unpkg.com/wikiparser-node/bundle/bundle.min.js"></script>
 ```
 
 This script will add a global variable [`Parser`](./Parser-%28EN%29).
@@ -41,13 +41,13 @@ This script will add a global variable [`Parser`](./Parser-%28EN%29).
 This is the base extension, and is also a dependency of other extensions. You can download the code through CDN (it is recommended to use [jsDelivr](https://www.jsdelivr.com/) to combine multiple extensions), such as:
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/extensions/dist/base.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node/extensions/dist/base.min.js"></script>
 ```
 
 or
 
 ```html
-<script src="//unpkg.com/wikiparser-node@browser/extensions/dist/base.js"></script>
+<script src="//unpkg.com/wikiparser-node/extensions/dist/base.js"></script>
 ```
 
 This script will add a global variable `wikiparse`, and its methods are documented [here](./wikiparse-%28EN%29).
@@ -57,7 +57,8 @@ This script will add a global variable `wikiparse`, and its methods are document
 This extension adds a [`highlight`](./wikiparse-%28EN%29#highlight) method to the global variable `wikiparse`, which can be used to highlight static code. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#highlighter). You can download the code through CDN:
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/highlight.min.js"></script>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/wikiparser-node/extensions/ui.css">
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/highlight.min.js"></script>
 ```
 
 ## Editor
@@ -65,7 +66,8 @@ This extension adds a [`highlight`](./wikiparse-%28EN%29#highlight) method to th
 This extension adds an [`edit`](./wikiparse-%28EN%29#edit) method to the global variable `wikiparse`, which can be used to highlight text boxes. You can download the code through CDN:
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/editor.min.js"></script>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/ui.css,npm/wikiparser-node/extensions/editor.min.css">
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/editor.min.js"></script>
 ```
 
 ## Lint
@@ -73,7 +75,7 @@ This extension adds an [`edit`](./wikiparse-%28EN%29#edit) method to the global 
 This extension adds a [`Linter`](./wikiparse.Linter-%28EN%29) constructor to the global variable `wikiparse`, which can be used to report grammar errors. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#linter). You can download the code through CDN:
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lint.min.js"></script>
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/lint.min.js"></script>
 ```
 
 ## CodeJar
@@ -81,7 +83,8 @@ This extension adds a [`Linter`](./wikiparse.Linter-%28EN%29) constructor to the
 This extension adds an [`codejar`](./wikiparse-%28EN%29#codejar) property to the global variable `wikiparse`, which can be used to highlight text boxes. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#editor). You can download the code through CDN:
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/codejar.min.js"></script>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/wikiparser-node/extensions/ui.css">
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/codejar.min.js"></script>
 ```
 
 ## LSP
@@ -89,5 +92,5 @@ This extension adds an [`codejar`](./wikiparse-%28EN%29#codejar) property to the
 This extension adds a [`LanguageService`](./wikiparse.LanguageService-%28EN%29) constructor to the global variable `wikiparse`, which can be used as a language server. You can download the code through CDN:
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lsp.min.js"></script>
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/lsp.min.js"></script>
 ```

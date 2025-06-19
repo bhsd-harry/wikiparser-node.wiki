@@ -241,12 +241,12 @@ assert.strictEqual(
 ({firstChild} = Parser.parse('PMID 1'));
 assert.strictEqual(
 	firstChild.toHtml(),
-	`<a rel="nofollow" class="external" href="https://pubmed.ncbi.nlm.nih.gov/1">PMID 1</a>`,
+	`<a class="external" rel="nofollow" href="https://pubmed.ncbi.nlm.nih.gov/1">PMID 1</a>`,
 );
 ({firstChild} = Parser.parse('RFC 1'));
 assert.strictEqual(
 	firstChild.toHtml(),
-	`<a rel="nofollow" class="external" href="https://datatracker.ietf.org/doc/html/rfc1">RFC 1</a>`,
+	`<a class="external" rel="nofollow" href="https://datatracker.ietf.org/doc/html/rfc1">RFC 1</a>`,
 );
 ```
 

@@ -23,13 +23,13 @@
 可以通过 CDN 下载代码，如：
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node"></script>
 ```
 
 或
 
 ```html
-<script src="//unpkg.com/wikiparser-node@browser"></script>
+<script src="//unpkg.com/wikiparser-node/bundle/bundle.min.js"></script>
 ```
 
 这段脚本会添加一个全局变量 [`Parser`](./Parser)。
@@ -41,13 +41,13 @@
 这是基础插件，也是其他插件的依赖项。可以通过 CDN （推荐使用 [jsDelivr](https://www.jsdelivr.com/) 以方便多个插件打包）下载代码，如：
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/extensions/dist/base.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node/extensions/dist/base.min.js"></script>
 ```
 
 或
 
 ```html
-<script src="//unpkg.com/wikiparser-node@browser/extensions/dist/base.js"></script>
+<script src="//unpkg.com/wikiparser-node/extensions/dist/base.js"></script>
 ```
 
 这段脚本会添加一个全局变量 `wikiparse`，可用的方法见[文档](./wikiparse)。
@@ -57,7 +57,8 @@
 这个插件给全局变量 `wikiparse` 添加了一个 [`highlight`](./wikiparse#highlight) 方法，可以用来高亮静态代码。效果可以在[这里](https://bhsd-harry.github.io/wikiparser-node/#highlighter)测试。可以通过 CDN 下载：
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/highlight.min.js"></script>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/wikiparser-node/extensions/ui.css">
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/highlight.min.js"></script>
 ```
 
 ## Editor
@@ -65,7 +66,8 @@
 这个插件给全局变量 `wikiparse` 添加了一个 [`edit`](./wikiparse#edit) 方法，可以用来高亮文本框。可以通过 CDN 下载：
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/editor.min.js"></script>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/ui.css,npm/wikiparser-node/extensions/editor.min.css">
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/editor.min.js"></script>
 ```
 
 ## Lint
@@ -73,7 +75,7 @@
 这个插件给全局变量 `wikiparse` 添加了一个 [`Linter`](./wikiparse.Linter) 构造器，可以用来报告语法错误。效果可以在[这里](https://bhsd-harry.github.io/wikiparser-node/#linter)测试。可以通过 CDN 下载：
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lint.min.js"></script>
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/lint.min.js"></script>
 ```
 
 ## CodeJar
@@ -81,7 +83,8 @@
 这个插件给全局变量 `wikiparse` 添加了一个 [`codejar`](./wikiparse#codejar) 属性，可以用来高亮文本框。效果可以在[这里](https://bhsd-harry.github.io/wikiparser-node/#editor)测试。可以通过 CDN 下载：
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/codejar.min.js"></script>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/wikiparser-node/extensions/ui.css">
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/codejar.min.js"></script>
 ```
 
 ## LSP
@@ -89,5 +92,5 @@
 这个插件给全局变量 `wikiparse` 添加了一个 [`LanguageService`](./wikiparse.LanguageService) 构造器，可以用作语言服务器。可以通过 CDN 下载：
 
 ```html
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node@browser/extensions/dist/base.min.js,npm/wikiparser-node@browser/extensions/dist/lsp.min.js"></script>
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/lsp.min.js"></script>
 ```

@@ -36,8 +36,6 @@ assert.deepStrictEqual(
 );
 ```
 
-
-
 ```js
 // generateForSelf (Node.js)
 var {generateForSelf} = require('../util/lint'),
@@ -60,7 +58,29 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// cache (Node.js)
+// cache (main)
+var {cache} = require('../util/lint'),
+	store1,
+	store2,
+	counter = 0,
+	compute = () => counter++,
+	f = () => cache(store1, compute, value => {
+		store1 = value;
+	}),
+	g = () => cache(store2, compute, value => {
+		store2 = value;
+	}, true);
+Parser.viewOnly = true;
+assert.strictEqual(f(), 0);
+assert.strictEqual(f(), 0);
+Parser.viewOnly = false;
+assert.strictEqual(f(), 1);
+assert.strictEqual(g(), 2);
+assert.strictEqual(g(), 2);
+```
+
+```js
+// provideValues (Node.js)
 var {provideValues} = require('../util/lint');
 assert.deepStrictEqual(
 	provideValues('ol', 'type'),

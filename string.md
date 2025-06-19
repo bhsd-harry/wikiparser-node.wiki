@@ -35,15 +35,6 @@ assert.strictEqual(
 ```
 
 ```js
-// escapeRegExp (Node.js)
-var {escapeRegExp} = require('../util/string');
-assert.deepStrictEqual(
-	new RegExp(escapeRegExp(String.raw`\{}()|.?*+^$[]`), 'u'),
-	/\\\{\}\(\)\|\.\?\*\+\^\$\[\]/u,
-);
-```
-
-```js
 // decodeHtmlBasic (Node.js)
 var {decodeHtmlBasic} = require('../util/string');
 assert.strictEqual(decodeHtmlBasic('&#123;'), '{');
@@ -80,7 +71,16 @@ assert.strictEqual(decodeNumber('&#x7B;'), '{');
 ```
 
 ```js
-// noWrap (Node.js)
+// escapeRegExp (main)
+var {escapeRegExp} = require('../util/string');
+assert.deepStrictEqual(
+	new RegExp(escapeRegExp(String.raw`\{}()|.?*+^$[]`), 'u'),
+	/\\\{\}\(\)\|\.\?\*\+\^\$\[\]/u,
+);
+```
+
+```js
+// noWrap (main)
 var {noWrap} = require('../util/string');
 assert.strictEqual(noWrap('a\nb'), String.raw`a\nb`);
 ```
