@@ -6,6 +6,7 @@
 	- [Node.js](#nodejs)
 	- [Browser](#browser-compatible)
 - [Usage](#usage)
+- [Rules](#rules)
 - [Tests](#tests)
 
 # Other Languages
@@ -71,6 +72,10 @@ For more browser extensions, please refer to the corresponding [documentation](.
 # Usage
 
 Please refer to the document of the [main entry](./Parser-%28EN%29) and the corresponding documents of each type of Token.
+
+# Rules
+
+A full list of linting rules can be found [here](./Rules).
 
 # Tests
 

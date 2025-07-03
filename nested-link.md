@@ -1,0 +1,21 @@
+# nested-link
+
+❌ By default, this rule reports internal links inside external links as errors.
+<!--
+## Options
+
+### file
+
+This rule also reports file links inside external links. This behavior can be configured by providing a `file` option with a severity value.
+
+Examples of **incorrect** code for `{ "nested-link": [ 0, { "file": 2 } ] }`:
+
+```
+[//example.com [[File:Example.jpg|link=Foo]]Bar]
+```
+
+Examples of **correct** code for `{ "nested-link": [ 2, { "file": 0 } ] }`:
+
+```
+[//example.com [[File:Example.jpg|link=Foo]]Bar]
+```-->

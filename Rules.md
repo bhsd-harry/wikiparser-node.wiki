@@ -1,0 +1,42 @@
+# Rules
+
+|name|Description|
+|:-:|-|
+|[bold-header](./bold-header)|Bold apostrophes or HTML tags in headers.|
+|[format-leakage](./format-leakage)|Format leakage can occur in the TOC when a formatting tag is not closed in the header.|
+|[h1](./h1)|`<h1>` tags should not be used.|
+|[illegal-attr](./illegal-attr)|Illegal attributes in extension/HTML tags.|
+|[insecure-style](./insecure-style)|Insecure inline styles in HTML tags.|
+|[invalid-css](./invalid-css)|Invalid inline styles. Require [Stylelint](https://stylelint.io/).|
+|[invalid-gallery](./invalid-gallery)|Invalid images or image parameters in `<gallery>` tags.|
+|[invalid-invoke](./invalid-invoke)|Invalid module invocation.|
+|[invalid-isbn](./invalid-isbn)|Invalid ISBN.|
+|[lonely-apos](./lonely-apostrophe)|Lonely apostrophes.|
+|[nested-link](./nested-link)|An internal link inside an external link.|
+|[no-arg](./no-arg)|`{{{}}}` should only be used for transclusion.|
+|[no-duplicate](./no-duplicate)|Duplicate attributes, categories, templates parameters, etc.|
+|[no-ignored](./no-ignored)|Content ignored by the Wikitext parser.|
+|[obsolete-attr](./obsolete-attr)|Obsolete attributes in HTML5.|
+|[obsolete-tag](./obsolete-tag)|Obsolete HTML tags.|
+|[parsing-order](./parsing-order)|Unexpected behaviors due to the parsing order of Wikitext.|
+|[pipe-like](./pipe-like)|Plain-text `|` characters that look like valid Wikitext syntax.|
+|[table-layout](./table-layout)|Inconsistent table layout in terms of row spans and column spans.|
+|[unbalanced-header](./unbalanced-header)|Unbalanced headers, such as starting with `==` but ending with `===`.|
+|[unclosed-comment](./unclosed-comment)|Unclosed HTML comments.|
+|[unclosed-quote](./unclosed-quote)|Unclosed quotes in tag attributes.|
+|[unclosed-table](./unclosed-table)|Unclosed Wikitext table.|
+|[unescaped](./unescaped)|Unescaped `=` in external URLs interferes with template parameter parsing.|
+|[unmatched-tag](./unmatched-tag)|Unmatched HTML tags.|
+|[unterminated-url](./unterminated-url)|External URLs containing pipes or full-width punctuation marks.|
+|[url-encoding](./url-encoding)|URL encoding in internal links is unnecessary.|
+|[var-anchor](./var-anchor)|Anchors that may change due to changes in other parts of the page.|
+|[void-ext](./void-ext)|Void extension tags containing content.|
+
+# Configuration
+
+For each rule, you can configure its severity using `0`, `1`, or `2`:
+- `0`: Disable the rule.
+- `1`: Warn when the rule is violated.
+- `2`: Error when the rule is violated.
+
+You can also add an additional object for fine-tuning the rule, such as `[2, {"key": "value"}]`. Read the documentation of each rule for more details.

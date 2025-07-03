@@ -127,8 +127,8 @@
 		}),
 		[
 			{
-				label: '#ff000080',
-				textEdit: {range, newText: '#ff000080'},
+				label: 'rgba(255,0,0,0.5)',
+				textEdit: {range, newText: 'rgba(255,0,0,0.5)'},
 			},
 		],
 	);

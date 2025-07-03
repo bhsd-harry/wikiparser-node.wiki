@@ -96,7 +96,7 @@ assert.equal(firstChild, '<!--');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
 		rule: 'unclosed-comment',
-		severity: 'error',
+		severity: 'warning',
 		message: 'unclosed HTML comment',
 		startLine: 0,
 		startCol: 0,

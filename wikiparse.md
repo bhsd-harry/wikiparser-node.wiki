@@ -50,7 +50,7 @@ WikiParser-Node 的版本号。
 **type**: [`Promise<(textbox: HTMLTextAreaElement, include?: boolean, linenums?: boolean) => CodeJar>`](https://npmjs.com/package/codejar-async)  
 高亮文本框。
 
-```javascript
+```mjs
 (await wikiparse.codejar)(document.getElementsByTagName('textarea')[0]);
 ```
 
@@ -95,7 +95,7 @@ WikiParser-Node 的版本号。
 **param**: [`Config`](./types#config)  
 添加解析设置。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) 填入相关内容。
 
-```javascript
+```mjs
 const config = await (await fetch(
 	'https://cdn.jsdelivr.net/npm/wikiparser-node/config/zhwiki.json',
 )).json();
@@ -112,7 +112,7 @@ wikiparse.setConfig(config);
 **returns**: [`Promise<Config>`](./types#config)  
 获取解析设置。
 
-```javascript
+```mjs
 const config = await wikiparse.getConfig();
 ```
 

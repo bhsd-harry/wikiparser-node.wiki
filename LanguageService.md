@@ -53,7 +53,7 @@ LanguageService 对象由 [Parser.createLanguageService](./Parser#createlanguage
 ```js
 // include
 (async () => {
-	var lsp = Parser.createLanguageService({}),
+	var lsp = Parser.createLanguageService(),
 		wikitext = `<includeonly>
 {
 </includeonly>`;
@@ -101,7 +101,7 @@ LilyPond 路径。
 
 ```js
 // destroy
-var lsp = Parser.createLanguageService({});
+var lsp = Parser.createLanguageService();
 lsp.destroy();
 assert.strictEqual(lsp.provideDiagnostics, undefined);
 ```
@@ -122,7 +122,7 @@ assert.strictEqual(lsp.provideDiagnostics, undefined);
 // provideDocumentColors
 (async () => {
 	const rgba = (await import('color-rgba')).default;
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
 			rgba,
@@ -220,7 +220,7 @@ assert.strictEqual(lsp.provideDiagnostics, undefined);
 // provideDocumentColors (Node.js)
 (async () => {
 	const rgba = (await import('color-rgba')).default;
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
 			rgba,
@@ -267,7 +267,7 @@ assert.strictEqual(lsp.provideDiagnostics, undefined);
 
 ```js
 // provideColorPresentations
-var lsp = Parser.createLanguageService({}),
+var lsp = Parser.createLanguageService(),
 	range = {
 		start: {line: 0, character: 0},
 		end: {line: 0, character: 1},
@@ -279,8 +279,8 @@ assert.deepStrictEqual(
 	}),
 	[
 		{
-			label: '#ff000080',
-			textEdit: {range, newText: '#ff000080'},
+			label: 'rgba(255,0,0,0.5)',
+			textEdit: {range, newText: 'rgba(255,0,0,0.5)'},
 		},
 	],
 );
@@ -313,7 +313,7 @@ assert.deepStrictEqual(
 ```js
 // provideCompletionItems
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems('<Im', {line: 0, character: 3}))
 			?.filter(({label}) => label.startsWith('im')),
@@ -699,7 +699,7 @@ assert.deepStrictEqual(
 ```js
 // provideCompletionItems (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(
 			'<p style=user-select:none;us>',
@@ -896,7 +896,7 @@ An empty or wrong input expression (an error message is treated as an empty stri
 ```js
 // provideFoldingRanges
 (async () => {
-	const lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService(),
 		wikitext = `
 <!--
 
@@ -948,7 +948,7 @@ y }} z
 ```js
 // provideFoldingRanges (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService(),
 		wikitext = `
 <templatedata>{
 	"paramOrder": [
@@ -980,7 +980,7 @@ y }} z
 ```js
 // provideLinks
 (async () => {
-	const lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService(),
 		wikitext = `
 [[ : help : a#a ]]
 {{ b }}
@@ -1131,7 +1131,7 @@ News:e
 ```js
 // provideReferences
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideReferences(
 			`{{{ a }}}
@@ -1436,7 +1436,7 @@ News:e
 ```js
 // provideDefinition
 (async () => {
-	const lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService(),
 		wikitext = `
 <ref group = f name = f > </ref>
 <ref name = f > </ref>
@@ -1471,7 +1471,7 @@ News:e
 ```js
 // resolveRenameLocation
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.resolveRenameLocation('{{{ a }}}', {line: 0, character: 4}),
 		{
@@ -1545,7 +1545,7 @@ News:e
 ```js
 // provideRenameEdits
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideRenameEdits(
 			`{{{ a }}}
@@ -1733,7 +1733,7 @@ News:e
 ```js
 // provideDiagnostics
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDiagnostics('http://a]'),
 		[
@@ -1813,7 +1813,7 @@ News:e
 // provideDiagnostics (Node.js)
 var {execSync} = require('child_process');
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDiagnostics('<templatedata>a</templatedata>'),
 		[
@@ -1892,17 +1892,17 @@ var {execSync} = require('child_process');
 		].reverse(),
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics('<poem style=""/>'),
+		await lsp.provideDiagnostics('<poem style="-moz-border-radius:0"/>'),
 		[
 			{
 				range: {
 					start: {line: 0, character: 13},
-					end: {line: 0, character: 13},
+					end: {line: 0, character: 31},
 				},
 				severity: 2,
 				source: 'css',
-				code: 'emptyRules',
-				message: 'Do not use empty rulesets',
+				code: 'vendorPrefix',
+				message: `Also define the standard property 'border-radius' for compatibility`,
 				data: [],
 			},
 		],
@@ -2023,7 +2023,7 @@ var {execSync} = require('child_process');
 ```js
 // provideHover (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideHover('__NOTOC__', {line: 0, character: 0}),
 		{
@@ -2189,7 +2189,7 @@ Syntax: content\-box | border\-box
 ```js
 // provideSignatureHelp (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideSignatureHelp(
 			'{{ #invoke: a | b | c | d }}',
@@ -2320,7 +2320,7 @@ Syntax: content\-box | border\-box
 ```js
 // provideInlayHints
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideInlayHints('{{a|b=|c}}'),
 		[
@@ -2358,7 +2358,7 @@ Syntax: content\-box | border\-box
 ```js
 // provideCodeAction (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	let diagnostics = await lsp.provideDiagnostics('http://a]');
 	assert.deepStrictEqual(
 		lsp.provideCodeAction(diagnostics),
@@ -2406,7 +2406,7 @@ Syntax: content\-box | border\-box
 ```js
 // provideDocumentSymbols (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({}),
+	const lsp = Parser.createLanguageService(),
 		wikitext = `
 <!--
 
@@ -2553,7 +2553,7 @@ y }} z
 ```js
 // setTargetWikipedia (Node.js)
 (async () => {
-	const lsp = Parser.createLanguageService({});
+	const lsp = Parser.createLanguageService();
 	await lsp.setTargetWikipedia('https://en.wikipedia.org');
 	assert.strictEqual(
 		lsp.config.articlePath,

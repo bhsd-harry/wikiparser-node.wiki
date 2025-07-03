@@ -50,7 +50,7 @@ Requires [CodeJar](./Browser-%28EN%29#codejar) extension.
 **type**: [`Promise<(textbox: HTMLTextAreaElement, include?: boolean, linenums?: boolean) => CodeJar>`](https://npmjs.com/package/codejar-async)  
 Highlight text box.
 
-```javascript
+```mjs
 (await wikiparse.codejar)(document.getElementsByTagName('textarea')[0]);
 ```
 
@@ -95,7 +95,7 @@ Set the language. The default language is English, and other preset languages in
 **param**: [`Config`](./types-%28EN%29#config)  
 Set the parsing configuration. Preset configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) for the relevant content.
 
-```javascript
+```mjs
 const config = await (await fetch(
 	'https://cdn.jsdelivr.net/npm/wikiparser-node/config/zhwiki.json',
 )).json();
@@ -112,7 +112,7 @@ wikiparse.setConfig(config);
 **returns**: [`Promise<Config>`](./types-%28EN%29#config)  
 Get the parsing configuration.
 
-```javascript
+```mjs
 const config = await wikiparse.getConfig();
 ```
 

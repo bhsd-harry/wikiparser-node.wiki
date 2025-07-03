@@ -7,6 +7,7 @@
 	- [conversionTable](#conversiontable)
 	- [debugging](#debugging)
 	- [i18n ✅](#i18n)
+	- [lintConfig ✅](#lintconfig)
 	- [redirects](#redirects)
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
@@ -40,13 +41,13 @@ const Parser = require('wikiparser-node'); // CommonJS
 
 或
 
-```javascript
+```mjs
 import Parser from 'wikiparser-node'; // ES module
 ```
 
 或
 
-```javascript
+```mjs
 import Parser = require('wikiparser-node'); // TypeScript
 ```
 
@@ -115,6 +116,18 @@ Parser.i18n = './i18n/zh-hans'; // 使用相对路径也是等效的
 [{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 ```
+
+</details>
+
+## lintConfig
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.22.0*
+
+**type**: `Record<LintError.Rule, unknown>`  
+请查阅[规则](./Rules#configuration)文档以了解如何配置语法检查规则。
 
 </details>
 
@@ -209,7 +222,7 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 
 *加入的版本：1.16.1*
 
-**param**: `object` 文档对象  
+**param**: `object` 文档对象，可选  
 **returns**: [`LanguageService`](./LanguageService)  
 创建一个语言服务任务。注意调用这个方法会自动将 [`viewOnly`](#viewonly) 设置为 `true`。
 

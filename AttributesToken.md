@@ -12,12 +12,12 @@
 - [Methods](#methods)
 	- [getAttrTokens ✅](#getattrtokens)
 	- [getAttrToken ✅](#getattrtoken)
+	- [hasAttr ✅](#hasattr)
 	- [getAttr ✅](#getattr)
 	- [lint ✅](#lint)
 	- [sanitize](#sanitize)
 	- [cloneNode](#clonenode)
 	- [setAttr](#setattr)
-	- [hasAttr](#hasattr)
 	- [getAttrNames](#getattrnames)
 	- [getAttrs](#getattrs)
 	- [removeAttr](#removeattr)
@@ -179,6 +179,25 @@ var attrs = Parser.parse('<p id=a id=b>').querySelector('html-attrs'),
 assert.equal(attrs, ' id=a id=b');
 assert.equal(attr, 'id=b');
 assert.deepStrictEqual(attrs.getAttrToken('id'), attr);
+```
+
+</details>
+
+## hasAttr
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `string` 属性键  
+**returns**: `boolean`  
+标签是否具有某属性。
+
+```js
+// hasAttr
+var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
+assert.equal(attrs, ' id=a');
+assert.ok(attrs.hasAttr('id'));
+assert.ok(!attrs.hasAttr('title'));
 ```
 
 </details>
@@ -353,25 +372,6 @@ attrs.setAttr('id', false);
 assert.equal(attrs, '  title="b"');
 attrs.setAttr({title: false, id: 'a'});
 assert.equal(attrs, '  id="a"');
-```
-
-</details>
-
-## hasAttr
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` 属性键  
-**returns**: `boolean`  
-标签是否具有某属性。
-
-```js
-// hasAttr (main)
-var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
-assert.equal(attrs, ' id=a');
-assert.ok(attrs.hasAttr('id'));
-assert.ok(!attrs.hasAttr('title'));
 ```
 
 </details>

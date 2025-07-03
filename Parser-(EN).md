@@ -7,6 +7,7 @@
 	- [conversionTable](#conversiontable)
 	- [debugging](#debugging)
 	- [i18n ✅](#i18n)
+	- [lintConfig ✅](#lintconfig)
 	- [redirects](#redirects)
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
@@ -40,13 +41,13 @@ const Parser = require('wikiparser-node'); // CommonJS
 
 or
 
-```javascript
+```mjs
 import Parser from 'wikiparser-node'; // ES module
 ```
 
 or
 
-```javascript
+```mjs
 import Parser = require('wikiparser-node'); // TypeScript
 ```
 
@@ -117,6 +118,18 @@ Parser.i18n = './i18n/zh-hans'; // Equivalent to the above using relative paths
 [{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
 ```
+
+</details>
+
+## lintConfig
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.22.0*
+
+**type**: `Record<LintError.Rule, unknown>`  
+See [Rules](./Rules#configuration) for instructions on how to configure linting rules.
 
 </details>
 
@@ -212,7 +225,7 @@ Whether to output warning messages, defaults to `true`.
 
 *version added: 1.16.1*
 
-**param**: `object` The document object  
+**param**: `object` The document object, optional  
 **returns**: [`LanguageService`](./LanguageService-%28EN%29)  
 Create a language service task. Note that calling this method will automatically set [`viewOnly`](#viewonly) to `true`.
 

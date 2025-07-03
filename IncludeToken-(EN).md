@@ -158,7 +158,7 @@ assert.deepStrictEqual(include.lint(), [
 	},
 	{
 		rule: 'unclosed-comment',
-		severity: 'error',
+		severity: 'warning',
 		message: 'unclosed <includeonly>',
 		startLine: 0,
 		startCol: 0,

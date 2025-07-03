@@ -59,8 +59,8 @@ assert.deepStrictEqual(
 
 ```js
 // cache (main)
-var {cache} = require('../util/lint'),
-	store1,
+var {cache} = require('../util/lint');
+var store1,
 	store2,
 	counter = 0,
 	compute = () => counter++,

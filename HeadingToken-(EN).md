@@ -101,7 +101,7 @@ assert.equal(h3, "===== c'' ===");
 assert.deepStrictEqual(h2.lint(), [
 	{
 		rule: 'h1',
-		severity: 'error',
+		severity: 'warning',
 		message: '<h1>',
 		startLine: 1,
 		startCol: 1,
@@ -166,7 +166,7 @@ assert.deepStrictEqual(h2.lint(), [
 assert.deepStrictEqual(h1.lint(), [
 	{
 		rule: 'h1',
-		severity: 'error',
+		severity: 'warning',
 		message: '<h1>',
 		startLine: 3,
 		startCol: 1,
