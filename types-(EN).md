@@ -1,6 +1,7 @@
 - [Interfaces](#interfaces)
 	- [AST](#ast)
 	- [Config ✅](#config)
+	- [Frame](#frame)
 	- [LintError ✅](#linterror)
 	- [LintError.Fix ✅](#linterrorfix)
 
@@ -88,6 +89,26 @@ Parse configuration.
 
 **property**: `redirects` redirects, optional  
 **type**: `[string, string][]`  
+
+</details>
+
+## Frame
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.22.0*
+
+A basic JSON [frame object](https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual#frame-object) for the `#invoke` parser function.
+
+**property**: `args` arguments passed to the frame  
+**type**: `Record<string, string>`  
+
+**property**: `parent` the parent frame, if any  
+**type**: `Frame | undefined`  
+
+**property**: `title` the title of the module  
+**type**: `string`  
 
 </details>
 

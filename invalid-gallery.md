@@ -22,7 +22,7 @@ Examples of **correct** code for `{ "invalid-gallery": [ 2, { "image": 0 } ] }`:
 
 ### parameter
 
-This option can be configured to specify the severity of invalid image parameters in `<gallery>` tags.
+⚠️ By default, this rule reports invalid image parameters in `<gallery>` tags as warnings. This can be configured by providing a `parameter` option with a severity value.
 
 Examples of **incorrect** code for `{ "invalid-gallery": [ 0, { "parameter": 2 } ] }`:
 

@@ -75,7 +75,7 @@ assert.deepStrictEqual(
 		{
 			rule: 'fostered-content',
 			severity: 'error',
-			message: 'content to be moved out from the table',
+			message: 'content to be moved outside the table',
 			startLine: 1,
 			startCol: 0,
 			startIndex: 3,
@@ -121,7 +121,7 @@ assert.deepStrictEqual(
 		{
 			rule: 'fostered-content',
 			severity: 'error',
-			message: 'content to be moved out from the table',
+			message: 'content to be moved outside the table',
 			startLine: 1,
 			startCol: 0,
 			startIndex: 3,
@@ -137,7 +137,7 @@ assert.deepStrictEqual(
 		{
 			rule: 'fostered-content',
 			severity: 'warning',
-			message: 'content to be moved out from the table',
+			message: 'content to be moved outside the table',
 			startLine: 1,
 			startCol: 0,
 			startIndex: 3,
@@ -151,7 +151,7 @@ assert.deepStrictEqual(Parser.parse('{|\n{{#if:|x}}\n|}').firstChild.lint(), [
 	{
 		rule: 'fostered-content',
 		severity: 'error',
-		message: 'content to be moved out from the table',
+		message: 'content to be moved outside the table',
 		startLine: 1,
 		startCol: 0,
 		startIndex: 3,

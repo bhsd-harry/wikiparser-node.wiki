@@ -1,6 +1,7 @@
 - [Interfaces](#interfaces)
 	- [AST](#ast)
 	- [Config ✅](#config)
+	- [Frame](#frame)
 	- [LintError ✅](#linterror)
 	- [LintError.Fix ✅](#linterrorfix)
 
@@ -88,6 +89,26 @@ JSON 格式的 AST。
 
 **property**: `redirects` 重定向，可选  
 **type**: `[string, string][]`  
+
+</details>
+
+## Frame
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.22.0*
+
+一个用于 `#invoke` 解析器函数的基本的 JSON [frame 对象](https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual#frame-object)。
+
+**property**: `args` 传递给模块的参数  
+**type**: `Record<string, string>`  
+
+**property**: `parent` 父 frame，如果有的话  
+**type**: `Frame | undefined`  
+
+**property**: `title` 模块名  
+**type**: `string`  
 
 </details>
 

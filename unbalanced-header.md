@@ -4,14 +4,14 @@
 
 ## Examples
 
-Examples of **incorrect** code for this rule:
+Examples of **incorrect** code for `{ "unbalanced-header": 2 }`:
 
 ```wikitext
 ==Foo===
 ```
 
-Examples of **correct** code for this rule:
+Examples of **correct** code for `{ "unbalanced-header": 0 }`:
 
 ```wikitext
-==Foo==
+==Foo===
 ```

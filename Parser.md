@@ -18,9 +18,11 @@
 	- [createLanguageService ✅](#createlanguageservice)
 	- [fetchConfig](#fetchconfig)
 	- [getConfig ✅](#getconfig)
+	- [getWMFSite](#getwmfsite)
 	- [isInterwiki](#isinterwiki)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
+	- [setFunctionHook](#setfunctionhook)
 
 </details>
 
@@ -60,6 +62,8 @@ import Parser = require('wikiparser-node'); // TypeScript
 
 **type**: [`Config | string`](./types#config)  
 指定解析设置的绝对路径或相对于 WikiParser-Node 的路径，或完整的设置对象。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) 填入相关内容。
+
+对于安装了 [CodeMirror 扩展](https://mediawiki.org/wiki/Extension:CodeMirror)的 MediaWiki 站点，可以使用 [`Parser.fetchConfig`](#fetchconfig) 方法来自动获取解析设置。
 
 ```js
 // config
@@ -241,6 +245,10 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 Fetch the parsing configurations for the specified MediaWiki site with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed.
 获取安装了 [CodeMirror 扩展](https://mediawiki.org/wiki/Extension:CodeMirror) 的指定 MediaWiki 站点的解析设置。
 
+```javascript
+Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/');
+```
+
 </details>
 
 ## getConfig
@@ -250,6 +258,31 @@ Fetch the parsing configurations for the specified MediaWiki site with [Extensio
 
 **returns**: [`Config`](./types#config)  
 获取解析设置。
+
+</details>
+
+## getWMFSite
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.22.0*
+
+**param**: `string` 脚本路径  
+**returns**: `[string, string]`  
+获取一个WMF网站的简称和 hostname。
+
+```js
+// getWMFSite (Node.js)
+assert.deepStrictEqual(
+	Parser.getWMFSite('https://en.wikipedia.org/w/'),
+	['enwiki', 'https://en.wikipedia.org'],
+);
+assert.deepStrictEqual(
+	Parser.getWMFSite('https://zh.wiktionary.org/w/'),
+	['zhwiktionary', 'https://zh.wiktionary.org'],
+);
+```
 
 </details>
 
@@ -342,3 +375,23 @@ assert.strictEqual(
 ```
 
 </details>
+
+## setFunctionHook
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.22.0*
+
+**param**: `string` 解析器函数名  
+**param**: `(token: TranscludeToken, context?: TranscludeToken) => string` 处理函数  
+定义一个解析器函数钩子。处理函数将在解析器函数的[展开](./Token#expand)过程中被调用，返回值将作为展开的结果。
+
+```js
+// setFunctionHook (main)
+Parser.setFunctionHook('invoke', token => `[[${token.module}]]`);
+assert.equal(
+	Parser.parse('{{#invoke:Foo|Bar}}').expand(),
+	'[[Module:Foo]]',
+);
+```

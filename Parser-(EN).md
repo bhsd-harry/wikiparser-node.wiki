@@ -18,9 +18,11 @@
 	- [createLanguageService ✅](#createlanguageservice)
 	- [fetchConfig](#fetchconfig)
 	- [getConfig ✅](#getconfig)
+	- [getWMFSite](#getwmfsite)
 	- [isInterwiki](#isinterwiki)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
+	- [setFunctionHook](#setfunctionhook)
 
 </details>
 
@@ -60,6 +62,8 @@ import Parser = require('wikiparser-node'); // TypeScript
 
 **type**: [`Config | string`](./types-%28EN%29#config)  
 The absolute path or relative path to the parsing configurations, or a complete configuration object. The default configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) for the relevant content.
+
+For MediaWiki sites with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed, you can use the [`Parser.fetchConfig`](#fetchconfig) method to fetch the parsing configurations automatically.
 
 ```js
 // config
@@ -243,6 +247,10 @@ Create a language service task. Note that calling this method will automatically
 **returns**: [`Promise<Config>`](./types-%28EN%29#config)  
 Fetch the parsing configurations for the specified MediaWiki site with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed.
 
+```javascript
+Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/');
+```
+
 </details>
 
 ## getConfig
@@ -254,6 +262,29 @@ Fetch the parsing configurations for the specified MediaWiki site with [Extensio
 Get the parsing configurations.
 
 </details>
+
+## getWMFSite
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.22.0*
+
+**param**: `string` The script path  
+**returns**: `[string, string]`  
+Get the nickname and hostname of a WMF site.
+
+```js
+// getWMFSite (Node.js)
+assert.deepStrictEqual(
+	Parser.getWMFSite('https://en.wikipedia.org/w/'),
+	['enwiki', 'https://en.wikipedia.org'],
+);
+assert.deepStrictEqual(
+	Parser.getWMFSite('https://zh.wiktionary.org/w/'),
+	['zhwiktionary', 'https://zh.wiktionary.org'],
+);
+```
 
 ## isInterwiki
 
@@ -344,3 +375,23 @@ assert.strictEqual(
 ```
 
 </details>
+
+## setFunctionHook
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.22.0*
+
+**param**: `string` The name of the parser function  
+**param**: `(token: TranscludeToken, context?: TranscludeToken) => string` The handler function  
+Define a custom parser function hook. The handler function will be called during [expansion](./Token-%28EN%29#expand) of the parser function, and the return value will be used as the result of expansion.
+
+```js
+// setFunctionHook (main)
+Parser.setFunctionHook('invoke', token => `[[${token.module}]]`);
+assert.equal(
+	Parser.parse('{{#invoke:Foo|Bar}}').expand(),
+	'[[Module:Foo]]',
+);
+```

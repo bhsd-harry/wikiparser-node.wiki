@@ -130,6 +130,8 @@ assert.strictEqual(title.title, '%25');
 title = Parser.normalizeTitle('%26amp;', 0, false, undefined, {decode: true});
 assert.ok(title.valid);
 assert.strictEqual(title.title, '&');
+title = Parser.normalizeTitle('{{{{foo|bar}}|baz}}');
+assert.strictEqual(title.title, '{{{{foo|bar}}|baz}}');
 ```
 
 ```js

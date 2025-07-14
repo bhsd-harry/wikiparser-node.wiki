@@ -18,6 +18,7 @@
 	- [getDuplicatedArgs ✅](#getduplicatedargs)
 	- [getPossibleValues ✅](#getpossiblevalues)
 	- [getModule](#getmodule)
+	- [getFrame](#getframe)
 	- [cloneNode](#clonenode)
 	- [subst](#subst)
 	- [safesubst](#safesubst)
@@ -416,6 +417,32 @@ assert.equal(firstChild, '{{#invoke:a|b}}');
 assert.deepStrictEqual(
 	firstChild.getModule(),
 	['Module:A', 'b'],
+);
+```
+
+</details>
+
+## getFrame
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.22.0*
+
+**returns**: [`Frame`](./types-%28EN%29#frame)  
+Get a basic JSON [frame object](https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual#frame-object) for the `#invoke` parser function.
+
+```js
+// getFrame (main)
+var {firstChild} = Parser.parse('{{#invoke:a a|b|c|1=d}}');
+assert.equal(firstChild, '{{#invoke:a a|b|c|1=d}}');
+assert.deepStrictEqual(
+	firstChild.getFrame(),
+	{
+		args: {1: 'd'},
+		parent: undefined,
+		title: 'Module:A a',
+	},
 );
 ```
 

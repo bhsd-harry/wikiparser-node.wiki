@@ -20,6 +20,38 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "inputbox": 0 } ] }`:
 <inputbox><nowiki/></inputbox>
 ```
 
+### arg
+
+This option can be configured to specify the severity of ignored content in template arguments.
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "arg": 2 } ] }`:
+
+```wikitext
+{{{Foo|Bar|Baz}}}
+```
+
+Examples of **correct** code for `{ "no-ignored": [ 2, { "arg": 0 } ] }`:
+
+```wikitext
+{{{Foo|Bar|Baz}}}
+```
+
+### closingTag
+
+This option can be configured to specify the severity of ignored attributes of a closing tag.
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "closingTag": 2 } ] }`:
+
+```wikitext
+<p></p id=foo>
+```
+
+Examples of **correct** code for `{ "no-ignored": [ 2, { "closingTag": 0 } ] }`:
+
+```wikitext
+<p></p id=foo>
+```
+
 ### conversionFlag
 
 This option can be configured to specify the severity of invalid language conversion flags.
@@ -36,6 +68,68 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "conversionFlag": 0 } ]
 -{a|Foo}-
 ```
 
+### galleryComment
+
+⚠️ By default, this rule reports multi-line HTML comments inside `<gallery>` as warnings. This can be configured by providing a `galleryComment` option with a severity value.
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "galleryComment": 2 } ] }`:
+
+```wikitext
+<gallery>
+<!--
+-->
+</gallery>
+```
+
+Examples of **correct** code for `{ "no-ignored": [ 2, { "galleryComment": 0 } ] }`:
+
+```wikitext
+<gallery>
+<!--
+-->
+</gallery>
+```
+
+### galleryImage
+
+This option can be configured to specify the severity of lines with invalid images inside `<gallery>`.
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "galleryImage": 2 } ] }`:
+
+```wikitext
+<gallery>
+{{Foo}}
+</gallery>
+```
+
+Examples of **correct** code for `{ "no-ignored": [ 2, { "galleryImage": 0 } ] }`:
+
+```wikitext
+<gallery>
+{{Foo}}
+</gallery>
+```
+
+### galleryNoImage
+
+⚠️ By default, this rule reports lines with image missing inside `<gallery>` as warnings. This can be configured by providing a `galleryNoImage` option with a severity value.
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "galleryNoImage": 2 } ] }`:
+
+```wikitext
+<gallery>
+|image missing
+</gallery>
+```
+
+Examples of **correct** code for `{ "no-ignored": [ 2, { "galleryNoImage": 0 } ] }`:
+
+```wikitext
+<gallery>
+|image missing
+</gallery>
+```
+
 ### include
 
 ⚠️ By default, this rule reports attributes of `<includeonly>` as warnings. This can be configured by providing a `include` option with a severity value.
@@ -50,6 +144,42 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "include": 0 } ] }`:
 
 ```wikitext
 <includeonly foo/>
+```
+
+### invalidAttributes
+
+This option can be configured to specify the severity of invalid tag attributes.
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "invalidAttributes": 2 } ] }`:
+
+```wikitext
+{|
+!!id=foo|foo
+|}
+```
+
+Examples of **correct** code for `{ "no-ignored": [ 2, { "invalidAttributes": 0 } ] }`:
+
+```wikitext
+{|
+!!id=foo|foo
+|}
+```
+
+### nonWordAttributes
+
+⚠️ By default, this rule reports non-word tag attributes as warnings. This can be configured by providing a `nonWordAttribute` option with a severity value.
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "nonWordAttributes": 2 } ] }`:
+
+```wikitext
+<br |>
+```
+
+Examples of **correct** code for `{ "no-ignored": [ 2, { "nonWordAttributes": 0 } ] }`:
+
+```wikitext
+<br |>
 ```
 
 ### redirect

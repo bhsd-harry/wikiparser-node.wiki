@@ -4,9 +4,25 @@
 
 ## Options
 
+### attribute
+
+This option can be configured to specify the severity of duplicate attributes.
+
+Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "attribute": 2 } ] }`:
+
+```wikitext
+<br id=foo id=bar>
+```
+
+Examples of **correct** code for `{ "no-duplicate": [ 2, { "attribute": 0 } ] }`:
+
+```wikitext
+<br id=foo id=bar>
+```
+
 ### category
 
-This option can be configured to specify the severity of duplicate categories.
+⚠️ By default, this rule reports duplicate categories as warnings. This can be configured by providing a `category` option with a severity value.
 
 Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "category": 2 } ] }`:
 

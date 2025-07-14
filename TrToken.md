@@ -37,7 +37,7 @@ assert.deepStrictEqual(tr.lint(), [
 	{
 		rule: 'fostered-content',
 		severity: 'error',
-		message: 'content to be moved out from the table',
+		message: 'content to be moved outside the table',
 		startLine: 2,
 		startCol: 0,
 		startIndex: 6,

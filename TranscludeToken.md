@@ -18,6 +18,7 @@
 	- [getDuplicatedArgs ✅](#getduplicatedargs)
 	- [getPossibleValues ✅](#getpossiblevalues)
 	- [getModule](#getmodule)
+	- [getFrame](#getframe)
 	- [cloneNode](#clonenode)
 	- [subst](#subst)
 	- [safesubst](#safesubst)
@@ -420,6 +421,30 @@ assert.deepStrictEqual(
 ```
 
 </details>
+
+## getFrame
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.22.0*
+
+**returns**: [`Frame`](./types#frame)  
+获取一个用于 `#invoke` 解析器函数的基本的 JSON [frame 对象](https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual#frame-object)。
+
+```js
+// getFrame (main)
+var {firstChild} = Parser.parse('{{#invoke:a a|b|c|1=d}}');
+assert.equal(firstChild, '{{#invoke:a a|b|c|1=d}}');
+assert.deepStrictEqual(
+	firstChild.getFrame(),
+	{
+		args: {1: 'd'},
+		parent: undefined,
+		title: 'Module:A a',
+	},
+);
+```
 
 ## cloneNode
 
