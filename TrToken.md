@@ -36,7 +36,7 @@ assert.equal(tr, '\n|-\na');
 assert.deepStrictEqual(tr.lint(), [
 	{
 		rule: 'fostered-content',
-		severity: 'error',
+		severity: 'warning',
 		message: 'content to be moved outside the table',
 		startLine: 2,
 		startCol: 0,

@@ -53,3 +53,91 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "id": 0 } ] }`:
 ```wikitext
 <br id="foo"><br id="foo">
 ```
+
+### imageParameter
+
+This option can be configured to specify the severity of duplicate image parameters.
+
+Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "imageParameter": 2 } ] }`:
+
+```wikitext
+[[File:Foo.jpg|alt=1|alt=2]]
+```
+
+```wikitext
+[[File:Foo.jpg|Bar|Baz]]
+```
+
+```wikitext
+[[File:Foo.jpg|frame|thumb]]
+```
+
+```wikitext
+[[File:Foo.jpg|none|left]]
+```
+
+```wikitext
+[[File:Foo.jpg|top|middle]]
+```
+
+Examples of **correct** code for `{ "no-duplicate": [ 2, { "imageParameter": 0 } ] }`:
+
+```wikitext
+[[File:Foo.jpg|alt=1|alt=2]]
+```
+
+```wikitext
+[[File:Foo.jpg|Bar|Baz]]
+```
+
+```wikitext
+[[File:Foo.jpg|frame|thumb]]
+```
+
+```wikitext
+[[File:Foo.jpg|none|left]]
+```
+
+```wikitext
+[[File:Foo.jpg|top|middle]]
+```
+
+### parameter
+
+This option can be configured to specify the severity of duplicate template parameters.
+
+Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "parameter": 2 } ] }`:
+
+```wikitext
+{{Foo|bar=1|bar=2}}
+```
+
+Examples of **correct** code for `{ "no-duplicate": [ 2, { "parameter": 0 } ] }`:
+
+```wikitext
+{{Foo|bar=1|bar=2}}
+```
+
+### unknownImageParameter
+
+⚠️ By default, this rule reports duplicate unknown image parameters as warnings. This can be configured by providing a `unknownImageParameter` option with a severity value.
+
+Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "unknownImageParameter": 2 } ] }`:
+
+```wikitext
+[[File:Foo.ogg|muted|loop]]
+```
+
+```wikitext
+[[File:Foo.jpg|{{Bar}}|{{Baz}}]]
+```
+
+Examples of **correct** code for `{ "no-duplicate": [ 2, { "unknownImageParameter": 0 } ] }`:
+
+```wikitext
+[[File:Foo.ogg|muted|loop]]
+```
+
+```wikitext
+[[File:Foo.jpg|{{Bar}}|{{Baz}}]]
+```

@@ -22,7 +22,7 @@ Examples of **correct** code for `{ "invalid-gallery": [ 2, { "image": 0 } ] }`:
 
 ### parameter
 
-⚠️ By default, this rule reports invalid image parameters in `<gallery>` tags as warnings. This can be configured by providing a `parameter` option with a severity value.
+⚠️ By default, this rule reports invalid image parameters as warnings. This can be configured by providing a `parameter` option with a severity value.
 
 Examples of **incorrect** code for `{ "invalid-gallery": [ 0, { "parameter": 2 } ] }`:
 
@@ -32,10 +32,18 @@ Foo.jpg|100px
 </gallery>
 ```
 
+```wikitext
+[[Foo.jpg|frame|100px]]
+```
+
 Examples of **correct** code for `{ "invalid-gallery": [ 2, { "parameter": 0 } ] }`:
 
 ```wikitext
 <gallery>
 Foo.jpg|100px
 </gallery>
+```
+
+```wikitext
+[[Foo.jpg|frame|100px]]
 ```

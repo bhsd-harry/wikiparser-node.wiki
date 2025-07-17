@@ -146,7 +146,7 @@ assert.deepStrictEqual(h2.lint(), [
 	},
 	{
 		rule: 'format-leakage',
-		severity: 'error',
+		severity: 'warning',
 		message: 'unbalanced italic apostrophes in a section header',
 		startLine: 1,
 		startCol: 2,
@@ -209,7 +209,7 @@ assert.deepStrictEqual(h3.lint(), [
 	},
 	{
 		rule: 'format-leakage',
-		severity: 'error',
+		severity: 'warning',
 		message: 'unbalanced italic apostrophes in a section header',
 		startLine: 4,
 		startCol: 7,

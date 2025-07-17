@@ -68,6 +68,30 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "conversionFlag": 0 } ]
 -{a|Foo}-
 ```
 
+### fragment
+
+⚠️ By default, this rule reports useless fragments in category links, file links and templates as warnings. This can be configured by providing a `fragment` option with a severity value.
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "fragment": 2 } ] }`:
+
+```wikitext
+{{Foo#Bar}}
+```
+
+```wikitext
+[[Category:Foo#Bar]]
+```
+
+Examples of **correct** code for `{ "no-ignored": [ 2, { "fragment": 0 } ] }`:
+
+```wikitext
+{{Foo#Bar}}
+```
+
+```wikitext
+[[Category:Foo#Bar]]
+```
+
 ### galleryComment
 
 ⚠️ By default, this rule reports multi-line HTML comments inside `<gallery>` as warnings. This can be configured by providing a `galleryComment` option with a severity value.

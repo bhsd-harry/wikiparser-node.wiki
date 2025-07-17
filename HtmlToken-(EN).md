@@ -119,7 +119,7 @@ assert.equal(wbr, '</wbr>');
 assert.deepStrictEqual(h1.lint(), [
 	{
 		rule: 'h1',
-		severity: 'error',
+		severity: 'warning',
 		message: '<h1>',
 		startLine: 0,
 		startCol: 0,
@@ -137,7 +137,7 @@ assert.deepStrictEqual(h1.lint(), [
 	},
 	{
 		rule: 'unmatched-tag',
-		severity: 'error',
+		severity: 'warning',
 		message: 'invalid self-closing tag',
 		startLine: 0,
 		startCol: 0,
@@ -162,7 +162,7 @@ assert.deepStrictEqual(h1.lint(), [
 assert.deepStrictEqual(li.lint(), [
 	{
 		rule: 'unmatched-tag',
-		severity: 'error',
+		severity: 'warning',
 		message: 'tag that is both closing and self-closing',
 		startLine: 0,
 		startCol: 5,
@@ -211,7 +211,7 @@ assert.deepStrictEqual(big.lint(), [
 	},
 	{
 		rule: 'unmatched-tag',
-		severity: 'error',
+		severity: 'warning',
 		message: 'unmatched closing tag',
 		startLine: 0,
 		startCol: 14,
@@ -231,7 +231,7 @@ assert.deepStrictEqual(big.lint(), [
 assert.deepStrictEqual(i2.lint(), [
 	{
 		rule: 'unmatched-tag',
-		severity: 'error',
+		severity: 'warning',
 		message: 'unclosed tag',
 		startLine: 0,
 		startCol: 20,
@@ -267,7 +267,7 @@ assert.deepStrictEqual(wbr.lint(), [
 	},
 	{
 		rule: 'unmatched-tag',
-		severity: 'error',
+		severity: 'warning',
 		message: 'tag that is both closing and self-closing',
 		startLine: 1,
 		startCol: 2,

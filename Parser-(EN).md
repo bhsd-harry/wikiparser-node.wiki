@@ -23,6 +23,7 @@
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
 	- [setFunctionHook](#setfunctionhook)
+	- [setHook](#sethook)
 
 </details>
 
@@ -386,7 +387,7 @@ assert.strictEqual(
 *version added: 1.22.0*
 
 **param**: `string` The name of the parser function  
-**param**: `(token: TranscludeToken, context?: TranscludeToken) => string` The handler function  
+**param**: [`(token: TranscludeToken, context?: TranscludeToken) => string`](./TranscludeToken-%28EN%29) The handler function  
 Define a custom parser function hook. The handler function will be called during [expansion](./Token-%28EN%29#expand) of the parser function, and the return value will be used as the result of expansion.
 
 ```js
@@ -395,6 +396,28 @@ Parser.setFunctionHook('invoke', token => `[[${token.module}]]`);
 assert.equal(
 	Parser.parse('{{#invoke:Foo|Bar}}').expand(),
 	'[[Module:Foo]]',
+);
+```
+
+</details>
+
+## setHook
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.22.0*
+
+**param**: `string` The name of the extension tag  
+**param**: [`(token: ExtToken) => string`](./ExtToken-%28EN%29) The handler function  
+Define a custom extension tag hook. The handler function will be called during [HTML conversion](./Token-%28EN%29#tohtml) of the extension tag, and the return value will be used as the result of expansion.
+
+```js
+// setHook (main)
+Parser.setHook('img', token => `<img src="${token.getAttr('src')}">`);
+assert.strictEqual(
+	Parser.parse('<img src="http://example.com/Foo.jpg"/>').toHtml(),
+	'<p><img src="http://example.com/Foo.jpg">\n</p>',
 );
 ```
 

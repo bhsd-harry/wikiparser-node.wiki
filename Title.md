@@ -3,6 +3,7 @@
 
 - [简介](#简介)
 - [Properties](#properties)
+	- [displayTitle](#displaytitle)
 	- [extension ✅](#extension)
 	- [fragment ✅](#fragment)
 	- [interwiki](#interwiki)
@@ -34,6 +35,26 @@ Title 对象由 [Parser.normalizeTitle](./Parser#normalizetitle) 方法生成，
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
+
+## displayTitle
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.22.0*
+
+**type**: `string`  
+规范的完整标题，只读。注意首字母将大写且下划线被替换为空格。
+
+```js
+// displayTitle (main)
+assert.strictEqual(
+	Parser.normalizeTitle('user talk:a b').displayTitle,
+	'User talk:A b',
+);
+```
+
+</details>
 
 ## extension
 

@@ -2,6 +2,20 @@
 
 ⚠️ By default, this rule reports unclosed HTML comments as warnings.
 
+## Examples
+
+Examples of **incorrect** code for `{ "unclosed-comment": 2 }`:
+
+```wikitext
+<!-- Foo
+```
+
+Examples of **correct** code for `{ "unclosed-comment": 0 }`:
+
+```wikitext
+<!-- Foo
+```
+
 ## Options
 
 ### include

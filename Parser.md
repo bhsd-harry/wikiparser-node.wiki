@@ -23,6 +23,7 @@
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
 	- [setFunctionHook](#setfunctionhook)
+	- [setHook](#sethook)
 
 </details>
 
@@ -384,7 +385,7 @@ assert.strictEqual(
 *加入的版本：1.22.0*
 
 **param**: `string` 解析器函数名  
-**param**: `(token: TranscludeToken, context?: TranscludeToken) => string` 处理函数  
+**param**: [`(token: TranscludeToken, context?: TranscludeToken) => string`](./TranscludeToken) 处理函数  
 定义一个解析器函数钩子。处理函数将在解析器函数的[展开](./Token#expand)过程中被调用，返回值将作为展开的结果。
 
 ```js
@@ -393,6 +394,28 @@ Parser.setFunctionHook('invoke', token => `[[${token.module}]]`);
 assert.equal(
 	Parser.parse('{{#invoke:Foo|Bar}}').expand(),
 	'[[Module:Foo]]',
+);
+```
+
+</details>
+
+## setHook
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.22.0*
+
+**param**: `string` 扩展标签名  
+**param**: [`(token: TranscludeToken, context?: TranscludeToken) => string`](./TranscludeToken) 处理函数  
+定义一个扩展标签钩子。处理函数将在扩展标签的 [HTML 转换](./Token#tohtml)过程中被调用，返回值将作为展开的结果。
+
+```js
+// setHook (main)
+Parser.setHook('img', token => `<img src="${token.getAttr('src')}">`);
+assert.strictEqual(
+	Parser.parse('<img src="http://example.com/Foo.jpg"/>').toHtml(),
+	'<p><img src="http://example.com/Foo.jpg">\n</p>',
 );
 ```
 

@@ -92,7 +92,7 @@ assert.equal(lastChild, "'''");
 assert.deepStrictEqual(lastChild.lint(), [
 	{
 		rule: 'lonely-apos',
-		severity: 'error',
+		severity: 'warning',
 		message: `lonely "'"`,
 		startLine: 0,
 		startCol: 2,

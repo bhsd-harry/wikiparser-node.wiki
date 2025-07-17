@@ -485,7 +485,7 @@ y }} z
 					start: {line: 0, character: 0},
 					end: {line: 0, character: 4},
 				},
-				severity: 1,
+				severity: 2,
 				source: 'WikiLint',
 				code: 'unmatched-tag',
 				message: 'unmatched closing tag',

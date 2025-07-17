@@ -1,7 +1,21 @@
 # nested-link
 
 ❌ By default, this rule reports internal links inside external links as errors.
-<!--
+
+## Examples
+
+Examples of **incorrect** code for `{ "nested-link": 2 }`:
+
+```wikitext
+[//example.com [[Foo]]]
+```
+
+Examples of **correct** code for `{ "nested-link": 0 }`:
+
+```wikitext
+[//example.com [[Foo]]]
+```
+
 ## Options
 
 ### file
@@ -18,4 +32,4 @@ Examples of **correct** code for `{ "nested-link": [ 2, { "file": 0 } ] }`:
 
 ```
 [//example.com [[File:Example.jpg|link=Foo]]Bar]
-```-->
+```

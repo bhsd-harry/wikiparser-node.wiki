@@ -224,7 +224,7 @@ assert.equal(attr, 'dir=unknown');
 assert.deepStrictEqual(attr.lint(), [
 	{
 		rule: 'illegal-attr',
-		severity: 'warning',
+		severity: 'error',
 		message: 'illegal attribute value',
 		startLine: 0,
 		startCol: 7,

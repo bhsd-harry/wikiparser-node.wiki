@@ -2,6 +2,20 @@
 
 ⚠️ By default, this rule reports URL encoding in internal links which are unnecessary as warnings.
 
+## Examples
+
+Examples of **incorrect** code for `{ "url-encoding": 2 }`:
+
+```wikitext
+[[Foo%20Bar]]
+```
+
+Examples of **correct** code for `{ "url-encoding": 0 }`:
+
+```wikitext
+[[Foo%20Bar]]
+```
+
 ## Options
 
 ### file

@@ -4,11 +4,13 @@
 |:-:|-|
 |[bold-header](./bold-header)|Bold apostrophes or HTML tags in headers.|
 |[format-leakage](./format-leakage)|Format leakage can occur in the TOC when a formatting tag is not closed in the header.|
+|[fostered-content](./fostered-content)|Fostered table content that will be moved outside the table.|
 |[h1](./h1)|`<h1>` tags should not be used.|
 |[illegal-attr](./illegal-attr)|Illegal attributes in extension/HTML tags.|
 |[insecure-style](./insecure-style)|Insecure inline styles in HTML tags.|
 |[invalid-css](./invalid-css)|Invalid inline styles. Require [Stylelint](https://stylelint.io/).|
 |[invalid-gallery](./invalid-gallery)|Invalid images or image parameters in `<gallery>` tags.|
+|[invalid-imagemap](./invalid-imagemap)|Invalid images or links in `<imagemap>` tags.|
 |[invalid-invoke](./invalid-invoke)|Invalid module invocation.|
 |[invalid-isbn](./invalid-isbn)|Invalid ISBN.|
 |[lonely-apos](./lonely-apostrophe)|Lonely apostrophes.|
@@ -26,6 +28,7 @@
 |[unclosed-quote](./unclosed-quote)|Unclosed quotes in tag attributes.|
 |[unclosed-table](./unclosed-table)|Unclosed Wikitext table.|
 |[unescaped](./unescaped)|Unescaped `=` in external URLs interferes with template parameter parsing.|
+|[unknown-page](./unknown-page)|Templates in link targets.|
 |[unmatched-tag](./unmatched-tag)|Unmatched HTML tags.|
 |[unterminated-url](./unterminated-url)|External URLs containing pipes or full-width punctuation marks.|
 |[url-encoding](./url-encoding)|URL encoding in internal links is unnecessary.|

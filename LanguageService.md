@@ -1768,7 +1768,7 @@ News:e
 					start: {line: 0, character: 0},
 					end: {line: 0, character: 5},
 				},
-				severity: 1,
+				severity: 2,
 				source: 'WikiLint',
 				code: 'unmatched-tag',
 				message: 'tag that is both closing and self-closing',
