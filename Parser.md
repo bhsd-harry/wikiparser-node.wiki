@@ -395,3 +395,5 @@ assert.equal(
 	'[[Module:Foo]]',
 );
 ```
+
+</details>

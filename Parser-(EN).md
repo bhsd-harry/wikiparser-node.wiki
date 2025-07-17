@@ -286,6 +286,8 @@ assert.deepStrictEqual(
 );
 ```
 
+</details>
+
 ## isInterwiki
 
 <details>
@@ -395,3 +397,5 @@ assert.equal(
 	'[[Module:Foo]]',
 );
 ```
+
+</details>

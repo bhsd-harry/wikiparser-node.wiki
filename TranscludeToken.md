@@ -446,6 +446,8 @@ assert.deepStrictEqual(
 );
 ```
 
+</details>
+
 ## cloneNode
 
 <details>
