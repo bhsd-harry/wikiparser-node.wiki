@@ -151,7 +151,7 @@ assert.deepStrictEqual(Parser.parse('{ {{}- { }{[[a]]}').firstChild.lint(), [
 	},
 	{
 		rule: 'lonely-bracket',
-		severity: 'error',
+		severity: 'warning',
 		message: 'lonely "{"',
 		startLine: 0,
 		startCol: 2,
@@ -176,7 +176,7 @@ assert.deepStrictEqual(Parser.parse('{ {{}- { }{[[a]]}').firstChild.lint(), [
 assert.deepStrictEqual(Parser.parse(' ]] ][[').firstChild.lint(), [
 	{
 		rule: 'lonely-bracket',
-		severity: 'error',
+		severity: 'warning',
 		message: 'lonely "]"',
 		startLine: 0,
 		startCol: 1,
@@ -198,7 +198,7 @@ assert.deepStrictEqual(Parser.parse(' ]] ][[').firstChild.lint(), [
 	},
 	{
 		rule: 'lonely-bracket',
-		severity: 'error',
+		severity: 'warning',
 		message: 'lonely "["',
 		startLine: 0,
 		startCol: 5,
@@ -245,7 +245,7 @@ assert.equal(lastChild, ']');
 assert.deepStrictEqual(linkText.firstChild.lint(), [
 	{
 		rule: 'lonely-bracket',
-		severity: 'error',
+		severity: 'warning',
 		message: 'lonely "["',
 		startLine: 0,
 		startCol: 5,
@@ -314,7 +314,7 @@ assert.deepStrictEqual(Parser.parse('ftp://a]').lastChild.lint(), [
 assert.deepStrictEqual(Parser.parse('中HTTP://a').firstChild.lint(), [
 	{
 		rule: 'lonely-http',
-		severity: 'error',
+		severity: 'warning',
 		message: 'lonely "http://"',
 		startLine: 0,
 		startCol: 1,

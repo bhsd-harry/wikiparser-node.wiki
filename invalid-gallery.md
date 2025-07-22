@@ -33,7 +33,7 @@ Foo.jpg|100px
 ```
 
 ```wikitext
-[[Foo.jpg|frame|100px]]
+[[File:Foo.jpg|frame|100px]]
 ```
 
 Examples of **correct** code for `{ "invalid-gallery": [ 2, { "parameter": 0 } ] }`:
@@ -45,5 +45,5 @@ Foo.jpg|100px
 ```
 
 ```wikitext
-[[Foo.jpg|frame|100px]]
+[[File:Foo.jpg|frame|100px]]
 ```

@@ -13,7 +13,9 @@
 |[invalid-imagemap](./invalid-imagemap)|Invalid images or links in `<imagemap>` tags.|
 |[invalid-invoke](./invalid-invoke)|Invalid module invocation.|
 |[invalid-isbn](./invalid-isbn)|Invalid ISBN.|
-|[lonely-apos](./lonely-apostrophe)|Lonely apostrophes.|
+|[lonely-apos](./lonely-apos)|Lonely apostrophes.|
+|[lonely-bracket](./lonely-bracket)|Lonely square brackets or curly braces.|
+|[lonely-http](./lonely-http)|Lonely `http://` or `https://` or `PMID` or `RFC` or `ISBN`.|
 |[nested-link](./nested-link)|An internal link inside an external link.|
 |[no-arg](./no-arg)|`{{{}}}` should only be used for transclusion.|
 |[no-duplicate](./no-duplicate)|Duplicate attributes, categories, templates parameters, etc.|
@@ -23,6 +25,7 @@
 |[parsing-order](./parsing-order)|Unexpected behaviors due to the parsing order of Wikitext.|
 |[pipe-like](./pipe-like)|Plain-text `|` characters that look like valid Wikitext syntax.|
 |[table-layout](./table-layout)|Inconsistent table layout in terms of row spans and column spans.|
+|[tag-like](./tag-like)|Plain-text `<` that looks like HTML or extension tags.|
 |[unbalanced-header](./unbalanced-header)|Unbalanced headers, such as starting with `==` but ending with `===`.|
 |[unclosed-comment](./unclosed-comment)|Unclosed HTML comments.|
 |[unclosed-quote](./unclosed-quote)|Unclosed quotes in tag attributes.|

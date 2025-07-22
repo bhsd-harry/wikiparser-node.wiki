@@ -137,7 +137,7 @@ const config = await wikiparse.getConfig();
 			{
 				rule: 'lonely-bracket',
 				message: 'lonely "["',
-				severity: 'error',
+				severity: 'warning',
 				startIndex: 0,
 				startLine: 0,
 				startCol: 0,
