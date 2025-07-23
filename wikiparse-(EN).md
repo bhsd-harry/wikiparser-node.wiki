@@ -7,6 +7,7 @@
 	- [codejar](#codejar)
 - [Methods](#methods)
 	- [setI18N](#seti18n)
+	- [setLintConfig](#setlintconfig)
 	- [setConfig](#setconfig)
 	- [getConfig](#getconfig)
 	- [lint](#lint)
@@ -81,6 +82,32 @@ Set the language. The default language is English, and other preset languages in
 	assert.strictEqual(
 		(await wikiparse.lint(wikitext))[0].message,
 		'孤立的"{"',
+	);
+})();
+```
+
+</details>
+
+## setLintConfig
+
+<details>
+	<summary>Expand</summary>
+
+**param**: [`LintConfig | undefined`](./Rules#configuration)  
+Set the linter configuration.
+
+```js
+// setLintConfig (browser)
+(async () => {
+	const wikitext = '{{';
+	assert.strictEqual(
+		(await wikiparse.lint(wikitext))[0].message,
+		'lonely "{"',
+	);
+	wikiparse.setLintConfig({'lonely-bracket': 0});
+	assert.strictEqual(
+		(await wikiparse.lint(wikitext)).length,
+		0,
 	);
 })();
 ```

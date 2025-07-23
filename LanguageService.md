@@ -1919,6 +1919,17 @@ var {execSync} = require('child_process');
 				source: 'Stylelint',
 				code: 'declaration-block-no-duplicate-properties',
 				message: 'Unexpected duplicate "left"',
+				data: [
+					{
+						range: {
+							start: {line: 0, character: 10},
+							end: {line: 0, character: 17},
+						},
+						newText: '',
+						title: 'Fix: declaration-block-no-duplicate-properties',
+						fix: true,
+					},
+				],
 			},
 			{
 				range: {
