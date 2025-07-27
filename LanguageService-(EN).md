@@ -1240,7 +1240,7 @@ Resolve references for the symbol denoted by the given document position.
 	assert.deepStrictEqual(
 		await lsp.provideReferences(
 			`<ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' />`,
+<ref group = " f " follow = ' f ' />`,
 			{line: 0, character: 4},
 		),
 		[
@@ -1253,7 +1253,7 @@ Resolve references for the symbol denoted by the given document position.
 			{
 				range: {
 					start: {line: 1, character: 0},
-					end: {line: 1, character: 37},
+					end: {line: 1, character: 36},
 				},
 			},
 		].reverse(),
@@ -1281,7 +1281,7 @@ Resolve references for the symbol denoted by the given document position.
 	assert.deepStrictEqual(
 		await lsp.provideReferences(
 			`<ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' />
+<ref group = " f " follow = ' f ' />
 <references group = f />`,
 			{line: 0, character: 6},
 		),
@@ -1372,7 +1372,7 @@ Resolve references for the symbol denoted by the given document position.
 	assert.deepStrictEqual(
 		await lsp.provideReferences(
 			`<ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' />`,
+<ref group = " f " follow = ' f ' />`,
 			{line: 0, character: 23},
 		),
 		[
@@ -1384,8 +1384,8 @@ Resolve references for the symbol denoted by the given document position.
 			},
 			{
 				range: {
-					start: {line: 1, character: 30},
-					end: {line: 1, character: 33},
+					start: {line: 1, character: 29},
+					end: {line: 1, character: 32},
 				},
 			},
 		].reverse(),
@@ -1393,7 +1393,7 @@ Resolve references for the symbol denoted by the given document position.
 	assert.deepStrictEqual(
 		await lsp.provideReferences(
 			`<ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' />
+<ref group = " f " follow = ' f ' />
 <references group = f />`,
 			{line: 0, character: 14},
 		),
@@ -1654,7 +1654,7 @@ Compute a change for a document-wide rename of a symbol.
 	assert.deepStrictEqual(
 		await lsp.provideRenameEdits(
 			`<ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' /><ref name=f/>`,
+<ref group = " f " follow = ' f ' /><ref name=f/>`,
 			{line: 0, character: 23},
 			'x',
 		),
@@ -1670,8 +1670,8 @@ Compute a change for a document-wide rename of a symbol.
 					},
 					{
 						range: {
-							start: {line: 1, character: 30},
-							end: {line: 1, character: 33},
+							start: {line: 1, character: 29},
+							end: {line: 1, character: 32},
 						},
 						newText: 'x',
 					},
@@ -1682,7 +1682,7 @@ Compute a change for a document-wide rename of a symbol.
 	assert.deepStrictEqual(
 		await lsp.provideRenameEdits(
 			`<ref group = f name = f > </ref>
-<ref group = " f " extends = ' f ' /><ref name=f/>
+<ref group = " f " follow = ' f ' /><ref name=f/>
 <references group = f />`,
 			{line: 0, character: 14},
 			'x',

@@ -13,6 +13,7 @@
 	- [cloneNode](#clonenode)
 	- [replaceTag](#replacetag)
 	- [fix](#fix)
+	- [getRange](#getrange)
 	- [toHtml](#tohtml)
 
 </details>
@@ -382,6 +383,30 @@ var {lastChild} = Parser.parse('<b><b/>');
 assert.equal(lastChild, '<b/>');
 lastChild.fix();
 assert.equal(lastChild, '</b>');
+```
+
+</details>
+
+## getRange
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.23.0*
+
+**returns**: [`AstRange | undefined`](./AstRange-%28EN%29)  
+Get the range of the HTML tag pair.
+
+```js
+// getRange (main)
+var root = Parser.parse('<b>x</b>'),
+	{lastChild} = root,
+	range = lastChild.getRange();
+assert.equal(lastChild, '</b>');
+assert.strictEqual(range.startContainer, root);
+assert.strictEqual(range.startOffset, 1);
+assert.strictEqual(range.endContainer, root);
+assert.strictEqual(range.endOffset, 2);
 ```
 
 </details>
