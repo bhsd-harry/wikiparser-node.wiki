@@ -20,7 +20,9 @@
 	- [provideHover 🌐](#providehover)
 	- [provideSignatureHelp 🌐](#providesignaturehelp)
 	- [provideInlayHints 🌐](#provideinlayhints)
+	- [provideRefactoringAction 🌐](#providerefactoringaction)
 	- [provideCodeAction](#providecodeaction)
+	- [resolveCodeAction 🌐](#resolvecodeaction)
 	- [provideDocumentSymbols](#providedocumentsymbols)
 	- [setTargetWikipedia](#settargetwikipedia)
 
@@ -2357,6 +2359,88 @@ Syntax: content\-box | border\-box
 
 </details>
 
+## provideRefactoringAction
+
+<details>
+	<summary>🌐 展开</summary>
+
+*加入的版本：1.24.0*
+
+**param**: `string` 维基文本内容。  
+**param**: [`Range`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range) 重构范围。  
+**returns**: [`Promise<CodeAction[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+计算给定文档和范围的命令，这些命令可用于重构代码。
+
+```js
+// provideRefactoringAction
+(async () => {
+	const lsp = Parser.createLanguageService(),
+		text = `{{a
+|[//example.net/?query=1]
+|
+{|
+|-
+| table cell
+|}
+}}`;
+	assert.deepStrictEqual(
+		await lsp.provideRefactoringAction(text, {
+			start: {line: 1, character: 1},
+			end: {line: 1, character: 25},
+		}),
+		[
+			{
+				title: 'Escape with magic words',
+				kind: 'refactor.rewrite',
+				edit: {
+					changes: {
+						'': [
+							{
+								range: {
+									start: {line: 1, character: 1},
+									end: {line: 1, character: 25},
+								},
+								newText: '[//example.net/?query{{=}}1]',
+							},
+						],
+					},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRefactoringAction(text, {
+			start: {line: 3, character: 0},
+			end: {line: 6, character: 2},
+		}),
+		[
+			{
+				title: 'Escape with magic words',
+				kind: 'refactor.rewrite',
+				edit: {
+					changes: {
+						'': [
+							{
+								range: {
+									start: {line: 3, character: 0},
+									end: {line: 6, character: 2},
+								},
+								newText: `{{{!}}
+{{!}}-
+{{!}} table cell
+{{!}}}`,
+							},
+						],
+					},
+				},
+			},
+		],
+	);
+})();
+```
+
+</details>
+
 ## provideCodeAction
 
 <details>
@@ -2398,7 +2482,143 @@ Syntax: content\-box | border\-box
 					changes: {'': diagnostics[0].data},
 				},
 			},
+			{
+				title: 'Fix all: unmatched-tag',
+				kind: 'source.fixAll',
+				diagnostics: [diagnostics[0]],
+				isPreferred: true,
+				data: {rule: 'unmatched-tag'},
+			},
+			{
+				title: 'Fix all: WikiLint',
+				kind: 'source.fixAll',
+				diagnostics: [diagnostics[0]],
+				isPreferred: true,
+				data: {},
+			},
 		],
+	);
+})();
+```
+
+</details>
+
+## resolveCodeAction
+
+<details>
+	<summary>🌐 展开</summary>
+
+*加入的版本：1.24.0*
+
+**param**: [`CodeAction`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+**returns**: [`CodeAction`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+计算修复全部错误的命令。
+
+```js
+// resolveCodeAction (Node.js)
+(async () => {
+	const lsp = Parser.createLanguageService(),
+		diagnostics = await lsp.provideDiagnostics('</br></p/>[[%2c]]'),
+		actions = lsp.provideCodeAction(diagnostics)
+			.filter(({kind}) => kind === 'source.fixAll');
+	assert.deepStrictEqual(
+		actions[0],
+		{
+			title: 'Fix all: unmatched-tag',
+			kind: 'source.fixAll',
+			diagnostics: diagnostics.slice(0, 2),
+			isPreferred: true,
+			data: {rule: 'unmatched-tag'},
+		},
+	);
+	assert.deepStrictEqual(
+		lsp.resolveCodeAction(actions[0]),
+		{
+			title: 'Fix all: unmatched-tag',
+			kind: 'source.fixAll',
+			diagnostics: diagnostics.slice(0, 2),
+			isPreferred: true,
+			data: {rule: 'unmatched-tag'},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 17},
+							},
+							newText: '<br></p>[[%2c]]',
+						},
+					],
+				},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		actions[1],
+		{
+			title: 'Fix all: url-encoding',
+			kind: 'source.fixAll',
+			diagnostics: diagnostics.slice(2),
+			isPreferred: true,
+			data: {rule: 'url-encoding'},
+		},
+	);
+	assert.deepStrictEqual(
+		lsp.resolveCodeAction(actions[1]),
+		{
+			title: 'Fix all: url-encoding',
+			kind: 'source.fixAll',
+			diagnostics: diagnostics.slice(2),
+			isPreferred: true,
+			data: {rule: 'url-encoding'},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 17},
+							},
+							newText: '</br></p/>[[,]]',
+						},
+					],
+				},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		actions[2],
+		{
+			title: 'Fix all: WikiLint',
+			kind: 'source.fixAll',
+			diagnostics,
+			isPreferred: true,
+			data: {},
+		},
+	);
+	assert.deepStrictEqual(
+		lsp.resolveCodeAction(actions[2]),
+		{
+			title: 'Fix all: WikiLint',
+			kind: 'source.fixAll',
+			diagnostics,
+			isPreferred: true,
+			data: {},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 17},
+							},
+							newText: '<br></p>[[,]]',
+						},
+					],
+				},
+			},
+		},
 	);
 })();
 ```
@@ -2559,13 +2779,17 @@ y }} z
 *加入的版本：1.18.1*
 
 **param**: `string` 目标维基百科的网址。  
+**param**: `string` 维基用户页面地址或用户的电子邮件地址。  
 更新解析器配置以针对特定**维基百科**。不支持其他 MediaWiki 站点。
 
 ```js
 // setTargetWikipedia (Node.js)
 (async () => {
 	const lsp = Parser.createLanguageService();
-	await lsp.setTargetWikipedia('https://en.wikipedia.org');
+	await lsp.setTargetWikipedia(
+		'https://en.wikipedia.org',
+		'user@example.net',
+	);
 	assert.strictEqual(
 		lsp.config.articlePath,
 		'https://en.wikipedia.org/wiki/',

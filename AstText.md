@@ -532,7 +532,7 @@ assert.strictEqual(firstChild.substringData(-2, 1), 'b');
 将文本子节点分裂为两部分。
 
 ```js
-// splitText (main)
+// splitText
 var {firstChild} = Parser.parse('ab');
 firstChild.splitText(1);
 assert.equal(firstChild, 'a');
@@ -551,7 +551,7 @@ assert.equal(firstChild.nextSibling, 'b');
 转义 `=`。
 
 ```js
-// escape (main)
+// escape
 var root = Parser.parse('a=b=');
 root.firstChild.escape();
 assert.deepStrictEqual(

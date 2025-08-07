@@ -175,13 +175,11 @@ assert.deepStrictEqual(param.lint(), [
 		endLine: 0,
 		endCol: 18,
 		endIndex: 18,
-		suggestions: [
-			{
-				desc: 'decode',
-				range: [9, 18],
-				text: 'link=%%',
-			},
-		],
+		fix: {
+			desc: 'decode',
+			range: [9, 18],
+			text: 'link=%%',
+		},
 	},
 ]);
 ```

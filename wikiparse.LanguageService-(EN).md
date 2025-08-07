@@ -13,7 +13,9 @@
 	- [resolveRenameLocation](#resolverenamelocation)
 	- [provideRenameEdits](#providerenameedits)
 	- [provideDiagnostics](#providediagnostics)
+	- [resolveCodeAction](#resolvecodeaction)
 	- [provideInlayHints](#provideinlayhints)
+	- [provideRefactoringAction](#providerefactoringaction)
 
 </details>
 
@@ -528,6 +530,94 @@ Compute the syntax diagnostics for a given document.
 
 </details>
 
+## resolveCodeAction
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.24.0*
+
+**param**: `rule` The rule to fix.  
+**returns**: [`Promise<CodeAction>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+Compute the code action to fix all diagnostics of a given rule.
+
+```js
+// resolveCodeAction (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService();
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('</br>'),
+		[
+			{
+				range: {
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 5},
+				},
+				severity: 2,
+				source: 'WikiLint',
+				code: 'unmatched-tag',
+				message: 'tag that is both closing and self-closing',
+				data: [
+					{
+						range: {
+							start: {line: 0, character: 1},
+							end: {line: 0, character: 2},
+						},
+						newText: '',
+						title: 'Fix: open',
+						fix: true,
+					},
+				],
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveCodeAction('unmatched-tag'),
+		{
+			title: 'Fix all: unmatched-tag',
+			kind: 'source.fixAll',
+			data: {rule: 'unmatched-tag'},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 5},
+							},
+							newText: '<br>',
+						},
+					],
+				},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveCodeAction(),
+		{
+			title: 'Fix all: WikiLint',
+			kind: 'source.fixAll',
+			data: {rule: ''},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 5},
+							},
+							newText: '<br>',
+						},
+					],
+				},
+			},
+		},
+	);
+})();
+```
+
+</details>
+
 ## provideInlayHints
 
 <details>
@@ -562,6 +652,77 @@ Compute inlay hints for a given document tuple that may be rendered in the edito
 				label: '1=',
 			},
 		].reverse(),
+	);
+})();
+```
+
+</details>
+
+## provideRefactoringAction
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.24.0*
+
+**param**: `string` The wikitext content.  
+**param**: [`Range`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range) The range to refactor.  
+**returns**: [`Promise<CodeAction[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+Compute refactoring actions for a given document range.
+
+```js
+// provideRefactoringAction (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService();
+	assert.deepStrictEqual(
+		await lsp.provideRefactoringAction('=', {
+			start: {line: 0, character: 0},
+			end: {line: 0, character: 1},
+		}),
+		[
+			{
+				title: 'Escape with magic words',
+				kind: 'refactor.rewrite',
+				edit: {
+					changes: {
+						'': [
+							{
+								range: {
+									start: {line: 0, character: 0},
+									end: {line: 0, character: 1},
+								},
+								newText: '{{=}}',
+							},
+						],
+					},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRefactoringAction('{|\n|}', {
+			start: {line: 0, character: 0},
+			end: {line: 1, character: 2},
+		}),
+		[
+			{
+				title: 'Escape with magic words',
+				kind: 'refactor.rewrite',
+				edit: {
+					changes: {
+						'': [
+							{
+								range: {
+									start: {line: 0, character: 0},
+									end: {line: 1, character: 2},
+								},
+								newText: '{{{!}}\n{{!}}}',
+							},
+						],
+					},
+				},
+			},
+		],
 	);
 })();
 ```

@@ -1,4 +1,4 @@
-This is an internal document. For visitors, you can now go back to the [home page](./Home).
+This is an internal document. For visitors, you can now go back to the [home page](./Home-%28EN%29).
 
 ```js
 // fixed (main)

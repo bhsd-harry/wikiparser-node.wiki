@@ -3,7 +3,7 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [innerText](#innertext)
+	- [innerText ✅](#innertext)
 	- [selfLink](#selflink)
 	- [type ✅](#type)
 - [Methods](#methods)
@@ -29,20 +29,25 @@
 ## innerText
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 **type**: `string`  
 链接显示文字。
 
 ```js
-// innerText (main)
+// innerText
 var {firstChild, lastChild} = Parser.parse('[[ : %3f ]][[b| c ]]');
 assert.equal(firstChild, '[[ : %3f ]]');
 assert.equal(lastChild, '[[b| c ]]');
 assert.strictEqual(firstChild.innerText, ' ? ');
 assert.strictEqual(lastChild.innerText, ' c ');
-firstChild.innerText = 'd';
-assert.equal(firstChild, '[[ : %3f |d]]');
+```
+
+```js
+// innerText (main)
+var {firstChild} = Parser.parse('[[ a ]]');
+firstChild.innerText = 'b';
+assert.equal(firstChild, '[[ a |b]]');
 ```
 
 </details>
@@ -125,6 +130,11 @@ assert.deepStrictEqual(link.lint(), [
 		endLine: 0,
 		endCol: 10,
 		endIndex: 10,
+		fix: {
+			desc: 'delink',
+			range: [5, 10],
+			text: 'b',
+		},
 	},
 ]);
 ```

@@ -756,19 +756,20 @@ assert.equal(root, 'bca');
 <details>
 	<summary>Expand</summary>
 
+**param**: `boolean` whether to remove the current line if it is empty, optional  
 Remove the current node.
 
 ```js
 // remove (main)
-var root = Parser.parse('[[a|b]]'),
-	{firstChild} = root,
-	{lastChild} = firstChild;
-assert.equal(firstChild, '[[a|b]]');
+var root = Parser.parse('x\n[[a|b]]\ny'),
+	{firstElementChild} = root,
+	{lastChild} = firstElementChild;
+assert.equal(firstElementChild, '[[a|b]]');
 assert.equal(lastChild, 'b');
 lastChild.remove();
-assert.equal(root, '[[a]]');
-firstChild.remove();
-assert.equal(root, '');
+assert.equal(firstElementChild, '[[a]]');
+firstElementChild.remove(true);
+assert.equal(root, 'x\ny');
 ```
 
 </details>

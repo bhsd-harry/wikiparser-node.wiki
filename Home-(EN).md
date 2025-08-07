@@ -23,7 +23,7 @@ Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled a
 
 ## Mini
 
-See [WikiLint](https://www.npmjs.com/package/wikilint). This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing functionality and linting functionality. The parsed AST cannot be modified. It is used in the [WikiParser Language Server](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser) VSCode extension.
+See [WikiLint](https://www.npmjs.com/package/wikilint). This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing functionality and linting functionality. The parsed AST cannot be modified. It is used in the [WikiParser Language Server](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser) VS Code extension.
 
 ## Browser-compatible
 

@@ -57,3 +57,19 @@ Examples of **correct** code for `{ "tag-like": [ 2, { "invalid": 0 } ] }`:
 ```wikitext
 <br|>
 ```
+
+### Tag name
+
+This rule can be configured for specific or custom tags by providing an object with the tag name as the key and the severity as the value. This option is useful for reporting deprecated extension tags.
+
+Examples of **incorrect** code for `{ "tag-like": [ 0, { "mytag": 2 } ] }`:
+
+```wikitext
+<mytag>
+```
+
+Examples of **correct** code for `{ "tag-like": [ 2, { "mytag": 0 } ] }`:
+
+```wikitext
+<mytag>
+```

@@ -13,7 +13,9 @@
 	- [resolveRenameLocation](#resolverenamelocation)
 	- [provideRenameEdits](#providerenameedits)
 	- [provideDiagnostics](#providediagnostics)
+	- [resolveCodeAction](#resolvecodeaction)
 	- [provideInlayHints](#provideinlayhints)
+	- [provideRefactoringAction](#providerefactoringaction)
 
 </details>
 
@@ -528,6 +530,94 @@ y }} z
 
 </details>
 
+## resolveCodeAction
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.24.0*
+
+**param**: `rule` 要修复的规则。  
+**returns**: [`Promise<CodeAction>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+计算修复给定规则的所有错误的代码操作。
+
+```js
+// resolveCodeAction (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService();
+	assert.deepStrictEqual(
+		await lsp.provideDiagnostics('</br>'),
+		[
+			{
+				range: {
+					start: {line: 0, character: 0},
+					end: {line: 0, character: 5},
+				},
+				severity: 2,
+				source: 'WikiLint',
+				code: 'unmatched-tag',
+				message: 'tag that is both closing and self-closing',
+				data: [
+					{
+						range: {
+							start: {line: 0, character: 1},
+							end: {line: 0, character: 2},
+						},
+						newText: '',
+						title: 'Fix: open',
+						fix: true,
+					},
+				],
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveCodeAction('unmatched-tag'),
+		{
+			title: 'Fix all: unmatched-tag',
+			kind: 'source.fixAll',
+			data: {rule: 'unmatched-tag'},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 5},
+							},
+							newText: '<br>',
+						},
+					],
+				},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		await lsp.resolveCodeAction(),
+		{
+			title: 'Fix all: WikiLint',
+			kind: 'source.fixAll',
+			data: {rule: ''},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 5},
+							},
+							newText: '<br>',
+						},
+					],
+				},
+			},
+		},
+	);
+})();
+```
+
+</details>
+
 ## provideInlayHints
 
 <details>
@@ -562,6 +652,77 @@ y }} z
 				label: '1=',
 			},
 		].reverse(),
+	);
+})();
+```
+
+</details>
+
+## provideRefactoringAction
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.24.0*
+
+**param**: `string` 维基文本内容。  
+**param**: [`Range`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range) 重构范围。  
+**returns**: [`Promise<CodeAction[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+计算给定文档范围的重构操作。
+
+```js
+// provideRefactoringAction (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService();
+	assert.deepStrictEqual(
+		await lsp.provideRefactoringAction('=', {
+			start: {line: 0, character: 0},
+			end: {line: 0, character: 1},
+		}),
+		[
+			{
+				title: 'Escape with magic words',
+				kind: 'refactor.rewrite',
+				edit: {
+					changes: {
+						'': [
+							{
+								range: {
+									start: {line: 0, character: 0},
+									end: {line: 0, character: 1},
+								},
+								newText: '{{=}}',
+							},
+						],
+					},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRefactoringAction('{|\n|}', {
+			start: {line: 0, character: 0},
+			end: {line: 1, character: 2},
+		}),
+		[
+			{
+				title: 'Escape with magic words',
+				kind: 'refactor.rewrite',
+				edit: {
+					changes: {
+						'': [
+							{
+								range: {
+									start: {line: 0, character: 0},
+									end: {line: 1, character: 2},
+								},
+								newText: '{{{!}}\n{{!}}}',
+							},
+						],
+					},
+				},
+			},
+		],
 	);
 })();
 ```

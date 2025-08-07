@@ -248,11 +248,13 @@ assert.deepStrictEqual(b.lint(), [
 		endLine: 0,
 		endCol: 28,
 		endIndex: 28,
-		fix: {
-			range: [26, 28],
-			text: '',
-			desc: 'remove',
-		},
+		suggestions: [
+			{
+				range: [26, 28],
+				text: '',
+				desc: 'remove',
+			},
+		],
 	},
 	{
 		rule: 'no-duplicate',

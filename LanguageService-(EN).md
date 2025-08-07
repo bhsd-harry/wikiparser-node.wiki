@@ -20,7 +20,9 @@
 	- [provideHover 🌐](#providehover)
 	- [provideSignatureHelp 🌐](#providesignaturehelp)
 	- [provideInlayHints 🌐](#provideinlayhints)
+	- [provideRefactoringAction 🌐](#providerefactoringaction)
 	- [provideCodeAction](#providecodeaction)
+	- [resolveCodeAction 🌐](#resolvecodeaction)
 	- [provideDocumentSymbols](#providedocumentsymbols)
 	- [setTargetWikipedia](#settargetwikipedia)
 
@@ -2357,6 +2359,88 @@ Compute inlay hints for a given document tuple that may be rendered in the edito
 
 </details>
 
+## provideRefactoringAction
+
+<details>
+	<summary>🌐 Expand</summary>
+
+*version added: 1.24.0*
+
+**param**: `string` The wikitext content.  
+**param**: [`Range`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range) The range to refactor.  
+**returns**: [`Promise<CodeAction[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+Compute commands for a given document and range that can be used to refactor the code.
+
+```js
+// provideRefactoringAction
+(async () => {
+	const lsp = Parser.createLanguageService(),
+		text = `{{a
+|[//example.net/?query=1]
+|
+{|
+|-
+| table cell
+|}
+}}`;
+	assert.deepStrictEqual(
+		await lsp.provideRefactoringAction(text, {
+			start: {line: 1, character: 1},
+			end: {line: 1, character: 25},
+		}),
+		[
+			{
+				title: 'Escape with magic words',
+				kind: 'refactor.rewrite',
+				edit: {
+					changes: {
+						'': [
+							{
+								range: {
+									start: {line: 1, character: 1},
+									end: {line: 1, character: 25},
+								},
+								newText: '[//example.net/?query{{=}}1]',
+							},
+						],
+					},
+				},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideRefactoringAction(text, {
+			start: {line: 3, character: 0},
+			end: {line: 6, character: 2},
+		}),
+		[
+			{
+				title: 'Escape with magic words',
+				kind: 'refactor.rewrite',
+				edit: {
+					changes: {
+						'': [
+							{
+								range: {
+									start: {line: 3, character: 0},
+									end: {line: 6, character: 2},
+								},
+								newText: `{{{!}}
+{{!}}-
+{{!}} table cell
+{{!}}}`,
+							},
+						],
+					},
+				},
+			},
+		],
+	);
+})();
+```
+
+</details>
+
 ## provideCodeAction
 
 <details>
@@ -2398,7 +2482,143 @@ Compute commands for a given document and syntax diagnostic.
 					changes: {'': diagnostics[0].data},
 				},
 			},
+			{
+				title: 'Fix all: unmatched-tag',
+				kind: 'source.fixAll',
+				diagnostics: [diagnostics[0]],
+				isPreferred: true,
+				data: {rule: 'unmatched-tag'},
+			},
+			{
+				title: 'Fix all: WikiLint',
+				kind: 'source.fixAll',
+				diagnostics: [diagnostics[0]],
+				isPreferred: true,
+				data: {},
+			},
 		],
+	);
+})();
+```
+
+</details>
+
+## resolveCodeAction
+
+<details>
+	<summary>🌐 Expand</summary>
+
+*version added: 1.24.0*
+
+**param**: [`CodeAction`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+**returns**: [`CodeAction`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
+Compute the code action to fix all auto-fixable diagnostics in a document.
+
+```js
+// resolveCodeAction (Node.js)
+(async () => {
+	const lsp = Parser.createLanguageService(),
+		diagnostics = await lsp.provideDiagnostics('</br></p/>[[%2c]]'),
+		actions = lsp.provideCodeAction(diagnostics)
+			.filter(({kind}) => kind === 'source.fixAll');
+	assert.deepStrictEqual(
+		actions[0],
+		{
+			title: 'Fix all: unmatched-tag',
+			kind: 'source.fixAll',
+			diagnostics: diagnostics.slice(0, 2),
+			isPreferred: true,
+			data: {rule: 'unmatched-tag'},
+		},
+	);
+	assert.deepStrictEqual(
+		lsp.resolveCodeAction(actions[0]),
+		{
+			title: 'Fix all: unmatched-tag',
+			kind: 'source.fixAll',
+			diagnostics: diagnostics.slice(0, 2),
+			isPreferred: true,
+			data: {rule: 'unmatched-tag'},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 17},
+							},
+							newText: '<br></p>[[%2c]]',
+						},
+					],
+				},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		actions[1],
+		{
+			title: 'Fix all: url-encoding',
+			kind: 'source.fixAll',
+			diagnostics: diagnostics.slice(2),
+			isPreferred: true,
+			data: {rule: 'url-encoding'},
+		},
+	);
+	assert.deepStrictEqual(
+		lsp.resolveCodeAction(actions[1]),
+		{
+			title: 'Fix all: url-encoding',
+			kind: 'source.fixAll',
+			diagnostics: diagnostics.slice(2),
+			isPreferred: true,
+			data: {rule: 'url-encoding'},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 17},
+							},
+							newText: '</br></p/>[[,]]',
+						},
+					],
+				},
+			},
+		},
+	);
+	assert.deepStrictEqual(
+		actions[2],
+		{
+			title: 'Fix all: WikiLint',
+			kind: 'source.fixAll',
+			diagnostics,
+			isPreferred: true,
+			data: {},
+		},
+	);
+	assert.deepStrictEqual(
+		lsp.resolveCodeAction(actions[2]),
+		{
+			title: 'Fix all: WikiLint',
+			kind: 'source.fixAll',
+			diagnostics,
+			isPreferred: true,
+			data: {},
+			edit: {
+				changes: {
+					'': [
+						{
+							range: {
+								start: {line: 0, character: 0},
+								end: {line: 0, character: 17},
+							},
+							newText: '<br></p>[[,]]',
+						},
+					],
+				},
+			},
+		},
 	);
 })();
 ```
@@ -2559,13 +2779,17 @@ y }} z
 *version added: 1.18.1*
 
 **param**: `string` The URL of the target Wikipedia.  
+**param**: `string` The URI for a wiki userpage or the email address of the user.  
 Update the parser configuration to target a specific **Wikipedia**. Not applicable to other MediaWiki sites.
 
 ```js
 // setTargetWikipedia (Node.js)
 (async () => {
 	const lsp = Parser.createLanguageService();
-	await lsp.setTargetWikipedia('https://en.wikipedia.org');
+	await lsp.setTargetWikipedia(
+		'https://en.wikipedia.org',
+		'user@example.net',
+	);
 	assert.strictEqual(
 		lsp.config.articlePath,
 		'https://en.wikipedia.org/wiki/',

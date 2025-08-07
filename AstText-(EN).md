@@ -532,7 +532,7 @@ assert.strictEqual(firstChild.substringData(-2, 1), 'b');
 Split the text node into two parts.
 
 ```js
-// splitText (main)
+// splitText
 var {firstChild} = Parser.parse('ab');
 firstChild.splitText(1);
 assert.equal(firstChild, 'a');
@@ -551,7 +551,7 @@ assert.equal(firstChild.nextSibling, 'b');
 Escape the `=` sign in the text node.
 
 ```js
-// escape (main)
+// escape
 var root = Parser.parse('a=b=');
 root.firstChild.escape();
 assert.deepStrictEqual(

@@ -319,7 +319,12 @@ assert.deepStrictEqual(title.getRedirection(), [false, 'C']);
 
 ```js
 // getUrl
-var title = Parser.normalizeTitle('?/a#b');
+var title;
+Parser.config.articlePath = '/wiki/$1';
+title = Parser.normalizeTitle('?/a#b');
+assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
+Parser.config.articlePath = '/wiki/';
+title = Parser.normalizeTitle('?/a#b');
 assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
 Parser.config.articlePath = '/wiki';
 title = Parser.normalizeTitle('?/a#b');

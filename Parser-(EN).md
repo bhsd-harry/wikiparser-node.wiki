@@ -245,11 +245,12 @@ Create a language service task. Note that calling this method will automatically
 
 **param**: `string` The site nickname  
 **param**: `string` The script path  
+**param**: `string` The URI for a wiki userpage or the email address of the user, optional  
 **returns**: [`Promise<Config>`](./types-%28EN%29#config)  
 Fetch the parsing configurations for the specified MediaWiki site with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed.
 
 ```javascript
-Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/');
+Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/', 'user@example.net');
 ```
 
 </details>

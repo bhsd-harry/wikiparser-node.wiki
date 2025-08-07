@@ -260,11 +260,13 @@ assert.deepStrictEqual(wbr.lint(), [
 		endLine: 1,
 		endCol: 8,
 		endIndex: 32,
-		fix: {
-			desc: 'remove',
-			range: [26, 32],
-			text: '',
-		},
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [26, 32],
+				text: '',
+			},
+		],
 	},
 	{
 		rule: 'unmatched-tag',

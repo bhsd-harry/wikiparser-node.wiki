@@ -242,12 +242,13 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 
 **param**: `string` 网站别名  
 **param**: `string` 脚本路径  
+**param**: `string` 维基用户页面地址或用户的电子邮件地址，可选  
 **returns**: [`Promise<Config>`](./types#config)  
 Fetch the parsing configurations for the specified MediaWiki site with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed.
 获取安装了 [CodeMirror 扩展](https://mediawiki.org/wiki/Extension:CodeMirror) 的指定 MediaWiki 站点的解析设置。
 
 ```javascript
-Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/');
+Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/', 'user@example.net');
 ```
 
 </details>

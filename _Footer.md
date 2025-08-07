@@ -6,7 +6,7 @@
 
 [**WikiParser Language Server**](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser)
 
-用于维基文本的 VSCode 扩展
+用于维基文本的 VS Code 扩展
 
 ## Related Packages
 
@@ -16,4 +16,4 @@ A command-line tool that performs linting on Wikitext in bulk
 
 [**WikiParser Language Server**](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser)
 
-VSCode extension for Wikitext
+VS Code extension for Wikitext

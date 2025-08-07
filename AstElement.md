@@ -574,7 +574,7 @@ assert.equal(root, 'abc');
 批量替换子节点。
 
 ```js
-// replaceChildren
+// replaceChildren (main)
 var root = Parser.parse('a[[b]]');
 root.replaceChildren('c', 'd');
 assert.equal(root, 'cd');
