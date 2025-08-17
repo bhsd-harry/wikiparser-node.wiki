@@ -12,7 +12,7 @@
 
 # Introduction
 
-This is a global constructor added by the browser [extension](./Browser-%28EN%29#lint), which can be used to report potential grammar errors and for online editors such as [CodeMirror](https://codemirror.net) and [Monaco](https://microsoft.github.io/monaco-editor/) ([demo](https://bhsd-harry.github.io/wikiparser-node/#linter)).
+This is a global constructor added by the browser [extension](./Browser-%28EN%29#lint), which can be used to report potential grammar errors and for online editors such as [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) and [Monaco](https://www.npmjs.com/package/monaco-wiki) ([demo](https://bhsd-harry.github.io/wikiparser-node/#linter)).
 
 # Properties
 

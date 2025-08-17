@@ -23,11 +23,11 @@ Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled a
 
 ## Mini
 
-See [WikiLint](https://www.npmjs.com/package/wikilint). This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing functionality and linting functionality. The parsed AST cannot be modified. It is used in the [WikiParser Language Server](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser) VS Code extension.
+See [WikiLint](https://www.npmjs.com/package/wikilint). This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing functionality and linting functionality. The parsed AST cannot be modified. It is used in the [Wikitext LSP](https://www.npmjs.com/package/wikitext-lsp) and the [WikiParser Language Server](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser) VS Code extension.
 
 ## Browser-compatible
 
-A browser-compatible version, which can be used for code highlighting or as a linting plugin in conjunction with editors such as [CodeMirror](https://codemirror.net/) and [Monaco](https://microsoft.github.io/monaco-editor/). ([Usage example](https://bhsd-harry.github.io/wikiparser-node))
+A browser-compatible version, which can be used for code highlighting or as a linting plugin in conjunction with editors such as [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) and [Monaco](https://www.npmjs.com/package/monaco-wiki). ([Usage example](https://bhsd-harry.github.io/wikiparser-node))
 
 # Installation
 
@@ -79,4 +79,4 @@ A full list of linting rules can be found [here](./Rules).
 
 # Tests
 
-A complete test list based on the [MediaWiki PHP parser](https://github.com/wikimedia/mediawiki/blob/master/tests/parser/parserTests.txt) is available [here](http://bhsd-harry.github.io/wikiparser-node/tests.html).
+A complete test list based on the [MediaWiki PHP parser](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/refs/heads/master/tests/parser/) is available [here](http://bhsd-harry.github.io/wikiparser-node/tests.html).

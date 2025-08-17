@@ -259,7 +259,7 @@ assert.deepStrictEqual(b.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicated parameter',
+		message: 'duplicate parameter',
 		startLine: 0,
 		startCol: 31,
 		startIndex: 31,
@@ -277,7 +277,7 @@ assert.deepStrictEqual(b.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicated parameter',
+		message: 'duplicate parameter',
 		startLine: 0,
 		startCol: 35,
 		startIndex: 35,
@@ -364,7 +364,7 @@ assert.deepStrictEqual(
 	<summary>✅ Expand</summary>
 
 **returns**: `[string, ParameterToken[]][]`  
-Get duplicated parameters.
+Get duplicate parameters.
 
 ```js
 // getDuplicatedArgs
@@ -727,7 +727,7 @@ assert.equal(firstChild, '{{#invoke:a|c}}');
 	<summary>Expand</summary>
 
 **returns**: `number`  
-Get the number of duplicated parameters.
+Get the number of duplicate parameters.
 
 ```js
 // hasDuplicatedArgs (main)
@@ -744,7 +744,7 @@ assert.strictEqual(firstChild.hasDuplicatedArgs(), 1);
 	<summary>Expand</summary>
 
 **returns**: `string[]`  
-Fix duplicated parameters.
+Fix duplicate parameters.
 
 ```js
 // fixDuplication (main)

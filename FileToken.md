@@ -176,7 +176,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicated image caption parameter',
+		message: 'duplicate image caption parameter',
 		startLine: 0,
 		startCol: 44,
 		startIndex: 44,
@@ -194,7 +194,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicated image caption parameter',
+		message: 'duplicate image caption parameter',
 		startLine: 0,
 		startCol: 46,
 		startIndex: 46,

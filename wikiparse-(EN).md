@@ -48,7 +48,7 @@ The version of WikiParser-Node.
 
 Requires [CodeJar](./Browser-%28EN%29#codejar) extension.
 
-**type**: [`Promise<(textbox: HTMLTextAreaElement, include?: boolean, linenums?: boolean) => CodeJar>`](https://npmjs.com/package/codejar-async)  
+**type**: [`Promise<(textbox: HTMLTextAreaElement, include?: boolean, linenums?: boolean) => CodeJar>`](https://www.npmjs.com/package/codejar-async)  
 Highlight text box.
 
 ```mjs
@@ -67,8 +67,7 @@ Highlight text box.
 **param**: `Record<string, string>`  
 Set the language. The default language is English, and other preset languages include [Simplified Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json) and [Traditional Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json).
 
-```js
-// setI18N (browser)
+```javascript
 (async () => {
 	const wikitext = '{{';
 	assert.strictEqual(
@@ -120,7 +119,7 @@ Set the linter configuration.
 	<summary>Expand</summary>
 
 **param**: [`Config`](./types-%28EN%29#config)  
-Set the parsing configuration. Preset configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) for the relevant content.
+Set the parsing configuration. Preset configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Japanese Wikipedia](https://ja.wikipedia.org) (`jawiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) for the relevant content.
 
 ```mjs
 const config = await (await fetch(

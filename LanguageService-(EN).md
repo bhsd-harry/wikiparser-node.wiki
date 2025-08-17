@@ -2364,7 +2364,7 @@ Compute inlay hints for a given document tuple that may be rendered in the edito
 <details>
 	<summary>🌐 Expand</summary>
 
-*version added: 1.24.0*
+*version added: 1.24.1*
 
 **param**: `string` The wikitext content.  
 **param**: [`Range`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range) The range to refactor.  
@@ -2508,7 +2508,7 @@ Compute commands for a given document and syntax diagnostic.
 <details>
 	<summary>🌐 Expand</summary>
 
-*version added: 1.24.0*
+*version added: 1.24.1*
 
 **param**: [`CodeAction`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
 **returns**: [`CodeAction`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  

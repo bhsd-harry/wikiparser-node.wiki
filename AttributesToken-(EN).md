@@ -279,7 +279,7 @@ assert.deepStrictEqual(attrs.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicated id attribute',
+		message: 'duplicate id attribute',
 		startLine: 0,
 		startCol: 4,
 		startIndex: 4,
@@ -297,7 +297,7 @@ assert.deepStrictEqual(attrs.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicated id attribute',
+		message: 'duplicate id attribute',
 		startLine: 0,
 		startCol: 11,
 		startIndex: 11,

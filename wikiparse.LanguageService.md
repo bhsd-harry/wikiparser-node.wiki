@@ -25,7 +25,7 @@
 
 # 简介
 
-这是浏览器端的[插件](./Browser#lsp)添加的全局构造器，可以用作语言服务器，并用于 [Monaco](https://microsoft.github.io/monaco-editor/) 等网页编辑器（[示例](https://bhsd-harry.github.io/monaco-wiki/#Wikitext)）。
+这是浏览器端的[插件](./Browser#lsp)添加的全局构造器，可以用作语言服务器，并用于 [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) 和 [Monaco](https://www.npmjs.com/package/monaco-wiki) 等网页编辑器（[示例](https://bhsd-harry.github.io/monaco-wiki/#Wikitext)）。
 
 这个类继承了 [LanguageService](./LanguageService) 类的全部 🌐 浏览器端可用的属性和方法。这里仅列出参数或返回值的类型有所改变的方法。
 
@@ -535,7 +535,7 @@ y }} z
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.24.0*
+*加入的版本：1.24.1*
 
 **param**: `rule` 要修复的规则。  
 **returns**: [`Promise<CodeAction>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
@@ -663,7 +663,7 @@ y }} z
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.24.0*
+*加入的版本：1.24.1*
 
 **param**: `string` 维基文本内容。  
 **param**: [`Range`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range) 重构范围。  

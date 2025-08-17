@@ -25,7 +25,7 @@
 
 # Introduction
 
-This is a global constructor added by the browser [extension](./Browser-%28EN%29#lsp), which can be used as a language server for online editors such as [Monaco](https://microsoft.github.io/monaco-editor/) ([demo](https://bhsd-harry.github.io/monaco-wiki/#Wikitext)).
+This is a global constructor added by the browser [extension](./Browser-%28EN%29#lsp), which can be used as a language server for online editors such as [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) and [Monaco](https://www.npmjs.com/package/monaco-wiki) ([demo](https://bhsd-harry.github.io/monaco-wiki/#Wikitext)).
 
 This class inherits all the properties and methods of the [LanguageService](./LanguageService-%28EN%29) class which are available in the 🌐 browser. Only the methods of which the types of parameters or return values have changed are listed below.
 
@@ -535,7 +535,7 @@ Compute the syntax diagnostics for a given document.
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.24.0*
+*version added: 1.24.1*
 
 **param**: `rule` The rule to fix.  
 **returns**: [`Promise<CodeAction>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
@@ -663,7 +663,7 @@ Compute inlay hints for a given document tuple that may be rendered in the edito
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.24.0*
+*version added: 1.24.1*
 
 **param**: `string` The wikitext content.  
 **param**: [`Range`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range) The range to refactor.  

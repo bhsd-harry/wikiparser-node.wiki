@@ -1,6 +1,6 @@
 # invalid-css
 
-❌ By default, this rule reports syntax errors and warnings of inline styles using [vscode-css-languageservice](https://npmjs.com/package/vscode-css-languageservice).
+❌ By default, this rule reports syntax errors and warnings of inline styles using [vscode-css-languageservice](https://www.npmjs.com/package/vscode-css-languageservice).
 
 ## Examples
 

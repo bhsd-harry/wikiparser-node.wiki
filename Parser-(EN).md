@@ -62,7 +62,7 @@ import Parser = require('wikiparser-node'); // TypeScript
 	<summary>✅ Expand</summary>
 
 **type**: [`Config | string`](./types-%28EN%29#config)  
-The absolute path or relative path to the parsing configurations, or a complete configuration object. The default configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) for the relevant content.
+The absolute path or relative path to the parsing configurations, or a complete configuration object. The default configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Japanese Wikipedia](https://ja.wikipedia.org) (`jawiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) for the relevant content.
 
 For MediaWiki sites with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed, you can use the [`Parser.fetchConfig`](#fetchconfig) method to fetch the parsing configurations automatically.
 

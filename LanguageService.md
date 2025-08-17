@@ -2364,7 +2364,7 @@ Syntax: content\-box | border\-box
 <details>
 	<summary>🌐 展开</summary>
 
-*加入的版本：1.24.0*
+*加入的版本：1.24.1*
 
 **param**: `string` 维基文本内容。  
 **param**: [`Range`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#range) 重构范围。  
@@ -2508,7 +2508,7 @@ Syntax: content\-box | border\-box
 <details>
 	<summary>🌐 展开</summary>
 
-*加入的版本：1.24.0*
+*加入的版本：1.24.1*
 
 **param**: [`CodeAction`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  
 **returns**: [`CodeAction`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction)  

@@ -23,11 +23,11 @@ WikiParser-Node 是一款由 Bhsd 开发的基于 [Node.js](https://nodejs.org/)
 
 ## Mini
 
-参见 [WikiLint](https://www.npmjs.com/package/wikilint)。这个轻量版本提供了 [CLI](https://en.wikipedia.org/wiki/Command-line_interface)，但仅保留了解析功能和语法错误分析功能，解析生成的语法树不能修改。这个版本被应用于 [WikiParser Language Server](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser) VS Code 扩展。
+参见 [WikiLint](https://www.npmjs.com/package/wikilint)。这个轻量版本提供了 [CLI](https://en.wikipedia.org/wiki/Command-line_interface)，但仅保留了解析功能和语法错误分析功能，解析生成的语法树不能修改。这个版本被应用于 [Wikitext 语言服务器协议](https://www.npmjs.com/package/wikitext-lsp)和 [WikiParser Language Server](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser) VS Code 扩展。
 
 ## Browser-compatible
 
-兼容浏览器的版本，可用于代码高亮或是搭配 [CodeMirror](https://codemirror.net/) 和 [Monaco](https://microsoft.github.io/monaco-editor/) 等编辑器作为语法分析插件。（[使用实例展示](https://bhsd-harry.github.io/wikiparser-node)）
+兼容浏览器的版本，可用于代码高亮或是搭配 [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) 和 [Monaco](https://www.npmjs.com/package/monaco-wiki) 等编辑器作为语法分析插件。（[使用实例展示](https://bhsd-harry.github.io/wikiparser-node)）
 
 # 安装方法
 
@@ -79,4 +79,4 @@ npm i wikilint
 
 # 测试
 
-一份基于 [MediaWiki PHP 解析器](https://github.com/wikimedia/mediawiki/blob/master/tests/parser/parserTests.txt)的完整测试列表请见[这里](http://bhsd-harry.github.io/wikiparser-node/tests.html)。
+一份基于 [MediaWiki PHP 解析器](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/refs/heads/master/tests/parser/)的完整测试列表请见[这里](http://bhsd-harry.github.io/wikiparser-node/tests.html)。

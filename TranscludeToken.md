@@ -259,7 +259,7 @@ assert.deepStrictEqual(b.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicated parameter',
+		message: 'duplicate parameter',
 		startLine: 0,
 		startCol: 31,
 		startIndex: 31,
@@ -277,7 +277,7 @@ assert.deepStrictEqual(b.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicated parameter',
+		message: 'duplicate parameter',
 		startLine: 0,
 		startCol: 35,
 		startIndex: 35,
