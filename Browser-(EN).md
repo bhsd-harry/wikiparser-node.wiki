@@ -29,7 +29,7 @@ You can download the code through CDN, such as:
 or
 
 ```html
-<script src="//unpkg.com/wikiparser-node/bundle/bundle.min.js"></script>
+<script src="//unpkg.com/wikiparser-node/bundle/bundle-lsp.min.js"></script>
 ```
 
 This script will add a global variable [`Parser`](./Parser-%28EN%29).

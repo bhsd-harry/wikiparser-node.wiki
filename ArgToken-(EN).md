@@ -3,7 +3,7 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [default ✅](#default)
+	- [default 🌐](#default)
 	- [name ✅](#name)
 - [Methods](#methods)
 	- [lint ✅](#lint)
@@ -31,13 +31,13 @@ Template arguments wrapped in `{{{}}}`. This class inherits all the properties a
 ## default
 
 <details>
-	<summary>✅ Expand</summary>
+	<summary>🌐 Expand</summary>
 
 **type**: `string | false`  
 Default value.
 
 ```js
-// default
+// default (print)
 var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 assert.strictEqual(firstChild.default, false);

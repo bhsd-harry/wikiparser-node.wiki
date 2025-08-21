@@ -3,7 +3,7 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [default ✅](#default)
+	- [default 🌐](#default)
 	- [name ✅](#name)
 - [Methods](#methods)
 	- [lint ✅](#lint)
@@ -31,13 +31,13 @@
 ## default
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>🌐 展开</summary>
 
 **type**: `string | false`  
 预设值。
 
 ```js
-// default
+// default (print)
 var {firstChild} = Parser.parse('{{{a}}}');
 assert.equal(firstChild, '{{{a}}}');
 assert.strictEqual(firstChild.default, false);

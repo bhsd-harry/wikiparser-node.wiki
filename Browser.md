@@ -29,7 +29,7 @@
 或
 
 ```html
-<script src="//unpkg.com/wikiparser-node/bundle/bundle.min.js"></script>
+<script src="//unpkg.com/wikiparser-node/bundle/bundle-lsp.min.js"></script>
 ```
 
 这段脚本会添加一个全局变量 [`Parser`](./Parser)。
