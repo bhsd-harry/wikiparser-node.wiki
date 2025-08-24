@@ -4,6 +4,7 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [config ✅](#config)
+	- [configPaths ✅](#configpaths)
 	- [conversionTable](#conversiontable)
 	- [debugging](#debugging)
 	- [i18n ✅](#i18n)
@@ -74,6 +75,18 @@ config = Parser.getConfig();
 Parser.config = './config/zhwiki'; // 使用相对路径也是等效的
 assert.deepStrictEqual(Parser.getConfig(), config);
 ```
+
+</details>
+
+## configPaths
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.25.1*
+
+**type**: `string[]`  
+额外的解析设置检索路径，默认为空数组。这个数组中的路径会在默认的配置路径之前被检索。
 
 </details>
 

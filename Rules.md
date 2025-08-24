@@ -46,3 +46,18 @@ For each rule, you can configure its severity using `0`, `1`, or `2`:
 - `2`: Error when the rule is violated.
 
 You can also add an additional object for fine-tuning the rule, such as `[2, {"key": "value"}]`. Read the documentation of each rule for more details.
+
+# Inline configuration
+
+You can disable specific rules or all rules for a specific range of lines using comments:
+
+```html
+<!-- lint-disable rule1, rule2 -->
+Content that you want to ignore.
+<!-- lint-enable rule1, rule2 -->
+
+Line that you want to ignore.<!-- lint-disable-line rule1, rule2 -->
+
+<!-- lint-disable-next-line rule1, rule2 -->
+Line that you want to ignore.
+```

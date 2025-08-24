@@ -4,6 +4,7 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [config ✅](#config)
+	- [configPaths ✅](#configpaths)
 	- [conversionTable](#conversiontable)
 	- [debugging](#debugging)
 	- [i18n ✅](#i18n)
@@ -76,6 +77,18 @@ config = Parser.getConfig();
 Parser.config = './config/zhwiki';
 assert.deepStrictEqual(Parser.getConfig(), config);
 ```
+
+</details>
+
+## configPaths
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.25.1*
+
+**type**: `string[]`  
+Additional paths to search for parsing configurations. The default value is an empty array. The paths in this array will be searched before the default configuration path.
 
 </details>
 
