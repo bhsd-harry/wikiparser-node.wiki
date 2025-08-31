@@ -2,6 +2,7 @@
 	- [AST](#ast)
 	- [Config ✅](#config)
 	- [Frame](#frame)
+	- [LintConfig ✅](#lintconfig)
 	- [LintError ✅](#linterror)
 	- [LintError.Fix ✅](#linterrorfix)
 
@@ -109,6 +110,29 @@ A basic JSON [frame object](https://www.mediawiki.org/wiki/Extension:Scribunto/L
 
 **property**: `title` the title of the module  
 **type**: `string`  
+
+</details>
+
+## LintConfig
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.25.1*
+
+A JSON object for configuring the linter.
+
+**property**: [`rules`](./Rules#rule-configuration) rule configuration  
+**type**: `Record<LintError.Rule, unknown>`  
+
+**property**: [`computeEditInfo`](./Rules#computeeditinfo) whether to compute quick fixes or suggestions for individual issues, default to `true`  
+**type**: `boolean`  
+
+**property**: [`fix`](./Rules#fix) whether to compute fix-all suggestions for the entire document, default to `true`  
+**type**: `boolean`  
+
+**property**: [`ignoreDisables`](./Rules#ignoredisables) whether to ignore [inline configuration](./Rules#inline-configuration) comments, default to `false`  
+**type**: `boolean`  
 
 </details>
 

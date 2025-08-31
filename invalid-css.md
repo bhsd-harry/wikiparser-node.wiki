@@ -22,7 +22,7 @@ Examples of **correct** code for `{ "invalid-css": 0 }`:
 
 ⚠️ By default, this rule reports CSS syntax warnings as warnings. This can be configured by providing a `warn` option with a severity value.
 
-Examples of **incorrect** code for `{ "invalid-css": [ 1, { "warn": 2 } ] }`:
+Examples of **incorrect** code for `{ "invalid-css": [ 0, { "warn": 2 } ] }`:
 
 ```wikitext
 <br style="-moz-border-radius: 0">

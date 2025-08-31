@@ -2,6 +2,7 @@
 	- [AST](#ast)
 	- [Config ✅](#config)
 	- [Frame](#frame)
+	- [LintConfig ✅](#lintconfig)
 	- [LintError ✅](#linterror)
 	- [LintError.Fix ✅](#linterrorfix)
 
@@ -109,6 +110,29 @@ JSON 格式的 AST。
 
 **property**: `title` 模块名  
 **type**: `string`  
+
+</details>
+
+## LintConfig
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.25.1*
+
+用于语法检查设置的 JSON 对象。
+
+**property**: [`rules`](./Rules#rule-configuration) 规则设置  
+**type**: `Record<LintError.Rule, unknown>`  
+
+**property**: [`computeEditInfo`](./Rules#computeeditinfo) 是否计算各语法错误的快速修复建议，默认为 `true`  
+**type**: `boolean`  
+
+**property**: [`fix`](./Rules#fix) 是否计算修复全文所有错误的建议，默认为 `true`  
+**type**: `boolean`  
+
+**property**: [`ignoreDisables`](./Rules#ignoredisables) 是否忽略[内联配置](./Rules#inline-configuration)注释，默认为 `false`  
+**type**: `boolean`  
 
 </details>
 

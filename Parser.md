@@ -144,7 +144,7 @@ assert.strictEqual(message, '未闭合的HTML注释');
 
 *加入的版本：1.22.0*
 
-**type**: `Record<LintError.Rule, unknown>`  
+**type**: [`LintConfig`](./types#lintconfig)  
 请查阅[规则](./Rules#configuration)文档以了解如何配置语法检查规则。
 
 </details>

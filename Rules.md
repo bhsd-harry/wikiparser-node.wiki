@@ -1,3 +1,12 @@
+- [Rules](#rules)
+- [Configuration](#configuration)
+	- [Rule configuration](#rule-configuration)
+	- [computeEditInfo](#computeeditinfo)
+	- [fix](#fix)
+	- [ignoreDisables](#ignoredisables)
+	- [configurationComment](#configurationcomment)
+- [Inline configuration](#inline-configuration)
+
 # Rules
 
 |name|Description|
@@ -8,7 +17,7 @@
 |[h1](./h1)|`<h1>` tags should not be used.|
 |[illegal-attr](./illegal-attr)|Illegal attributes in extension/HTML tags.|
 |[insecure-style](./insecure-style)|Insecure inline styles in HTML tags.|
-|[invalid-css](./invalid-css)|Invalid inline styles. Require [Stylelint](https://stylelint.io/).|
+|[invalid-css](./invalid-css)|Invalid inline styles. Require [vscode-css-languageservice](https://www.npmjs.com/package/vscode-css-languageservice).|
 |[invalid-gallery](./invalid-gallery)|Invalid images or image parameters in `<gallery>` tags.|
 |[invalid-imagemap](./invalid-imagemap)|Invalid images or links in `<imagemap>` tags.|
 |[invalid-invoke](./invalid-invoke)|Invalid module invocation.|
@@ -40,12 +49,64 @@
 
 # Configuration
 
+## Rule configuration
+
+You can configure individual rules in the `rules` field of your linter configuration:
+
+```json
+{
+	"rules": {
+		"rule-name": 2
+	}
+}
+```
+
 For each rule, you can configure its severity using `0`, `1`, or `2`:
 - `0`: Disable the rule.
 - `1`: Warn when the rule is violated.
 - `2`: Error when the rule is violated.
 
 You can also add an additional object for fine-tuning the rule, such as `[2, {"key": "value"}]`. Read the documentation of each rule for more details.
+
+## computeEditInfo
+
+When this option is enabled, the linter will compute quick fixes or suggestions for individual issues. This may slow down the linting process. It is enabled by default, but you can disable it in your linter configuration:
+
+```json
+{
+	"computeEditInfo": false
+}
+```
+
+## fix
+
+When this option is enabled, the linter will compute fix-all suggestions for the entire document. This may slow down the linting process. It is enabled by default, but you can disable it in your linter configuration:
+
+```json
+{
+	"fix": false
+}
+```
+
+## ignoreDisables
+
+When this option is enabled, the linter will ignore [inline configuration](#inline-configuration) comments. It is disabled by default, but you can enable it in your linter configuration:
+
+```json
+{
+	"ignoreDisables": true
+}
+```
+
+## configurationComment
+
+You can customize the inline configuration comment keywords. By default, they are `lint-disable`, `lint-enable`, `lint-disable-line`, and `lint-disable-next-line`. You can change the default prefix `lint` in your linter configuration:
+
+```json
+{
+	"configurationComment": "wikilint"
+}
+```
 
 # Inline configuration
 

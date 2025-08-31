@@ -22,7 +22,7 @@ Examples of **correct** code for `{ "tag-like": 0 }`:
 
 ⚠️ By default, this rule reports disallowed HTML tags as warnings. This can be configured by providing a `disallowed` option with a severity value.
 
-Examples of **incorrect** code for `{ "tag-like": [ 1, { "disallowed": 2 } ] }`:
+Examples of **incorrect** code for `{ "tag-like": [ 0, { "disallowed": 2 } ] }`:
 
 ```wikitext
 <a>
@@ -38,7 +38,7 @@ Examples of **correct** code for `{ "tag-like": [ 2, { "disallowed": 0 } ] }`:
 
 ⚠️ By default, this rule reports invalid tag syntax as warnings. This can be configured by providing a `invalid` option with a severity value.
 
-Examples of **incorrect** code for `{ "tag-like": [ 1, { "invalid": 2 } ] }`:
+Examples of **incorrect** code for `{ "tag-like": [ 0, { "invalid": 2 } ] }`:
 
 ```wikitext
 < br>

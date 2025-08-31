@@ -16,40 +16,6 @@ assert.strictEqual(Shadow.rev, rev + 1);
 ```
 
 ```js
-// lintCSS (Node.js)
-var wikitext = '<br style=x>';
-Parser.lintCSS = false;
-assert.deepStrictEqual(Parser.parse(wikitext).lint(), []);
-Parser.lintCSS = true;
-assert.deepStrictEqual(Parser.parse(wikitext).lint(), [
-	{
-		rule: 'invalid-css',
-		message: 'semi-colon expected',
-		severity: 'error',
-		startIndex: 11,
-		endIndex: 11,
-		startLine: 0,
-		endLine: 0,
-		startCol: 11,
-		endCol: 11,
-		code: 'css-semicolonexpected',
-	},
-	{
-		rule: 'invalid-css',
-		message: 'colon expected',
-		severity: 'error',
-		startIndex: 11,
-		endIndex: 11,
-		startLine: 0,
-		endLine: 0,
-		startCol: 11,
-		endCol: 11,
-		code: 'css-colonexpected',
-	},
-]);
-```
-
-```js
 // getConfig (Node.js)
 var config = {
 	doubleUnderscore: [

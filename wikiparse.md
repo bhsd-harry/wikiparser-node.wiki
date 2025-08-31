@@ -92,7 +92,7 @@ WikiParser-Node 的版本号。
 <details>
 	<summary>展开</summary>
 
-**param**: [`LintConfig | undefined`](./Rules#configuration)  
+**param**: [`LintConfig | undefined`](./types#lintconfig)  
 添加 Linter 设置。
 
 ```js

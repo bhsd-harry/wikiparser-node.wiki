@@ -92,7 +92,7 @@ Set the language. The default language is English, and other preset languages in
 <details>
 	<summary>Expand</summary>
 
-**param**: [`LintConfig | undefined`](./Rules#configuration)  
+**param**: [`LintConfig | undefined`](./types-%28EN%29#lintconfig)  
 Set the linter configuration.
 
 ```js
