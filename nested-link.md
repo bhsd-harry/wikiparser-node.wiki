@@ -1,6 +1,6 @@
 # nested-link
 
-❌ By default, this rule reports internal links inside external links as errors.
+❌ By default, this rule reports internal links inside external links as errors. See also: [Help:Lint errors/wikilink-in-extlink](https://www.mediawiki.org/wiki/Help:Lint_errors/wikilink-in-extlink).
 
 ## Examples
 

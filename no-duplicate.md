@@ -40,7 +40,7 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "category": 0 } ] }`:
 
 ### id
 
-⚠️ By default, this rule reports duplicate HTML ids as warnings. This can be configured by providing a `id` option with a severity value.
+⚠️ By default, this rule reports duplicate HTML ids as warnings. This can be configured by providing a `id` option with a severity value. See also: [Help:Lint errors/duplicate-ids](https://www.mediawiki.org/wiki/Help:Lint_errors/duplicate-ids).
 
 Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "id": 2 } ] }`:
 
@@ -56,7 +56,7 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "id": 0 } ] }`:
 
 ### imageParameter
 
-This option can be configured to specify the severity of duplicate image parameters.
+This option can be configured to specify the severity of duplicate image parameters. See also: [Help:Lint errors/bogus-image-options](https://www.mediawiki.org/wiki/Help:Lint_errors/bogus-image-options).
 
 Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "imageParameter": 2 } ] }`:
 

@@ -1,6 +1,6 @@
 # obsolete-tag
 
-⚠️ By default, this rule reports obsolete HTML tags as warnings.
+⚠️ By default, this rule reports obsolete HTML tags as warnings. See also: [Help:Lint errors/obsolete-tag](https://www.mediawiki.org/wiki/Help:Lint_errors/obsolete-tag).
 
 ## Options
 

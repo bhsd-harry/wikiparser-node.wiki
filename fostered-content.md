@@ -1,6 +1,6 @@
 # fostered-content
 
-⚠️ By default, this rule reports fostered table content as warnings.
+⚠️ By default, this rule reports fostered table content as warnings. See also: [Help:Lint errors/fostered](https://www.mediawiki.org/wiki/Help:Lint_errors/fostered).
 
 ## Examples
 

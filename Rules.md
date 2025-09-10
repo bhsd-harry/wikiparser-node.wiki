@@ -20,7 +20,7 @@
 |[invalid-css](./invalid-css)|Invalid inline styles. Require [vscode-css-languageservice](https://www.npmjs.com/package/vscode-css-languageservice).|
 |[invalid-gallery](./invalid-gallery)|Invalid images or image parameters in `<gallery>` tags.|
 |[invalid-imagemap](./invalid-imagemap)|Invalid images or links in `<imagemap>` tags.|
-|[invalid-invoke](./invalid-invoke)|Invalid module invocation.|
+|[invalid-invoke](./invalid-invoke)|Invalid Scribunto module invocation.|
 |[invalid-isbn](./invalid-isbn)|Invalid ISBN.|
 |[lonely-apos](./lonely-apos)|Lonely apostrophes.|
 |[lonely-bracket](./lonely-bracket)|Lonely square brackets or curly braces.|
@@ -30,7 +30,7 @@
 |[no-duplicate](./no-duplicate)|Duplicate attributes, categories, templates parameters, etc.|
 |[no-ignored](./no-ignored)|Content ignored by the Wikitext parser.|
 |[obsolete-attr](./obsolete-attr)|Obsolete attributes in HTML5.|
-|[obsolete-tag](./obsolete-tag)|Obsolete HTML tags.|
+|[obsolete-tag](./obsolete-tag)|Obsolete HTML tags in HTML5.|
 |[parsing-order](./parsing-order)|Unexpected behaviors due to the parsing order of Wikitext.|
 |[pipe-like](./pipe-like)|Plain-text `|` characters that look like valid Wikitext syntax.|
 |[table-layout](./table-layout)|Inconsistent table layout in terms of row spans and column spans.|

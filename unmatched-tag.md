@@ -22,7 +22,7 @@ Examples of **correct** code for `{ "unmatched-tag": [ 2, { "both": 0 } ] }`:
 
 ### closing
 
-This option can be configured to specify the severity of unmatched closing tags.
+This option can be configured to specify the severity of unmatched closing tags. See also: [Help:Lint errors/stripped-tag](https://www.mediawiki.org/wiki/Help:Lint_errors/stripped-tag).
 
 Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "closing": 2 } ] }`:
 
@@ -54,7 +54,7 @@ Examples of **correct** code for `{ "unmatched-tag": [ 2, { "conditional": 0 } ]
 
 ### opening
 
-This option can be configured to specify the severity of unmatched opening tags.
+This option can be configured to specify the severity of unmatched opening tags. See also: [Help:Lint errors/missing-end-tag](https://www.mediawiki.org/wiki/Help:Lint_errors/missing-end-tag).
 
 Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "opening": 2 } ] }`:
 
@@ -70,7 +70,7 @@ Examples of **correct** code for `{ "unmatched-tag": [ 2, { "opening": 0 } ] }`:
 
 ### selfClosing
 
-This option can be configured to specify the severity of invalid self-closing HTML tags.
+This option can be configured to specify the severity of invalid self-closing HTML tags. See also: [Help:Lint errors/self-closed-tag](https://www.mediawiki.org/wiki/Help:Lint_errors/self-closed-tag).
 
 Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "selfClosing": 2 } ] }`:
 

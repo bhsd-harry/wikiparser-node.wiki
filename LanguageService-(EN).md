@@ -1964,7 +1964,7 @@ var {execSync} = require('child_process');
 					start: {line: 0, character: 6},
 					end: {line: 0, character: 10},
 				},
-				severity: 1,
+				severity: 2,
 				source: 'MathJax',
 				code: 'CantUseHash1',
 				message:
