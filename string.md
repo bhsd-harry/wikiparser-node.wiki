@@ -9,11 +9,13 @@ assert.strictEqual(trimLc('  A  '), 'a');
 ```js
 // restore (Node.js)
 var {restore} = require('../util/string');
-var stack = ['x', 'y', 'z'];
+var stack = ['x', 'y', 'z', '\x000n\x7F\x001n\x7F\x002n\x7F'];
 assert.strictEqual(
 	restore('\x000\x7F\x001\x7F\x002\x7F', stack),
 	'xyz',
 );
+assert.strictEqual(restore(stack[3], stack, 2), 'xyz');
+assert.strictEqual(restore('\x003g\x7F', stack, 1), 'xyz');
 ```
 
 ```js

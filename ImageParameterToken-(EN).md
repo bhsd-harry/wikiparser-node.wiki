@@ -168,7 +168,7 @@ assert.deepStrictEqual(param.lint(), [
 	{
 		rule: 'url-encoding',
 		severity: 'warning',
-		message: 'unnecessary URL encoding in an internal link',
+		message: 'unnecessary percent-encoding in an internal link',
 		startLine: 0,
 		startCol: 9,
 		startIndex: 9,

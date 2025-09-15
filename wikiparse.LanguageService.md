@@ -472,7 +472,7 @@ y }} z
 							end: {line: 0, character: 0},
 						},
 						newText: '[',
-						title: 'Suggestion: left bracket',
+						title: 'Suggestion: opening bracket',
 						fix: false,
 					},
 				],

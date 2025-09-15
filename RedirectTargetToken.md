@@ -1,8 +1,10 @@
 - [简介](#简介)
 - [Properties](#properties)
+	- [从 LinkBaseToken 继承的属性](#从-linkbasetoken-继承的属性)
 	- [innerText](#innertext)
 	- [type ✅](#type)
 - [Methods](#methods)
+	- [从 LinkBaseToken 继承的方法](#从-linkbasetoken-继承的方法)
 	- [lint ✅](#lint)
 	- [setLinkText](#setlinktext)
 	- [setTarget](#settarget)
@@ -13,11 +15,18 @@
 
 # 简介
 
-重定向目标。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法，这里不再列出。
+重定向目标。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
+
+## 从 [LinkBaseToken](./LinkBaseToken) 继承的属性
+
+- [fragment 🌐](./LinkBaseToken#fragment)
+- [interwiki](./LinkBaseToken#interwiki)
+- [link ✅](./LinkBaseToken#link)
+- [name ✅](./LinkBaseToken#name)
 
 ## innerText
 
@@ -55,6 +64,14 @@ assert.strictEqual(lastChild.type, 'redirect-target');
 </details>
 
 # Methods
+
+## 从 [LinkBaseToken](./LinkBaseToken) 继承的方法
+
+- [cloneNode](./LinkBaseToken#clonenode)
+- [json 🌐](./LinkBaseToken#json)
+- [print 🌐](./LinkBaseToken#print)
+- [setFragment](./LinkBaseToken#setfragment)
+- [toHtml](./LinkBaseToken#tohtml)
 
 ## lint
 

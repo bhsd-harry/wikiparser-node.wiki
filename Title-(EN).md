@@ -274,6 +274,7 @@ Perform unidirectional conversion. This will modify the [`main`](#main) property
 var title;
 Parser.conversionTable.set('頁', '页');
 Parser.conversionTable.set('首頁', 'Main page');
+Parser.conversionTable.set('首', 'Head');
 title = Parser.normalizeTitle('首頁');
 title.autoConvert();
 assert.strictEqual(title.main, 'Main page');

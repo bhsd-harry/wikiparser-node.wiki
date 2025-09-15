@@ -3,8 +3,12 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [Inherited properties from AstElement](#inherited-properties-from-astelement)
+	- [Inherited properties from AstNode](#inherited-properties-from-astnode)
 	- [type ✅](#type)
 - [Methods](#methods)
+	- [Inherited methods from AstElement](#inherited-methods-from-astelement)
+	- [Inherited methods from AstNode](#inherited-methods-from-astnode)
 	- [safeReplaceWith](#safereplacewith)
 	- [createComment](#createcomment)
 	- [createElement](#createelement)
@@ -36,6 +40,45 @@ This is the parent class of all specific [nodes](./Tokens-%28EN%29) correspondin
 
 # Properties
 
+## Inherited properties from [AstElement](./AstElement-%28EN%29)
+
+- [childElementCount](./AstElement-%28EN%29#childelementcount)
+- [children](./AstElement-%28EN%29#children)
+- [clientHeight](./AstElement-%28EN%29#clientheight)
+- [clientWidth](./AstElement-%28EN%29#clientwidth)
+- [embeds](./AstElement-%28EN%29#embeds)
+- [firstElementChild](./AstElement-%28EN%29#firstelementchild)
+- [hidden](./AstElement-%28EN%29#hidden)
+- [images](./AstElement-%28EN%29#images)
+- [lastElementChild](./AstElement-%28EN%29#lastelementchild)
+- [length ✅](./AstElement-%28EN%29#length)
+- [links](./AstElement-%28EN%29#links)
+- [outerText](./AstElement-%28EN%29#outertext)
+- [parentElement](./AstElement-%28EN%29#parentelement)
+
+## Inherited properties from [AstNode](./AstNode-%28EN%29)
+
+- [bold](./AstNode-%28EN%29#bold)
+- [childNodes ✅](./AstNode-%28EN%29#childnodes)
+- [eof](./AstNode-%28EN%29#eof)
+- [firstChild ✅](./AstNode-%28EN%29#firstchild)
+- [font](./AstNode-%28EN%29#font)
+- [isConnected](./AstNode-%28EN%29#isconnected)
+- [italic](./AstNode-%28EN%29#italic)
+- [lastChild ✅](./AstNode-%28EN%29#lastchild)
+- [nextElementSibling](./AstNode-%28EN%29#nextelementsibling)
+- [nextSibling ✅](./AstNode-%28EN%29#nextsibling)
+- [nextVisibleSibling](./AstNode-%28EN%29#nextvisiblesibling)
+- [offsetHeight ✅](./AstNode-%28EN%29#offsetheight)
+- [offsetLeft](./AstNode-%28EN%29#offsetleft)
+- [offsetTop](./AstNode-%28EN%29#offsettop)
+- [offsetWidth ✅](./AstNode-%28EN%29#offsetwidth)
+- [parentNode ✅](./AstNode-%28EN%29#parentnode)
+- [previousElementSibling](./AstNode-%28EN%29#previouselementsibling)
+- [previousSibling ✅](./AstNode-%28EN%29#previoussibling)
+- [previousVisibleSibling](./AstNode-%28EN%29#previousvisiblesibling)
+- [style](./AstNode-%28EN%29#style)
+
 ## type
 
 <details>
@@ -52,6 +95,61 @@ assert.strictEqual(Parser.parse('').type, 'root');
 </details>
 
 # Methods
+
+## Inherited methods from [AstElement](./AstElement-%28EN%29)
+
+- [append](./AstElement-%28EN%29#append)
+- [caretPositionFromIndex ✅](./AstElement-%28EN%29#caretpositionfromindex)
+- [caretPositionFromPoint](./AstElement-%28EN%29#caretpositionfrompoint)
+- [closest ✅](./AstElement-%28EN%29#closest)
+- [elementFromIndex ✅](./AstElement-%28EN%29#elementfromindex)
+- [elementFromPoint ✅](./AstElement-%28EN%29#elementfrompoint)
+- [elementsFromIndex](./AstElement-%28EN%29#elementsfromindex)
+- [elementsFromPoint](./AstElement-%28EN%29#elementsfrompoint)
+- [getElementById](./AstElement-%28EN%29#getelementbyid)
+- [getElementByTypes](./AstElement-%28EN%29#getelementbytypes)
+- [getElementsByClassName](./AstElement-%28EN%29#getelementsbyclassname)
+- [getElementsByTagName](./AstElement-%28EN%29#getelementsbytagname)
+- [insertAt](./AstElement-%28EN%29#insertat)
+- [insertBefore](./AstElement-%28EN%29#insertbefore)
+- [json 🌐](./AstElement-%28EN%29#json)
+- [lint ✅](./AstElement-%28EN%29#lint)
+- [matches](./AstElement-%28EN%29#matches)
+- [normalize](./AstElement-%28EN%29#normalize)
+- [prepend](./AstElement-%28EN%29#prepend)
+- [print 🌐](./AstElement-%28EN%29#print)
+- [querySelector ✅](./AstElement-%28EN%29#queryselector)
+- [querySelectorAll ✅](./AstElement-%28EN%29#queryselectorall)
+- [removeAt](./AstElement-%28EN%29#removeat)
+- [removeChild](./AstElement-%28EN%29#removechild)
+- [replaceChildren](./AstElement-%28EN%29#replacechildren)
+- [setText](./AstElement-%28EN%29#settext)
+- [text ✅](./AstElement-%28EN%29#text)
+
+## Inherited methods from [AstNode](./AstNode-%28EN%29)
+
+- [addEventListener](./AstNode-%28EN%29#addeventlistener)
+- [after](./AstNode-%28EN%29#after)
+- [before](./AstNode-%28EN%29#before)
+- [compareDocumentPosition](./AstNode-%28EN%29#comparedocumentposition)
+- [contains](./AstNode-%28EN%29#contains)
+- [destroy](./AstNode-%28EN%29#destroy)
+- [dispatchEvent](./AstNode-%28EN%29#dispatchevent)
+- [getAbsoluteIndex ✅](./AstNode-%28EN%29#getabsoluteindex)
+- [getAncestors](./AstNode-%28EN%29#getancestors)
+- [getLine](./AstNode-%28EN%29#getline)
+- [getLines ✅](./AstNode-%28EN%29#getlines)
+- [getRelativeIndex ✅](./AstNode-%28EN%29#getrelativeindex)
+- [getRootNode ✅](./AstNode-%28EN%29#getrootnode)
+- [indexFromPos ✅](./AstNode-%28EN%29#indexfrompos)
+- [is ✅](./AstNode-%28EN%29#is)
+- [isEqualNode](./AstNode-%28EN%29#isequalnode)
+- [listEventListeners](./AstNode-%28EN%29#listeventlisteners)
+- [posFromIndex ✅](./AstNode-%28EN%29#posfromindex)
+- [remove](./AstNode-%28EN%29#remove)
+- [removeAllEventListeners](./AstNode-%28EN%29#removealleventlisteners)
+- [removeEventListener](./AstNode-%28EN%29#removeeventlistener)
+- [replaceWith](./AstNode-%28EN%29#replacewith)
 
 ## safeReplaceWith
 

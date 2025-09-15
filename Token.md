@@ -3,8 +3,12 @@
 
 - [简介](#简介)
 - [Properties](#properties)
+	- [从 AstElement 继承的属性](#从-astelement-继承的属性)
+	- [从 AstNode 继承的属性](#从-astnode-继承的属性)
 	- [type ✅](#type)
 - [Methods](#methods)
+	- [从 AstElement 继承的方法](#从-astelement-继承的方法)
+	- [从 AstNode 继承的方法](#从-astnode-继承的方法)
 	- [safeReplaceWith](#safereplacewith)
 	- [createComment](#createcomment)
 	- [createElement](#createelement)
@@ -36,6 +40,45 @@
 
 # Properties
 
+## 从 [AstElement](./AstElement) 继承的属性
+
+- [childElementCount](./AstElement#childelementcount)
+- [children](./AstElement#children)
+- [clientHeight](./AstElement#clientheight)
+- [clientWidth](./AstElement#clientwidth)
+- [embeds](./AstElement#embeds)
+- [firstElementChild](./AstElement#firstelementchild)
+- [hidden](./AstElement#hidden)
+- [images](./AstElement#images)
+- [lastElementChild](./AstElement#lastelementchild)
+- [length ✅](./AstElement#length)
+- [links](./AstElement#links)
+- [outerText](./AstElement#outertext)
+- [parentElement](./AstElement#parentelement)
+
+## 从 [AstNode](./AstNode) 继承的属性
+
+- [bold](./AstNode#bold)
+- [childNodes ✅](./AstNode#childnodes)
+- [eof](./AstNode#eof)
+- [firstChild ✅](./AstNode#firstchild)
+- [font](./AstNode#font)
+- [isConnected](./AstNode#isconnected)
+- [italic](./AstNode#italic)
+- [lastChild ✅](./AstNode#lastchild)
+- [nextElementSibling](./AstNode#nextelementsibling)
+- [nextSibling ✅](./AstNode#nextsibling)
+- [nextVisibleSibling](./AstNode#nextvisiblesibling)
+- [offsetHeight ✅](./AstNode#offsetheight)
+- [offsetLeft](./AstNode#offsetleft)
+- [offsetTop](./AstNode#offsettop)
+- [offsetWidth ✅](./AstNode#offsetwidth)
+- [parentNode ✅](./AstNode#parentnode)
+- [previousElementSibling](./AstNode#previouselementsibling)
+- [previousSibling ✅](./AstNode#previoussibling)
+- [previousVisibleSibling](./AstNode#previousvisiblesibling)
+- [style](./AstNode#style)
+
 ## type
 
 <details>
@@ -52,6 +95,61 @@ assert.strictEqual(Parser.parse('').type, 'root');
 </details>
 
 # Methods
+
+## 从 [AstElement](./AstElement) 继承的方法
+
+- [append](./AstElement#append)
+- [caretPositionFromIndex ✅](./AstElement#caretpositionfromindex)
+- [caretPositionFromPoint](./AstElement#caretpositionfrompoint)
+- [closest ✅](./AstElement#closest)
+- [elementFromIndex ✅](./AstElement#elementfromindex)
+- [elementFromPoint ✅](./AstElement#elementfrompoint)
+- [elementsFromIndex](./AstElement#elementsfromindex)
+- [elementsFromPoint](./AstElement#elementsfrompoint)
+- [getElementById](./AstElement#getelementbyid)
+- [getElementByTypes](./AstElement#getelementbytypes)
+- [getElementsByClassName](./AstElement#getelementsbyclassname)
+- [getElementsByTagName](./AstElement#getelementsbytagname)
+- [insertAt](./AstElement#insertat)
+- [insertBefore](./AstElement#insertbefore)
+- [json 🌐](./AstElement#json)
+- [lint ✅](./AstElement#lint)
+- [matches](./AstElement#matches)
+- [normalize](./AstElement#normalize)
+- [prepend](./AstElement#prepend)
+- [print 🌐](./AstElement#print)
+- [querySelector ✅](./AstElement#queryselector)
+- [querySelectorAll ✅](./AstElement#queryselectorall)
+- [removeAt](./AstElement#removeat)
+- [removeChild](./AstElement#removechild)
+- [replaceChildren](./AstElement#replacechildren)
+- [setText](./AstElement#settext)
+- [text ✅](./AstElement#text)
+
+## 从 [AstNode](./AstNode) 继承的方法
+
+- [addEventListener](./AstNode#addeventlistener)
+- [after](./AstNode#after)
+- [before](./AstNode#before)
+- [compareDocumentPosition](./AstNode#comparedocumentposition)
+- [contains](./AstNode#contains)
+- [destroy](./AstNode#destroy)
+- [dispatchEvent](./AstNode#dispatchevent)
+- [getAbsoluteIndex ✅](./AstNode#getabsoluteindex)
+- [getAncestors](./AstNode#getancestors)
+- [getLine](./AstNode#getline)
+- [getLines ✅](./AstNode#getlines)
+- [getRelativeIndex ✅](./AstNode#getrelativeindex)
+- [getRootNode ✅](./AstNode#getrootnode)
+- [indexFromPos ✅](./AstNode#indexfrompos)
+- [is ✅](./AstNode#is)
+- [isEqualNode](./AstNode#isequalnode)
+- [listEventListeners](./AstNode#listeventlisteners)
+- [posFromIndex ✅](./AstNode#posfromindex)
+- [remove](./AstNode#remove)
+- [removeAllEventListeners](./AstNode#removealleventlisteners)
+- [removeEventListener](./AstNode#removeeventlistener)
+- [replaceWith](./AstNode#replacewith)
 
 ## safeReplaceWith
 

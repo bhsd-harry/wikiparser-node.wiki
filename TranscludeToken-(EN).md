@@ -217,7 +217,7 @@ assert.deepStrictEqual(a.lint(), [
 	{
 		rule: 'invalid-invoke',
 		severity: 'error',
-		message: 'illegal module name',
+		message: 'invalid Scribunto module name',
 		startLine: 0,
 		startCol: 10,
 		startIndex: 10,
@@ -228,7 +228,7 @@ assert.deepStrictEqual(a.lint(), [
 	{
 		rule: 'invalid-invoke',
 		severity: 'error',
-		message: 'missing module function',
+		message: 'missing Scribunto module function name',
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -259,7 +259,7 @@ assert.deepStrictEqual(b.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicate parameter',
+		message: 'duplicate template parameter',
 		startLine: 0,
 		startCol: 31,
 		startIndex: 31,
@@ -277,7 +277,7 @@ assert.deepStrictEqual(b.lint(), [
 	{
 		rule: 'no-duplicate',
 		severity: 'error',
-		message: 'duplicate parameter',
+		message: 'duplicate template parameter',
 		startLine: 0,
 		startCol: 35,
 		startIndex: 35,

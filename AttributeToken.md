@@ -132,7 +132,7 @@ assert.deepStrictEqual(lang.lint(), [
 	{
 		rule: 'illegal-attr',
 		severity: 'error',
-		message: 'illegal attribute name',
+		message: 'invalid attribute name',
 		startLine: 1,
 		startCol: 0,
 		startIndex: 3,
@@ -224,7 +224,7 @@ assert.deepStrictEqual(attr.lint(), [
 	{
 		rule: 'illegal-attr',
 		severity: 'error',
-		message: 'illegal attribute value',
+		message: 'invalid attribute value',
 		startLine: 0,
 		startCol: 7,
 		startIndex: 7,

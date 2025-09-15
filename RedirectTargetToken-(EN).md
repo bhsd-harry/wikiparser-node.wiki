@@ -1,8 +1,10 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [Inherited properties from LinkBaseToken](#inherited-properties-from-linkbasetoken)
 	- [innerText](#innertext)
 	- [type ✅](#type)
 - [Methods](#methods)
+	- [Inherited methods from LinkBaseToken](#inherited-methods-from-linkbasetoken)
 	- [lint ✅](#lint)
 	- [setLinkText](#setlinktext)
 	- [setTarget](#settarget)
@@ -13,11 +15,18 @@
 
 # Introduction
 
-The target of redirect. This class inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class which are not repeated here.
+The target of redirect. This class inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
+
+## Inherited properties from [LinkBaseToken](./LinkBaseToken-%28EN%29)
+
+- [fragment 🌐](./LinkBaseToken-%28EN%29#fragment)
+- [interwiki](./LinkBaseToken-%28EN%29#interwiki)
+- [link ✅](./LinkBaseToken-%28EN%29#link)
+- [name ✅](./LinkBaseToken-%28EN%29#name)
 
 ## innerText
 
@@ -55,6 +64,14 @@ assert.strictEqual(lastChild.type, 'redirect-target');
 </details>
 
 # Methods
+
+## Inherited methods from [LinkBaseToken](./LinkBaseToken-%28EN%29)
+
+- [cloneNode](./LinkBaseToken-%28EN%29#clonenode)
+- [json 🌐](./LinkBaseToken-%28EN%29#json)
+- [print 🌐](./LinkBaseToken-%28EN%29#print)
+- [setFragment](./LinkBaseToken-%28EN%29#setfragment)
+- [toHtml](./LinkBaseToken-%28EN%29#tohtml)
 
 ## lint
 

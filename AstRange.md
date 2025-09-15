@@ -208,13 +208,18 @@ assert.strictEqual(range.endOffset, 1);
 ```js
 // endIndex (main)
 var root = Parser.parse('[[a]]bc'),
-	{lastChild} = root,
+	{firstChild, lastChild} = root,
 	range = root.createRange();
+assert.equal(firstChild, '[[a]]');
 assert.equal(lastChild, 'bc');
 range.setEnd(root, 1);
 assert.strictEqual(range.endIndex, 5);
 range.setEnd(lastChild, 1);
 assert.strictEqual(range.endIndex, 6);
+range.setEnd(firstChild, 1);
+assert.strictEqual(range.endIndex, 3);
+range.setStart(firstChild, 0);
+assert.strictEqual(range.endIndex, 3);
 ```
 
 </details>
@@ -738,27 +743,27 @@ var root = Parser.parse('ab[[c]]{{d}}e'),
 	range = root.createRange();
 assert.equal(firstChild, 'ab');
 assert.equal(lastChild, 'e');
-range.setStart(firstChild, 0);
-range.setEnd(firstChild, 1);
-assert.equal(range, 'a');
+range.setStart(firstChild, 1);
+range.setEnd(firstChild, 2);
+assert.equal(range, 'b');
 range.deleteContents();
-assert.equal(root, 'b[[c]]{{d}}e');
+assert.equal(root, 'a[[c]]{{d}}e');
 assert.strictEqual(range.startContainer, firstChild);
-assert.strictEqual(range.startOffset, 0);
+assert.strictEqual(range.startOffset, 1);
 assert.strictEqual(range.endContainer, firstChild);
-assert.strictEqual(range.endOffset, 0);
+assert.strictEqual(range.endOffset, 1);
 range.detach();
 range.setStart(root, 2);
 range.setEnd(lastChild, 1);
 assert.equal(range, '{{d}}e');
 range.deleteContents();
-assert.equal(root, 'b[[c]]');
+assert.equal(root, 'a[[c]]');
 assert.strictEqual(range.startContainer, root);
 assert.strictEqual(range.startOffset, 2);
 assert.strictEqual(range.endContainer, root);
 assert.strictEqual(range.endOffset, 2);
 range.setStart(firstChild, 0);
-assert.ok(range, 'b[[c]]');
+assert.ok(range, 'a[[c]]');
 range.deleteContents();
 assert.equal(root, '');
 assert.strictEqual(range.startContainer, root);

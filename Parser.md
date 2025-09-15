@@ -88,6 +88,13 @@ assert.deepStrictEqual(Parser.getConfig(), config);
 **type**: `string[]`  
 额外的解析设置检索路径，默认为空数组。这个数组中的路径会在默认的配置路径之前被检索。
 
+```js
+// configPaths (Node.js)
+Parser.configPaths.push('config');
+Parser.config = './enwiki';
+assert.strictEqual(Parser.getConfig().articlePath, '/wiki/$1');
+```
+
 </details>
 
 ## conversionTable
@@ -133,6 +140,9 @@ assert.strictEqual(message, '未闭合的HTML注释');
 Parser.i18n = './i18n/zh-hans'; // 使用相对路径也是等效的
 [{message}] = Parser.parse('<!--').lint();
 assert.strictEqual(message, '未闭合的HTML注释');
+Parser.i18n = {'unclosed-comment': 'unclosed HTML comment'};
+[{message}] = Parser.parse('<!--').lint();
+assert.strictEqual(message, 'unclosed HTML comment');
 ```
 
 </details>
@@ -177,6 +187,50 @@ assert.equal(title, 'Project:首页#EN');
 
 **type**: [`LintError.Rule[]`](./types#linterror)  
 全部语法检查规则。
+
+```js
+// rules (Node.js)
+assert.deepStrictEqual(
+	Parser.rules,
+	[
+		'bold-header',
+		'format-leakage',
+		'fostered-content',
+		'h1',
+		'illegal-attr',
+		'insecure-style',
+		'invalid-gallery',
+		'invalid-imagemap',
+		'invalid-invoke',
+		'invalid-isbn',
+		'lonely-apos',
+		'lonely-bracket',
+		'lonely-http',
+		'nested-link',
+		'no-arg',
+		'no-duplicate',
+		'no-ignored',
+		'obsolete-attr',
+		'obsolete-tag',
+		'parsing-order',
+		'pipe-like',
+		'table-layout',
+		'tag-like',
+		'unbalanced-header',
+		'unclosed-comment',
+		'unclosed-quote',
+		'unclosed-table',
+		'unescaped',
+		'unknown-page',
+		'unmatched-tag',
+		'unterminated-url',
+		'url-encoding',
+		'var-anchor',
+		'void-ext',
+		'invalid-css',
+	],
+);
+```
 
 </details>
 

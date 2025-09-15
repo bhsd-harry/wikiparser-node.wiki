@@ -103,3 +103,175 @@ assert.deepStrictEqual(
 	[],
 );
 ```
+
+```js
+// fixBy
+var {fixBy} = require('../util/lint');
+var e = {
+	startIndex: 0,
+	endIndex: 1,
+};
+assert.deepStrictEqual(
+	fixBy(e, 'left-bracket', '[', 1),
+	{
+		desc: 'opening bracket',
+		range: [1, 1],
+		text: '[',
+	},
+);
+```
+
+```js
+// fixByInsert
+var {fixByInsert} = require('../util/lint');
+assert.deepStrictEqual(
+	fixByInsert(1, 'left-bracket', '['),
+	{
+		desc: 'opening bracket',
+		range: [1, 1],
+		text: '[',
+	},
+);
+```
+
+```js
+// fixByRemove
+var {fixByRemove} = require('../util/lint');
+var e = {
+	startIndex: 0,
+	endIndex: 1,
+};
+assert.deepStrictEqual(
+	fixByRemove(e, 1, '['),
+	{
+		desc: 'remove',
+		range: [1, 1],
+		text: '[',
+	},
+);
+assert.deepStrictEqual(
+	fixByRemove(1, 1, '['),
+	{
+		desc: 'remove',
+		range: [1, 2],
+		text: '[',
+	},
+);
+```
+
+```js
+// fixByDecode
+var {fixByDecode} = require('../util/lint');
+var e = {
+		startIndex: 0,
+		endIndex: 3,
+	},
+	link = Parser.parse('%25');
+assert.deepStrictEqual(
+	fixByDecode(e, link),
+	{
+		desc: 'decode',
+		range: [0, 3],
+		text: '%',
+	},
+);
+```
+
+```js
+// fixByClose
+var {fixByClose} = require('../util/lint');
+assert.deepStrictEqual(
+	fixByClose(1, '[', -1),
+	{
+		desc: 'close',
+		range: [0, 1],
+		text: '[',
+	},
+);
+```
+
+```js
+// fixByOpen
+var {fixByOpen} = require('../util/lint');
+assert.deepStrictEqual(
+	fixByOpen(1),
+	{
+		desc: 'open',
+		range: [2, 3],
+		text: '',
+	},
+);
+```
+
+```js
+// fixByComment
+var {fixByComment} = require('../util/lint');
+var e = {
+	startIndex: 0,
+	endIndex: 1,
+};
+assert.deepStrictEqual(
+	fixByComment(e, '['),
+	{
+		desc: 'comment',
+		range: [0, 1],
+		text: '<!--[-->',
+	},
+);
+```
+
+```js
+// fixByUpper
+var {fixByUpper} = require('../util/lint');
+var e = {
+	startIndex: 0,
+	endIndex: 1,
+};
+assert.deepStrictEqual(
+	fixByUpper(e, 'a'),
+	{
+		desc: 'uppercase',
+		range: [0, 1],
+		text: 'A',
+	},
+);
+```
+
+```js
+// fixBySpace
+var {fixBySpace} = require('../util/lint');
+assert.deepStrictEqual(
+	fixBySpace(1, 1),
+	{
+		desc: 'whitespace',
+		range: [1, 2],
+		text: ' ',
+	},
+);
+```
+
+```js
+// fixByEscape
+var {fixByEscape} = require('../util/lint');
+assert.deepStrictEqual(
+	fixByEscape(1, '[', 2),
+	{
+		desc: 'escape',
+		range: [1, 3],
+		text: '[[',
+	},
+);
+```
+
+```js
+// fixByPipe
+var {fixByPipe} = require('../util/lint');
+assert.deepStrictEqual(
+	fixByPipe(1, '|'),
+	{
+		desc: 'escape',
+		range: [1, 2],
+		text: '&#124;',
+	},
+);
+```

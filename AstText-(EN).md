@@ -305,7 +305,7 @@ assert.deepStrictEqual(Parser.parse('ftp://a]').lastChild.lint(), [
 			{
 				range: [0, 0],
 				text: '[',
-				desc: 'left bracket',
+				desc: 'opening bracket',
 			},
 		],
 	},

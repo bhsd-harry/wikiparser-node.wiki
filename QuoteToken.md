@@ -116,7 +116,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 	{
 		rule: 'bold-header',
 		severity: 'warning',
-		message: 'bold in section header',
+		message: 'bold text in a section header',
 		startLine: 0,
 		startCol: 3,
 		startIndex: 3,

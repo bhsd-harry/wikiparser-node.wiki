@@ -16,7 +16,7 @@ var error1 = {
 	error2 = {
 		rule: 'illegal-attr',
 		severity: 'error',
-		message: 'illegal attribute name',
+		message: 'invalid attribute name',
 		startLine: 0,
 		startCol: 4,
 		startIndex: 4,

@@ -91,7 +91,7 @@ Similar to [queue](#queue) method, but the result has been converted to the form
 				to: 9,
 				actions: [
 					{
-						name: 'Suggestion: left bracket',
+						name: 'Suggestion: opening bracket',
 						apply,
 					},
 				],

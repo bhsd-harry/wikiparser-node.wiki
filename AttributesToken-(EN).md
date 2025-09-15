@@ -261,7 +261,7 @@ assert.deepStrictEqual(attrs.lint(), [
 	{
 		rule: 'no-ignored',
 		severity: 'warning',
-		message: 'containing invalid attribute',
+		message: 'element containing an invalid attribute name',
 		startLine: 0,
 		startCol: 8,
 		startIndex: 8,

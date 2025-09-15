@@ -1755,7 +1755,7 @@ Compute the syntax diagnostics for a given document.
 							end: {line: 0, character: 0},
 						},
 						newText: '[',
-						title: 'Suggestion: left bracket',
+						title: 'Suggestion: opening bracket',
 						fix: false,
 					},
 				],
@@ -2459,7 +2459,7 @@ Compute commands for a given document and syntax diagnostic.
 		lsp.provideCodeAction(diagnostics),
 		[
 			{
-				title: 'Suggestion: left bracket',
+				title: 'Suggestion: opening bracket',
 				kind: 'quickfix',
 				diagnostics: [diagnostics[0]],
 				isPreferred: false,

@@ -91,7 +91,7 @@
 				to: 9,
 				actions: [
 					{
-						name: 'Suggestion: left bracket',
+						name: 'Suggestion: opening bracket',
 						apply,
 					},
 				],

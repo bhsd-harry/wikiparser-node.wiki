@@ -1,8 +1,10 @@
 - [简介](#简介)
 - [Properties](#properties)
+	- [从 LinkBaseToken 继承的属性](#从-linkbasetoken-继承的属性)
 	- [sortkey 🌐](#sortkey)
 	- [type ✅](#type)
 - [Methods](#methods)
+	- [从 LinkBaseToken 继承的方法](#从-linkbasetoken-继承的方法)
 	- [json 🌐](#json)
 	- [setSortkey](#setsortkey)
 
@@ -12,12 +14,18 @@
 
 # 简介
 
-分类。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法，这里不再列出。
+分类。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
+
+## 从 [LinkBaseToken](./LinkBaseToken) 继承的属性
+
+- [fragment 🌐](./LinkBaseToken#fragment)
+- [link ✅](./LinkBaseToken#link)
+- [name ✅](./LinkBaseToken#name)
 
 ## sortkey
 
@@ -60,6 +68,15 @@ assert.strictEqual(firstChild.type, 'category');
 </details>
 
 # Methods
+
+## 从 [LinkBaseToken](./LinkBaseToken) 继承的方法
+
+- [cloneNode](./LinkBaseToken#clonenode)
+- [lint ✅](./LinkBaseToken#lint)
+- [print 🌐](./LinkBaseToken#print)
+- [setLinkText](./LinkBaseToken#setlinktext)
+- [setTarget](./LinkBaseToken#settarget)
+- [toHtml](./LinkBaseToken#tohtml)
 
 ## json
 

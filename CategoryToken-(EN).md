@@ -1,8 +1,10 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [Inherited properties from LinkBaseToken](#inherited-properties-from-linkbasetoken)
 	- [sortkey 🌐](#sortkey)
 	- [type ✅](#type)
 - [Methods](#methods)
+	- [Inherited methods from LinkBaseToken](#inherited-methods-from-linkbasetoken)
 	- [json 🌐](#json)
 	- [setSortkey](#setsortkey)
 
@@ -12,12 +14,18 @@
 
 # Introduction
 
-Category. This class inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class which are not repeated here.
+Category. This class inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
+
+## Inherited properties from [LinkBaseToken](./LinkBaseToken-%28EN%29)
+
+- [fragment 🌐](./LinkBaseToken-%28EN%29#fragment)
+- [link ✅](./LinkBaseToken-%28EN%29#link)
+- [name ✅](./LinkBaseToken-%28EN%29#name)
 
 ## sortkey
 
@@ -60,6 +68,15 @@ assert.strictEqual(firstChild.type, 'category');
 </details>
 
 # Methods
+
+## Inherited methods from [LinkBaseToken](./LinkBaseToken-%28EN%29)
+
+- [cloneNode](./LinkBaseToken-%28EN%29#clonenode)
+- [lint ✅](./LinkBaseToken-%28EN%29#lint)
+- [print 🌐](./LinkBaseToken-%28EN%29#print)
+- [setLinkText](./LinkBaseToken-%28EN%29#setlinktext)
+- [setTarget](./LinkBaseToken-%28EN%29#settarget)
+- [toHtml](./LinkBaseToken-%28EN%29#tohtml)
 
 ## json
 
