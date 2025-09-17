@@ -10,10 +10,10 @@ Examples of **incorrect** code for `{ "lonely-http": 2 }`:
 中文http://example.com
 ```
 
-Examples of **correct** code for `{ "lonely-http": 0 }`:
+Examples of **correct** code for `{ "lonely-http": 2 }`:
 
 ```wikitext
-中文http://example.com
+[[Special:BookSources/1234567890|ISBN 1234567890]]
 ```
 
 ## Options

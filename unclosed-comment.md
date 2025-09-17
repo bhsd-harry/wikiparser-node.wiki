@@ -10,12 +10,6 @@ Examples of **incorrect** code for `{ "unclosed-comment": 2 }`:
 <!-- Foo
 ```
 
-Examples of **correct** code for `{ "unclosed-comment": 0 }`:
-
-```wikitext
-<!-- Foo
-```
-
 ## Options
 
 ### include

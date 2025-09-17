@@ -2,28 +2,48 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // fixed (main)
-var attr = Parser.parse('<p id=a>').querySelector('html-attr');
-assert.strictEqual(attr.fixed, true);
+var {fixedToken} = require('../mixin/fixed');
+var FixedToken, token;
+class S {}
+FixedToken = fixedToken(S);
+token = new FixedToken();
+assert.strictEqual(token.fixed, true);
 ```
 
 ```js
 // removeAt (main)
-var attr = Parser.parse('<p id=a>').querySelector('html-attr');
-try {
-	attr.removeAt(1);
-} catch (e) {
-	assert.strictEqual(e.message, 'AttributeToken cannot remove child nodes!');
+var {fixedToken} = require('../mixin/fixed');
+var FixedToken, token, error;
+class S {
+	constructorError() {
+		throw new Error('test');
+	}
 }
-assert.equal(attr, 'id=a');
+FixedToken = fixedToken(S);
+token = new FixedToken();
+try {
+	token.removeAt();
+} catch (e) {
+	error = e;
+}
+assert.strictEqual(error.message, 'test');
 ```
 
 ```js
 // insertAt (main)
-var attr = Parser.parse('<p id=a>').querySelector('html-attr');
-try {
-	attr.insertAt('');
-} catch (e) {
-	assert.strictEqual(e.message, 'AttributeToken cannot insert child nodes!');
+var {fixedToken} = require('../mixin/fixed');
+var FixedToken, token, error;
+class S {
+	constructorError() {
+		throw new Error('test');
+	}
 }
-assert.equal(attr, 'id=a');
+FixedToken = fixedToken(S);
+token = new FixedToken();
+try {
+	token.insertAt();
+} catch (e) {
+	error = e;
+}
+assert.strictEqual(error.message, 'test');
 ```

@@ -2,6 +2,14 @@
 
 ⚠️ By default, this rule reports anchors that may change due to changes in other parts of the page as warnings.
 
+## Examples
+
+Examples of **correct** code for `{ "var-anchor": 2 }`:
+
+```wikitext
+==[//example.com Example]==
+```
+
 ## Options
 
 ### extLink
@@ -27,10 +35,18 @@ This option can be configured to specify the severity of anchors containing `<re
 Examples of **incorrect** code for `{ "var-anchor": [ 0, { "ref": 2 } ] }`:
 
 ```wikitext
+==<ref>Foo</ref>==
+```
+
+```wikitext
 ==<ref name=Foo/>==
 ```
 
 Examples of **correct** code for `{ "var-anchor": [ 2, { "ref": 0 } ] }`:
+
+```wikitext
+==<ref>Foo</ref>==
+```
 
 ```wikitext
 ==<ref name=Foo/>==

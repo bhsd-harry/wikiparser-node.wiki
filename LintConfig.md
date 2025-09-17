@@ -1,6 +1,44 @@
 This is an internal document. For visitors, you can now go back to the [home page](./Home-%28EN%29).
 
 ```js
+// validateConfigValue
+var {lintConfig: {rules}} = Parser;
+rules.h1 = 0;
+assert.strictEqual(rules.getSeverity('h1'), false);
+rules.h1 = 'off';
+assert.strictEqual(rules.getSeverity('h1'), false);
+rules.h1 = false;
+assert.strictEqual(rules.getSeverity('h1'), false);
+rules.h1 = 1;
+assert.strictEqual(rules.getSeverity('h1'), 'warning');
+rules.h1 = 'warning';
+assert.strictEqual(rules.getSeverity('h1'), 'warning');
+rules.h1 = 2;
+assert.strictEqual(rules.getSeverity('h1'), 'error');
+rules.h1 = 'error';
+assert.strictEqual(rules.getSeverity('h1'), 'error');
+rules.h1 = [1];
+assert.strictEqual(rules.getSeverity('h1'), 'warning');
+rules.h1 = ['warning'];
+assert.strictEqual(rules.getSeverity('h1'), 'warning');
+rules.h1 = [2, {}];
+assert.strictEqual(rules.getSeverity('h1'), 'error');
+rules.h1 = ['error', {test: 'off'}];
+assert.strictEqual(rules.getSeverity('h1'), 'error');
+assert.strictEqual(rules.getSeverity('h1', 'test'), false);
+```
+
+```js
+// legacy config
+Parser.lintConfig = {h1: 2};
+assert.strictEqual(Parser.lintConfig.rules.getSeverity('h1'), 'error');
+assert.strictEqual(Parser.lintConfig.computeEditInfo, true);
+assert.strictEqual(Parser.lintConfig.fix, true);
+assert.strictEqual(Parser.lintConfig.ignoreDisables, false);
+assert.strictEqual(Parser.lintConfig.configurationComment, 'lint');
+```
+
+```js
 // computeEditInfo
 var error1 = {
 		rule: 'no-ignored',

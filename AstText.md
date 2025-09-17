@@ -3,10 +3,12 @@
 
 - [简介](#简介)
 - [Properties](#properties)
+	- [从 AstNode 继承的属性](#从-astnode-继承的属性)
 	- [type ✅](#type)
 	- [data ✅](#data)
 	- [length](#length)
 - [Methods](#methods)
+	- [从 AstNode 继承的方法](#从-astnode-继承的方法)
 	- [lint ✅](#lint)
 	- [print 🌐](#print)
 	- [replaceData](#replacedata)
@@ -33,6 +35,26 @@
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
 
 # Properties
+
+## 从 [AstNode](./AstNode) 继承的属性
+
+- [bold](./AstNode#bold)
+- [eof](./AstNode#eof)
+- [font](./AstNode#font)
+- [isConnected](./AstNode#isconnected)
+- [italic](./AstNode#italic)
+- [nextElementSibling](./AstNode#nextelementsibling)
+- [nextSibling ✅](./AstNode#nextsibling)
+- [nextVisibleSibling](./AstNode#nextvisiblesibling)
+- [offsetHeight ✅](./AstNode#offsetheight)
+- [offsetLeft](./AstNode#offsetleft)
+- [offsetTop](./AstNode#offsettop)
+- [offsetWidth ✅](./AstNode#offsetwidth)
+- [parentNode ✅](./AstNode#parentnode)
+- [previousElementSibling](./AstNode#previouselementsibling)
+- [previousSibling ✅](./AstNode#previoussibling)
+- [previousVisibleSibling](./AstNode#previousvisiblesibling)
+- [style](./AstNode#style)
 
 ## type
 
@@ -85,6 +107,30 @@ assert.equal(firstChild, '');
 </details>
 
 # Methods
+
+## 从 [AstNode](./AstNode) 继承的方法
+
+- [addEventListener](./AstNode#addeventlistener)
+- [after](./AstNode#after)
+- [before](./AstNode#before)
+- [compareDocumentPosition](./AstNode#comparedocumentposition)
+- [destroy](./AstNode#destroy)
+- [dispatchEvent](./AstNode#dispatchevent)
+- [getAbsoluteIndex ✅](./AstNode#getabsoluteindex)
+- [getAncestors](./AstNode#getancestors)
+- [getLine](./AstNode#getline)
+- [getLines ✅](./AstNode#getlines)
+- [getRelativeIndex ✅](./AstNode#getrelativeindex)
+- [getRootNode ✅](./AstNode#getrootnode)
+- [indexFromPos ✅](./AstNode#indexfrompos)
+- [is ✅](./AstNode#is)
+- [isEqualNode](./AstNode#isequalnode)
+- [listEventListeners](./AstNode#listeventlisteners)
+- [posFromIndex ✅](./AstNode#posfromindex)
+- [remove](./AstNode#remove)
+- [removeAllEventListeners](./AstNode#removealleventlisteners)
+- [removeEventListener](./AstNode#removeeventlistener)
+- [replaceWith](./AstNode#replacewith)
 
 ## lint
 

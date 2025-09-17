@@ -2,21 +2,30 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // text (Node.js)
-var token = Parser.parse('{{{||x}}}').querySelector('hidden');
-assert.equal(token, 'x');
+var {hiddenToken} = require('../mixin/hidden');
+var HiddenToken, token;
+class S {}
+HiddenToken = hiddenToken()(S);
+token = new HiddenToken();
 assert.strictEqual(token.text(), '');
 ```
 
 ```js
 // lint (Node.js)
-var token = Parser.parse('{{{||<nowiki>}}}').querySelector('hidden');
-assert.equal(token, '<nowiki>');
+var {hiddenToken} = require('../mixin/hidden');
+var HiddenToken, token;
+class S {}
+HiddenToken = hiddenToken()(S);
+token = new HiddenToken();
 assert.deepStrictEqual(token.lint(), []);
 ```
 
 ```js
 // toHtmlInternal (main)
-var token = Parser.parse('{{{||x}}}').querySelector('hidden');
-assert.equal(token, 'x');
+var {hiddenToken} = require('../mixin/hidden');
+var HiddenToken, token;
+class S {}
+HiddenToken = hiddenToken()(S);
+token = new HiddenToken();
 assert.strictEqual(token.toHtmlInternal(), '');
 ```

@@ -10,10 +10,14 @@ Examples of **incorrect** code for `{ "nested-link": 2 }`:
 [//example.com [[Foo]]]
 ```
 
-Examples of **correct** code for `{ "nested-link": 0 }`:
+Examples of **correct** code for `{ "nested-link": 2 }`:
 
 ```wikitext
-[//example.com [[Foo]]]
+[//example.com [[File:Example.jpg|link=]]]
+```
+
+```wikitext
+[//example.com [[File:Foo.mp3]]]
 ```
 
 ## Options

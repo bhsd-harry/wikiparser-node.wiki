@@ -465,7 +465,7 @@ assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
+**returns**: [`LintError[] & {output?: string}`](./types-%28EN%29#linterror)  
 Report potential grammar errors. See the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
 
 </details>

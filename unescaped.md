@@ -10,8 +10,16 @@ Examples of **incorrect** code for `{ "unescaped": 2 }`:
 {{Foo|http://example.com/?bar=baz}}
 ```
 
-Examples of **correct** code for `{ "unescaped": 0 }`:
+```wikitext
+{{Foo|http://example.com/?bar{{=}}baz&qux=quux}}
+```
+
+Examples of **correct** code for `{ "unescaped": 2 }`:
 
 ```wikitext
-{{Foo|http://example.com/?bar=baz}}
+{{Foo|http://example.com/?bar{{=}}baz}}
+```
+
+```wikitext
+{{Foo|1=http://example.com/?bar=baz}}
 ```

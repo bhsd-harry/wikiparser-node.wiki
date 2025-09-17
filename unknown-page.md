@@ -9,9 +9,3 @@ Examples of **incorrect** code for `{ "unknown-page": 2 }`:
 ```wikitext
 [[{{Foo}}]]
 ```
-
-Examples of **correct** code for `{ "unknown-page": 0 }`:
-
-```wikitext
-[[{{Foo}}]]
-```

@@ -2,6 +2,18 @@
 
 ⚠️ By default, this rule reports format leakage in the TOC because of unclosed apostrophes or formatting tags in the header as warnings.
 
+## Examples
+
+Examples of **incorrect** code for `{ "format-leakage": 2 }`:
+
+```wikitext
+=='''Foo==
+```
+
+```wikitext
+==<s>Foo==
+```
+
 ## Options
 
 ### apostrophe

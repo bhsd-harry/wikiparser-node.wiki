@@ -3,10 +3,12 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [Inherited properties from AstNode](#inherited-properties-from-astnode)
 	- [type ✅](#type)
 	- [data ✅](#data)
 	- [length](#length)
 - [Methods](#methods)
+	- [Inherited methods from AstNode](#inherited-methods-from-astnode)
 	- [lint ✅](#lint)
 	- [print 🌐](#print)
 	- [replaceData](#replacedata)
@@ -33,6 +35,26 @@ Text nodes modeled after the [Text](https://developer.mozilla.org/en-US/docs/Web
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 # Properties
+
+## Inherited properties from [AstNode](./AstNode-%28EN%29)
+
+- [bold](./AstNode-%28EN%29#bold)
+- [eof](./AstNode-%28EN%29#eof)
+- [font](./AstNode-%28EN%29#font)
+- [isConnected](./AstNode-%28EN%29#isconnected)
+- [italic](./AstNode-%28EN%29#italic)
+- [nextElementSibling](./AstNode-%28EN%29#nextelementsibling)
+- [nextSibling ✅](./AstNode-%28EN%29#nextsibling)
+- [nextVisibleSibling](./AstNode-%28EN%29#nextvisiblesibling)
+- [offsetHeight ✅](./AstNode-%28EN%29#offsetheight)
+- [offsetLeft](./AstNode-%28EN%29#offsetleft)
+- [offsetTop](./AstNode-%28EN%29#offsettop)
+- [offsetWidth ✅](./AstNode-%28EN%29#offsetwidth)
+- [parentNode ✅](./AstNode-%28EN%29#parentnode)
+- [previousElementSibling](./AstNode-%28EN%29#previouselementsibling)
+- [previousSibling ✅](./AstNode-%28EN%29#previoussibling)
+- [previousVisibleSibling](./AstNode-%28EN%29#previousvisiblesibling)
+- [style](./AstNode-%28EN%29#style)
 
 ## type
 
@@ -85,6 +107,30 @@ assert.equal(firstChild, '');
 </details>
 
 # Methods
+
+## Inherited methods from [AstNode](./AstNode-%28EN%29)
+
+- [addEventListener](./AstNode-%28EN%29#addeventlistener)
+- [after](./AstNode-%28EN%29#after)
+- [before](./AstNode-%28EN%29#before)
+- [compareDocumentPosition](./AstNode-%28EN%29#comparedocumentposition)
+- [destroy](./AstNode-%28EN%29#destroy)
+- [dispatchEvent](./AstNode-%28EN%29#dispatchevent)
+- [getAbsoluteIndex ✅](./AstNode-%28EN%29#getabsoluteindex)
+- [getAncestors](./AstNode-%28EN%29#getancestors)
+- [getLine](./AstNode-%28EN%29#getline)
+- [getLines ✅](./AstNode-%28EN%29#getlines)
+- [getRelativeIndex ✅](./AstNode-%28EN%29#getrelativeindex)
+- [getRootNode ✅](./AstNode-%28EN%29#getrootnode)
+- [indexFromPos ✅](./AstNode-%28EN%29#indexfrompos)
+- [is ✅](./AstNode-%28EN%29#is)
+- [isEqualNode](./AstNode-%28EN%29#isequalnode)
+- [listEventListeners](./AstNode-%28EN%29#listeventlisteners)
+- [posFromIndex ✅](./AstNode-%28EN%29#posfromindex)
+- [remove](./AstNode-%28EN%29#remove)
+- [removeAllEventListeners](./AstNode-%28EN%29#removealleventlisteners)
+- [removeEventListener](./AstNode-%28EN%29#removeeventlistener)
+- [replaceWith](./AstNode-%28EN%29#replacewith)
 
 ## lint
 

@@ -2,6 +2,18 @@
 
 ⚠️ By default, this rule reports URLs containing `|` or full-width punctuations as warnings.
 
+## Examples
+
+Examples of **correct** code for `{ "unterminated-url": 2 }`:
+
+```wikitext
+[//example.com。]
+```
+
+```wikitext
+https://example.com|Example
+```
+
 ## Options
 
 ### pipe

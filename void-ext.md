@@ -2,6 +2,20 @@
 
 ❌ By default, this rule reports void extension tags (e.g., [`<templatestyles>`](https://www.mediawiki.org/wiki/Extension:TemplateStyles) and [`<section>`](https://www.mediawiki.org/wiki/Extension:Labeled_Section_Transclusion)) containing content as errors.
 
+## Examples
+
+Examples of **incorrect** code for `{ "void-ext": 2 }`:
+
+```wikitext
+<languages>Foo</languages>
+```
+
+Examples of **correct** code for `{ "void-ext": 2 }`:
+
+```wikitext
+<languages></languages>
+```
+
 ## Options
 
 ### Extension tag name

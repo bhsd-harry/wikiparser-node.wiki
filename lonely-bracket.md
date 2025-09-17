@@ -2,6 +2,22 @@
 
 ⚠️ By default, this rule reports plain-text square brackets or curly braces as warnings.
 
+## Examples
+
+Examples of **correct** code for `{ "lonely-bracket": 2 }`:
+
+```wikitext
+[Foo]
+```
+
+```wikitext
+[http://example.com [F&#93;oo]
+```
+
+```wikitext
+[http://example.com [F<nowiki>]</nowiki>oo]
+```
+
 ## Options
 
 ### converter
@@ -98,6 +114,10 @@ Examples of **incorrect** code for `{ "lonely-bracket": [ 0, { "extLink": 2 } ] 
 http://example.com Foo]
 ```
 
+```wikitext
+[Foo https://example.com]
+```
+
 Examples of **correct** code for `{ "lonely-bracket": [ 2, { "extLink": 0 } ] }`:
 
 ```wikitext
@@ -106,6 +126,10 @@ Examples of **correct** code for `{ "lonely-bracket": [ 2, { "extLink": 0 } ] }`
 
 ```wikitext
 http://example.com Foo]
+```
+
+```wikitext
+[Foo https://example.com]
 ```
 
 ### single

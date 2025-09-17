@@ -2,6 +2,27 @@
 
 ❌ By default, this rule reports content ignored by the Wikitext parser as errors.
 
+## Examples
+
+Examples of **correct** code for `{ "no-ignored": 2 }`:
+
+```wikitext
+-{ {{{Foo}}} | Bar }-
+```
+
+```wikitext
+<gallery>
+<!-- This is a comment -->
+</gallery>
+```
+
+```wikitext
+<references>
+{{Foo}}
+<!-- This is a comment -->
+</references>
+```
+
 ## Options
 
 ### Extension tag name
@@ -14,10 +35,18 @@ Examples of **incorrect** code for `{ "no-ignored": [ 0, { "inputbox": 2 } ] }`:
 <inputbox><nowiki/></inputbox>
 ```
 
+```wikitext
+<inputbox>[[Foo]]</inputbox>
+```
+
 Examples of **correct** code for `{ "no-ignored": [ 2, { "inputbox": 0 } ] }`:
 
 ```wikitext
 <inputbox><nowiki/></inputbox>
+```
+
+```wikitext
+<inputbox>[[Foo]]</inputbox>
 ```
 
 ### arg
@@ -62,10 +91,18 @@ Examples of **incorrect** code for `{ "no-ignored": [ 0, { "conversionFlag": 2 }
 -{a|Foo}-
 ```
 
+```wikitext
+-{ {{a}}|Foo}-
+```
+
 Examples of **correct** code for `{ "no-ignored": [ 2, { "conversionFlag": 0 } ] }`:
 
 ```wikitext
 -{a|Foo}-
+```
+
+```wikitext
+-{ {{a}}|Foo}-
 ```
 
 ### fragment

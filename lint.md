@@ -105,7 +105,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixBy
+// fixBy (Node.js)
 var {fixBy} = require('../util/lint');
 var e = {
 	startIndex: 0,
@@ -122,7 +122,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixByInsert
+// fixByInsert (Node.js)
 var {fixByInsert} = require('../util/lint');
 assert.deepStrictEqual(
 	fixByInsert(1, 'left-bracket', '['),
@@ -135,7 +135,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixByRemove
+// fixByRemove (Node.js)
 var {fixByRemove} = require('../util/lint');
 var e = {
 	startIndex: 0,
@@ -160,7 +160,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixByDecode
+// fixByDecode (Node.js)
 var {fixByDecode} = require('../util/lint');
 var e = {
 		startIndex: 0,
@@ -178,7 +178,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixByClose
+// fixByClose (Node.js)
 var {fixByClose} = require('../util/lint');
 assert.deepStrictEqual(
 	fixByClose(1, '[', -1),
@@ -191,7 +191,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixByOpen
+// fixByOpen (Node.js)
 var {fixByOpen} = require('../util/lint');
 assert.deepStrictEqual(
 	fixByOpen(1),
@@ -204,7 +204,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixByComment
+// fixByComment (Node.js)
 var {fixByComment} = require('../util/lint');
 var e = {
 	startIndex: 0,
@@ -221,7 +221,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixByUpper
+// fixByUpper (Node.js)
 var {fixByUpper} = require('../util/lint');
 var e = {
 	startIndex: 0,
@@ -238,7 +238,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixBySpace
+// fixBySpace (Node.js)
 var {fixBySpace} = require('../util/lint');
 assert.deepStrictEqual(
 	fixBySpace(1, 1),
@@ -251,7 +251,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixByEscape
+// fixByEscape (Node.js)
 var {fixByEscape} = require('../util/lint');
 assert.deepStrictEqual(
 	fixByEscape(1, '[', 2),
@@ -264,7 +264,7 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// fixByPipe
+// fixByPipe (Node.js)
 var {fixByPipe} = require('../util/lint');
 assert.deepStrictEqual(
 	fixByPipe(1, '|'),

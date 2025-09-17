@@ -2,6 +2,14 @@
 
 ❌ By default, this rule reports invalid images or links in `<imagemap>` tags as errors.
 
+## Examples
+
+Examples of **incorrect** code for `{ "invalid-imagemap": 2 }`:
+
+```wikitext
+<imagemap>Foo</imagemap>
+```
+
 ## Options
 
 ### image

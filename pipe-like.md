@@ -36,10 +36,18 @@ Examples of **incorrect** code for `{ "pipe-like": [ 0, { "link": 2 } ] }`:
 [[Foo|Bar|Baz]]
 ```
 
+```wikitext
+[[Category:Foo|Bar|Baz]]
+```
+
 Examples of **correct** code for `{ "pipe-like": [ 2, { "link": 0 } ] }`:
 
 ```wikitext
 [[Foo|Bar|Baz]]
+```
+
+```wikitext
+[[Category:Foo|Bar|Baz]]
 ```
 
 ### td

@@ -1,16 +1,10 @@
 # invalid-css
 
-❌ By default, this rule reports syntax errors and warnings of inline styles using [vscode-css-languageservice](https://www.npmjs.com/package/vscode-css-languageservice).
+❌ By default, this rule reports syntax errors and warnings of inline styles using [vscode-css-languageservice](https://www.npmjs.com/package/vscode-css-languageservice). This rule is unavailable in the browser version of the package.
 
 ## Examples
 
 Examples of **incorrect** code for `{ "invalid-css": 2 }`:
-
-```wikitext
-<br style="foo">
-```
-
-Examples of **correct** code for `{ "invalid-css": 0 }`:
 
 ```wikitext
 <br style="foo">

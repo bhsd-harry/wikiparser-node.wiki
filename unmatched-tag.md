@@ -14,10 +14,18 @@ Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "both": 2 } ] }`:
 </br>
 ```
 
+```wikitext
+</li/>
+```
+
 Examples of **correct** code for `{ "unmatched-tag": [ 2, { "both": 0 } ] }`:
 
 ```wikitext
 </br>
+```
+
+```wikitext
+</li/>
 ```
 
 ### closing
@@ -46,10 +54,18 @@ Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "conditional": 2 }
 {{#if:|<p>}}
 ```
 
+```wikitext
+{{#if:|</p>}}
+```
+
 Examples of **correct** code for `{ "unmatched-tag": [ 2, { "conditional": 0 } ] }`:
 
 ```wikitext
 {{#if:|<p>}}
+```
+
+```wikitext
+{{#if:|</p>}}
 ```
 
 ### opening

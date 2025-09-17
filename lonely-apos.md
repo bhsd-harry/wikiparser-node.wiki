@@ -10,12 +10,6 @@ Examples of **incorrect** code for `{ "lonely-apos": 2 }`:
 ''''Foo''''
 ```
 
-Examples of **correct** code for `{ "lonely-apos": 0 }`:
-
-```wikitext
-''''Foo''''
-```
-
 ## Options
 
 ### word

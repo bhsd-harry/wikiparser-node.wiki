@@ -162,16 +162,18 @@ Some nodes with special syntax can only be replaced by nodes of the same type. N
 ```js
 // safeReplaceWith (main)
 var {firstChild, lastChild: {lastChild}} = Parser.parse('<p><p lang="zh">'),
-	attrs = lastChild.cloneNode();
+	attrs = lastChild.cloneNode(),
+	error;
 assert.equal(firstChild, '<p>');
 assert.equal(lastChild, ' lang="zh"');
 assert.equal(attrs, ' lang="zh"');
 try {
 	firstChild.lastChild.replaceWith(attrs);
 } catch (e) {
-	assert.ok(e instanceof Error);
-	assert.equal(e.message, 'HtmlToken cannot insert child nodes!');
+	error = e;
 }
+assert.ok(error instanceof Error);
+assert.equal(error.message, 'HtmlToken cannot insert child nodes!');
 firstChild.lastChild.safeReplaceWith(attrs);
 ```
 

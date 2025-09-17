@@ -17,7 +17,7 @@
 |[h1](./h1)|`<h1>` tags should not be used.|
 |[illegal-attr](./illegal-attr)|Illegal attributes in extension/HTML tags.|
 |[insecure-style](./insecure-style)|Insecure inline styles in HTML tags.|
-|[invalid-css](./invalid-css)|Invalid inline styles. Require [vscode-css-languageservice](https://www.npmjs.com/package/vscode-css-languageservice).|
+|[invalid-css](./invalid-css)|Invalid inline styles. Require [vscode-css-languageservice](https://www.npmjs.com/package/vscode-css-languageservice) in the Node.js environment.|
 |[invalid-gallery](./invalid-gallery)|Invalid images or image parameters in `<gallery>` tags.|
 |[invalid-imagemap](./invalid-imagemap)|Invalid images or links in `<imagemap>` tags.|
 |[invalid-invoke](./invalid-invoke)|Invalid Scribunto module invocation.|
@@ -61,10 +61,10 @@ You can configure individual rules in the `rules` field of your linter configura
 }
 ```
 
-For each rule, you can configure its severity using `0`, `1`, or `2`:
-- `0`: Disable the rule.
-- `1`: Warn when the rule is violated.
-- `2`: Error when the rule is violated.
+For each rule, you can configure its severity using `0 | false | 'off'`, `1 | 'warning'`, or `2 | 'error'`:
+- `0 | false | 'off'`: Disable the rule.
+- `1 | 'warning'`: Warn when the rule is violated.
+- `2 | 'error'`: Error when the rule is violated.
 
 You can also add an additional object for fine-tuning the rule, such as `[2, {"key": "value"}]`. Read the documentation of each rule for more details.
 
@@ -80,7 +80,7 @@ When this option is enabled, the linter will compute quick fixes or suggestions 
 
 ## fix
 
-When this option is enabled, the linter will compute fix-all suggestions for the entire document. This may slow down the linting process. It is enabled by default, but you can disable it in your linter configuration:
+When this option is enabled, the linter will compute fix-all suggestions for the entire document (available as the [`output`](./AstElement-%28EN%29#lint) property). This may slow down the linting process. It is enabled by default, but you can disable it in your linter configuration:
 
 ```json
 {

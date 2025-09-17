@@ -10,10 +10,10 @@ Examples of **incorrect** code for `{ "no-arg": 2 }`:
 {{{Foo}}}
 ```
 
-Examples of **correct** code for `{ "no-arg": 0 }`:
+Examples of **correct** code for `{ "no-arg": 2 }`:
 
 ```wikitext
-{{{Foo}}}
+<includeonly>{{{Foo}}}</includeonly>
 ```
 
 Examples of **correct** code for transclusion:

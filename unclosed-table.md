@@ -11,9 +11,8 @@ Examples of **incorrect** code for `{ "unclosed-table": 2 }`:
 | Foo
 ```
 
-Examples of **correct** code for `{ "unclosed-table": 0 }`:
-
 ```wikitext
 {|
 | Foo
+{{table end}}
 ```

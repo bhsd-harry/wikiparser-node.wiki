@@ -2,6 +2,19 @@
 
 ❌ By default, this rule reports duplicate attributes, categories, templates parameters, etc. as errors.
 
+## Examples
+
+Examples of **correct** code for `{ "no-duplicate": 2 }`:
+
+```wikitext
+<span id="mw-customcollapsible-foo">1</span>
+<span id="mw-customcollapsible-foo">2</span>
+```
+
+```wikitext
+{{Foo|bar=<ref name="1">1</ref>|bar=<ref name="2">2</ref>}}
+```
+
 ## Options
 
 ### attribute
@@ -129,7 +142,7 @@ Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "unknownImageParame
 ```
 
 ```wikitext
-[[File:Foo.jpg|{{Bar}}|{{Baz}}]]
+[[File:Foo.jpg|{{Bar}}|Baz]]
 ```
 
 Examples of **correct** code for `{ "no-duplicate": [ 2, { "unknownImageParameter": 0 } ] }`:
@@ -139,5 +152,5 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "unknownImageParamete
 ```
 
 ```wikitext
-[[File:Foo.jpg|{{Bar}}|{{Baz}}]]
+[[File:Foo.jpg|{{Bar}}|Baz]]
 ```

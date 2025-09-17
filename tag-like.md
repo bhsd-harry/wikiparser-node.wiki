@@ -7,13 +7,21 @@
 Examples of **incorrect** code for `{ "tag-like": 2 }`:
 
 ```wikitext
-<br
+<onlyinclude
 ```
-
-Examples of **correct** code for `{ "tag-like": 0 }`:
 
 ```wikitext
 <br
+```
+
+```wikitext
+<nowiki
+```
+
+Examples of **correct** code for `{ "tag-like": 2 }`:
+
+```wikitext
+<text>
 ```
 
 ## Options

@@ -465,7 +465,7 @@ assert.strictEqual(root.elementFromPoint(1, 0), firstChild);
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: [`LintError[]`](./types#linterror)  
+**returns**: [`LintError[] & {output?: string}`](./types#linterror)  
 报告潜在语法错误，详见各类型[节点](./Tokens)的文档。
 
 </details>

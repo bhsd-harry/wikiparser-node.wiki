@@ -14,11 +14,11 @@ Examples of **incorrect** code for `{ "table-layout": 2 }`:
 |}
 ```
 
-Examples of **correct** code for `{ "table-layout": 0 }`:
+Examples of **correct** code for `{ "table-layout": 2 }`:
 
 ```wikitext
 {|
-| Foo || Bar
+| colspan="2" | Foo
 |-
 | Baz
 |}

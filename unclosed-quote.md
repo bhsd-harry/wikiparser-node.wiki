@@ -10,8 +10,6 @@ Examples of **incorrect** code for `{ "unclosed-quote": 2 }`:
 <br id="foo>
 ```
 
-Examples of **correct** code for `{ "unclosed-quote": 0 }`:
-
 ```wikitext
-<br id="foo>
+<br id='foo>
 ```

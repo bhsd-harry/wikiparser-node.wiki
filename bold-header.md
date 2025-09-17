@@ -10,10 +10,18 @@ Examples of **incorrect** code for `{ "bold-header": 2 }`:
 =='''Foo'''==
 ```
 
-Examples of **correct** code for `{ "bold-header": 0 }`:
+```wikitext
+==<strong>Foo</strong>==
+```
+
+Examples of **correct** code for `{ "bold-header": 2 }`:
 
 ```wikitext
-=='''Foo'''==
+==Foo<ref>'''Bar'''</ref>==
+```
+
+```wikitext
+==Foo<ref><strong>Bar</strong></ref>==
 ```
 
 ## Options

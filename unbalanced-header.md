@@ -10,8 +10,6 @@ Examples of **incorrect** code for `{ "unbalanced-header": 2 }`:
 ==Foo===
 ```
 
-Examples of **correct** code for `{ "unbalanced-header": 0 }`:
-
 ```wikitext
-==Foo===
+=======Foo=======
 ```

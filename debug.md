@@ -87,10 +87,20 @@ assert.strictEqual(c.nextSibling, undefined);
 ```js
 // mixin (Node.js)
 var {attributesParent} = require('../mixin/attributesParent'),
+	{elementLike} = require('../mixin/elementLike'),
+	{gapped} = require('../mixin/gapped'),
 	{hiddenToken} = require('../mixin/hidden'),
+	{multiLine} = require('../mixin/multiLine'),
+	{nodeLike} = require('../mixin/nodeLike'),
+	{padded} = require('../mixin/padded'),
 	{Token} = require('../src/index');
 assert.strictEqual(attributesParent()(Token).name, 'Token');
+assert.strictEqual(elementLike(Token).name, 'Token');
+assert.strictEqual(gapped()(Token).name, 'Token');
 assert.strictEqual(hiddenToken()(Token).name, 'Token');
+assert.strictEqual(multiLine(Token).name, 'Token');
+assert.strictEqual(nodeLike(Token).name, 'Token');
+assert.strictEqual(padded('')(Token).name, 'Token');
 ```
 
 ```js

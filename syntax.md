@@ -2,19 +2,37 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // pattern (main)
-var {firstChild} = Parser.parse("''");
-assert.deepStrictEqual(firstChild.pattern, /^(?:'{5}|'{2,3})$/u);
+var {syntax} = require('../mixin/syntax');
+var SyntaxBase, token;
+class S {
+	seal() {
+		//
+	}
+}
+SyntaxBase = syntax('test')(S);
+token = new SyntaxBase();
+assert.strictEqual(token.pattern, 'test');
 ```
 
 ```js
 // afterBuild (main)
-var {firstChild} = Parser.parse("''");
-try {
-	firstChild.setText("'");
-} catch (e) {
-	assert.strictEqual(
-		e.message,
-		'QuoteToken cannot modify the syntax pattern!',
-	);
+var {syntax} = require('../mixin/syntax');
+var SyntaxBase, token;
+class S {
+	seal() {
+		//
+	}
+
+	afterBuild() {
+		//
+	}
+
+	addEventListener(events) {
+		this.events = events;
+	}
 }
+SyntaxBase = syntax('test')(S);
+token = new SyntaxBase();
+token.afterBuild();
+assert.deepStrictEqual(token.events, ['remove', 'insert', 'replace', 'text']);
 ```

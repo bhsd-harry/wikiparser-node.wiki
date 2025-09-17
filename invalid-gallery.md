@@ -1,6 +1,14 @@
 # invalid-gallery
 
-❌ By default, this rule reports invalid images or image parameters in `<gallery>` tags as errors.
+❌ By default, this rule reports invalid images in `<gallery>` tags or image parameters as errors.
+
+## Examples
+
+Examples of **incorrect** code for `{ "invalid-gallery": 2 }`:
+
+```wikitext
+<gallery>Foo.jpg|thumb</gallery>
+```
 
 ## Options
 

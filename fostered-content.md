@@ -12,14 +12,6 @@ Foo
 |}
 ```
 
-Examples of **correct** code for `{ "fostered-content": 0 }`:
-
-```wikitext
-{|
-Foo
-|}
-```
-
 ## Options
 
 ### transclusion
