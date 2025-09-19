@@ -1,6 +1,25 @@
 This is an internal document. For visitors, you can now go back to the [home page](./Home-%28EN%29).
 
 ```js
+// isFostered (Node.js)
+var {isFostered} = require('../util/lint');
+var check = text => isFostered(Parser.parse(text));
+assert.strictEqual(check(' <!-- --> '), false);
+assert.strictEqual(check('<!-- --> !'), false);
+assert.strictEqual(check('<!-- --> {{!}}'), false);
+assert.strictEqual(check('<!-- --> <td>'), false);
+assert.strictEqual(check('<!-- --> {{{|!}}}'), false);
+assert.strictEqual(check('<!-- --> {{{|x}}}'), 2);
+assert.strictEqual(check('<!-- --> {{{|{{x}}}}}'), 1);
+assert.strictEqual(check('{{#if:||!}}'), false);
+assert.strictEqual(check('{{#if:|{{x}}|x}}'), 2);
+assert.strictEqual(check('{{#if:|{{x}}|!}}'), 1);
+assert.strictEqual(check('{{x}}'), 1);
+assert.strictEqual(check('{{#invoke:x|y}}'), 1);
+assert.strictEqual(check('x'), 2);
+```
+
+```js
 // getEndPos (Node.js)
 var {getEndPos} = require('../util/lint');
 assert.deepStrictEqual(

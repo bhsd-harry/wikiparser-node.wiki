@@ -41,8 +41,12 @@
 
 ```js
 // fragment (print)
-var {firstChild} = Parser.parse('[[a#%7B%7D]]');
+var {
+	firstChild,
+	lastChild,
+} = Parser.parse('[[a#%7B%7D]][[b]]');
 assert.strictEqual(firstChild.fragment, '{}');
+assert.strictEqual(lastChild.fragment, undefined);
 ```
 
 ```js
@@ -88,7 +92,10 @@ assert.equal(firstChild, '[[enwp:A#b]]');
 ```js
 // link
 var {firstChild: {link}} = Parser.parse('[[a]]');
-assert.strictEqual(link.title, 'A');
+assert.deepStrictEqual(
+	link,
+	Parser.normalizeTitle('A'),
+);
 ```
 
 ```js
@@ -96,12 +103,10 @@ assert.strictEqual(link.title, 'A');
 var {firstChild} = Parser.parse('[[a]]');
 firstChild.link = 'file:b';
 assert.equal(firstChild, '[[:file:b]]'); // auto add ':' at the beginning
-assert.strictEqual(firstChild.name, 'File:B');
 
 ({firstChild} = Parser.parse('[[category:c]]'));
 firstChild.link = 'category:d';
 assert.equal(firstChild, '[[category:d]]');
-assert.strictEqual(firstChild.name, 'Category:D');
 ```
 
 </details>
@@ -149,9 +154,8 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 ```js
 // json
-var root = Parser.parse('#redirect [[c#d]]\n[[a#b]]'),
-	target = root.querySelector('redirect-target'),
-	{lastChild} = root;
+var root = Parser.parse('#redirect [[c#d]]'),
+	target = root.querySelector('redirect-target');
 assert.equal(target, '[[c#d]]');
 assert.deepStrictEqual(target.json(), {
 	range: [10, 17],
@@ -166,25 +170,6 @@ assert.deepStrictEqual(target.json(), {
 				{
 					range: [12, 15],
 					data: 'c#d',
-				},
-			],
-		},
-	],
-});
-assert.equal(lastChild, '[[a#b]]');
-assert.deepStrictEqual(lastChild.json(), {
-	range: [18, 25],
-	type: 'link',
-	name: 'A',
-	fragment: 'b',
-	childNodes: [
-		{
-			range: [20, 23],
-			type: 'link-target',
-			childNodes: [
-				{
-					range: [20, 23],
-					data: 'a#b',
 				},
 			],
 		},

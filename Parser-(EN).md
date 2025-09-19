@@ -371,7 +371,7 @@ Determine whether it is an [interwiki link](https://www.mediawiki.org/wiki/Manua
 Parser.getConfig();
 Parser.config.interwiki = ['mw'];
 assert.deepStrictEqual(
-	Parser.isInterwiki('mw :Main Page'),
+	Parser.isInterwiki('mw :Main_Page'),
 	Object.assign(['mw :', 'mw'], {
 		index: 0,
 		input: 'mw :Main Page',

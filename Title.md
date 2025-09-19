@@ -69,6 +69,7 @@ assert.strictEqual(
 ```js
 // extension
 assert.strictEqual(Parser.normalizeTitle('A.CSS').extension, 'css');
+assert.strictEqual(Parser.normalizeTitle('A').extension, undefined);
 ```
 
 ```js
@@ -95,7 +96,7 @@ assert.equal(title, 'A.json');
 ```js
 // fragment
 assert.strictEqual(Parser.normalizeTitle('Wikitext').fragment, undefined);
-assert.strictEqual(Parser.normalizeTitle('#  %3C ').fragment, '_<');
+assert.strictEqual(Parser.normalizeTitle('#&nbsp;  %3C ').fragment, '_<');
 ```
 
 ```js
@@ -330,6 +331,8 @@ assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
 Parser.config.articlePath = '/wiki';
 title = Parser.normalizeTitle('?/a#b');
 assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
+title = Parser.normalizeTitle('x');
+assert.strictEqual(title.getUrl(), '/wiki/X');
 title = Parser.normalizeTitle('#<');
 assert.strictEqual(title.getUrl(), '#%3C');
 title = Parser.normalizeTitle('');
@@ -353,6 +356,7 @@ assert.strictEqual(title.getUrl(), '/wiki/D#C');
 
 *加入的版本：1.1.0*
 
+**returns**: `boolean`  
 是否是讨论页面。
 
 ```js
@@ -372,14 +376,15 @@ assert.ok(!title.isTalkPage());
 
 *加入的版本：1.1.0*
 
+**returns**: `this`  
 切换为上一级页面。
 
 ```js
 // toBasePage (main)
 var title = Parser.normalizeTitle('A/AA/AAA');
-title.toBasePage();
+assert.equal(title.toBasePage(), 'A/AA');
 assert.equal(title, 'A/AA');
-title.toBasePage();
+assert.equal(title.toBasePage(), 'A');
 assert.equal(title, 'A');
 ```
 
@@ -392,12 +397,13 @@ assert.equal(title, 'A');
 
 *加入的版本：1.1.0*
 
+**returns**: `this`  
 切换为根页面。
 
 ```js
 // toRootPage (main)
 var title = Parser.normalizeTitle('A/AA/AAA');
-title.toRootPage();
+assert.equal(title.toRootPage(), 'A');
 assert.equal(title, 'A');
 ```
 
@@ -410,12 +416,13 @@ assert.equal(title, 'A');
 
 *加入的版本：1.1.0*
 
+**returns**: `this`  
 切换为主页面。
 
 ```js
 // toSubjectPage (main)
 var title = Parser.normalizeTitle('file talk:a.jpg');
-title.toSubjectPage();
+assert.equal(title.toSubjectPage(), 'File:A.jpg');
 assert.equal(title, 'File:A.jpg');
 ```
 
@@ -428,12 +435,13 @@ assert.equal(title, 'File:A.jpg');
 
 *加入的版本：1.1.0*
 
+**returns**: `this`  
 切换为讨论页面。
 
 ```js
 // toTalkPage (main)
 var title = Parser.normalizeTitle('file:a.jpg');
-title.toTalkPage();
+assert.equal(title.toTalkPage(), 'File_talk:A.jpg');
 assert.equal(title, 'File_talk:A.jpg');
 ```
 

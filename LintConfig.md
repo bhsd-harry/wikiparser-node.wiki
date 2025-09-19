@@ -32,9 +32,9 @@ assert.strictEqual(rules.getSeverity('h1', 'test'), false);
 // legacy config
 Parser.lintConfig = {h1: 2};
 assert.strictEqual(Parser.lintConfig.rules.getSeverity('h1'), 'error');
-assert.strictEqual(Parser.lintConfig.computeEditInfo, true);
-assert.strictEqual(Parser.lintConfig.fix, true);
-assert.strictEqual(Parser.lintConfig.ignoreDisables, false);
+assert.ok(Parser.lintConfig.computeEditInfo);
+assert.ok(Parser.lintConfig.fix);
+assert.ok(!Parser.lintConfig.ignoreDisables);
 assert.strictEqual(Parser.lintConfig.configurationComment, 'lint');
 ```
 

@@ -1,6 +1,6 @@
 # invalid-gallery
 
-❌ By default, this rule reports invalid images in `<gallery>` tags or image parameters as errors.
+❌ By default, this rule reports invalid files or image parameters, including those in `<gallery>` tags, as errors.
 
 ## Examples
 
@@ -11,6 +11,20 @@ Examples of **incorrect** code for `{ "invalid-gallery": 2 }`:
 ```
 
 ## Options
+
+### extension
+
+This option can be configured to specify the severity of missing file extensions.
+
+Examples of **incorrect** code for `{ "invalid-gallery": [ 0, { "extension": 2 } ] }`:
+
+```wikitext
+[[File:Foo]]
+```
+
+```wikitext
+<gallery>Foo</gallery>
+```
 
 ### image
 

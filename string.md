@@ -37,6 +37,17 @@ assert.strictEqual(
 ```
 
 ```js
+// text (Node.js)
+var {text} = require('../util/string');
+var child = {
+	text() {
+		return 'test';
+	},
+};
+assert.strictEqual(text(['x', child, 'y'], ','), 'x,test,y');
+```
+
+```js
 // decodeHtmlBasic (Node.js)
 var {decodeHtmlBasic} = require('../util/string');
 assert.strictEqual(decodeHtmlBasic('&#123;'), '{');
@@ -73,6 +84,26 @@ assert.strictEqual(decodeNumber('&#x7B;'), '{');
 ```
 
 ```js
+// escape (main)
+var {escape} = require('../util/string');
+assert.strictEqual(escape('&<>'), '&amp;&lt;&gt;');
+```
+
+```js
+// print (main)
+var {print} = require('../util/string');
+var child = {
+	print() {
+		return 'test';
+	},
+};
+assert.strictEqual(
+	print([child, child], {pre: 'a', post: 'b', sep: ','}),
+	'atest,testb',
+);
+```
+
+```js
 // escapeRegExp (main)
 var {escapeRegExp} = require('../util/string');
 assert.deepStrictEqual(
@@ -85,12 +116,6 @@ assert.deepStrictEqual(
 // noWrap (main)
 var {noWrap} = require('../util/string');
 assert.strictEqual(noWrap('a\nb'), String.raw`a\nb`);
-```
-
-```js
-// escape (main)
-var {escape} = require('../util/string');
-assert.strictEqual(escape('&<>'), '&amp;&lt;&gt;');
 ```
 
 ```js
@@ -117,7 +142,8 @@ assert.strictEqual(sanitize('&<>&amp&amp;'), '&&lt;&gt;&amp;amp&amp;');
 ```js
 // sanitizeAttr (main)
 var {sanitizeAttr} = require('../util/string');
-assert.strictEqual(sanitizeAttr('<>"'), '&lt;&gt;&quot;');
+assert.strictEqual(sanitizeAttr('<>"  &#10;'), '&lt;&gt;&quot;  ');
+assert.strictEqual(sanitizeAttr('<>"  &#10;', true), '&lt;&gt;&quot;__');
 ```
 
 ```js
@@ -141,6 +167,22 @@ assert.strictEqual(newline('a\nb'), 'a&#10;b');
 ```js
 // removeCommentLine (main)
 var {removeCommentLine} = require('../util/string');
+assert.strictEqual(
+	removeCommentLine(`a\n${'\0'}0c\x7F `),
+	'a\n ',
+);
+assert.strictEqual(
+	removeCommentLine(`a\n${'\0'}0c\x7F `, true),
+	'a',
+);
+assert.strictEqual(
+	removeCommentLine(` ${'\0'}0c\x7F \n ${'\0'}1c\x7F `),
+	'  \n  ',
+);
+assert.strictEqual(
+	removeCommentLine(` ${'\0'}0c\x7F \n ${'\0'}1c\x7F `, true),
+	'',
+);
 assert.strictEqual(
 	removeCommentLine(`a\n \n${'\0'}0c\x7F ${'\0'}1c\x7F\nb`, true),
 	'a\n \nb',

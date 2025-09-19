@@ -416,6 +416,7 @@ assert.deepStrictEqual(lastChild.style, {
 
 *加入的版本：1.8.0*
 
+**type**: `{bold: boolean, italic: boolean}`  
 字体样式。
 
 ```js
@@ -455,6 +456,7 @@ assert.deepStrictEqual(lastChild.font, {
 
 *加入的版本：1.8.0*
 
+**type**: `boolean`  
 是否粗体。
 
 ```js
@@ -467,10 +469,10 @@ var {
 assert.equal(text, "a'");
 assert.equal(linkText, "c''d");
 assert.equal(lastChild, 'e');
-assert.strictEqual(text.bold, false);
-assert.strictEqual(linkText.firstChild.bold, true);
-assert.strictEqual(linkText.lastChild.bold, true);
-assert.strictEqual(lastChild.bold, true);
+assert.ok(!text.bold);
+assert.ok(linkText.firstChild.bold);
+assert.ok(linkText.lastChild.bold);
+assert.ok(lastChild.bold);
 ```
 
 </details>
@@ -482,6 +484,7 @@ assert.strictEqual(lastChild.bold, true);
 
 *加入的版本：1.8.0*
 
+**type**: `boolean`  
 是否斜体。
 
 ```js
@@ -494,10 +497,10 @@ var {
 assert.equal(text, "a'");
 assert.equal(linkText, "c''d");
 assert.equal(lastChild, 'e');
-assert.strictEqual(text.italic, true);
-assert.strictEqual(linkText.firstChild.italic, true);
-assert.strictEqual(linkText.lastChild.italic, false);
-assert.strictEqual(lastChild.italic, false);
+assert.ok(text.italic);
+assert.ok(linkText.firstChild.italic);
+assert.ok(!linkText.lastChild.italic);
+assert.ok(!lastChild.italic);
 ```
 
 </details>

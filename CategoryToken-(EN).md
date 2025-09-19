@@ -37,8 +37,12 @@ Sort key.
 
 ```js
 // sortkey (print)
-var {firstChild} = Parser.parse('[[category:a|&lt;&#124;&#x5d;]]');
+var {
+	firstChild,
+	lastChild,
+} = Parser.parse('[[category:a|&lt;&#124;&#x5d;]][[category:b]]');
 assert.strictEqual(firstChild.sortkey, '<|]');
+assert.strictEqual(lastChild.sortkey, undefined);
 ```
 
 ```js

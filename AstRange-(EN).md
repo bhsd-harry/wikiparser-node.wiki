@@ -771,7 +771,7 @@ assert.strictEqual(range.startOffset, 2);
 assert.strictEqual(range.endContainer, root);
 assert.strictEqual(range.endOffset, 2);
 range.setStart(firstChild, 0);
-assert.ok(range, 'a[[c]]');
+assert.equal(range, 'a[[c]]');
 range.deleteContents();
 assert.equal(root, '');
 assert.strictEqual(range.startContainer, root);

@@ -6,7 +6,7 @@ var {Shadow} = require('../util/debug'),
 	{Token} = require('../src/index');
 var token = Shadow.run(() => new Token());
 assert.ok(token.getAttribute('built'));
-assert.strictEqual(Shadow.running, false);
+assert.ok(!Shadow.running);
 ```
 
 ```js
@@ -17,7 +17,7 @@ var isPlain = isToken('plain'),
 	isRoot = isToken('root'),
 	token = new Token();
 assert.ok(isPlain(token));
-assert.strictEqual(isRoot(token), false);
+assert.ok(!isRoot(token));
 ```
 
 ```js

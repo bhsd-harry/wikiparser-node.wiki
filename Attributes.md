@@ -19,9 +19,9 @@ var {Attributes} = require('../lib/attributes');
 var root = Parser.parse('{{{||}}}'),
 	token = root.querySelector('hidden'),
 	attrs = new Attributes(root);
-assert.strictEqual(attrs.invalid, false);
+assert.ok(!attrs.invalid);
 attrs = new Attributes(token);
-assert.strictEqual(attrs.invalid, true);
+assert.ok(attrs.invalid);
 ```
 
 ```js

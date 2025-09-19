@@ -57,6 +57,8 @@ assert.strictEqual(lastChild.innerText, ' c ');
 var {firstChild} = Parser.parse('[[ a ]]');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '[[ a |b]]');
+firstChild.innerText = undefined;
+assert.equal(firstChild, '[[ a ]]');
 ```
 
 </details>
@@ -181,6 +183,9 @@ assert.equal(firstChild, '[[:talk: c (c), c| c]]');
 ({firstChild} = Parser.parse('[[:help: d  (d) ]]'));
 firstChild.pipeTrick();
 assert.equal(firstChild, '[[:help: d  (d) | d  (d) ]]');
+({firstChild} = Parser.parse('[[ project: e  （e） ]]'));
+firstChild.pipeTrick();
+assert.equal(firstChild, '[[ project: e  （e） | e  （e） ]]');
 ```
 
 </details>

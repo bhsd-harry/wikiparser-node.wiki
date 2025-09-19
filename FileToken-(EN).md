@@ -174,6 +174,17 @@ var {firstChild} = Parser
 	.parse('[[file:a|frameless|framed|left|none|sub|top|b|c]]');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
+		rule: 'invalid-gallery',
+		severity: 'error',
+		message: 'missing file extension',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 49,
+		endIndex: 49,
+	},
+	{
 		rule: 'no-duplicate',
 		severity: 'error',
 		message: 'duplicate image caption parameter',

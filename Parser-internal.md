@@ -4,7 +4,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 // viewOnly (main)
 var {Shadow} = require('../util/debug');
 var {rev} = Shadow;
-assert.strictEqual(Parser.viewOnly, false);
+assert.ok(!Parser.viewOnly);
 Parser.viewOnly = false;
 assert.strictEqual(Shadow.rev, rev);
 Parser.viewOnly = true;

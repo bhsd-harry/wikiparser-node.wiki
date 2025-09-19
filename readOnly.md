@@ -12,8 +12,8 @@ obj.g = readOnly()(obj.f).bind(obj);
 obj.h = readOnly(true)(obj.f).bind(obj);
 Parser.viewOnly = true;
 assert.strictEqual(obj.g(), false);
-assert.strictEqual(Parser.viewOnly, true);
+assert.ok(Parser.viewOnly);
 Parser.viewOnly = false;
 assert.strictEqual(obj.h(), true);
-assert.strictEqual(Parser.viewOnly, false);
+assert.ok(!Parser.viewOnly);
 ```

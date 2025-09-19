@@ -18,7 +18,7 @@
 |[illegal-attr](./illegal-attr)|Illegal attributes in extension/HTML tags.|
 |[insecure-style](./insecure-style)|Insecure inline styles in HTML tags.|
 |[invalid-css](./invalid-css)|Invalid inline styles. Require [vscode-css-languageservice](https://www.npmjs.com/package/vscode-css-languageservice) in the Node.js environment.|
-|[invalid-gallery](./invalid-gallery)|Invalid images or image parameters in `<gallery>` tags.|
+|[invalid-gallery](./invalid-gallery)|Invalid files or image parameters, including those in `<gallery>` tags.|
 |[invalid-imagemap](./invalid-imagemap)|Invalid images or links in `<imagemap>` tags.|
 |[invalid-invoke](./invalid-invoke)|Invalid Scribunto module invocation.|
 |[invalid-isbn](./invalid-isbn)|Invalid ISBN.|

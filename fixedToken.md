@@ -7,7 +7,7 @@ var FixedToken, token;
 class S {}
 FixedToken = fixedToken(S);
 token = new FixedToken();
-assert.strictEqual(token.fixed, true);
+assert.ok(token.fixed);
 ```
 
 ```js

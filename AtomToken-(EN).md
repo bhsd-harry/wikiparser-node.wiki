@@ -65,6 +65,12 @@ assert.strictEqual(previousSibling.type, 'invoke-module');
 assert.equal(firstChild, 'link');
 assert.strictEqual(firstChild.type, 'link-target');
 
+({
+	firstChild: {lastChild: {firstChild}},
+} = Parser.parse('<inputbox>break=no</inputbox>'));
+assert.equal(firstChild, 'break=no');
+assert.strictEqual(firstChild.type, 'param-line');
+
 firstChild.type = 'arg-name';
 assert.strictEqual(firstChild.type, 'arg-name');
 ```

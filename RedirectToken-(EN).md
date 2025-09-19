@@ -3,7 +3,6 @@
 	- [type ✅](#type)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
-	- [lint ✅](#lint)
 	- [print 🌐](#print)
 	- [toHtml](#tohtml)
 
@@ -50,38 +49,6 @@ Deep clone the node.
 // cloneNode (main)
 var {firstChild} = Parser.parse('#redirect [[a|b]]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
-```
-
-</details>
-
-## lint
-
-<details>
-	<summary>✅ Expand</summary>
-
-**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
-Report potential grammar errors.
-
-```js
-// lint
-assert.deepStrictEqual(Parser.parse('#redirect [[a|b]]').firstChild.lint(), [
-	{
-		rule: 'no-ignored',
-		severity: 'warning',
-		message: 'useless link text',
-		startLine: 0,
-		startCol: 13,
-		startIndex: 13,
-		endLine: 0,
-		endCol: 15,
-		endIndex: 15,
-		fix: {
-			range: [13, 15],
-			text: '',
-			desc: 'remove',
-		},
-	},
-]);
 ```
 
 </details>

@@ -40,8 +40,8 @@ Link text, read-only.
 
 ```js
 // innerText (main)
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a_b#a_b|b]]');
-assert.equal(lastChild, '[[a_b#a_b|b]]');
+var {firstChild: {lastChild}} = Parser.parse('#redirect [[: a_b#a_b|b]]');
+assert.equal(lastChild, '[[: a_b#a_b|b]]');
 assert.strictEqual(lastChild.innerText, 'A b#a_b');
 ```
 
@@ -112,7 +112,6 @@ assert.deepStrictEqual(lastChild.lint(), [
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
 Remove the useless displayed link text.
 
 ```js
@@ -139,8 +138,8 @@ var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
 assert.equal(lastChild, '[[a]]');
 lastChild.setTarget('b');
 assert.equal(lastChild, '[[b]]');
-lastChild.setTarget('category:c');
-assert.equal(lastChild, '[[category:c]]');
+lastChild.setTarget(': category : c');
+assert.equal(lastChild, '[[: category : c]]');
 ```
 
 </details>
