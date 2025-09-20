@@ -1,3 +1,6 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Properties](#properties)
 	- [level ✅](#level)
@@ -10,6 +13,8 @@
 	- [setLevel](#setlevel)
 	- [toHtml](#tohtml)
 
+</details>
+
 # Other Languages
 
 - [English](./HeadingToken-%28EN%29)
@@ -19,7 +24,7 @@
 章节标题。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
@@ -233,7 +238,7 @@ assert.deepStrictEqual(h3.lint(), [
 <details>
 	<summary>🌐 展开</summary>
 
-以HTML格式输出。
+将语法树保存为 JSON。
 
 ```js
 // json

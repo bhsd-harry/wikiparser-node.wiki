@@ -36,7 +36,7 @@
 
 This is the parent class of all specific [nodes](./Tokens-%28EN%29) corresponding to different wiki syntax. The parent class of the Token class, [AstElement](./AstElement-%28EN%29), is modeled after the [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) class. This page only describes the unique properties and methods of the Token class.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 
 # Properties
 
@@ -98,7 +98,7 @@ assert.strictEqual(Parser.parse('').type, 'root');
 
 ## Inherited methods from [AstElement](./AstElement-%28EN%29)
 
-- [append](./AstElement-%28EN%29#append)
+- [append ✅](./AstElement-%28EN%29#append)
 - [caretPositionFromIndex ✅](./AstElement-%28EN%29#caretpositionfromindex)
 - [caretPositionFromPoint](./AstElement-%28EN%29#caretpositionfrompoint)
 - [closest ✅](./AstElement-%28EN%29#closest)
@@ -110,7 +110,7 @@ assert.strictEqual(Parser.parse('').type, 'root');
 - [getElementByTypes](./AstElement-%28EN%29#getelementbytypes)
 - [getElementsByClassName](./AstElement-%28EN%29#getelementsbyclassname)
 - [getElementsByTagName](./AstElement-%28EN%29#getelementsbytagname)
-- [insertAt](./AstElement-%28EN%29#insertat)
+- [insertAt ✅](./AstElement-%28EN%29#insertat)
 - [insertBefore](./AstElement-%28EN%29#insertbefore)
 - [json 🌐](./AstElement-%28EN%29#json)
 - [lint ✅](./AstElement-%28EN%29#lint)
@@ -120,10 +120,10 @@ assert.strictEqual(Parser.parse('').type, 'root');
 - [print 🌐](./AstElement-%28EN%29#print)
 - [querySelector ✅](./AstElement-%28EN%29#queryselector)
 - [querySelectorAll ✅](./AstElement-%28EN%29#queryselectorall)
-- [removeAt](./AstElement-%28EN%29#removeat)
+- [removeAt ✅](./AstElement-%28EN%29#removeat)
 - [removeChild](./AstElement-%28EN%29#removechild)
 - [replaceChildren](./AstElement-%28EN%29#replacechildren)
-- [setText](./AstElement-%28EN%29#settext)
+- [setText ✅](./AstElement-%28EN%29#settext)
 - [text ✅](./AstElement-%28EN%29#text)
 
 ## Inherited methods from [AstNode](./AstNode-%28EN%29)
@@ -487,93 +487,90 @@ Build all `list-range` tokens.
 // buildLists (main)
 var root = Parser.parse(';*#;a:b:c');
 root.buildLists();
-assert.deepStrictEqual(
-	root.json(),
-	{
-		range: [0, 9],
-		type: 'root',
-		childNodes: [
-			{
-				range: [0, 3],
-				type: 'list',
-				childNodes: [
-					{
-						range: [0, 3],
-						data: ';*#',
-					},
-				],
-			},
-			{
-				range: [3, 7],
-				type: 'list-range',
-				childNodes: [
-					{
-						range: [3, 4],
-						type: 'list',
-						childNodes: [
-							{
-								range: [3, 4],
-								data: ';',
-							},
-						],
-					},
-					{
-						range: [4, 5],
-						type: 'list-range',
-						childNodes: [
-							{
-								range: [4, 5],
-								data: 'a',
-							},
-						],
-					},
-					{
-						range: [5, 6],
-						type: 'dd',
-						indent: 1,
-						childNodes: [
-							{
-								range: [5, 6],
-								data: ':',
-							},
-						],
-					},
-					{
-						range: [6, 7],
-						type: 'list-range',
-						childNodes: [
-							{
-								range: [6, 7],
-								data: 'b',
-							},
-						],
-					},
-				],
-			},
-			{
-				range: [7, 8],
-				type: 'dd',
-				indent: 1,
-				childNodes: [
-					{
-						range: [7, 8],
-						data: ':',
-					},
-				],
-			},
-			{
-				range: [8, 9],
-				type: 'list-range',
-				childNodes: [
-					{
-						range: [8, 9],
-						data: 'c',
-					},
-				],
-			},
-		],
-	},
-);
+assert.deepStrictEqual(root.json(), {
+	range: [0, 9],
+	type: 'root',
+	childNodes: [
+		{
+			range: [0, 3],
+			type: 'list',
+			childNodes: [
+				{
+					range: [0, 3],
+					data: ';*#',
+				},
+			],
+		},
+		{
+			range: [3, 7],
+			type: 'list-range',
+			childNodes: [
+				{
+					range: [3, 4],
+					type: 'list',
+					childNodes: [
+						{
+							range: [3, 4],
+							data: ';',
+						},
+					],
+				},
+				{
+					range: [4, 5],
+					type: 'list-range',
+					childNodes: [
+						{
+							range: [4, 5],
+							data: 'a',
+						},
+					],
+				},
+				{
+					range: [5, 6],
+					type: 'dd',
+					indent: 1,
+					childNodes: [
+						{
+							range: [5, 6],
+							data: ':',
+						},
+					],
+				},
+				{
+					range: [6, 7],
+					type: 'list-range',
+					childNodes: [
+						{
+							range: [6, 7],
+							data: 'b',
+						},
+					],
+				},
+			],
+		},
+		{
+			range: [7, 8],
+			type: 'dd',
+			indent: 1,
+			childNodes: [
+				{
+					range: [7, 8],
+					data: ':',
+				},
+			],
+		},
+		{
+			range: [8, 9],
+			type: 'list-range',
+			childNodes: [
+				{
+					range: [8, 9],
+					data: 'c',
+				},
+			],
+		},
+	],
+});
 ```
 
 </details>

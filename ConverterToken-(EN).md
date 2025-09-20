@@ -19,6 +19,9 @@ All of the following properties and methods are not available in the [Mini](./Ho
 
 ## noConvert
 
+<details>
+	<summary>Expand</summary>
+
 **type**: `boolean`  
 Whether it is not converted, read-only.
 
@@ -28,9 +31,14 @@ var {firstChild} = Parser.parse('-{x}-');
 assert.ok(firstChild.noConvert);
 ```
 
+</details>
+
 # Methods
 
 ## cloneNode
+
+<details>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -41,7 +49,12 @@ var {firstChild} = Parser.parse('-{}-');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
+</details>
+
 ## toHtml
+
+<details>
+	<summary>Expand</summary>
 
 *version added: 1.10.0*
 
@@ -60,3 +73,5 @@ assert.strictEqual(firstChild.toHtml(), ' a ; zh-cn : b ');
 ({firstChild} = Parser.parse('-{H|a}-'));
 assert.strictEqual(firstChild.toHtml(), '');
 ```
+
+</details>

@@ -4,21 +4,21 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [Inherited properties from AstNode](#inherited-properties-from-astnode)
-	- [type ✅](#type)
 	- [data ✅](#data)
 	- [length](#length)
+	- [type ✅](#type)
 - [Methods](#methods)
 	- [Inherited methods from AstNode](#inherited-methods-from-astnode)
+	- [appendData](#appenddata)
+	- [cloneNode](#clonenode)
+	- [deleteData](#deletedata)
+	- [escape](#escape)
+	- [insertData](#insertdata)
 	- [lint ✅](#lint)
 	- [print 🌐](#print)
 	- [replaceData](#replacedata)
-	- [cloneNode](#clonenode)
-	- [appendData](#appenddata)
-	- [deleteData](#deletedata)
-	- [insertData](#insertdata)
-	- [substringData](#substringdata)
 	- [splitText](#splittext)
-	- [escape](#escape)
+	- [substringData](#substringdata)
 	- [toHtml](#tohtml)
 
 </details>
@@ -32,7 +32,7 @@
 Text nodes modeled after the [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) class, with properties and methods very similar to the Text class. This class inherits all the properties and methods of the [AstNode](./AstNode-%28EN%29) class which are not repeated here.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
-🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 # Properties
 
@@ -55,22 +55,6 @@ Text nodes modeled after the [Text](https://developer.mozilla.org/en-US/docs/Web
 - [previousSibling ✅](./AstNode-%28EN%29#previoussibling)
 - [previousVisibleSibling](./AstNode-%28EN%29#previousvisiblesibling)
 - [style](./AstNode-%28EN%29#style)
-
-## type
-
-<details>
-	<summary>✅ Expand</summary>
-
-**type**: `'text'`  
-Read-only. The text node type is always `'text'`. Conversely, `type: 'text'` must correspond to a text node.
-
-```js
-// type
-var {firstChild} = Parser.parse('a');
-assert.strictEqual(firstChild.type, 'text');
-```
-
-</details>
 
 ## data
 
@@ -98,10 +82,26 @@ The length of the text content.
 
 ```js
 // length (main)
+var {firstChild} = Parser.parse('ab');
+assert.strictEqual(firstChild.length, 2);
+firstChild.length = 1;
+assert.equal(firstChild, 'a');
+```
+
+</details>
+
+## type
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `'text'`  
+Read-only. The text node type is always `'text'`. Conversely, `type: 'text'` must correspond to a text node.
+
+```js
+// type
 var {firstChild} = Parser.parse('a');
-assert.strictEqual(firstChild.length, 1);
-firstChild.length = 0;
-assert.equal(firstChild, '');
+assert.strictEqual(firstChild.type, 'text');
 ```
 
 </details>
@@ -132,6 +132,102 @@ assert.equal(firstChild, '');
 - [removeEventListener](./AstNode-%28EN%29#removeeventlistener)
 - [replaceWith](./AstNode-%28EN%29#replacewith)
 
+## appendData
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` String to append  
+Append the string to the end.
+
+```js
+// appendData (main)
+var {firstChild} = Parser.parse('a');
+firstChild.appendData('b');
+assert.equal(firstChild, 'ab');
+```
+
+</details>
+
+## cloneNode
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `this`  
+Clone the node.
+
+```js
+// cloneNode (main)
+var {firstChild} = Parser.parse('a');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## deleteData
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `number` Start position  
+**param**: `number` Number of characters to delete  
+Delete part of the string.
+
+```js
+// deleteData (main)
+var {firstChild} = Parser.parse('abcd');
+firstChild.deleteData(-2, 1);
+assert.equal(firstChild, 'abd');
+firstChild.deleteData(2);
+assert.equal(firstChild, 'ab');
+firstChild.deleteData(-1, 2);
+assert.equal(firstChild, 'a');
+```
+
+</details>
+
+## escape
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.1.4*
+
+Escape the `=` sign in the text node.
+
+```js
+// escape
+var root = Parser.parse('a=b=|');
+root.firstChild.escape();
+assert.deepStrictEqual(
+	root.childNodes.map(String),
+	['a', '{{=}}', 'b', '{{=}}', '{{!}}'],
+);
+```
+
+</details>
+
+## insertData
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `number` Position to insert  
+**param**: `string` String to insert  
+Insert a string.
+
+```js
+// insertData (main)
+var {firstChild} = Parser.parse('ab');
+firstChild.insertData(-1, 'c');
+assert.equal(firstChild, 'acb');
+firstChild.insertData(0, 'd');
+assert.equal(firstChild, 'dacb');
+```
+
+</details>
+
 ## lint
 
 <details>
@@ -144,7 +240,7 @@ Report potential grammar errors.
 // lint
 var root, lastChild, linkText, attrValue;
 
-assert.deepStrictEqual(Parser.parse('<a>\n0<c<b').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse('<a>\n0<c<b < i').firstChild.lint(), [
 	{
 		rule: 'tag-like',
 		severity: 'warning',
@@ -165,7 +261,7 @@ assert.deepStrictEqual(Parser.parse('<a>\n0<c<b').firstChild.lint(), [
 	},
 	{
 		rule: 'tag-like',
-		severity: 'warning',
+		severity: 'error',
 		message: 'lonely "<"',
 		startLine: 1,
 		startCol: 3,
@@ -181,13 +277,57 @@ assert.deepStrictEqual(Parser.parse('<a>\n0<c<b').firstChild.lint(), [
 			},
 		],
 	},
+	{
+		rule: 'tag-like',
+		severity: 'warning',
+		message: 'lonely "<"',
+		startLine: 1,
+		startCol: 6,
+		startIndex: 10,
+		endLine: 1,
+		endCol: 9,
+		endIndex: 13,
+		suggestions: [
+			{
+				desc: 'escape',
+				range: [10, 11],
+				text: '&lt;',
+			},
+		],
+	},
 ]);
 
-assert.deepStrictEqual(Parser.parse('{ {{}- { }{[[a]]}').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse('-{').firstChild.lint(), [
 	{
 		rule: 'lonely-bracket',
 		severity: 'warning',
-		message: 'lonely "{"',
+		message: 'lonely "-{"',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 2,
+		endIndex: 2,
+	},
+]);
+assert.deepStrictEqual(Parser.parse('}-').firstChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "}-"',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 2,
+		endIndex: 2,
+	},
+]);
+assert.deepStrictEqual(Parser.parse('}{}{{}}').firstChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "}"',
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -200,44 +340,8 @@ assert.deepStrictEqual(Parser.parse('{ {{}- { }{[[a]]}').firstChild.lint(), [
 		severity: 'warning',
 		message: 'lonely "{"',
 		startLine: 0,
-		startCol: 2,
-		startIndex: 2,
-		endLine: 0,
-		endCol: 4,
-		endIndex: 4,
-	},
-	{
-		rule: 'lonely-bracket',
-		severity: 'warning',
-		message: 'lonely "}-"',
-		startLine: 0,
-		startCol: 4,
-		startIndex: 4,
-		endLine: 0,
-		endCol: 6,
-		endIndex: 6,
-	},
-]);
-
-assert.deepStrictEqual(Parser.parse(' ]] ][[').firstChild.lint(), [
-	{
-		rule: 'lonely-bracket',
-		severity: 'warning',
-		message: 'lonely "]"',
-		startLine: 0,
-		startCol: 1,
-		startIndex: 1,
-		endLine: 0,
-		endCol: 3,
-		endIndex: 3,
-	},
-	{
-		rule: 'lonely-bracket',
-		severity: 'warning',
-		message: 'lonely "]"',
-		startLine: 0,
-		startCol: 4,
-		startIndex: 4,
+		startCol: 3,
+		startIndex: 3,
 		endLine: 0,
 		endCol: 5,
 		endIndex: 5,
@@ -245,7 +349,7 @@ assert.deepStrictEqual(Parser.parse(' ]] ][[').firstChild.lint(), [
 	{
 		rule: 'lonely-bracket',
 		severity: 'warning',
-		message: 'lonely "["',
+		message: 'lonely "}"',
 		startLine: 0,
 		startCol: 5,
 		startIndex: 5,
@@ -254,32 +358,53 @@ assert.deepStrictEqual(Parser.parse(' ]] ][[').firstChild.lint(), [
 		endIndex: 7,
 	},
 ]);
+assert.deepStrictEqual(Parser.parse('{{a}}}').lastChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "}"',
+		startLine: 0,
+		startCol: 5,
+		startIndex: 5,
+		endLine: 0,
+		endCol: 6,
+		endIndex: 6,
+	},
+]);
 
-root = Parser.parse('<p title="[[A]]">[[a]]</p>');
-attrValue = root.querySelector('attr-value');
-assert.equal(attrValue, '[[A]]');
-assert.deepStrictEqual(attrValue.firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse('][][[]]').firstChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "]"',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 1,
+		endIndex: 1,
+	},
 	{
 		rule: 'lonely-bracket',
 		severity: 'warning',
 		message: 'lonely "["',
 		startLine: 0,
-		startCol: 10,
-		startIndex: 10,
+		startCol: 3,
+		startIndex: 3,
 		endLine: 0,
-		endCol: 12,
-		endIndex: 12,
+		endCol: 5,
+		endIndex: 5,
 	},
 	{
 		rule: 'lonely-bracket',
 		severity: 'warning',
 		message: 'lonely "]"',
 		startLine: 0,
-		startCol: 13,
-		startIndex: 13,
+		startCol: 5,
+		startIndex: 5,
 		endLine: 0,
-		endCol: 15,
-		endIndex: 15,
+		endCol: 7,
+		endIndex: 7,
 	},
 ]);
 
@@ -321,7 +446,6 @@ assert.deepStrictEqual(lastChild.lint(), [
 		endIndex: 8,
 	},
 ]);
-
 assert.deepStrictEqual(Parser.parse('[ftp://a').firstChild.lint(), [
 	{
 		rule: 'lonely-bracket',
@@ -335,7 +459,6 @@ assert.deepStrictEqual(Parser.parse('[ftp://a').firstChild.lint(), [
 		endIndex: 1,
 	},
 ]);
-
 assert.deepStrictEqual(Parser.parse('ftp://a]').lastChild.lint(), [
 	{
 		rule: 'lonely-bracket',
@@ -377,7 +500,6 @@ assert.deepStrictEqual(Parser.parse('中HTTP://a').firstChild.lint(), [
 		],
 	},
 ]);
-
 assert.deepStrictEqual(
 	Parser.parse('pmid: 1\nRFC：1\nisbn 123456').firstChild.lint(),
 	[
@@ -442,6 +564,39 @@ assert.deepStrictEqual(
 		},
 	],
 );
+
+root = Parser.parse('<p title="[[A]]http://">');
+attrValue = root.querySelector('attr-value');
+assert.equal(attrValue, '[[A]]http://');
+assert.deepStrictEqual(attrValue.firstChild.lint(), [
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "["',
+		startLine: 0,
+		startCol: 10,
+		startIndex: 10,
+		endLine: 0,
+		endCol: 12,
+		endIndex: 12,
+	},
+	{
+		rule: 'lonely-bracket',
+		severity: 'warning',
+		message: 'lonely "]"',
+		startLine: 0,
+		startCol: 13,
+		startIndex: 13,
+		endLine: 0,
+		endCol: 15,
+		endIndex: 15,
+	},
+]);
+
+root = Parser.parse('<references group="[[a]]" />');
+attrValue = root.querySelector('attr-value');
+assert.equal(attrValue, '[[a]]');
+assert.deepStrictEqual(attrValue.firstChild.lint(), []);
 ```
 
 </details>
@@ -478,97 +633,6 @@ assert.equal(firstChild, 'b');
 
 </details>
 
-## cloneNode
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `this`  
-Clone the node.
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('a');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
-```
-
-</details>
-
-## appendData
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` String to append  
-Append the string to the end.
-
-```js
-// appendData (main)
-var {firstChild} = Parser.parse('a');
-firstChild.appendData('b');
-assert.equal(firstChild, 'ab');
-```
-
-</details>
-
-## deleteData
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Start position  
-**param**: `number` Number of characters to delete  
-Delete part of the string.
-
-```js
-// deleteData (main)
-var {firstChild} = Parser.parse('abcd');
-firstChild.deleteData(-2, 1);
-assert.equal(firstChild, 'abd');
-firstChild.deleteData(2);
-assert.equal(firstChild, 'ab');
-firstChild.deleteData(-1, 2);
-assert.equal(firstChild, 'a');
-```
-
-</details>
-
-## insertData
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Position to insert  
-**param**: `string` String to insert  
-Insert a string.
-
-```js
-// insertData (main)
-var {firstChild} = Parser.parse('ab');
-firstChild.insertData(-1, 'c');
-assert.equal(firstChild, 'acb');
-```
-
-</details>
-
-## substringData
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Start position  
-**param**: `number` Number of characters to extract  
-**returns**: `string`  
-Extract a substring.
-
-```js
-// substringData (main)
-var {firstChild} = Parser.parse('abc');
-assert.strictEqual(firstChild.substringData(-2, 1), 'b');
-```
-
-</details>
-
 ## splitText
 
 <details>
@@ -587,23 +651,21 @@ assert.equal(firstChild.nextSibling, 'b');
 
 </details>
 
-## escape
+## substringData
 
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.1.4*
-
-Escape the `=` sign in the text node.
+**param**: `number` Start position  
+**param**: `number` Number of characters to extract  
+**returns**: `string`  
+Extract a substring.
 
 ```js
-// escape
-var root = Parser.parse('a=b=');
-root.firstChild.escape();
-assert.deepStrictEqual(
-	root.childNodes.map(String),
-	['a', '{{=}}', 'b', '{{=}}'],
-);
+// substringData (main)
+var {firstChild} = Parser.parse('abc');
+assert.strictEqual(firstChild.substringData(-2, 1), 'b');
+assert.strictEqual(firstChild.substringData(1), 'bc');
 ```
 
 </details>

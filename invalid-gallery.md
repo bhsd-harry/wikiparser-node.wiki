@@ -10,6 +10,12 @@ Examples of **incorrect** code for `{ "invalid-gallery": 2 }`:
 <gallery>Foo.jpg|thumb</gallery>
 ```
 
+Examples of **correct** code for `{ "invalid-gallery": 2 }`:
+
+```wikitext
+[[File:{{{1}}}]]
+```
+
 ## Options
 
 ### extension

@@ -38,7 +38,7 @@ LanguageService 对象由 [Parser.createLanguageService](./Parser#createlanguage
 
 以下所有属性和方法在 [Mini](./Home#mini) 版本中均可用。
 
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 

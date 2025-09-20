@@ -38,7 +38,7 @@ The LanguageService object is created by the [Parser.createLanguageService](./Pa
 
 All of the following properties and methods are available in the [Mini](./Home-%28EN%29#mini) version.
 
-🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 # Properties
 

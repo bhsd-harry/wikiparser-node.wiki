@@ -1,3 +1,6 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Properties](#properties)
 	- [indent 🌐](#indent)
@@ -10,6 +13,8 @@
 	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
 
+</details>
+
 # Other Languages
 
 - [English](./ListToken-%28EN%29)
@@ -18,11 +23,14 @@
 
 位于行首的列表。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
 ## indent
+
+<details>
+	<summary>🌐 展开</summary>
 
 *加入的版本：1.16.5*
 
@@ -42,6 +50,8 @@ var {firstChild} = Parser.parse('::a');
 firstChild.indent = 1;
 assert.equal(firstChild, ':');
 ```
+
+</details>
 
 ## dd
 
@@ -111,7 +121,10 @@ assert.ok(firstChild.ol);
 
 ## json
 
-以HTML格式输出。
+<details>
+	<summary>🌐 展开</summary>
+
+将语法树保存为 JSON。
 
 ```js
 // json
@@ -128,6 +141,8 @@ assert.deepStrictEqual(lastChild.json(), {
 	],
 });
 ```
+
+</details>
 
 ## cloneNode
 

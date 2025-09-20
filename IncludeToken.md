@@ -1,19 +1,13 @@
-<details>
-	<summary>目录</summary>
-
 - [简介](#简介)
 - [Properties](#properties)
-	- [name ✅](#name)
-	- [closed ✅](#closed)
-	- [selfClosing ✅](#selfclosing)
+	- [从 TagPairToken 继承的属性](#从-tagpairtoken-继承的属性)
 	- [innerText ✅](#innertext)
-	- [hidden](#hidden)
 - [Methods](#methods)
-	- [lint ✅](#lint)
+	- [从 TagPairToken 继承的方法](#从-tagpairtoken-继承的方法)
 	- [cloneNode](#clonenode)
+	- [lint ✅](#lint)
 	- [removeAttr](#removeattr)
-
-</details>
+	- [setText](#settext)
 
 # Other Languages
 
@@ -21,66 +15,18 @@
 
 # 简介
 
-非嵌入时为被`<includeonly>`和`</includeonly>`包裹的内容，嵌入时为被`<noinclude>`和`</noinclude>`包裹的内容。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
+非嵌入时为被`<includeonly>`和`</includeonly>`包裹的内容，嵌入时为被`<noinclude>`和`</noinclude>`包裹的内容。这个类继承了 [TagPairToken](./TagPairToken) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
-## name
+## 从 [TagPairToken](./TagPairToken) 继承的属性
 
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `string`  
-标签名，只读。
-
-```js
-// name
-var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
-assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert.strictEqual(firstChild.name, 'includeonly');
-```
-
-</details>
-
-## closed
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `boolean`  
-是否闭合。
-
-```js
-// closed
-var {firstChild} = Parser.parse('<includeonly>a');
-assert.equal(firstChild, '<includeonly>a');
-assert.ok(!firstChild.closed);
-firstChild.closed = true;
-assert.equal(firstChild, '<includeonly>a</includeonly>');
-```
-
-</details>
-
-## selfClosing
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `boolean`  
-是否自封闭。
-
-```js
-// selfClosing
-var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
-assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert.ok(!firstChild.selfClosing);
-firstChild.selfClosing = true;
-assert.equal(firstChild, '<includeonly/>');
-```
-
-</details>
+- [closed ✅](./TagPairToken#closed)
+- [name ✅](./TagPairToken#name)
+- [selfClosing ✅](./TagPairToken#selfclosing)
 
 ## innerText
 
@@ -88,42 +34,47 @@ assert.equal(firstChild, '<includeonly/>');
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-内部 wikitext。
-
-```js
-// innerText
-var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
-assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert.strictEqual(firstChild.innerText, 'a');
-```
+标签内的文本内容。
 
 ```js
 // innerText (main)
 var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
 firstChild.innerText = 'b';
 assert.equal(firstChild, '<includeonly>b</includeonly>');
-```
-
-</details>
-
-## hidden
-
-<details>
-	<summary>展开</summary>
-
-**type**: `true`  
-IncludeToken 不可见，只读。
-
-```js
-// hidden (main)
-var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
-assert.equal(firstChild, '<includeonly>a</includeonly>');
-assert.ok(firstChild.hidden);
+firstChild.innerText = undefined;
+assert.equal(firstChild, '<includeonly/>');
 ```
 
 </details>
 
 # Methods
+
+## 从 [TagPairToken](./TagPairToken) 继承的方法
+
+- [print 🌐](./TagPairToken#print)
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode (main)
+var {
+	childNodes: [closed, selfClosing, open],
+} = Parser.parse('<includeonly>a</includeonly><includeonly/><includeonly>b');
+assert.equal(closed, '<includeonly>a</includeonly>');
+assert.equal(selfClosing, '<includeonly/>');
+assert.equal(open, '<includeonly>b');
+assert.deepStrictEqual(closed.cloneNode(), closed);
+assert.deepStrictEqual(selfClosing.cloneNode(), selfClosing);
+assert.deepStrictEqual(open.cloneNode(), open);
+```
+
+</details>
 
 ## lint
 
@@ -179,29 +130,6 @@ assert.deepStrictEqual(include.lint(), [
 
 </details>
 
-## cloneNode
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `this`  
-深拷贝节点。
-
-```js
-// cloneNode (main)
-var {
-	childNodes: [closed, selfClosing, open],
-} = Parser.parse('<includeonly>a</includeonly><includeonly/><includeonly>b');
-assert.equal(closed, '<includeonly>a</includeonly>');
-assert.equal(selfClosing, '<includeonly/>');
-assert.equal(open, '<includeonly>b');
-assert.deepStrictEqual(closed.cloneNode(), closed);
-assert.deepStrictEqual(selfClosing.cloneNode(), selfClosing);
-assert.deepStrictEqual(open.cloneNode(), open);
-```
-
-</details>
-
 ## removeAttr
 
 <details>
@@ -215,6 +143,24 @@ var {firstChild} = Parser.parse('<includeonly name="a">a</includeonly>');
 assert.equal(firstChild, '<includeonly name="a">a</includeonly>');
 firstChild.removeAttr();
 assert.equal(firstChild, '<includeonly>a</includeonly>');
+```
+
+</details>
+
+## setText
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 新文本  
+设置标签内的文本内容。
+
+```js
+// setText (main)
+var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
+assert.equal(firstChild, '<includeonly>a</includeonly>');
+firstChild.setText('b');
+assert.equal(firstChild, '<includeonly>b</includeonly>');
 ```
 
 </details>

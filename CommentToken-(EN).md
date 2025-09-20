@@ -2,10 +2,10 @@
 - [Properties](#properties)
 	- [closed ✅](#closed)
 	- [innerText ✅](#innertext)
-	- [hidden](#hidden)
 - [Methods](#methods)
-	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
+	- [lint ✅](#lint)
+	- [print 🌐](#print)
 
 # Other Languages
 
@@ -13,9 +13,10 @@
 
 # Introduction
 
-HTML comment. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
+HTML comment. This class inherits all the properties and methods of the [NowikiBaseToken](./NowikiBaseToken-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 # Properties
 
@@ -29,11 +30,11 @@ Whether the comment is closed.
 
 ```js
 // closed
-var {firstChild} = Parser.parse('<!--');
-assert.equal(firstChild, '<!--');
+var {firstChild} = Parser.parse('<!-- a');
+assert.equal(firstChild, '<!-- a');
 assert.ok(!firstChild.closed);
 firstChild.closed = true;
-assert.equal(firstChild, '<!---->');
+assert.equal(firstChild, '<!-- a-->');
 ```
 
 </details>
@@ -48,9 +49,9 @@ The text content of the comment.
 
 ```js
 // innerText
-var {firstChild} = Parser.parse('<!--a-->');
-assert.equal(firstChild, '<!--a-->');
-assert.strictEqual(firstChild.innerText, 'a');
+var {firstChild} = Parser.parse('<!-- a -->');
+assert.equal(firstChild, '<!-- a -->');
+assert.strictEqual(firstChild.innerText, ' a ');
 ```
 
 ```js
@@ -62,24 +63,26 @@ assert.equal(firstChild, '<!--b-->');
 
 </details>
 
-## hidden
+# Methods
+
+## cloneNode
 
 <details>
 	<summary>Expand</summary>
 
-**type**: `true`  
-CommentToken is invisible, read-only.
+**returns**: `this`  
+Deep clone the node.
 
 ```js
-// hidden (main)
-var {firstChild} = Parser.parse('<!--a-->');
+// cloneNode (main)
+var {firstChild, lastChild} = Parser.parse('<!--a--><!--b');
 assert.equal(firstChild, '<!--a-->');
-assert.ok(firstChild.hidden);
+assert.equal(lastChild, '<!--b');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 ```
 
 </details>
-
-# Methods
 
 ## lint
 
@@ -117,25 +120,27 @@ assert.deepStrictEqual(firstChild.lint(), [
 
 </details>
 
-## cloneNode
+## print
 
 <details>
-	<summary>Expand</summary>
+	<summary>🌐 Expand</summary>
 
-**returns**: `this`  
-Deep clone the node.
+**returns**: `string`  
+Output in HTML format.
 
 ```js
-// cloneNode (main)
-var {firstChild, lastChild} = Parser.parse('<!--a--><!--b'),
-	closed = firstChild.cloneNode(),
-	open = lastChild.cloneNode();
-assert.equal(firstChild, '<!--a-->');
-assert.equal(closed, '<!--a-->');
-assert.equal(lastChild, '<!--b');
-assert.equal(open, '<!--b');
-assert.deepStrictEqual(closed, firstChild);
-assert.deepStrictEqual(open, lastChild);
+// print
+var {firstChild, lastChild} = Parser.parse('<!-- a --><!-- b');
+assert.equal(firstChild, '<!-- a -->');
+assert.equal(lastChild, '<!-- b');
+assert.strictEqual(
+	firstChild.print(),
+	'<span class="wpb-comment">&lt;!-- a --&gt;</span>',
+);
+assert.strictEqual(
+	lastChild.print(),
+	'<span class="wpb-comment">&lt;!-- b</span>',
+);
 ```
 
 </details>

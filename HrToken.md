@@ -17,6 +17,9 @@
 
 ## cloneNode
 
+<details>
+	<summary>展开</summary>
+
 **returns**: `this`  
 深拷贝节点。
 
@@ -27,7 +30,12 @@ assert.equal(firstChild, '----');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
+</details>
+
 ## toHtml
+
+<details>
+	<summary>展开</summary>
 
 *加入的版本：1.10.0*
 
@@ -39,3 +47,5 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 var {firstChild} = Parser.parse('----');
 assert.strictEqual(firstChild.toHtml(), '<hr>');
 ```
+
+</details>

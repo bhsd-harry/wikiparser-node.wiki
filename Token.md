@@ -36,7 +36,7 @@
 
 这是所有特定维基语法对应[节点](./Tokens)的父类。Token 类的父类 [AstElement](./AstElement) 是仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的。本页面仅介绍 Token 类新增的属性和方法。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
@@ -98,7 +98,7 @@ assert.strictEqual(Parser.parse('').type, 'root');
 
 ## 从 [AstElement](./AstElement) 继承的方法
 
-- [append](./AstElement#append)
+- [append ✅](./AstElement#append)
 - [caretPositionFromIndex ✅](./AstElement#caretpositionfromindex)
 - [caretPositionFromPoint](./AstElement#caretpositionfrompoint)
 - [closest ✅](./AstElement#closest)
@@ -110,7 +110,7 @@ assert.strictEqual(Parser.parse('').type, 'root');
 - [getElementByTypes](./AstElement#getelementbytypes)
 - [getElementsByClassName](./AstElement#getelementsbyclassname)
 - [getElementsByTagName](./AstElement#getelementsbytagname)
-- [insertAt](./AstElement#insertat)
+- [insertAt ✅](./AstElement#insertat)
 - [insertBefore](./AstElement#insertbefore)
 - [json 🌐](./AstElement#json)
 - [lint ✅](./AstElement#lint)
@@ -120,10 +120,10 @@ assert.strictEqual(Parser.parse('').type, 'root');
 - [print 🌐](./AstElement#print)
 - [querySelector ✅](./AstElement#queryselector)
 - [querySelectorAll ✅](./AstElement#queryselectorall)
-- [removeAt](./AstElement#removeat)
+- [removeAt ✅](./AstElement#removeat)
 - [removeChild](./AstElement#removechild)
 - [replaceChildren](./AstElement#replacechildren)
-- [setText](./AstElement#settext)
+- [setText ✅](./AstElement#settext)
 - [text ✅](./AstElement#text)
 
 ## 从 [AstNode](./AstNode) 继承的方法
@@ -487,93 +487,90 @@ assert.strictEqual(
 // buildLists (main)
 var root = Parser.parse(';*#;a:b:c');
 root.buildLists();
-assert.deepStrictEqual(
-	root.json(),
-	{
-		range: [0, 9],
-		type: 'root',
-		childNodes: [
-			{
-				range: [0, 3],
-				type: 'list',
-				childNodes: [
-					{
-						range: [0, 3],
-						data: ';*#',
-					},
-				],
-			},
-			{
-				range: [3, 7],
-				type: 'list-range',
-				childNodes: [
-					{
-						range: [3, 4],
-						type: 'list',
-						childNodes: [
-							{
-								range: [3, 4],
-								data: ';',
-							},
-						],
-					},
-					{
-						range: [4, 5],
-						type: 'list-range',
-						childNodes: [
-							{
-								range: [4, 5],
-								data: 'a',
-							},
-						],
-					},
-					{
-						range: [5, 6],
-						type: 'dd',
-						indent: 1,
-						childNodes: [
-							{
-								range: [5, 6],
-								data: ':',
-							},
-						],
-					},
-					{
-						range: [6, 7],
-						type: 'list-range',
-						childNodes: [
-							{
-								range: [6, 7],
-								data: 'b',
-							},
-						],
-					},
-				],
-			},
-			{
-				range: [7, 8],
-				type: 'dd',
-				indent: 1,
-				childNodes: [
-					{
-						range: [7, 8],
-						data: ':',
-					},
-				],
-			},
-			{
-				range: [8, 9],
-				type: 'list-range',
-				childNodes: [
-					{
-						range: [8, 9],
-						data: 'c',
-					},
-				],
-			},
-		],
-	},
-);
+assert.deepStrictEqual(root.json(), {
+	range: [0, 9],
+	type: 'root',
+	childNodes: [
+		{
+			range: [0, 3],
+			type: 'list',
+			childNodes: [
+				{
+					range: [0, 3],
+					data: ';*#',
+				},
+			],
+		},
+		{
+			range: [3, 7],
+			type: 'list-range',
+			childNodes: [
+				{
+					range: [3, 4],
+					type: 'list',
+					childNodes: [
+						{
+							range: [3, 4],
+							data: ';',
+						},
+					],
+				},
+				{
+					range: [4, 5],
+					type: 'list-range',
+					childNodes: [
+						{
+							range: [4, 5],
+							data: 'a',
+						},
+					],
+				},
+				{
+					range: [5, 6],
+					type: 'dd',
+					indent: 1,
+					childNodes: [
+						{
+							range: [5, 6],
+							data: ':',
+						},
+					],
+				},
+				{
+					range: [6, 7],
+					type: 'list-range',
+					childNodes: [
+						{
+							range: [6, 7],
+							data: 'b',
+						},
+					],
+				},
+			],
+		},
+		{
+			range: [7, 8],
+			type: 'dd',
+			indent: 1,
+			childNodes: [
+				{
+					range: [7, 8],
+					data: ':',
+				},
+			],
+		},
+		{
+			range: [8, 9],
+			type: 'list-range',
+			childNodes: [
+				{
+					range: [8, 9],
+					data: 'c',
+				},
+			],
+		},
+	],
+});
 ```
 
 </details>

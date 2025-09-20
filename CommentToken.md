@@ -2,10 +2,10 @@
 - [Properties](#properties)
 	- [closed ✅](#closed)
 	- [innerText ✅](#innertext)
-	- [hidden](#hidden)
 - [Methods](#methods)
-	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
+	- [lint ✅](#lint)
+	- [print 🌐](#print)
 
 # Other Languages
 
@@ -13,9 +13,10 @@
 
 # 简介
 
-HTML 注释。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
+HTML 注释。这个类继承了 [NowikiBaseToken](./NowikiBaseToken) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
@@ -29,11 +30,11 @@ HTML 注释。这个类继承了 [Token](./Token) 类的全部属性和方法，
 
 ```js
 // closed
-var {firstChild} = Parser.parse('<!--');
-assert.equal(firstChild, '<!--');
+var {firstChild} = Parser.parse('<!-- a');
+assert.equal(firstChild, '<!-- a');
 assert.ok(!firstChild.closed);
 firstChild.closed = true;
-assert.equal(firstChild, '<!---->');
+assert.equal(firstChild, '<!-- a-->');
 ```
 
 </details>
@@ -48,9 +49,9 @@ assert.equal(firstChild, '<!---->');
 
 ```js
 // innerText
-var {firstChild} = Parser.parse('<!--a-->');
-assert.equal(firstChild, '<!--a-->');
-assert.strictEqual(firstChild.innerText, 'a');
+var {firstChild} = Parser.parse('<!-- a -->');
+assert.equal(firstChild, '<!-- a -->');
+assert.strictEqual(firstChild.innerText, ' a ');
 ```
 
 ```js
@@ -62,24 +63,26 @@ assert.equal(firstChild, '<!--b-->');
 
 </details>
 
-## hidden
+# Methods
+
+## cloneNode
 
 <details>
 	<summary>展开</summary>
 
-**type**: `true`  
-CommentToken 不可见，只读。
+**returns**: `this`  
+深拷贝节点。
 
 ```js
-// hidden (main)
-var {firstChild} = Parser.parse('<!--a-->');
+// cloneNode (main)
+var {firstChild, lastChild} = Parser.parse('<!--a--><!--b');
 assert.equal(firstChild, '<!--a-->');
-assert.ok(firstChild.hidden);
+assert.equal(lastChild, '<!--b');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 ```
 
 </details>
-
-# Methods
 
 ## lint
 
@@ -117,25 +120,27 @@ assert.deepStrictEqual(firstChild.lint(), [
 
 </details>
 
-## cloneNode
+## print
 
 <details>
-	<summary>展开</summary>
+	<summary>🌐 展开</summary>
 
-**returns**: `this`  
-深拷贝节点。
+**returns**: `string`  
+以HTML格式输出。
 
 ```js
-// cloneNode (main)
-var {firstChild, lastChild} = Parser.parse('<!--a--><!--b'),
-	closed = firstChild.cloneNode(),
-	open = lastChild.cloneNode();
-assert.equal(firstChild, '<!--a-->');
-assert.equal(closed, '<!--a-->');
-assert.equal(lastChild, '<!--b');
-assert.equal(open, '<!--b');
-assert.deepStrictEqual(closed, firstChild);
-assert.deepStrictEqual(open, lastChild);
+// print
+var {firstChild, lastChild} = Parser.parse('<!-- a --><!-- b');
+assert.equal(firstChild, '<!-- a -->');
+assert.equal(lastChild, '<!-- b');
+assert.strictEqual(
+	firstChild.print(),
+	'<span class="wpb-comment">&lt;!-- a --&gt;</span>',
+);
+assert.strictEqual(
+	lastChild.print(),
+	'<span class="wpb-comment">&lt;!-- b</span>',
+);
 ```
 
 </details>

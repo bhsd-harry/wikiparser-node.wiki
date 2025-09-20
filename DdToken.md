@@ -12,11 +12,14 @@
 
 与`;`位于同一行的`:`。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
 ## indent
+
+<details>
+	<summary>🌐 展开</summary>
 
 **type**: `number`  
 缩进数。
@@ -35,9 +38,14 @@ lastChild.indent = 1;
 assert.equal(lastChild, ':');
 ```
 
+</details>
+
 # Methods
 
 ## cloneNode
+
+<details>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -48,3 +56,5 @@ var {lastElementChild} = Parser.parse(';a::');
 assert.equal(lastElementChild, ':');
 assert.deepStrictEqual(lastElementChild.cloneNode(), lastElementChild);
 ```
+
+</details>

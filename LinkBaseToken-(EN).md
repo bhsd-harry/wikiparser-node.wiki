@@ -28,7 +28,7 @@
 The parent class of [CategoryToken](./CategoryToken-%28EN%29), [FileToken](./FileToken-%28EN%29), [LinkToken](./LinkToken-%28EN%29) and [RedirectTargetToken](./RedirectTargetToken-%28EN%29). This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
-🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 # Properties
 
@@ -38,6 +38,7 @@ The parent class of [CategoryToken](./CategoryToken-%28EN%29), [FileToken](./Fil
 	<summary>🌐 Expand</summary>
 
 **type**: `string`  
+Fragment (anchor) of the target page.
 
 ```js
 // fragment (print)

@@ -19,6 +19,9 @@
 
 ## noConvert
 
+<details>
+	<summary>展开</summary>
+
 **type**: `boolean`  
 是否不转换，只读。
 
@@ -28,9 +31,14 @@ var {firstChild} = Parser.parse('-{x}-');
 assert.ok(firstChild.noConvert);
 ```
 
+</details>
+
 # Methods
 
 ## cloneNode
+
+<details>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -41,7 +49,12 @@ var {firstChild} = Parser.parse('-{}-');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
+</details>
+
 ## toHtml
+
+<details>
+	<summary>展开</summary>
 
 *加入的版本：1.10.0*
 
@@ -60,3 +73,5 @@ assert.strictEqual(firstChild.toHtml(), ' a ; zh-cn : b ');
 ({firstChild} = Parser.parse('-{H|a}-'));
 assert.strictEqual(firstChild.toHtml(), '');
 ```
+
+</details>

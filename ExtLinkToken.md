@@ -20,6 +20,9 @@
 
 ## innerText
 
+<details>
+	<summary>展开</summary>
+
 **type**: `string`  
 链接显示文字。
 
@@ -34,9 +37,14 @@ firstChild.innerText = 'a';
 assert.equal(firstChild, '[//a a]');
 ```
 
+</details>
+
 # Methods
 
 ## cloneNode
+
+<details>
+	<summary>展开</summary>
 
 **returns**: `this`  
 深拷贝节点。
@@ -47,7 +55,12 @@ var {firstChild} = Parser.parse('[//a b]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
+</details>
+
 ## setLinkText
+
+<details>
+	<summary>展开</summary>
 
 **param**: `string` 链接显示文字  
 设置链接显示文字。
@@ -59,7 +72,12 @@ firstChild.setLinkText('a');
 assert.equal(firstChild, '[//a a]');
 ```
 
+</details>
+
 ## toHtml
+
+<details>
+	<summary>展开</summary>
 
 *加入的版本：1.10.0*
 
@@ -81,3 +99,5 @@ assert.strictEqual(
 	'<a rel="nofollow" class="external" href="https://a/"></a>',
 );
 ```
+
+</details>

@@ -25,7 +25,7 @@
 表格单元格。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
@@ -63,6 +63,7 @@ assert.equal(th, '\n|');
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
+单元格的跨行数。
 
 ```js
 // rowspan
@@ -86,6 +87,7 @@ assert.equal(td, '\n|rowspan="2"|');
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
+单元格的跨列数。
 
 ```js
 // colspan
@@ -163,7 +165,7 @@ assert.deepStrictEqual(td.lint(), [
 <details>
 	<summary>🌐 展开</summary>
 
-以HTML格式输出。
+将语法树保存为 JSON。
 
 ```js
 // json

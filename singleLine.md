@@ -10,13 +10,14 @@ class S {
 		return 'a\nb\nc';
 	}
 }
-SingleLineToken = singleLine()(S);
+SingleLineToken = singleLine(S);
 token = new SingleLineToken();
 assert.strictEqual(token.toString(), 'a b c');
 class T {
+	parentNode = {name: 'inputbox'};
 	childNodes = [new S(), token];
 }
-SingleLineToken = singleLine(false)(T);
+SingleLineToken = singleLine(T);
 token = new SingleLineToken();
 assert.strictEqual(token.toString(), 'a\nb\nca b c');
 ```
@@ -30,7 +31,7 @@ class S {
 		return 'a\nb\nc';
 	}
 }
-SingleLineToken = singleLine()(S);
+SingleLineToken = singleLine(S);
 token = new SingleLineToken();
 assert.strictEqual(token.text(), 'a b c');
 ```

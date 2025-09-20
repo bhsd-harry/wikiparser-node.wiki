@@ -20,6 +20,9 @@ All of the following properties and methods are not available in the [Mini](./Ho
 
 ## innerText
 
+<details>
+	<summary>Expand</summary>
+
 **type**: `string`  
 Display text of the external link.
 
@@ -34,9 +37,14 @@ firstChild.innerText = 'a';
 assert.equal(firstChild, '[//a a]');
 ```
 
+</details>
+
 # Methods
 
 ## cloneNode
+
+<details>
+	<summary>Expand</summary>
 
 **returns**: `this`  
 Deep clone the node.
@@ -47,7 +55,12 @@ var {firstChild} = Parser.parse('[//a b]');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
+</details>
+
 ## setLinkText
+
+<details>
+	<summary>Expand</summary>
 
 **param**: `string` display text  
 Set the display text of the external link.
@@ -59,7 +72,12 @@ firstChild.setLinkText('a');
 assert.equal(firstChild, '[//a a]');
 ```
 
+</details>
+
 ## toHtml
+
+<details>
+	<summary>Expand</summary>
 
 *version added: 1.10.0*
 
@@ -81,3 +99,5 @@ assert.strictEqual(
 	'<a rel="nofollow" class="external" href="https://a/"></a>',
 );
 ```
+
+</details>

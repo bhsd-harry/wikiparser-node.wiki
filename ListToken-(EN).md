@@ -1,3 +1,6 @@
+<details>
+	<summary>Table of Contents</summary>
+
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [indent 🌐](#indent)
@@ -10,6 +13,8 @@
 	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
 
+</details>
+
 # Other Languages
 
 - [简体中文](./ListToken)
@@ -18,11 +23,14 @@
 
 List at the start of the line. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 # Properties
 
 ## indent
+
+<details>
+	<summary>🌐 Expand</summary>
 
 *version added: 1.16.5*
 
@@ -42,6 +50,8 @@ var {firstChild} = Parser.parse('::a');
 firstChild.indent = 1;
 assert.equal(firstChild, ':');
 ```
+
+</details>
 
 ## dd
 
@@ -111,6 +121,9 @@ assert.ok(firstChild.ol);
 
 ## json
 
+<details>
+	<summary>🌐 Expand</summary>
+
 Save the syntax tree as JSON.
 
 ```js
@@ -128,6 +141,8 @@ assert.deepStrictEqual(lastChild.json(), {
 	],
 });
 ```
+
+</details>
 
 ## cloneNode
 

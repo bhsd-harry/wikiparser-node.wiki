@@ -38,7 +38,7 @@
 文件。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法，这里不再列出。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
@@ -408,7 +408,7 @@ assert.strictEqual(firstChild.getValue('caption'), 'c');
 <details>
 	<summary>🌐 展开</summary>
 
-以HTML格式输出。
+将语法树保存为 JSON。
 
 ```js
 // json

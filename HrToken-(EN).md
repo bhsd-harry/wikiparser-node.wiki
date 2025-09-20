@@ -17,6 +17,9 @@ All of the following properties and methods are not available in the [Mini](./Ho
 
 ## cloneNode
 
+<details>
+	<summary>Expand</summary>
+
 **returns**: `this`  
 Deep clone the node.
 
@@ -27,7 +30,12 @@ assert.equal(firstChild, '----');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
+</details>
+
 ## toHtml
+
+<details>
+	<summary>Expand</summary>
 
 *version added: 1.10.0*
 
@@ -39,3 +47,5 @@ Convert to HTML.
 var {firstChild} = Parser.parse('----');
 assert.strictEqual(firstChild.toHtml(), '<hr>');
 ```
+
+</details>

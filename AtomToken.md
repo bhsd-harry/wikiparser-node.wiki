@@ -12,7 +12,7 @@
 
 这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
@@ -64,12 +64,6 @@ assert.strictEqual(previousSibling.type, 'invoke-module');
 ({firstChild: {firstChild}} = Parser.parse('[[link]]'));
 assert.equal(firstChild, 'link');
 assert.strictEqual(firstChild.type, 'link-target');
-
-({
-	firstChild: {lastChild: {firstChild}},
-} = Parser.parse('<inputbox>break=no</inputbox>'));
-assert.equal(firstChild, 'break=no');
-assert.strictEqual(firstChild.type, 'param-line');
 
 firstChild.type = 'arg-name';
 assert.strictEqual(firstChild.type, 'arg-name');

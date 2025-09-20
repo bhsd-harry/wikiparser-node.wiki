@@ -17,7 +17,7 @@
 单引号（斜体或粗体）。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
@@ -141,7 +141,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 <details>
 	<summary>🌐 展开</summary>
 
-以HTML格式输出。
+将语法树保存为 JSON。
 
 ```js
 // json

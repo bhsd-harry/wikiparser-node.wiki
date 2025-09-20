@@ -26,7 +26,7 @@
 
 A single conversion rule. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 # Properties
 
