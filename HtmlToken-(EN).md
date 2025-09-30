@@ -138,7 +138,7 @@ assert.deepStrictEqual(h1.lint(), [
 	},
 	{
 		rule: 'unmatched-tag',
-		severity: 'warning',
+		severity: 'error',
 		message: 'invalid self-closing tag',
 		startLine: 0,
 		startCol: 0,
@@ -163,7 +163,7 @@ assert.deepStrictEqual(h1.lint(), [
 assert.deepStrictEqual(li.lint(), [
 	{
 		rule: 'unmatched-tag',
-		severity: 'warning',
+		severity: 'error',
 		message: 'tag that is both closing and self-closing',
 		startLine: 0,
 		startCol: 5,
@@ -270,7 +270,7 @@ assert.deepStrictEqual(wbr.lint(), [
 	},
 	{
 		rule: 'unmatched-tag',
-		severity: 'warning',
+		severity: 'error',
 		message: 'tag that is both closing and self-closing',
 		startLine: 1,
 		startCol: 2,

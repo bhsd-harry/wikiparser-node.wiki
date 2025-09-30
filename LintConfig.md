@@ -108,7 +108,7 @@ assert.deepStrictEqual(
 // fix
 var error = {
 	rule: 'unmatched-tag',
-	severity: 'warning',
+	severity: 'error',
 	message: 'tag that is both closing and self-closing',
 	startLine: 0,
 	startCol: 0,

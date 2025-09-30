@@ -6,7 +6,7 @@
 
 ### both
 
-This option can be configured to specify the severity of HTML tags that are both closing and self-closing.
+❌ By default, this rule reports HTML tags that are both closing and self-closing as errors. This can be configured by providing a `both` option with a severity value.
 
 Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "both": 2 } ] }`:
 
@@ -86,7 +86,7 @@ Examples of **correct** code for `{ "unmatched-tag": [ 2, { "opening": 0 } ] }`:
 
 ### selfClosing
 
-This option can be configured to specify the severity of invalid self-closing HTML tags. See also: [Help:Lint errors/self-closed-tag](https://www.mediawiki.org/wiki/Help:Lint_errors/self-closed-tag).
+❌ By default, this rule reports invalid self-closing HTML tags as errors. This can be configured by providing a `selfClosing` option with a severity value. See also: [Help:Lint errors/self-closed-tag](https://www.mediawiki.org/wiki/Help:Lint_errors/self-closed-tag).
 
 Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "selfClosing": 2 } ] }`:
 
