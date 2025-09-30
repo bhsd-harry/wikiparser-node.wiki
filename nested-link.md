@@ -37,3 +37,27 @@ Examples of **correct** code for `{ "nested-link": [ 2, { "file": 0 } ] }`:
 ```
 [//example.com [[File:Example.jpg|link=Foo]]Bar]
 ```
+
+### ref
+
+This rule also reports `<ref>` tags inside internal or external links. This behavior can be configured by providing a `ref` option with a severity value.
+
+Examples of **incorrect** code for `{ "nested-link": [ 0, { "ref": 2 } ] }`:
+
+```
+[[Foo|<ref name=Bar/>]]
+```
+
+```
+[//example.com <ref>Foo</ref>]
+```
+
+Examples of **correct** code for `{ "nested-link": [ 2, { "ref": 0 } ] }`:
+
+```
+[[Foo|<ref name=Bar/>]]
+```
+
+```
+[//example.com <ref>Foo</ref>]
+```

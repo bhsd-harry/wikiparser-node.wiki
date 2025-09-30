@@ -553,7 +553,7 @@ Compute the code action to fix all diagnostics of a given rule.
 					start: {line: 0, character: 0},
 					end: {line: 0, character: 5},
 				},
-				severity: 2,
+				severity: 1,
 				source: 'WikiLint',
 				code: 'unmatched-tag',
 				message: 'tag that is both closing and self-closing',

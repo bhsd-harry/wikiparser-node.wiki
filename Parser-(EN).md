@@ -205,6 +205,7 @@ assert.deepStrictEqual(
 		'invalid-imagemap',
 		'invalid-invoke',
 		'invalid-isbn',
+		'invalid-url',
 		'lonely-apos',
 		'lonely-bracket',
 		'lonely-http',

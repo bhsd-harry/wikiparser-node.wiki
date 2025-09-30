@@ -145,6 +145,10 @@ Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "unknownImageParame
 [[File:Foo.jpg|{{Bar}}|Baz]]
 ```
 
+```wikitext
+[[File:Foo.jpg|link=//{{Bar}}|Baz]]
+```
+
 Examples of **correct** code for `{ "no-duplicate": [ 2, { "unknownImageParameter": 0 } ] }`:
 
 ```wikitext
@@ -153,4 +157,8 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "unknownImageParamete
 
 ```wikitext
 [[File:Foo.jpg|{{Bar}}|Baz]]
+```
+
+```wikitext
+[[File:Foo.jpg|link=//{{Bar}}|Baz]]
 ```
