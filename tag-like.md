@@ -1,8 +1,6 @@
-# tag-like
-
 ❌ By default, this rule reports plain-text `<` that looks like HTML or extension tags as errors.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "tag-like": 2 }`:
 
@@ -24,9 +22,9 @@ Examples of **correct** code for `{ "tag-like": 2 }`:
 <text>
 ```
 
-## Options
+# Options
 
-### disallowed
+## disallowed
 
 ⚠️ By default, this rule reports disallowed HTML tags as warnings. This can be configured by providing a `disallowed` option with a severity value.
 
@@ -42,7 +40,7 @@ Examples of **correct** code for `{ "tag-like": [ 2, { "disallowed": 0 } ] }`:
 <a>
 ```
 
-### invalid
+## invalid
 
 ⚠️ By default, this rule reports invalid tag syntax as warnings. This can be configured by providing a `invalid` option with a severity value.
 
@@ -66,7 +64,7 @@ Examples of **correct** code for `{ "tag-like": [ 2, { "invalid": 0 } ] }`:
 <br|>
 ```
 
-### Tag name
+## Tag name
 
 This rule can be configured for specific or custom tags by providing an object with the tag name as the key and the severity as the value. This option is useful for reporting deprecated extension tags.
 

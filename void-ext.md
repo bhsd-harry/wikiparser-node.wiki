@@ -1,8 +1,6 @@
-# void-ext
-
 ❌ By default, this rule reports void extension tags (e.g., [`<templatestyles>`](https://www.mediawiki.org/wiki/Extension:TemplateStyles) and [`<section>`](https://www.mediawiki.org/wiki/Extension:Labeled_Section_Transclusion)) containing content as errors.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "void-ext": 2 }`:
 
@@ -16,9 +14,9 @@ Examples of **correct** code for `{ "void-ext": 2 }`:
 <languages></languages>
 ```
 
-## Options
+# Options
 
-### Extension tag name
+## Extension tag name
 
 This rule can be configured for specific extension tags by providing an object with the tag name as the key and the severity as the value.
 

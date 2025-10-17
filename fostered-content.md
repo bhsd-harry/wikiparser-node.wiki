@@ -1,8 +1,6 @@
-# fostered-content
-
 ⚠️ By default, this rule reports fostered table content as warnings. See also: [Help:Lint errors/fostered](https://www.mediawiki.org/wiki/Help:Lint_errors/fostered).
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "fostered-content": 2 }`:
 
@@ -12,9 +10,9 @@ Foo
 |}
 ```
 
-## Options
+# Options
 
-### transclusion
+## transclusion
 
 This option can be configured to specify the severity of fostered table content starting with a template or a magic word.
 

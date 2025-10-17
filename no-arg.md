@@ -1,8 +1,6 @@
-# no-arg
-
 ⚠️ By default, this rule reports template arguments in a non-template context as warnings.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "no-arg": 2 }`:
 

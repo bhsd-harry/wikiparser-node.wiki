@@ -1,8 +1,6 @@
-# unclosed-comment
-
 ⚠️ By default, this rule reports unclosed HTML comments as warnings.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "unclosed-comment": 2 }`:
 
@@ -10,9 +8,9 @@ Examples of **incorrect** code for `{ "unclosed-comment": 2 }`:
 <!-- Foo
 ```
 
-## Options
+# Options
 
-### include
+## include
 
 By default, this rule also checks for unclosed `<includeonly>` tags. You can configure this behavior by providing an `include` option.
 

@@ -1,8 +1,6 @@
-# lonely-bracket
-
 ⚠️ By default, this rule reports plain-text square brackets or curly braces as warnings.
 
-## Examples
+# Examples
 
 Examples of **correct** code for `{ "lonely-bracket": 2 }`:
 
@@ -18,9 +16,9 @@ Examples of **correct** code for `{ "lonely-bracket": 2 }`:
 [http://example.com [F<nowiki>]</nowiki>oo]
 ```
 
-## Options
+# Options
 
-### converter
+## converter
 
 This option can be configured to specify the severity of `-{` or `}-` if language conversion is enabled.
 
@@ -44,7 +42,7 @@ Examples of **correct** code for `{ "lonely-bracket": [ 2, { "converter": 0 } ] 
 }-
 ```
 
-### double
+## double
 
 This option can be configured to specify the severity of double square brackets or curly braces.
 
@@ -100,7 +98,7 @@ Examples of **correct** code for `{ "lonely-bracket": [ 2, { "double": 0 } ] }`:
 {{Foo}}}
 ```
 
-### extLink
+## extLink
 
 ❌ By default, this rule reports plain-text `[` or `]` that may be part of a broken external link syntax as errors. This can be configured by providing a `extLink` option with a severity value.
 
@@ -132,7 +130,7 @@ http://example.com Foo]
 [Foo https://example.com]
 ```
 
-### single
+## single
 
 This option can be configured to specify the severity of single square brackets or curly braces.
 

@@ -1,8 +1,6 @@
-# format-leakage
-
 ⚠️ By default, this rule reports format leakage in the TOC because of unclosed apostrophes or formatting tags in the header as warnings.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "format-leakage": 2 }`:
 
@@ -14,9 +12,9 @@ Examples of **incorrect** code for `{ "format-leakage": 2 }`:
 ==<s>Foo==
 ```
 
-## Options
+# Options
 
-### apostrophe
+## apostrophe
 
 This option can be configured to specify the severity of unclosed apostrophes in the header. See also: [Help:Lint errors/unclosed-quotes-in-heading](https://www.mediawiki.org/wiki/Help:Lint_errors/unclosed-quotes-in-heading).
 
@@ -32,7 +30,7 @@ Examples of **correct** code for `{ "format-leakage": [ 2, { "apostrophe": 0 } ]
 ==''Foo==
 ```
 
-### tag name
+## tag name
 
 This rule can be configured for specific formatting HTML tags by providing an object with the tag name as the key and the severity as the value. See also: [Help:Lint errors/missing-end-tag-in-heading](https://www.mediawiki.org/wiki/Help:Lint_errors/missing-end-tag-in-heading).
 

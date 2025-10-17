@@ -1,8 +1,6 @@
-# bold-header
-
 ⚠️ By default, this rule reports bolding in section headers as warnings.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "bold-header": 2 }`:
 
@@ -24,9 +22,9 @@ Examples of **correct** code for `{ "bold-header": 2 }`:
 ==Foo<ref><strong>Bar</strong></ref>==
 ```
 
-## Options
+# Options
 
-### tag name
+## tag name
 
 This rule can be configured for specific HTML tags (`<b>` and `<strong>`) by providing an object with the tag name as the key and the severity as the value.
 

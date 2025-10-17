@@ -1,8 +1,6 @@
-# unterminated-url
-
 ⚠️ By default, this rule reports URLs containing `|` or full-width punctuations as warnings.
 
-## Examples
+# Examples
 
 Examples of **correct** code for `{ "unterminated-url": 2 }`:
 
@@ -14,9 +12,9 @@ Examples of **correct** code for `{ "unterminated-url": 2 }`:
 https://example.com|Example
 ```
 
-## Options
+# Options
 
-### pipe
+## pipe
 
 This option can be configured to specify the severity of URLs containing `|`.
 
@@ -32,7 +30,7 @@ Examples of **correct** code for `{ "unterminated-url": [ 2, { "pipe": 0 } ] }`:
 [//example.com|Example]
 ```
 
-### punctuation
+## punctuation
 
 This option can be configured to specify the severity of URLs containing full-width punctuations.
 

@@ -1,8 +1,6 @@
-# lonely-http
-
 ⚠️ By default, this rule reports plain-text `http://` or `https://` as warnings.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "lonely-http": 2 }`:
 
@@ -16,9 +14,9 @@ Examples of **correct** code for `{ "lonely-http": 2 }`:
 [[Special:BookSources/1234567890|ISBN 1234567890]]
 ```
 
-## Options
+# Options
 
-### ISBN
+## ISBN
 
 This option can be configured to specify the severity of plain-text `ISBN`.
 
@@ -34,7 +32,7 @@ Examples of **correct** code for `{ "lonely-http": [ 2, { "ISBN": 0 } ] }`:
 ISBN:1234567890
 ```
 
-### PMID
+## PMID
 
 This option can be configured to specify the severity of plain-text `PMID`.
 
@@ -50,7 +48,7 @@ Examples of **correct** code for `{ "lonely-http": [ 2, { "PMID": 0 } ] }`:
 PMID:1234567890
 ```
 
-### RFC
+## RFC
 
 This option can be configured to specify the severity of plain-text `RFC`.
 

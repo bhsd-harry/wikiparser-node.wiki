@@ -1,8 +1,6 @@
-# insecure-style
-
 ❌ By default, this rule reports insecure inline styles as errors.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "insecure-style": 2 }`:
 

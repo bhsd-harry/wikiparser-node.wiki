@@ -1,8 +1,6 @@
-# illegal-attr
-
 ❌ By default, this rule reports illegal attributes of extension tags and HTML tags as errors.
 
-## Examples
+# Examples
 
 Examples of **correct** code for `{ "illegal-attr": 2 }`:
 
@@ -30,9 +28,9 @@ Examples of **correct** code for `{ "illegal-attr": 2 }`:
 <link itemprop="url" href="https://example.com">
 ```
 
-## Options
+# Options
 
-### tabindex
+## tabindex
 
 This option can be configured to specify the severity of an non-zero tabindex.
 
@@ -48,7 +46,7 @@ Examples of **correct** code for `{ "illegal-attr": [ 2, { "tabindex": 0 } ] }`:
 <br tabindex="1">
 ```
 
-### unknown
+## unknown
 
 This option can be configured to specify the severity of unknown attribute names.
 
@@ -104,7 +102,7 @@ Examples of **correct** code for `{ "illegal-attr": [ 2, { "unknown": 0 } ] }`:
 <div itemtype="https://schema.org/Product"></div>
 ```
 
-### value
+## value
 
 This option can be configured to specify the severity of invalid attribute values.
 

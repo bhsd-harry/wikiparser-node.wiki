@@ -1,8 +1,6 @@
-# no-duplicate
-
 ❌ By default, this rule reports duplicate attributes, categories, templates parameters, etc. as errors.
 
-## Examples
+# Examples
 
 Examples of **correct** code for `{ "no-duplicate": 2 }`:
 
@@ -15,9 +13,9 @@ Examples of **correct** code for `{ "no-duplicate": 2 }`:
 {{Foo|bar=<ref name="1">1</ref>|bar=<ref name="2">2</ref>}}
 ```
 
-## Options
+# Options
 
-### attribute
+## attribute
 
 This option can be configured to specify the severity of duplicate attributes.
 
@@ -33,7 +31,7 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "attribute": 0 } ] }`
 <br id=foo id=bar>
 ```
 
-### category
+## category
 
 ⚠️ By default, this rule reports duplicate categories as warnings. This can be configured by providing a `category` option with a severity value.
 
@@ -51,7 +49,7 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "category": 0 } ] }`:
 [[Category:Foo]]
 ```
 
-### id
+## id
 
 ⚠️ By default, this rule reports duplicate HTML ids as warnings. This can be configured by providing a `id` option with a severity value. See also: [Help:Lint errors/duplicate-ids](https://www.mediawiki.org/wiki/Help:Lint_errors/duplicate-ids).
 
@@ -67,7 +65,7 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "id": 0 } ] }`:
 <br id="foo"><br id="foo">
 ```
 
-### imageParameter
+## imageParameter
 
 This option can be configured to specify the severity of duplicate image parameters. See also: [Help:Lint errors/bogus-image-options](https://www.mediawiki.org/wiki/Help:Lint_errors/bogus-image-options).
 
@@ -115,7 +113,7 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "imageParameter": 0 }
 [[File:Foo.jpg|top|middle]]
 ```
 
-### parameter
+## parameter
 
 This option can be configured to specify the severity of duplicate template parameters.
 
@@ -131,7 +129,7 @@ Examples of **correct** code for `{ "no-duplicate": [ 2, { "parameter": 0 } ] }`
 {{Foo|bar=1|bar=2}}
 ```
 
-### unknownImageParameter
+## unknownImageParameter
 
 ⚠️ By default, this rule reports duplicate unknown image parameters as warnings. This can be configured by providing a `unknownImageParameter` option with a severity value.
 

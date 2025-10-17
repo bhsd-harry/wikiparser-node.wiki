@@ -1,8 +1,6 @@
-# invalid-isbn
-
 ❌ By default, this rule reports invalid ISBN as errors.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "invalid-isbn": 2 }`:
 

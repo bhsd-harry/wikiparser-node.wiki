@@ -1,8 +1,6 @@
-# lonely-apos
-
 ⚠️ By default, this rule reports plain-text apostrophes next to bold or italic apostrophes as warnings.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "lonely-apos": 2 }`:
 
@@ -10,9 +8,9 @@ Examples of **incorrect** code for `{ "lonely-apos": 2 }`:
 ''''Foo''''
 ```
 
-## Options
+# Options
 
-### word
+## word
 
 This option can be configured to specify the severity of plain-text apostrophes as part of a word.
 

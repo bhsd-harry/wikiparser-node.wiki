@@ -1,8 +1,6 @@
-# table-layout
-
 ⚠️ By default, this rule reports inconsistent table layout as warnings.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "table-layout": 2 }`:
 

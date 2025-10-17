@@ -1,8 +1,6 @@
-# nested-link
-
 ❌ By default, this rule reports internal links inside external links as errors. See also: [Help:Lint errors/wikilink-in-extlink](https://www.mediawiki.org/wiki/Help:Lint_errors/wikilink-in-extlink).
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "nested-link": 2 }`:
 
@@ -20,9 +18,9 @@ Examples of **correct** code for `{ "nested-link": 2 }`:
 [//example.com [[File:Foo.mp3]]]
 ```
 
-## Options
+# Options
 
-### file
+## file
 
 This rule also reports file links inside external links. This behavior can be configured by providing a `file` option with a severity value.
 
@@ -38,7 +36,7 @@ Examples of **correct** code for `{ "nested-link": [ 2, { "file": 0 } ] }`:
 [//example.com [[File:Example.jpg|link=Foo]]Bar]
 ```
 
-### ref
+## ref
 
 This rule also reports `<ref>` tags inside internal or external links. This behavior can be configured by providing a `ref` option with a severity value.
 

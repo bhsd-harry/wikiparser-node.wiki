@@ -1,8 +1,6 @@
-# no-ignored
-
 ❌ By default, this rule reports content ignored by the Wikitext parser as errors.
 
-## Examples
+# Examples
 
 Examples of **correct** code for `{ "no-ignored": 2 }`:
 
@@ -23,9 +21,9 @@ Examples of **correct** code for `{ "no-ignored": 2 }`:
 </references>
 ```
 
-## Options
+# Options
 
-### Extension tag name
+## Extension tag name
 
 This rule can be configured for specific extension tags (e.g., [`<references>`](https://www.mediawiki.org/wiki/Extension:Cite) and [`<inpubox>`](https://www.mediawiki.org/wiki/Extension:InputBox)) by providing an object with the tag name as the key and the severity as the value.
 
@@ -49,7 +47,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "inputbox": 0 } ] }`:
 <inputbox>[[Foo]]</inputbox>
 ```
 
-### arg
+## arg
 
 This option can be configured to specify the severity of ignored content in template arguments.
 
@@ -65,7 +63,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "arg": 0 } ] }`:
 {{{Foo|Bar|Baz}}}
 ```
 
-### closingTag
+## closingTag
 
 This option can be configured to specify the severity of ignored attributes of a closing tag.
 
@@ -81,7 +79,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "closingTag": 0 } ] }`:
 <p></p id=foo>
 ```
 
-### conversionFlag
+## conversionFlag
 
 This option can be configured to specify the severity of invalid language conversion flags.
 
@@ -105,7 +103,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "conversionFlag": 0 } ]
 -{ {{a}}|Foo}-
 ```
 
-### fragment
+## fragment
 
 ⚠️ By default, this rule reports useless fragments in category links, file links and templates as warnings. This can be configured by providing a `fragment` option with a severity value.
 
@@ -129,7 +127,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "fragment": 0 } ] }`:
 [[Category:Foo#Bar]]
 ```
 
-### galleryComment
+## galleryComment
 
 ⚠️ By default, this rule reports multi-line HTML comments inside `<gallery>` as warnings. This can be configured by providing a `galleryComment` option with a severity value.
 
@@ -151,7 +149,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "galleryComment": 0 } ]
 </gallery>
 ```
 
-### galleryImage
+## galleryImage
 
 This option can be configured to specify the severity of lines with invalid images inside `<gallery>`.
 
@@ -171,7 +169,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "galleryImage": 0 } ] }
 </gallery>
 ```
 
-### galleryNoImage
+## galleryNoImage
 
 ⚠️ By default, this rule reports lines with image missing inside `<gallery>` as warnings. This can be configured by providing a `galleryNoImage` option with a severity value.
 
@@ -191,7 +189,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "galleryNoImage": 0 } ]
 </gallery>
 ```
 
-### include
+## include
 
 ⚠️ By default, this rule reports attributes of `<includeonly>` as warnings. This can be configured by providing a `include` option with a severity value.
 
@@ -207,7 +205,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "include": 0 } ] }`:
 <includeonly foo/>
 ```
 
-### invalidAttributes
+## invalidAttributes
 
 This option can be configured to specify the severity of invalid tag attributes.
 
@@ -227,7 +225,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "invalidAttributes": 0 
 |}
 ```
 
-### nonWordAttributes
+## nonWordAttributes
 
 ⚠️ By default, this rule reports non-word tag attributes as warnings. This can be configured by providing a `nonWordAttribute` option with a severity value.
 
@@ -243,7 +241,7 @@ Examples of **correct** code for `{ "no-ignored": [ 2, { "nonWordAttributes": 0 
 <br |>
 ```
 
-### redirect
+## redirect
 
 ⚠️ By default, this rule reports link text of redirects as warnings. This can be configured by providing a `redirect` option with a severity value.
 

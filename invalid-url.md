@@ -1,8 +1,6 @@
-# invalid-url
-
 ⚠️ By default, this rule reports invalid URLs as warnings.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "invalid-url": 2 }`:
 

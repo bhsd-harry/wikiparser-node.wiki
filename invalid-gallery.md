@@ -1,8 +1,6 @@
-# invalid-gallery
-
 ❌ By default, this rule reports invalid files or image parameters, including those in `<gallery>` tags, as errors.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "invalid-gallery": 2 }`:
 
@@ -16,9 +14,9 @@ Examples of **correct** code for `{ "invalid-gallery": 2 }`:
 [[File:{{{1}}}]]
 ```
 
-## Options
+# Options
 
-### extension
+## extension
 
 This option can be configured to specify the severity of missing file extensions.
 
@@ -32,7 +30,7 @@ Examples of **incorrect** code for `{ "invalid-gallery": [ 0, { "extension": 2 }
 <gallery>Foo</gallery>
 ```
 
-### image
+## image
 
 This option can be configured to specify the severity of invalid images in `<gallery>` tags.
 
@@ -48,7 +46,7 @@ Examples of **correct** code for `{ "invalid-gallery": [ 2, { "image": 0 } ] }`:
 <gallery>Help:Foo</gallery>
 ```
 
-### parameter
+## parameter
 
 ⚠️ By default, this rule reports invalid image parameters as warnings. This can be configured by providing a `parameter` option with a severity value.
 

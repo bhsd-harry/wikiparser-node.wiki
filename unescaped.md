@@ -1,8 +1,6 @@
-# unescaped
-
 ❌ By default, this rule reports unescaped `=` characters in external URLs in template parameters as errors.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "unescaped": 2 }`:
 

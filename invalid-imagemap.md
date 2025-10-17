@@ -1,8 +1,6 @@
-# invalid-imagemap
-
 ❌ By default, this rule reports invalid images or links in `<imagemap>` tags as errors.
 
-## Examples
+# Examples
 
 Examples of **incorrect** code for `{ "invalid-imagemap": 2 }`:
 
@@ -10,9 +8,9 @@ Examples of **incorrect** code for `{ "invalid-imagemap": 2 }`:
 <imagemap>Foo</imagemap>
 ```
 
-## Options
+# Options
 
-### image
+## image
 
 This option can be configured to specify the severity of missing images in `<imagemap>` tags.
 
@@ -32,7 +30,7 @@ default [[Foo]]
 </imagemap>
 ```
 
-### link
+## link
 
 This option can be configured to specify the severity of invalid links in `<imagemap>` tags.
 
