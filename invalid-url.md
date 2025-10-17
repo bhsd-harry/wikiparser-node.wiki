@@ -1,4 +1,4 @@
-# invalid-isbn
+# invalid-url
 
 ⚠️ By default, this rule reports invalid URLs as warnings.
 

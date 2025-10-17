@@ -231,6 +231,7 @@ assert.deepStrictEqual(
 		'var-anchor',
 		'void-ext',
 		'invalid-css',
+		'invalid-math',
 	],
 );
 ```

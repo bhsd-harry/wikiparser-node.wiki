@@ -1946,29 +1946,74 @@ var {execSync} = require('child_process');
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics(String.raw`<math>#\ce</math>`),
+		await lsp.provideDiagnostics(
+			String.raw`<math>#</math>
+<chem>
+\frac{a}
+</chem>
+<math>
+\begin{matrix} a \\ b
+</math>
+<math>\ce{H}</math>
+<ce>\x</ce>`,
+		),
 		[
 			{
 				range: {
-					start: {line: 0, character: 7},
-					end: {line: 0, character: 10},
+					start: {line: 0, character: 6},
+					end: {line: 0, character: 7},
 				},
-				severity: 2,
-				source: 'MathJax',
-				code: 'UnknownMacro',
+				severity: 1,
+				source: 'texvc',
+				code: 'invalid-math',
 				message:
-					String.raw`Unknown macro "\ce"`,
+					String.raw`Expected "-", "[", "\\", "\\begin", "\\begin{", "]", "^", "_", "{", [ \t\n\r], [%$], [().], [,:;?!'], [/|], [0-9], [><~], [\-+*=], or [a-zA-Z] but "#" found.`,
+				data: [],
 			},
 			{
 				range: {
-					start: {line: 0, character: 6},
-					end: {line: 0, character: 10},
+					start: {line: 3, character: 0},
+					end: {line: 3, character: 0},
 				},
-				severity: 2,
-				source: 'MathJax',
-				code: 'CantUseHash1',
+				severity: 1,
+				source: 'texvc',
+				code: 'invalid-math',
 				message:
-					"You can't use 'macro parameter character #' in math mode",
+					String.raw`Expected "-", "[", "\\", "\\begin", "\\begin{", "{", [ \t\n\r], [%$], [().], [,:;?!'], [/|], [0-9], [><~], [\-+*=], or [a-zA-Z] but "}" found.`,
+				data: [],
+			},
+			{
+				range: {
+					start: {line: 5, character: 0},
+					end: {line: 5, character: 14},
+				},
+				severity: 1,
+				source: 'texvc',
+				code: 'invalid-math',
+				message: 'Illegal TeX function',
+				data: [],
+			},
+			{
+				range: {
+					start: {line: 7, character: 6},
+					end: {line: 7, character: 12},
+				},
+				severity: 1,
+				source: 'texvc',
+				code: 'invalid-math',
+				message: 'chem attribute required',
+				data: [],
+			},
+			{
+				range: {
+					start: {line: 8, character: 4},
+					end: {line: 8, character: 6},
+				},
+				severity: 1,
+				source: 'texvc',
+				code: 'invalid-math',
+				message: 'Illegal TeX function',
+				data: [],
 			},
 		],
 	);
