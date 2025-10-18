@@ -236,6 +236,56 @@ assert.deepStrictEqual(attr.lint(), [
 ]);
 ```
 
+```js
+// lint (Node.js)
+var attr = Parser.parse('<br style="foo">').querySelector('html-attr');
+assert.equal(attr, 'style="foo"');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'invalid-css',
+		code: 'css-semicolonexpected',
+		severity: 'error',
+		message: 'semi-colon expected',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+	},
+	{
+		rule: 'invalid-css',
+		code: 'css-colonexpected',
+		severity: 'error',
+		message: 'colon expected',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+	},
+]);
+attr = Parser.parse('<br style="-moz-border-radius: 0">')
+	.querySelector('html-attr');
+assert.equal(attr, 'style="-moz-border-radius: 0"');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'invalid-css',
+		code: 'vendorPrefix',
+		severity: 'warning',
+		message:
+		"Also define the standard property 'border-radius' for compatibility",
+		startLine: 0,
+		startCol: 11,
+		startIndex: 11,
+		endLine: 0,
+		endCol: 29,
+		endIndex: 29,
+	},
+]);
+```
+
 </details>
 
 ## getValue
