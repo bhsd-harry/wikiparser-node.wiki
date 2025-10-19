@@ -1967,7 +1967,7 @@ var {execSync} = require('child_process');
 				source: 'texvc',
 				code: 'invalid-math',
 				message:
-					String.raw`Expected "-", "[", "\\", "\\begin", "\\begin{", "]", "^", "_", "{", [ \t\n\r], [%$], [().], [,:;?!'], [/|], [0-9], [><~], [\-+*=], or [a-zA-Z] but "#" found.`,
+					String.raw`Expected "-", "[", "\\", "\\begin", "\\begin{", "]", "^", "_", "{", "}", [ \t\n\r], [%$], [().], [,:;?!'], [/|], [0-9], [><~], [\-+*=], or [a-zA-Z] but "#" found.`,
 				data: [],
 			},
 			{

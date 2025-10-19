@@ -97,7 +97,10 @@ var {firstChild, lastChild} = Parser.parse('[[file:a]][[file:b|link=c]]');
 assert.equal(firstChild, '[[file:a]]');
 assert.equal(lastChild, '[[file:b|link=c]]');
 assert.deepStrictEqual(firstChild.link, firstChild.normalizeTitle('file:a'));
-assert.deepStrictEqual(lastChild.link, lastChild.normalizeTitle('c'));
+assert.deepStrictEqual(
+	lastChild.link,
+	lastChild.normalizeTitle('c', 0, {page: ''}),
+);
 firstChild.link = '//c';
 assert.equal(firstChild, '[[file:a|link=//c]]');
 ```

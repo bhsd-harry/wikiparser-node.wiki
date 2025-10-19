@@ -5,6 +5,7 @@
 - [Properties](#properties)
 	- [Inherited properties from AstElement](#inherited-properties-from-astelement)
 	- [Inherited properties from AstNode](#inherited-properties-from-astnode)
+	- [pageName ✅](#pagename)
 	- [type ✅](#type)
 - [Methods](#methods)
 	- [Inherited methods from AstElement](#inherited-methods-from-astelement)
@@ -78,6 +79,26 @@ This is the parent class of all specific [nodes](./Tokens-%28EN%29) correspondin
 - [previousSibling ✅](./AstNode-%28EN%29#previoussibling)
 - [previousVisibleSibling](./AstNode-%28EN%29#previousvisiblesibling)
 - [style](./AstNode-%28EN%29#style)
+
+## pageName
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `string | undefined`  
+The page name associated with this token. It is `undefined` if no page name is set.
+
+```js
+// pageName
+var root = Parser.parse('');
+assert.strictEqual(root.pageName, undefined);
+root.pageName = 'wikiParser#';
+assert.strictEqual(root.pageName, 'WikiParser');
+root.pageName = '|';
+assert.strictEqual(root.pageName, undefined);
+```
+
+</details>
 
 ## type
 

@@ -5,6 +5,7 @@
 - [Properties](#properties)
 	- [从 AstElement 继承的属性](#从-astelement-继承的属性)
 	- [从 AstNode 继承的属性](#从-astnode-继承的属性)
+	- [pageName ✅](#pagename)
 	- [type ✅](#type)
 - [Methods](#methods)
 	- [从 AstElement 继承的方法](#从-astelement-继承的方法)
@@ -78,6 +79,26 @@
 - [previousSibling ✅](./AstNode#previoussibling)
 - [previousVisibleSibling](./AstNode#previousvisiblesibling)
 - [style](./AstNode#style)
+
+## pageName
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `string | undefined`  
+与节点关联的页面名称。如果未设置页面名称则为 `undefined`。
+
+```js
+// pageName
+var root = Parser.parse('');
+assert.strictEqual(root.pageName, undefined);
+root.pageName = 'wikiParser#';
+assert.strictEqual(root.pageName, 'WikiParser');
+root.pageName = '|';
+assert.strictEqual(root.pageName, undefined);
+```
+
+</details>
 
 ## type
 

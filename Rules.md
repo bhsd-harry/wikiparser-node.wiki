@@ -22,8 +22,8 @@
 |[invalid-imagemap](./invalid-imagemap)|Invalid images or links in `<imagemap>` tags.|
 |[invalid-invoke](./invalid-invoke)|Invalid Scribunto module invocation.|
 |[invalid-isbn](./invalid-isbn)|Invalid ISBN.|
-|[invalid-url](./invalid-url)|Invalid external URLs.|
 |[invalid-math](./invalid-math)|Invalid syntax in `<math>`, `<chem>` and `<ce>` tags. Require [texvcjs](https://www.npmjs.com/package/mathoid-texvcjs) in the Node.js environment.|
+|[invalid-url](./invalid-url)|Invalid external URLs.|
 |[lonely-apos](./lonely-apos)|Lonely apostrophes.|
 |[lonely-bracket](./lonely-bracket)|Lonely square brackets or curly braces.|
 |[lonely-http](./lonely-http)|Lonely `http://` or `https://` or `PMID` or `RFC` or `ISBN`.|
