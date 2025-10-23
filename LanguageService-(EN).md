@@ -1838,12 +1838,22 @@ var {execSync} = require('child_process');
 		[
 			{
 				range: {
-					start: {line: 0, character: 10},
-					end: {line: 2, character: 1},
+					start: {line: 1, character: 0},
+					end: {line: 1, character: 1},
 				},
 				severity: 2,
 				source: 'json',
 				message: 'Incorrect type. Expected "object".',
+			},
+			{
+				range: {
+					start: {line: 1, character: 0},
+					end: {line: 1, character: 1},
+				},
+				severity: 2,
+				source: 'json',
+				message:
+					'Matches multiple schemas when only one must validate.',
 			},
 		],
 	);
@@ -1881,15 +1891,6 @@ var {execSync} = require('child_process');
 				severity: 2,
 				source: 'json',
 				message: 'Missing property "geometry".',
-			},
-			{
-				range: {
-					start: {line: 0, character: 9},
-					end: {line: 0, character: 10},
-				},
-				severity: 2,
-				source: 'json',
-				message: 'Missing property "properties".',
 			},
 		].reverse(),
 	);

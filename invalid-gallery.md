@@ -81,3 +81,27 @@ Foo.jpg|100px
 ```wikitext
 [[File:Foo.jpg|100pxpx]]
 ```
+
+## thumb
+
+This option can be configured to specify the severity of invalid thumbnail filenames in image parameters.
+
+Examples of **incorrect** code for `{ "invalid-gallery": [ 0, { "thumb": 2 } ] }`:
+
+```wikitext
+[[File:Foo.jpg|thumb=<invalid>]]
+```
+
+```wikitext
+[[File:Foo.jpg|thumb=Bar]]
+```
+
+Examples of **correct** code for `{ "invalid-gallery": [ 2, { "thumb": 0 } ] }`:
+
+```wikitext
+[[File:Foo.jpg|thumb=<invalid>]]
+```
+
+```wikitext
+[[File:Foo.jpg|thumb=Bar]]
+```

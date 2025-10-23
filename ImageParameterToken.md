@@ -5,6 +5,7 @@
 - [Properties](#properties)
 	- [name ✅](#name)
 	- [link ✅](#link)
+	- [thumb ✅](#thumb)
 	- [value](#value)
 	- [size](#size)
 	- [width](#width)
@@ -69,6 +70,32 @@ var param = Parser.parse('[[file:a|link=//b]]')
 	.querySelector('image-parameter');
 param.link = 'c';
 assert.equal(param, 'link=c');
+```
+
+</details>
+
+## thumb
+
+<details>
+	<summary>✅ 展开</summary>
+
+**type**: `Title`  
+缩略图文件名。
+
+```js
+// thumb
+var param = Parser.parse('[[file:a|thumb=b]]')
+	.querySelector('image-parameter');
+assert.equal(param, 'thumb=b');
+assert.deepStrictEqual(param.thumb, param.normalizeTitle('b', 6, {page: ''}));
+```
+
+```js
+// thumb (main)
+var param = Parser.parse('[[file:a|thumb=b]]')
+	.querySelector('image-parameter');
+param.thumb = 'c';
+assert.equal(param, 'thumb=c');
 ```
 
 </details>
