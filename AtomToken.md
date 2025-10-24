@@ -27,7 +27,7 @@
 ```js
 // type
 var {firstChild: {firstChild}} = Parser.parse('{{{arg}}}'),
-	lastChild, variant, from, to, previousSibling;
+	lastChild, variant, previousSibling;
 assert.equal(firstChild, 'arg');
 assert.strictEqual(firstChild.type, 'arg-name');
 
@@ -39,16 +39,12 @@ assert.strictEqual(firstChild.type, 'attr-key');
 assert.strictEqual(lastChild.type, 'attr-value');
 
 ({firstChild: {firstChild: {firstChild}, lastChild}} =
-	Parser.parse('-{R|from=>zh-cn:to}-'));
-({childNodes: [from, variant, to]} = lastChild);
+	Parser.parse('-{R|zh-cn:to}-'));
+({childNodes: [variant]} = lastChild);
 assert.equal(firstChild, 'R');
-assert.equal(from, 'from');
 assert.equal(variant, 'zh-cn');
-assert.equal(to, 'to');
 assert.strictEqual(firstChild.type, 'converter-flag');
-assert.strictEqual(from.type, 'converter-rule-from');
 assert.strictEqual(variant.type, 'converter-rule-variant');
-assert.strictEqual(to.type, 'converter-rule-to');
 
 ({firstChild: {firstChild}} = Parser.parse('{{template}}'));
 assert.equal(firstChild, 'template');

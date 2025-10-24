@@ -85,6 +85,8 @@ This is the parent class of all specific [nodes](./Tokens-%28EN%29) correspondin
 <details>
 	<summary>✅ Expand</summary>
 
+*version added: 1.29.0*
+
 **type**: `string | undefined`  
 The page name associated with this token. It is `undefined` if no page name is set.
 

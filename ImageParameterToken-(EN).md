@@ -79,6 +79,8 @@ assert.equal(param, 'link=c');
 <details>
 	<summary>✅ Expand</summary>
 
+*version added: 1.29.0*
+
 **type**: `Title`  
 Thumbnail file title.
 

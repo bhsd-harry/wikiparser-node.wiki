@@ -79,6 +79,8 @@ assert.equal(param, 'link=c');
 <details>
 	<summary>✅ 展开</summary>
 
+*加入的版本：1.29.0*
+
 **type**: `Title`  
 缩略图文件名。
 

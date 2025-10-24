@@ -85,6 +85,8 @@
 <details>
 	<summary>✅ 展开</summary>
 
+*加入的版本：1.29.0*
+
 **type**: `string | undefined`  
 与节点关联的页面名称。如果未设置页面名称则为 `undefined`。
 
