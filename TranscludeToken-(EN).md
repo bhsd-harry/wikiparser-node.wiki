@@ -618,6 +618,7 @@ assert.deepStrictEqual(firstChild.getValue(1), 'c');
 	<summary>Expand</summary>
 
 **param**: `string` Parameter value  
+**param**: `boolean` Whether to append the new parameter on a new line  
 Insert anonymous parameter.
 
 ```js
@@ -625,7 +626,14 @@ Insert anonymous parameter.
 var {firstChild} = Parser.parse('{{a}}');
 assert.equal(firstChild, '{{a}}');
 firstChild.newAnonArg('b');
-assert.equal(firstChild, '{{a|b}}');
+firstChild.newAnonArg('c', true);
+firstChild.setValue('d', '');
+firstChild.newAnonArg('e', true);
+assert.equal(firstChild, '{{a|b|c|d=\n|e}}');
+({firstChild} = Parser.parse('{{#if:x}}'));
+assert.equal(firstChild, '{{#if:x}}');
+firstChild.newAnonArg('y', true);
+assert.equal(firstChild, '{{#if:x\n|y}}');
 ```
 
 </details>
@@ -637,6 +645,7 @@ assert.equal(firstChild, '{{a|b}}');
 
 **param**: `string` Name of parameter  
 **param**: `string` Parameter value  
+**param**: `boolean` Whether to append the new parameter on a new line  
 Set specified parameter value.
 
 ```js
@@ -644,8 +653,9 @@ Set specified parameter value.
 var {firstChild} = Parser.parse('{{a|b}}');
 assert.equal(firstChild, '{{a|b}}');
 firstChild.setValue('1', 'c');
-firstChild.setValue('2', 'd');
-assert.equal(firstChild, '{{a|c|2=d}}');
+firstChild.setValue('2', 'd', true);
+firstChild.setValue('e', '', true);
+assert.equal(firstChild, '{{a|c|2=d\n|e=}}');
 ```
 
 </details>
