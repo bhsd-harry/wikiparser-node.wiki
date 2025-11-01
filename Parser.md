@@ -39,19 +39,19 @@
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
-```javascript
+```ts
 const Parser = require('wikiparser-node'); // CommonJS
 ```
 
 或
 
-```mjs
+```ts
 import Parser from 'wikiparser-node'; // ES module
 ```
 
 或
 
-```mjs
+```ts
 import Parser = require('wikiparser-node'); // TypeScript
 ```
 
@@ -315,7 +315,7 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 **returns**: [`Promise<Config>`](./types#config)  
 获取安装了 [CodeMirror 扩展](https://mediawiki.org/wiki/Extension:CodeMirror) 的指定 MediaWiki 站点的解析设置。
 
-```javascript
+```ts
 Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/', 'user@example.net');
 ```
 

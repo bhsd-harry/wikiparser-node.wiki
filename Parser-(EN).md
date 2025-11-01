@@ -39,19 +39,19 @@ The main entry point of the program is an object called `Parser`. Typically, the
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
-```javascript
+```ts
 const Parser = require('wikiparser-node'); // CommonJS
 ```
 
 or
 
-```mjs
+```ts
 import Parser from 'wikiparser-node'; // ES module
 ```
 
 or
 
-```mjs
+```ts
 import Parser = require('wikiparser-node'); // TypeScript
 ```
 
@@ -318,7 +318,7 @@ Create a language service task. Note that calling this method will automatically
 **returns**: [`Promise<Config>`](./types-%28EN%29#config)  
 Fetch the parsing configurations for the specified MediaWiki site with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed.
 
-```javascript
+```ts
 Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/', 'user@example.net');
 ```
 
