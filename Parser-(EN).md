@@ -34,18 +34,18 @@
 
 # Introduction
 
-The main entry point of the program is an object called `Parser`. Typically, the first step in all operations is to generate a complete syntax tree via the [Parser.parse](#parse) method, then query and modify the syntax tree to output the wikitext.
+The main entry point of the program is an object called `Parser`. Typically, the first step in all operations is to generate a complete syntax tree via the [Parser.parse](#parse) method, then query and modify the syntax tree to output the Wikitext.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
-```ts
+```cjs
 const Parser = require('wikiparser-node'); // CommonJS
 ```
 
 or
 
-```ts
+```mjs
 import Parser from 'wikiparser-node'; // ES module
 ```
 
@@ -68,7 +68,7 @@ The absolute path or relative path to the parsing configurations, or a complete 
 For MediaWiki sites with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed, you can use the [`Parser.fetchConfig`](#fetchconfig) method to fetch the parsing configurations automatically.
 
 ```js
-// config
+// config (Node.js)
 var config;
 // Use the default configuration of Chinese Wikipedia
 Parser.config = 'zhwiki';
@@ -134,7 +134,7 @@ Whether to output debugging messages, defaults to `false`.
 The absolute path or relative path to the language file used to specify the linting message. The default language is English, and other preset languages include [Simplified Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json) and [Traditional Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json).
 
 ```js
-// i18n
+// i18n (Node.js)
 var message;
 Parser.i18n = 'zh-hans';
 [{message}] = Parser.parse('<!--').lint();
@@ -217,6 +217,7 @@ assert.deepStrictEqual(
 		'obsolete-tag',
 		'parsing-order',
 		'pipe-like',
+		'syntax-like',
 		'table-layout',
 		'tag-like',
 		'unbalanced-header',
@@ -258,7 +259,7 @@ The absolute path or relative path to the directory of templates used by [`Token
 *version added: 1.10.0*
 
 **type**: `Map<string, string>`  
-Instead of [`Parser.templateDir`](#templatedir), the templates can also be manually added to this map. The key is the title of the template, and the value is the wikitext of the template.
+Instead of [`Parser.templateDir`](#templatedir), the templates can also be manually added to this map. The key is the title of the template, and the value is the Wikitext of the template.
 
 ```js
 // templates (main)
@@ -318,7 +319,7 @@ Create a language service task. Note that calling this method will automatically
 **returns**: [`Promise<Config>`](./types-%28EN%29#config)  
 Fetch the parsing configurations for the specified MediaWiki site with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed.
 
-```ts
+```javascript
 Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/', 'user@example.net');
 ```
 
@@ -424,7 +425,7 @@ assert.equal(title, 'zhwp:Template:Lang#參考資料');
 **param**: `boolean` Whether to be transcluded  
 **param**: `number | string | string[]` Maximum stage of parsing  
 **returns**: [`Token`](./Token-%28EN%29)  
-Parse wikitext. Note that the list elements (`ul`, `ol`, `dl`) will not be fully parsed, which needs [`Token.prototype.buildLists`](./Token-%28EN%29#buildlists) to be called.
+Parse Wikitext. Note that the list elements (`ul`, `ol`, `dl`) will not be fully parsed, which needs [`Token.prototype.buildLists`](./Token-%28EN%29#buildlists) to be called.
 
 ```js
 // parse

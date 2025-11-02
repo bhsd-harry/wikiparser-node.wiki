@@ -99,7 +99,7 @@ assert.equal(rule, 'zh-hans:繁体');
 将语法树保存为 JSON。
 
 ```js
-// json
+// json (print)
 var rule = Parser.parse('-{a}-').querySelector('converter-rule');
 assert.equal(rule, 'a');
 assert.deepStrictEqual(rule.json(), {

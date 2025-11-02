@@ -45,7 +45,7 @@ assert.strictEqual(token.type, 'ext-inner');
 以HTML格式输出。
 
 ```js
-// print
+// print (print)
 var token = Parser.parse('<inputbox>\ntype=create\nbreak=no</inputbox>')
 	.firstChild.lastChild;
 assert.equal(token, '\ntype=create\nbreak=no');

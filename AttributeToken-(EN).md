@@ -313,7 +313,7 @@ assert.strictEqual(attr.getValue(), 'a');
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 assert.deepStrictEqual(attr.json(), {

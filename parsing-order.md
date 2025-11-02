@@ -1,6 +1,6 @@
 # parsing-order
 
-❌ By default, this rule reports wrong wikitext due to the parsing order as errors.
+❌ By default, this rule reports wrong Wikitext due to the parsing order as errors.
 
 ## Options
 

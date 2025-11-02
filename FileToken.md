@@ -414,7 +414,7 @@ assert.strictEqual(firstChild.getValue('caption'), 'c');
 将语法树保存为 JSON。
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(' [[file:a.jpg|1px]]');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 19],

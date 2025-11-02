@@ -316,7 +316,7 @@ assert.strictEqual(lastChild.findMatchingTag(), firstChild);
 将语法树保存为 JSON。
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(' <p>');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 4],

@@ -228,7 +228,7 @@ assert.strictEqual(firstChild.getRowCount(), 1);
 将语法树保存为 JSON。
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(' {|');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 3],

@@ -10,6 +10,7 @@
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
+	- [section](#section)
 	- [setLevel](#setlevel)
 	- [toHtml](#tohtml)
 
@@ -241,7 +242,7 @@ assert.deepStrictEqual(h3.lint(), [
 将语法树保存为 JSON。
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse('\n=a=');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 4],
@@ -287,6 +288,27 @@ assert.deepStrictEqual(lastChild.json(), {
 var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## section
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.29.3*
+
+**returns**: [`AstRange`](./AstRange)  
+获取此标题所引导的章节。
+
+```js
+// section (main)
+var {firstChild, lastElementChild} = Parser.parse('==a==\nA\n==b==\nB');
+assert.equal(firstChild, '==a==');
+assert.equal(lastElementChild, '==b==');
+assert.equal(firstChild.section(), '==a==\nA\n');
+assert.equal(lastElementChild.section(), '==b==\nB');
 ```
 
 </details>

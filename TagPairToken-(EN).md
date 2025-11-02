@@ -118,7 +118,7 @@ assert.equal(firstChild, '<nowiki/>');
 Output in HTML format.
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<pre/>');
 assert.equal(
 	firstChild.print(),

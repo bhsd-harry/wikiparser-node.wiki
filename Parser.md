@@ -39,13 +39,13 @@
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
-```ts
+```cjs
 const Parser = require('wikiparser-node'); // CommonJS
 ```
 
 或
 
-```ts
+```mjs
 import Parser from 'wikiparser-node'; // ES module
 ```
 
@@ -68,7 +68,7 @@ import Parser = require('wikiparser-node'); // TypeScript
 对于安装了 [CodeMirror 扩展](https://mediawiki.org/wiki/Extension:CodeMirror)的 MediaWiki 站点，可以使用 [`Parser.fetchConfig`](#fetchconfig) 方法来自动获取解析设置。
 
 ```js
-// config
+// config (Node.js)
 var config;
 Parser.config = 'zhwiki'; // 使用中文维基百科的设置
 config = Parser.getConfig();
@@ -132,7 +132,7 @@ assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
 指定语法错误信息需要用到的语言文件的绝对路径或相对于 WikiParser-Node 的路径。默认语言为英文，其他预设的语言包含[简体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json)和[繁体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json)。
 
 ```js
-// i18n
+// i18n (Node.js)
 var message;
 Parser.i18n = 'zh-hans';
 [{message}] = Parser.parse('<!--').lint();
@@ -215,6 +215,7 @@ assert.deepStrictEqual(
 		'obsolete-tag',
 		'parsing-order',
 		'pipe-like',
+		'syntax-like',
 		'table-layout',
 		'tag-like',
 		'unbalanced-header',
@@ -315,7 +316,7 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 **returns**: [`Promise<Config>`](./types#config)  
 获取安装了 [CodeMirror 扩展](https://mediawiki.org/wiki/Extension:CodeMirror) 的指定 MediaWiki 站点的解析设置。
 
-```ts
+```javascript
 Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/', 'user@example.net');
 ```
 

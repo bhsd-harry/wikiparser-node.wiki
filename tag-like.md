@@ -47,7 +47,7 @@ Examples of **correct** code for `{ "tag-like": [ 2, { "disallowed": 0 } ] }`:
 Examples of **incorrect** code for `{ "tag-like": [ 0, { "invalid": 2 } ] }`:
 
 ```wikitext
-< br>
+</ br>
 ```
 
 ```wikitext
@@ -57,7 +57,7 @@ Examples of **incorrect** code for `{ "tag-like": [ 0, { "invalid": 2 } ] }`:
 Examples of **correct** code for `{ "tag-like": [ 2, { "invalid": 0 } ] }`:
 
 ```wikitext
-< br>
+</ br>
 ```
 
 ```wikitext

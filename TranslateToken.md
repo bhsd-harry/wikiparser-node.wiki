@@ -120,7 +120,7 @@ assert.ok(!firstChild.hasAttr('x'));
 以HTML格式输出。
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<translate nowrap>\n</translate>');
 assert.equal(firstChild, '<translate nowrap>\n</translate>');
 assert.strictEqual(

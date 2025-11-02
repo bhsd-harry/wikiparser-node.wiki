@@ -113,7 +113,7 @@ assert.deepStrictEqual(firstChild.getRange(), lastChild.getRange());
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var [, tvar] = Parser.parse('<translate><tvar|1></></translate>')
 	.querySelectorAll('tvar');
 assert.equal(tvar, '</>');
@@ -147,7 +147,7 @@ assert.deepStrictEqual(tvar.json(), {
 Output in HTML format.
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<p>');
 assert.strictEqual(
 	firstChild.print(),

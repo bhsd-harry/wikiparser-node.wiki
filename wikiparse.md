@@ -51,7 +51,7 @@ WikiParser-Node 的版本号。
 **type**: [`Promise<(textbox: HTMLTextAreaElement, include?: boolean, linenums?: boolean) => CodeJar>`](https://www.npmjs.com/package/codejar-async)  
 高亮文本框。
 
-```ts
+```mjs
 (await wikiparse.codejar)(document.getElementsByTagName('textarea')[0]);
 ```
 
@@ -67,7 +67,7 @@ WikiParser-Node 的版本号。
 **param**: `Record<string, string>`  
 设置语言。默认语言为英文，其他预设的语言包含[简体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json)和[繁体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json)。
 
-```ts
+```javascript
 (async () => {
 	const wikitext = '{{';
 	assert.strictEqual(
@@ -121,7 +121,7 @@ WikiParser-Node 的版本号。
 **param**: [`Config`](./types#config)  
 添加解析设置。预设的解析设置包含[英文维基百科](https://en.wikipedia.org)（`enwiki`）、[中文维基百科](https://zh.wikipedia.org)（`zhwiki`）、[日文维基百科](https://ja.wikipedia.org)（`jawiki`）、[萌娘百科](https://zh.moegirl.org.cn)（`moegirl`）和 [LLWiki](https://llwiki.org)（`llwiki`）。如需定制一个 MediaWiki 站点的解析设置，请参考 [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) 填入相关内容。
 
-```ts
+```mjs
 const config = await (await fetch(
 	'https://cdn.jsdelivr.net/npm/wikiparser-node/config/zhwiki.json',
 )).json();
@@ -138,7 +138,7 @@ wikiparse.setConfig(config);
 **returns**: [`Promise<Config>`](./types#config)  
 获取解析设置。
 
-```ts
+```mjs
 const config = await wikiparse.getConfig();
 ```
 
@@ -233,7 +233,7 @@ const config = await wikiparse.getConfig();
 **returns**: `Promise<void>`  
 给代码块添加行号。
 
-```ts
+```mjs
 wikiparse.lineNumbers(document.getElementsByTagName('pre')[0]);
 ```
 
@@ -253,7 +253,7 @@ wikiparse.lineNumbers(document.getElementsByTagName('pre')[0]);
 **returns**: `Promise<void>`  
 高亮静态代码。
 
-```ts
+```mjs
 wikiparse.highlight(document.getElementsByTagName('pre')[0], false, true);
 ```
 
@@ -270,7 +270,7 @@ wikiparse.highlight(document.getElementsByTagName('pre')[0], false, true);
 **param**: `boolean` 是否嵌入，默认为 `false`  
 高亮文本框。
 
-```ts
+```mjs
 wikiparse.edit(document.getElementsByTagName('textarea')[0]);
 ```
 

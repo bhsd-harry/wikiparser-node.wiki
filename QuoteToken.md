@@ -1,3 +1,6 @@
+<details>
+	<summary>目录</summary>
+
 - [简介](#简介)
 - [Properties](#properties)
 	- [bold ✅](#bold)
@@ -7,6 +10,10 @@
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
+	- [findMatchingQuote](#findmatchingquote)
+	- [getRange](#getrange)
+
+</details>
 
 # Other Languages
 
@@ -144,7 +151,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 将语法树保存为 JSON。
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(" ''");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 3],
@@ -174,6 +181,52 @@ assert.deepStrictEqual(lastChild.json(), {
 // cloneNode (main)
 var {firstChild} = Parser.parse("''");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## findMatchingQuote
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.29.3*
+
+**param** `'bold' | 'italic'` 直引号类型  
+**returns**: `this | undefined`  
+搜索给定类型的匹配直引号。
+
+```js
+// findMatchingQuote (self)
+var {firstChild, lastChild} = Parser.parse("'''''a'''");
+assert.equal(firstChild, "'''''");
+assert.equal(lastChild, "'''");
+assert.strictEqual(firstChild.findMatchingQuote('bold'), lastChild);
+assert.strictEqual(firstChild.findMatchingQuote('italic'), undefined);
+assert.strictEqual(lastChild.findMatchingQuote(), firstChild);
+```
+
+</details>
+
+## getRange
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.29.3*
+
+**param** `'bold' | 'italic'` 直引号类型  
+**returns**: [`AstRange | undefined`](./AstRange)  
+尝试获取粗体/斜体文本的范围。
+
+```js
+// getRange (self)
+var {firstChild, lastChild} = Parser.parse("'''''a'''");
+assert.equal(firstChild, "'''''");
+assert.equal(lastChild, "'''");
+assert.equal(firstChild.getRange('bold'), 'a');
+assert.strictEqual(firstChild.getRange('italic'), undefined);
+assert.equal(lastChild.getRange(), 'a');
 ```
 
 </details>

@@ -316,7 +316,7 @@ assert.strictEqual(lastChild.findMatchingTag(), firstChild);
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(' <p>');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 4],

@@ -34,7 +34,8 @@
 |[obsolete-attr](./obsolete-attr)|Obsolete attributes in HTML5.|
 |[obsolete-tag](./obsolete-tag)|Obsolete HTML tags in HTML5.|
 |[parsing-order](./parsing-order)|Unexpected behaviors due to the parsing order of Wikitext.|
-|[pipe-like](./pipe-like)|Plain-text `|` characters that look like valid Wikitext syntax.|
+|[pipe-like](./pipe-like)|Plain-text `|` characters that look like Wikitext syntax.|
+|[syntax-like](./syntax-like)|Plain-text characters that look like Wikitext syntax.|
 |[table-layout](./table-layout)|Inconsistent table layout in terms of row spans and column spans.|
 |[tag-like](./tag-like)|Plain-text `<` that looks like HTML or extension tags.|
 |[unbalanced-header](./unbalanced-header)|Unbalanced headers, such as starting with `==` but ending with `===`.|

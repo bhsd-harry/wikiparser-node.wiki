@@ -113,7 +113,7 @@ assert.deepStrictEqual(firstChild.getRange(), lastChild.getRange());
 将语法树保存为 JSON。
 
 ```js
-// json
+// json (print)
 var [, tvar] = Parser.parse('<translate><tvar|1></></translate>')
 	.querySelectorAll('tvar');
 assert.equal(tvar, '</>');
@@ -147,7 +147,7 @@ assert.deepStrictEqual(tvar.json(), {
 以HTML格式输出。
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<p>');
 assert.strictEqual(
 	firstChild.print(),

@@ -120,7 +120,7 @@ assert.ok(!firstChild.hasAttr('x'));
 Output in HTML format.
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<translate nowrap>\n</translate>');
 assert.equal(firstChild, '<translate nowrap>\n</translate>');
 assert.strictEqual(

@@ -9,6 +9,7 @@
 	- [ul](#ul)
 	- [ol](#ol)
 - [Methods](#methods)
+	- [lint ✅](#lint)
 	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
@@ -23,6 +24,7 @@
 
 List at the start of the line. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
+✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 # Properties
@@ -119,6 +121,39 @@ assert.ok(firstChild.ol);
 
 # Methods
 
+## lint
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
+Report potential grammar errors.
+
+```js
+// lint
+var list = Parser.parse(`Foo
+#redirect [[Bar]]`).querySelector('list');
+assert.equal(list, '#');
+assert.deepStrictEqual(
+	list.lint(),
+	[
+		{
+			rule: 'syntax-like',
+			severity: 'error',
+			message: 'redirect-like syntax in a list item',
+			startLine: 1,
+			startCol: 0,
+			startIndex: 4,
+			endLine: 1,
+			endCol: 12,
+			endIndex: 16,
+		},
+	],
+);
+```
+
+</details>
+
 ## json
 
 <details>
@@ -127,7 +162,7 @@ assert.ok(firstChild.ol);
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse('\n:');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 2],

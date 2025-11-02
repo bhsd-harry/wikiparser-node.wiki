@@ -99,7 +99,7 @@ assert.equal(rule, 'zh-hans:繁体');
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var rule = Parser.parse('-{a}-').querySelector('converter-rule');
 assert.equal(rule, 'a');
 assert.deepStrictEqual(rule.json(), {

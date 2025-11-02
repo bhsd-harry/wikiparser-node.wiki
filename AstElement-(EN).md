@@ -722,7 +722,7 @@ assert.equal(root, 'acb');
 Save the syntax tree as JSON. The saved JSON files are in the `printed/` path of WikiParser-Node.
 
 ```js
-// json
+// json (print)
 assert.deepStrictEqual(Parser.parse('<!-- a -->').json(), {
 	range: [0, 10],
 	type: 'root',
@@ -824,7 +824,7 @@ assert.equal(root, 'bca');
 Output in HTML format. See the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<!-- a -->');
 assert.equal(firstChild, '<!-- a -->');
 assert.strictEqual(

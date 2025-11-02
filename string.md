@@ -85,8 +85,8 @@ assert.strictEqual(decodeNumber('&#x7B;'), '{');
 
 ```js
 // escape (main)
-var {escape} = require('../util/string');
-assert.strictEqual(escape('&<>'), '&amp;&lt;&gt;');
+var {escape: esc} = require('../util/string');
+assert.strictEqual(esc('&<>'), '&amp;&lt;&gt;');
 ```
 
 ```js

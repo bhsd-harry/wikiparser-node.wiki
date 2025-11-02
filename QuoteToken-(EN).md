@@ -1,3 +1,6 @@
+<details>
+	<summary>Table of Contents</summary>
+
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [bold ✅](#bold)
@@ -7,6 +10,10 @@
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
+	- [findMatchingQuote](#findmatchingquote)
+	- [getRange](#getrange)
+
+</details>
 
 # Other Languages
 
@@ -144,7 +151,7 @@ assert.deepStrictEqual(lastChild.lint(), [
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(" ''");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 3],
@@ -174,6 +181,52 @@ Deep clone the node.
 // cloneNode (main)
 var {firstChild} = Parser.parse("''");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## findMatchingQuote
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.29.3*
+
+**param** `'bold' | 'italic'` type of apostrophes to find  
+**returns**: `this | undefined`  
+Find the matching apostrophes for the given type.
+
+```js
+// findMatchingQuote (self)
+var {firstChild, lastChild} = Parser.parse("'''''a'''");
+assert.equal(firstChild, "'''''");
+assert.equal(lastChild, "'''");
+assert.strictEqual(firstChild.findMatchingQuote('bold'), lastChild);
+assert.strictEqual(firstChild.findMatchingQuote('italic'), undefined);
+assert.strictEqual(lastChild.findMatchingQuote(), firstChild);
+```
+
+</details>
+
+## getRange
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.29.3*
+
+**param** `'bold' | 'italic'` type of apostrophes to find  
+**returns**: [`AstRange | undefined`](./AstRange-%28EN%29)  
+Try to get the range of bold/italic text.
+
+```js
+// getRange (self)
+var {firstChild, lastChild} = Parser.parse("'''''a'''");
+assert.equal(firstChild, "'''''");
+assert.equal(lastChild, "'''");
+assert.equal(firstChild.getRange('bold'), 'a');
+assert.strictEqual(firstChild.getRange('italic'), undefined);
+assert.equal(lastChild.getRange(), 'a');
 ```
 
 </details>

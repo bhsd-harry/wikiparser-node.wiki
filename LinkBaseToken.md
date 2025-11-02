@@ -154,7 +154,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 将语法树保存为 JSON。
 
 ```js
-// json
+// json (print)
 var root = Parser.parse('#redirect [[c#d]]'),
 	target = root.querySelector('redirect-target');
 assert.equal(target, '[[c#d]]');
@@ -272,7 +272,7 @@ assert.deepStrictEqual(Parser.parse('[[category:a#b]]').firstChild.lint(), [
 以HTML格式输出。
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('[[a#b|b]]');
 assert.equal(
 	firstChild.print(),

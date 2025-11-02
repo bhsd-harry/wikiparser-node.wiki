@@ -414,7 +414,7 @@ assert.strictEqual(firstChild.getValue('caption'), 'c');
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(' [[file:a.jpg|1px]]');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 19],

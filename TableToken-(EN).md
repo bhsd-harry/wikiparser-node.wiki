@@ -228,7 +228,7 @@ assert.strictEqual(firstChild.getRowCount(), 1);
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(' {|');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 3],

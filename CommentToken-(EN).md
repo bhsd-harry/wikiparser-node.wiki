@@ -129,7 +129,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 Output in HTML format.
 
 ```js
-// print
+// print (print)
 var {firstChild, lastChild} = Parser.parse('<!-- a --><!-- b');
 assert.equal(firstChild, '<!-- a -->');
 assert.equal(lastChild, '<!-- b');

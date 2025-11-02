@@ -240,7 +240,7 @@ assert.equal(firstChild, 'dacb');
 // lint
 var root, lastChild, linkText, attrValue;
 
-assert.deepStrictEqual(Parser.parse('<a>\n0<c<b < i').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse('<a>\n0<c<b </ i').firstChild.lint(), [
 	{
 		rule: 'tag-like',
 		severity: 'warning',
@@ -285,8 +285,8 @@ assert.deepStrictEqual(Parser.parse('<a>\n0<c<b < i').firstChild.lint(), [
 		startCol: 6,
 		startIndex: 10,
 		endLine: 1,
-		endCol: 9,
-		endIndex: 13,
+		endCol: 10,
+		endIndex: 14,
 		suggestions: [
 			{
 				desc: 'escape',
@@ -593,6 +593,20 @@ assert.deepStrictEqual(attrValue.firstChild.lint(), [
 	},
 ]);
 
+assert.deepStrictEqual(Parser.parse('Foo\n==Bar==.\n').firstChild.lint(), [
+	{
+		rule: 'syntax-like',
+		severity: 'error',
+		message: 'header-like syntax in plain text',
+		startLine: 1,
+		startCol: 0,
+		startIndex: 4,
+		endLine: 1,
+		endCol: 8,
+		endIndex: 12,
+	},
+]);
+
 root = Parser.parse('<references group="[[a]]" />');
 attrValue = root.querySelector('attr-value');
 assert.equal(attrValue, '[[a]]');
@@ -609,7 +623,7 @@ assert.deepStrictEqual(attrValue.firstChild.lint(), []);
 以 HTML 格式打印。
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('&<>');
 assert.equal(firstChild.print(), '&amp;&lt;&gt;');
 ```

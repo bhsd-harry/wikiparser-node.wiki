@@ -51,7 +51,7 @@ Requires [CodeJar](./Browser-%28EN%29#codejar) extension.
 **type**: [`Promise<(textbox: HTMLTextAreaElement, include?: boolean, linenums?: boolean) => CodeJar>`](https://www.npmjs.com/package/codejar-async)  
 Highlight text box.
 
-```ts
+```mjs
 (await wikiparse.codejar)(document.getElementsByTagName('textarea')[0]);
 ```
 
@@ -67,7 +67,7 @@ Highlight text box.
 **param**: `Record<string, string>`  
 Set the language. The default language is English, and other preset languages include [Simplified Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json) and [Traditional Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json).
 
-```ts
+```javascript
 (async () => {
 	const wikitext = '{{';
 	assert.strictEqual(
@@ -121,7 +121,7 @@ Set the linter configuration.
 **param**: [`Config`](./types-%28EN%29#config)  
 Set the parsing configuration. Preset configurations include [English Wikipedia](https://en.wikipedia.org) (`enwiki`), [Chinese Wikipedia](https://zh.wikipedia.org) (`zhwiki`), [Japanese Wikipedia](https://ja.wikipedia.org) (`jawiki`), [Moegirlpedia](https://zh.moegirl.org.cn) (`moegirl`) and [LLWiki](https://llwiki.org) (`llwiki`). To customize the parsing configuration of a MediaWiki site, please refer to [`.schema.json`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/.schema.json) for the relevant content.
 
-```ts
+```mjs
 const config = await (await fetch(
 	'https://cdn.jsdelivr.net/npm/wikiparser-node/config/zhwiki.json',
 )).json();
@@ -138,7 +138,7 @@ wikiparse.setConfig(config);
 **returns**: [`Promise<Config>`](./types-%28EN%29#config)  
 Get the parsing configuration.
 
-```ts
+```mjs
 const config = await wikiparse.getConfig();
 ```
 
@@ -233,7 +233,7 @@ Produce an abstract syntax tree in JSON format.
 **returns**: `Promise<void>`  
 Add line numbers to the code block.
 
-```ts
+```mjs
 wikiparse.lineNumbers(document.getElementsByTagName('pre')[0]);
 ```
 
@@ -253,7 +253,7 @@ Requires [Highlight](./Browser-%28EN%29#highlight) extension.
 **returns**: `Promise<void>`  
 Highlight static code.
 
-```ts
+```mjs
 wikiparse.highlight(document.getElementsByTagName('pre')[0], false, true);
 ```
 
@@ -270,7 +270,7 @@ wikiparse.highlight(document.getElementsByTagName('pre')[0], false, true);
 **param**: `boolean` Whether to be transcluded, default to `false`  
 Highlight text box.
 
-```ts
+```mjs
 wikiparse.edit(document.getElementsByTagName('textarea')[0]);
 ```
 

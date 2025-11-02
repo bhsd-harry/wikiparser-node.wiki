@@ -34,8 +34,6 @@ previous.str = '\n';
 assert.strictEqual(token.toString(), 'test');
 SolToken = sol(true)(S);
 token = new SolToken();
-SolToken = sol(true)(S);
-token = new SolToken();
 token.previousVisibleSibling = previous;
 assert.strictEqual(token.toString(), 'test');
 ```
@@ -79,8 +77,6 @@ previous.str = '\n';
 assert.strictEqual(token.getAttribute('padding'), 0);
 SolToken = sol(true)(S);
 token = new SolToken();
-SolToken = sol(true)(S);
-token = new SolToken();
 token.previousVisibleSibling = previous;
 assert.strictEqual(token.getAttribute('padding'), 0);
 ```
@@ -121,8 +117,6 @@ token.previousVisibleSibling = previous;
 assert.strictEqual(token.toString(), '\ntest');
 previous.str = '\n';
 assert.strictEqual(token.toString(), 'test');
-SolToken = sol(true)(S);
-token = new SolToken();
 SolToken = sol(true)(S);
 token = new SolToken();
 token.previousVisibleSibling = previous;

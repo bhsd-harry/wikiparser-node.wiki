@@ -9,6 +9,7 @@
 	- [ul](#ul)
 	- [ol](#ol)
 - [Methods](#methods)
+	- [lint ✅](#lint)
 	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
@@ -23,6 +24,7 @@
 
 位于行首的列表。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
+✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
@@ -119,6 +121,39 @@ assert.ok(firstChild.ol);
 
 # Methods
 
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: [`LintError[]`](./types#linterror)  
+报告潜在语法错误。
+
+```js
+// lint
+var list = Parser.parse(`Foo
+#redirect [[Bar]]`).querySelector('list');
+assert.equal(list, '#');
+assert.deepStrictEqual(
+	list.lint(),
+	[
+		{
+			rule: 'syntax-like',
+			severity: 'error',
+			message: 'redirect-like syntax in a list item',
+			startLine: 1,
+			startCol: 0,
+			startIndex: 4,
+			endLine: 1,
+			endCol: 12,
+			endIndex: 16,
+		},
+	],
+);
+```
+
+</details>
+
 ## json
 
 <details>
@@ -127,7 +162,7 @@ assert.ok(firstChild.ol);
 将语法树保存为 JSON。
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse('\n:');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 2],

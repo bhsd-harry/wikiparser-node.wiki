@@ -45,7 +45,7 @@ assert.equal(firstChild, '<!-- a-->');
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-内部 wikitext。
+内部 Wikitext。
 
 ```js
 // innerText
@@ -129,7 +129,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 以HTML格式输出。
 
 ```js
-// print
+// print (print)
 var {firstChild, lastChild} = Parser.parse('<!-- a --><!-- b');
 assert.equal(firstChild, '<!-- a -->');
 assert.equal(lastChild, '<!-- b');

@@ -90,7 +90,7 @@ assert.strictEqual(firstChild.type, 'category');
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(' [[category:a| ]]');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 17],

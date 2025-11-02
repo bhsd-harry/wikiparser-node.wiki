@@ -82,7 +82,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 以HTML格式输出。
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
 assert.equal(
 	firstChild.print(),

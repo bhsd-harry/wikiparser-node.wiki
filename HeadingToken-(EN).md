@@ -10,6 +10,7 @@
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
 	- [cloneNode](#clonenode)
+	- [section](#section)
 	- [setLevel](#setlevel)
 	- [toHtml](#tohtml)
 
@@ -241,7 +242,7 @@ assert.deepStrictEqual(h3.lint(), [
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse('\n=a=');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 4],
@@ -287,6 +288,27 @@ Deep clone the node.
 var {firstChild} = Parser.parse('==a==');
 assert.equal(firstChild, '==a==');
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
+
+## section
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.29.3*
+
+**returns**: [`AstRange`](./AstRange-%28EN%29)  
+Get the section led by this heading.
+
+```js
+// section (main)
+var {firstChild, lastElementChild} = Parser.parse('==a==\nA\n==b==\nB');
+assert.equal(firstChild, '==a==');
+assert.equal(lastElementChild, '==b==');
+assert.equal(firstChild.section(), '==a==\nA\n');
+assert.equal(lastElementChild.section(), '==b==\nB');
 ```
 
 </details>

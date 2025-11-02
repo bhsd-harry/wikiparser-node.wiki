@@ -118,7 +118,7 @@ assert.equal(firstChild, '<nowiki/>');
 以HTML格式输出。
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<pre/>');
 assert.equal(
 	firstChild.print(),

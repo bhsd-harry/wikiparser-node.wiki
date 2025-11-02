@@ -169,7 +169,7 @@ assert.deepStrictEqual(parameter.lint(), [
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var parameter = Parser.parse('{{a|1=|}}').querySelector('parameter');
 assert.equal(parameter, '1=');
 assert.deepStrictEqual(parameter.json(), {

@@ -82,7 +82,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 Output in HTML format.
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
 assert.equal(
 	firstChild.print(),

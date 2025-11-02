@@ -199,10 +199,18 @@ Examples of **incorrect** code for `{ "no-ignored": [ 0, { "include": 2 } ] }`:
 <includeonly foo/>
 ```
 
+```wikitext
+<noinclude bar>
+```
+
 Examples of **correct** code for `{ "no-ignored": [ 2, { "include": 0 } ] }`:
 
 ```wikitext
 <includeonly foo/>
+```
+
+```wikitext
+<noinclude bar>
 ```
 
 ## invalidAttributes

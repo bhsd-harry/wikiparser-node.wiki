@@ -150,7 +150,7 @@ assert.deepStrictEqual(include.lint(), [
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var {lastChild} = Parser.parse(' {{{a}}}');
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 8],

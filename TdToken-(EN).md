@@ -168,7 +168,7 @@ assert.deepStrictEqual(td.lint(), [
 Save the syntax tree as JSON.
 
 ```js
-// json
+// json (print)
 var th = Parser.parse('{|\n!rowspan=2|').querySelector('td');
 assert.deepStrictEqual(th.json(), {
 	range: [2, 14],

@@ -15,7 +15,7 @@
 
 # Introduction
 
-WikiParser-Node is an offline [Wikitext](https://www.mediawiki.org/wiki/Wikitext) parser developed by Bhsd for the [Node.js](https://nodejs.org/) environment. It can parse almost all wiki syntax and generate an [Abstract Syntax Tree (AST)](https://en.wikipedia.org/wiki/Abstract_syntax_tree). It also allows for easy querying and modification of the AST, and returns the modified wikitext.
+WikiParser-Node is an offline [Wikitext](https://www.mediawiki.org/wiki/Wikitext) parser developed by Bhsd for the [Node.js](https://nodejs.org/) environment. It can parse almost all wiki syntax and generate an [Abstract Syntax Tree (AST)](https://en.wikipedia.org/wiki/Abstract_syntax_tree). It also allows for easy querying and modification of the AST, and returns the modified Wikitext.
 
 Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled after the [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) class. This Wiki will introduce the properties and methods available for each type of Token corresponding to different wiki syntax.
 
@@ -51,16 +51,12 @@ You can download the code via CDN, for example:
 
 ```html
 <script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
-<!-- ECMAScript 2017 (ES8) and excluding the language services -->
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle-es8.min.js"></script>
 ```
 
 or
 
 ```html
 <script src="//unpkg.com/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
-<!-- ECMAScript 2017 (ES8) and excluding the language services -->
-<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle-es8.min.js"></script>
 ```
 
 For more browser extensions, please refer to the corresponding [documentation](./Browser-%28EN%29).

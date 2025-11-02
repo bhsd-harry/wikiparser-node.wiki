@@ -722,7 +722,7 @@ assert.equal(root, 'acb');
 将语法树保存为 JSON。保存的 JSON 文件都在 WikiParser-Node 的 `printed/` 路径下。
 
 ```js
-// json
+// json (print)
 assert.deepStrictEqual(Parser.parse('<!-- a -->').json(), {
 	range: [0, 10],
 	type: 'root',
@@ -824,7 +824,7 @@ assert.equal(root, 'bca');
 以HTML格式输出，详见各类型[节点](./Tokens)的文档。
 
 ```js
-// print
+// print (print)
 var {firstChild} = Parser.parse('<!-- a -->');
 assert.equal(firstChild, '<!-- a -->');
 assert.strictEqual(
