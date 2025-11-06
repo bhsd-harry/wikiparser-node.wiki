@@ -14,7 +14,7 @@ Foo
 
 ```wikitext
 Foo
-==Bar{{1x|==}}
+==Bar[//example.com ==]
 ```
 
 ```wikitext
