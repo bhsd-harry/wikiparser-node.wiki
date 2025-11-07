@@ -1,5 +1,3 @@
-# syntax-like
-
 ❌ By default, this rule reports plain text that look like certain Wikitext syntax as errors.
 
 # Examples
@@ -23,9 +21,9 @@ Foo
 :[[Bar]]
 ```
 
-## Options
+# Options
 
-### heading
+## heading
 
 This option can be configured to specify the severity of heading-like text.
 
@@ -87,7 +85,7 @@ Foo
 </poem>
 ```
 
-### redirect
+## redirect
 
 This option can be configured to specify the severity of redirect-like text.
 

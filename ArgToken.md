@@ -89,7 +89,7 @@ assert.strictEqual(firstChild.name, 'b');
 
 ```js
 // lint
-var noinclude = Parser.parse('{{{a|b}}}').firstChild,
+var noinclude = Parser.parse('<ref>{{{a|b}}}</ref>').querySelector('arg'),
 	include = Parser.parse('{{{a|b|c}}}', true).firstChild;
 assert.equal(noinclude, '{{{a|b}}}');
 assert.deepStrictEqual(noinclude.lint(), [
@@ -98,18 +98,29 @@ assert.deepStrictEqual(noinclude.lint(), [
 		severity: 'warning',
 		message: 'unexpected template argument',
 		startLine: 0,
-		startCol: 0,
-		startIndex: 0,
+		startCol: 5,
+		startIndex: 5,
 		endLine: 0,
-		endCol: 9,
-		endIndex: 9,
+		endCol: 14,
+		endIndex: 14,
 		suggestions: [
 			{
 				desc: 'expand',
-				range: [0, 9],
+				range: [5, 14],
 				text: 'b',
 			},
 		],
+	},
+	{
+		rule: 'arg-in-ext',
+		severity: 'warning',
+		message: 'template argument inside an extension tag',
+		startLine: 0,
+		startCol: 5,
+		startIndex: 5,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
 	},
 ]);
 assert.equal(include, '{{{a|b|c}}}');

@@ -1,10 +1,8 @@
-# obsolete-attr
-
 ⚠️ By default, this rule reports obsolete HTML attributes as warnings.
 
-## Options
+# Options
 
-### attribute name
+## attribute name
 
 This rule can be configured for specific attributes by providing an object with the attribute name as the key and the severity as the value.
 

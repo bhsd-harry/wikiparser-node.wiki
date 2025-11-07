@@ -11,6 +11,7 @@
 
 |name|Description|
 |:-:|-|
+|[arg-in-ext](./arg-in-ext)|`{{{}}}` inside extension tags.|
 |[bold-header](./bold-header)|Bold apostrophes or HTML tags in headers.|
 |[format-leakage](./format-leakage)|Format leakage can occur in the TOC when a formatting tag is not closed in the header.|
 |[fostered-content](./fostered-content)|Fostered table content that will be moved outside the table.|
@@ -34,7 +35,7 @@
 |[obsolete-attr](./obsolete-attr)|Obsolete attributes in HTML5.|
 |[obsolete-tag](./obsolete-tag)|Obsolete HTML tags in HTML5.|
 |[parsing-order](./parsing-order)|Unexpected behaviors due to the parsing order of Wikitext.|
-|[pipe-like](./pipe-like)|Plain-text `|` characters that look like Wikitext syntax.|
+|[pipe-like](./pipe-like)|Plain-text `\|` characters that look like Wikitext syntax.|
 |[syntax-like](./syntax-like)|Plain-text characters that look like Wikitext syntax.|
 |[table-layout](./table-layout)|Inconsistent table layout in terms of row spans and column spans.|
 |[tag-like](./tag-like)|Plain-text `<` that looks like HTML or extension tags.|
@@ -65,6 +66,7 @@ You can configure individual rules in the `rules` field of your linter configura
 ```
 
 For each rule, you can configure its severity using `0 | false | 'off'`, `1 | 'warning'`, or `2 | 'error'`:
+
 - `0 | false | 'off'`: Disable the rule.
 - `1 | 'warning'`: Warn when the rule is violated.
 - `2 | 'error'`: Error when the rule is violated.

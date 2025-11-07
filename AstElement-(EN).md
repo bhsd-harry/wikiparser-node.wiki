@@ -649,7 +649,7 @@ assert.deepStrictEqual(root.getElementsByClassName('a'), [
 
 **param**: `string` Tag name  
 **returns**: [`Token[]`](./Token-%28EN%29)  
-Select by tag name. 
+Select by tag name.
 
 ```js
 // getElementsByTagName (main)

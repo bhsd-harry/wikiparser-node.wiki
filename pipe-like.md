@@ -1,10 +1,8 @@
-# pipe-like
-
 ⚠️ By default, this rule reports plain-text `|` in table cells and link texts as warnings.
 
-## Options
+# Options
 
-### double
+## double
 
 ❌ By default, this rule reports plain-text `||` in table cells as errors. This can be configured by providing a `double` option with a severity value.
 
@@ -26,7 +24,7 @@ Foo || Bar
 |}
 ```
 
-### link
+## link
 
 This option can be configured to specify the severity of plain-text `|` in link texts.
 
@@ -50,7 +48,7 @@ Examples of **correct** code for `{ "pipe-like": [ 2, { "link": 0 } ] }`:
 [[Category:Foo|Bar|Baz]]
 ```
 
-### td
+## td
 
 This option can be configured to specify the severity of plain-text `|` in table cells.
 

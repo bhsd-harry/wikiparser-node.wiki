@@ -202,6 +202,13 @@ assert.equal(firstChild, '<translate></translate>');
 var {firstChild} = Parser.parse('<translate><!--T:1--> a</translate>');
 assert.equal(firstChild, '<translate><!--T:1--> a</translate>');
 assert.strictEqual(firstChild.toHtml(), 'a');
+({firstChild} = Parser.parse(`<translate>
+== b == <!--T:1-->
+</translate>`));
+assert.strictEqual(
+	firstChild.toHtml(),
+	'<div class="mw-heading mw-heading2"><h2 id="b">b</h2></div>',
+);
 ```
 
 </details>

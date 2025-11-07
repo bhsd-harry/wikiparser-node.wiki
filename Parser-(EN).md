@@ -16,6 +16,7 @@
 	- [viewOnly 🌐](#viewonly)
 	- [warning](#warning)
 - [Methods](#methods)
+	- [callParserFunction](#callparserfunction)
 	- [createLanguageService ✅](#createlanguageservice)
 	- [fetchConfig](#fetchconfig)
 	- [getConfig ✅](#getconfig)
@@ -195,6 +196,7 @@ All linting rules.
 assert.deepStrictEqual(
 	Parser.rules,
 	[
+		'arg-in-ext',
 		'bold-header',
 		'format-leakage',
 		'fostered-content',
@@ -292,6 +294,31 @@ Whether to output warning messages, defaults to `true`.
 </details>
 
 # Methods
+
+## callParserFunction
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.30.1*
+
+**param**: `string` The parser function name  
+**param**: `string | string[] | Record<string, string>` Arguments of the parser function, optional  
+**returns**: `string`  
+Call a parser function.
+
+```js
+// callParserFunction (main)
+assert.strictEqual(Parser.callParserFunction('articlepath'), '/wiki/$1');
+assert.strictEqual(Parser.callParserFunction('lcfirst', 'HELLO'), 'hELLO');
+assert.strictEqual(Parser.callParserFunction('ns', ['3']), 'User talk');
+assert.strictEqual(
+	Parser.callParserFunction('localurl', {1: 'Hello World', action: 'edit'}),
+	'/wiki/Hello_World?action=edit',
+);
+```
+
+</details>
 
 ## createLanguageService
 

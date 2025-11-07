@@ -1,10 +1,8 @@
-# invalid-invoke
-
 ❌ By default, this rule reports invalid `{{#invoke:}}` calls as errors.
 
-## Options
+# Options
 
-### function
+## function
 
 This option can be configured to specify the severity of missing function names in `{{#invoke:}}` calls.
 
@@ -20,7 +18,7 @@ Examples of **correct** code for `{ "invalid-invoke": [ 2, { "function": 0 } ] }
 {{#invoke:Foo}}
 ```
 
-### name
+## name
 
 This option can be configured to specify the severity of invalid module names in `{{#invoke:}}` calls.
 

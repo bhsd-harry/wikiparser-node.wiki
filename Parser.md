@@ -16,6 +16,7 @@
 	- [viewOnly 🌐](#viewonly)
 	- [warning](#warning)
 - [Methods](#methods)
+	- [callParserFunction](#callparserfunction)
 	- [createLanguageService ✅](#createlanguageservice)
 	- [fetchConfig](#fetchconfig)
 	- [getConfig ✅](#getconfig)
@@ -193,6 +194,7 @@ assert.equal(title, 'Project:首页#EN');
 assert.deepStrictEqual(
 	Parser.rules,
 	[
+		'arg-in-ext',
 		'bold-header',
 		'format-leakage',
 		'fostered-content',
@@ -289,6 +291,31 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 </details>
 
 # Methods
+
+## callParserFunction
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.30.1*
+
+**param**: `string` 解析器函数名  
+**param**: `string | string[] | Record<string, string>` 解析器函数参数，可选  
+**returns**: `string`  
+调用解析器函数。
+
+```js
+// callParserFunction (main)
+assert.strictEqual(Parser.callParserFunction('articlepath'), '/wiki/$1');
+assert.strictEqual(Parser.callParserFunction('lcfirst', 'HELLO'), 'hELLO');
+assert.strictEqual(Parser.callParserFunction('ns', ['3']), 'User talk');
+assert.strictEqual(
+	Parser.callParserFunction('localurl', {1: 'Hello World', action: 'edit'}),
+	'/wiki/Hello_World?action=edit',
+);
+```
+
+</details>
 
 ## createLanguageService
 

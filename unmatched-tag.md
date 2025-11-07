@@ -1,10 +1,8 @@
-# unmatched-tag
-
 ⚠️ By default, this rule reports unmatched HTML tags as warnings.
 
-## Options
+# Options
 
-### both
+## both
 
 ❌ By default, this rule reports HTML tags that are both closing and self-closing as errors. This can be configured by providing a `both` option with a severity value.
 
@@ -28,7 +26,7 @@ Examples of **correct** code for `{ "unmatched-tag": [ 2, { "both": 0 } ] }`:
 </li/>
 ```
 
-### closing
+## closing
 
 This option can be configured to specify the severity of unmatched closing tags. See also: [Help:Lint errors/stripped-tag](https://www.mediawiki.org/wiki/Help:Lint_errors/stripped-tag).
 
@@ -44,7 +42,7 @@ Examples of **correct** code for `{ "unmatched-tag": [ 2, { "closing": 0 } ] }`:
 </p>
 ```
 
-### conditional
+## conditional
 
 This option can be configured to specify the severity of unmatched HTML tags inside conditional statements (`#if`, `#ifeq`, `#ifexpr`, `#iferror`, `#ifexist`, or `#switch`).
 
@@ -68,7 +66,7 @@ Examples of **correct** code for `{ "unmatched-tag": [ 2, { "conditional": 0 } ]
 {{#if:|</p>}}
 ```
 
-### opening
+## opening
 
 This option can be configured to specify the severity of unmatched opening tags. See also: [Help:Lint errors/missing-end-tag](https://www.mediawiki.org/wiki/Help:Lint_errors/missing-end-tag).
 
@@ -84,7 +82,7 @@ Examples of **correct** code for `{ "unmatched-tag": [ 2, { "opening": 0 } ] }`:
 <p>
 ```
 
-### selfClosing
+## selfClosing
 
 ❌ By default, this rule reports invalid self-closing HTML tags as errors. This can be configured by providing a `selfClosing` option with a severity value. See also: [Help:Lint errors/self-closed-tag](https://www.mediawiki.org/wiki/Help:Lint_errors/self-closed-tag).
 

@@ -1,11 +1,20 @@
 {
-	"MD007": {
+	"ul-indent": {
 		"indent": 1
 	},
-	"MD010": false,
-	"MD013": false,
-	"MD025": false,
-	"MD033": false,
-	"MD036": false,
-	"MD041": false
+	"no-hard-tabs": false,
+	"line-length": false,
+	"single-h1": false,
+	"no-inline-html": {
+		"allowed_elements": [
+			"br",
+			"details",
+			"summary"
+		]
+	},
+	"no-emphasis-as-heading": false,
+	"first-line-h1": {
+		"allow_preamble": true
+	},
+	"descriptive-link-text": false
 }
