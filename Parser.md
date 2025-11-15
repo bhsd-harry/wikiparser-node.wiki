@@ -297,7 +297,7 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.30.1*
+*加入的版本：1.31.0*
 
 **param**: `string` 解析器函数名  
 **param**: `string | string[] | Record<string, string>` 解析器函数参数，可选  

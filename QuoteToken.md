@@ -190,7 +190,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.29.3*
+*加入的版本：1.30.0*
 
 **param** `'bold' | 'italic'` 直引号类型  
 **returns**: `this | undefined`  
@@ -213,7 +213,7 @@ assert.strictEqual(lastChild.findMatchingQuote(), firstChild);
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.29.3*
+*加入的版本：1.30.0*
 
 **param** `'bold' | 'italic'` 直引号类型  
 **returns**: [`AstRange | undefined`](./AstRange)  

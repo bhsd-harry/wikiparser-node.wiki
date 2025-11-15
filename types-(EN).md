@@ -41,7 +41,7 @@ AST in JSON format.
 <details>
 	<summary>✅ Expand</summary>
 
-Parse configuration.
+Parser configuration.
 
 **property**: `ext` extension tags  
 **type**: `string[]`  

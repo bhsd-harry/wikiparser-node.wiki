@@ -14,6 +14,7 @@
 	- [valid ✅](#valid)
 - [Methods](#methods)
 	- [autoConvert](#autoconvert)
+	- [getFileUrl](#getfileurl)
 	- [getRedirection](#getredirection)
 	- [getUrl ✅](#geturl)
 	- [isTalkPage](#istalkpage)
@@ -279,6 +280,41 @@ Parser.conversionTable.set('首', 'Head');
 title = Parser.normalizeTitle('首頁');
 title.autoConvert();
 assert.strictEqual(title.main, 'Main page');
+```
+
+</details>
+
+## getFileUrl
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.32.0*
+
+**param**: `number | false` 宽度  
+**param**: `number | false` 高度  
+**returns**: `string`  
+获取文件的 URL。
+
+```js
+// getFileUrl (main)
+var title = Parser.normalizeTitle('File:A.jpg');
+assert.strictEqual(
+	title.getFileUrl(),
+	'/wiki/Special%3ARedirect%2Ffile%2FA.jpg',
+);
+assert.strictEqual(
+	title.getFileUrl(100),
+	'/wiki/Special%3ARedirect%2Ffile%2FA.jpg?width=100',
+);
+assert.strictEqual(
+	title.getFileUrl(false, 100),
+	'/wiki/Special%3ARedirect%2Ffile%2FA.jpg?width=10000&height=100',
+);
+assert.strictEqual(
+	title.getFileUrl(100, 100),
+	'/wiki/Special%3ARedirect%2Ffile%2FA.jpg?width=100&height=100',
+);
 ```
 
 </details>

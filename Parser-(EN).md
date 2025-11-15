@@ -300,7 +300,7 @@ Whether to output warning messages, defaults to `true`.
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.30.1*
+*version added: 1.31.0*
 
 **param**: `string` The parser function name  
 **param**: `string | string[] | Record<string, string>` Arguments of the parser function, optional  

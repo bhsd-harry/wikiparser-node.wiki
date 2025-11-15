@@ -779,17 +779,14 @@ assert.ok(firstChild.matches('root > :is(#br[selfClosing])'));
 合并相邻的文本子节点。
 
 ```js
-// normalize
+// normalize (main)
 var root = Parser.parse('[[a]]');
 root.append('');
 assert.strictEqual(root.length, 2);
 root.normalize();
 assert.strictEqual(root.length, 1);
-```
 
-```js
-// normalize (main)
-var root = Parser.parse('a');
+root = Parser.parse('a');
 root.prepend('b');
 assert.strictEqual(root.length, 2);
 root.normalize();

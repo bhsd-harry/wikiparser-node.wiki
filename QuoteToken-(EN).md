@@ -190,7 +190,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.29.3*
+*version added: 1.30.0*
 
 **param** `'bold' | 'italic'` type of apostrophes to find  
 **returns**: `this | undefined`  
@@ -213,7 +213,7 @@ assert.strictEqual(lastChild.findMatchingQuote(), firstChild);
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.29.3*
+*version added: 1.30.0*
 
 **param** `'bold' | 'italic'` type of apostrophes to find  
 **returns**: [`AstRange | undefined`](./AstRange-%28EN%29)  

@@ -110,16 +110,6 @@ assert.strictEqual(title.toString(true), 'B b#<');
 ```
 
 ```js
-// partialParse
-(async () => {
-	var wikitext = 'a',
-		token = Parser.partialParse(wikitext, () => wikitext);
-	wikitext = '';
-	assert.strictEqual((await token).getAttribute('stage'), 1);
-})();
-```
-
-```js
 // require (main)
 var {Token} = require('../src/index');
 Parser.parse('');

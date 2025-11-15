@@ -297,7 +297,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.29.3*
+*加入的版本：1.30.0*
 
 **returns**: [`AstRange`](./AstRange)  
 获取此标题所引导的章节。

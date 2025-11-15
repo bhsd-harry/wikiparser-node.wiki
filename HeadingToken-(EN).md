@@ -297,7 +297,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.29.3*
+*version added: 1.30.0*
 
 **returns**: [`AstRange`](./AstRange-%28EN%29)  
 Get the section led by this heading.
