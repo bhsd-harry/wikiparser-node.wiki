@@ -13,7 +13,7 @@
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
 	- [templates](#templates)
-	- [viewOnly 🌐](#viewonly)
+	- [viewOnly](#viewonly)
 	- [warning](#warning)
 - [Methods](#methods)
 	- [callParserFunction](#callparserfunction)
@@ -22,10 +22,13 @@
 	- [getConfig ✅](#getconfig)
 	- [getWMFSite](#getwmfsite)
 	- [isInterwiki](#isinterwiki)
+	- [lint ✅](#lint)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
+	- [print 🌐](#print)
 	- [setFunctionHook](#setfunctionhook)
 	- [setHook](#sethook)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -272,7 +275,7 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 ## viewOnly
 
 <details>
-	<summary>🌐 展开</summary>
+	<summary>展开</summary>
 
 *加入的版本：1.9.0*
 
@@ -313,6 +316,8 @@ assert.strictEqual(
 	Parser.callParserFunction('localurl', {1: 'Hello World', action: 'edit'}),
 	'/wiki/Hello_World?action=edit',
 );
+Parser.setFunctionHook('invoke', () => 'LuaModule');
+assert.strictEqual(Parser.callParserFunction('invoke'), 'LuaModule');
 ```
 
 </details>
@@ -410,6 +415,21 @@ assert.deepStrictEqual(
 
 </details>
 
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：1.32.0*
+
+**param**: `string` 维基文本  
+**param**: `string` 页面标题，可选  
+**param**: `boolean` 是否嵌入  
+**returns**: [`LintError[] & {output?: string}`](./types#linterror)  
+报告潜在语法错误，详见各类型[节点](./Tokens)的文档。
+
+</details>
+
 ## normalizeTitle
 
 <details>
@@ -446,6 +466,7 @@ assert.equal(title, 'zhwp:Template:Lang#參考資料');
 	<summary>✅ 展开</summary>
 
 **param**: `string` 维基文本  
+**param**: `string` 页面标题，可选  
 **param**: `boolean` 是否嵌入  
 **param**: `number | string | string[]` 解析阶段  
 **returns**: [`Token`](./Token)  
@@ -469,6 +490,29 @@ assert.strictEqual(Parser.parse(wikitext).lastChild.type, 'text');
 assert.strictEqual(
 	Parser.parse(wikitext, false, 'list-range').lastChild.type,
 	'list-range',
+);
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>🌐 展开</summary>
+
+*加入的版本：1.32.0*
+
+**param**: `string` 维基文本  
+**param**: `string` 页面标题，可选  
+**param**: `boolean` 是否嵌入  
+**returns**: `string`  
+以HTML格式输出，详见各类型[节点](./Tokens)的文档。
+
+```js
+// print (print)
+assert.strictEqual(
+	Parser.print('<!-- a -->'),
+	`<span class="wpb-root"><span class="wpb-comment">&lt;!-- a --&gt;</span></span>`,
 );
 ```
 
@@ -513,6 +557,34 @@ Parser.setHook('img', token => `<img src="${token.getAttr('src')}">`);
 assert.strictEqual(
 	Parser.parse('<img src="http://example.com/Foo.jpg"/>').toHtml(),
 	'<p><img src="http://example.com/Foo.jpg">\n</p>',
+);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.32.0*
+
+**param**: `string` 维基文本  
+**param**: `string` 页面标题，可选  
+**param**: `boolean` 是否嵌入  
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+Parser.templates.set('Template:Dt', ';');
+assert.strictEqual(
+	Parser.toHtml('{{dt}}{{dt}}a:b'),
+	'<dl><dt></dt>\n<dt>a</dt>\n<dd>b</dd></dl>',
+);
+assert.strictEqual(
+	Parser.toHtml('[[/a]]', 'Page'),
+	'<p><a href="/wiki/Page%2Fa" title="Page/a">/a</a>\n</p>',
 );
 ```
 

@@ -90,6 +90,14 @@ assert.equal(firstChild, '<ref/>');
 assert.deepStrictEqual(root.querySelectorAll('ext#ref'), [firstChild]);
 ```
 
+```js
+// name (main)
+var {firstChild} = Parser.parse('[[()]]');
+assert.equal(firstChild, '[[()]]');
+// 转义特殊字符
+assert.ok(firstChild.matches('#\\(\\)'));
+```
+
 </details>
 
 # 属性

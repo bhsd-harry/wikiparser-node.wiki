@@ -1,6 +1,7 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [Inherited properties from LinkBaseToken](#inherited-properties-from-linkbasetoken)
+	- [innerText](#innertext)
 	- [sortkey 🌐](#sortkey)
 	- [type ✅](#type)
 - [Methods](#methods)
@@ -26,6 +27,24 @@ Category. This class inherits all the properties and methods of the [LinkBaseTok
 - [fragment 🌐](./LinkBaseToken-%28EN%29#fragment)
 - [link ✅](./LinkBaseToken-%28EN%29#link)
 - [name ✅](./LinkBaseToken-%28EN%29#name)
+
+## innerText
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.32.0*
+
+**type**: `string`  
+Link text.
+
+```js
+// innerText (main)
+var {firstChild} = Parser.parse('[[category:a_b|c]]');
+assert.strictEqual(firstChild.innerText, 'A b');
+```
+
+</details>
 
 ## sortkey
 

@@ -13,7 +13,7 @@
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
 	- [templates](#templates)
-	- [viewOnly 🌐](#viewonly)
+	- [viewOnly](#viewonly)
 	- [warning](#warning)
 - [Methods](#methods)
 	- [callParserFunction](#callparserfunction)
@@ -22,10 +22,13 @@
 	- [getConfig ✅](#getconfig)
 	- [getWMFSite](#getwmfsite)
 	- [isInterwiki](#isinterwiki)
+	- [lint ✅](#lint)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
+	- [print 🌐](#print)
 	- [setFunctionHook](#setfunctionhook)
 	- [setHook](#sethook)
+	- [toHtml](#tohtml)
 
 </details>
 
@@ -274,7 +277,7 @@ assert.equal(Parser.parse('{{a}}').expand(), '1');
 ## viewOnly
 
 <details>
-	<summary>🌐 Expand</summary>
+	<summary>Expand</summary>
 
 *version added: 1.9.0*
 
@@ -316,6 +319,8 @@ assert.strictEqual(
 	Parser.callParserFunction('localurl', {1: 'Hello World', action: 'edit'}),
 	'/wiki/Hello_World?action=edit',
 );
+Parser.setFunctionHook('invoke', () => 'LuaModule');
+assert.strictEqual(Parser.callParserFunction('invoke'), 'LuaModule');
 ```
 
 </details>
@@ -413,6 +418,21 @@ assert.deepStrictEqual(
 
 </details>
 
+## lint
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 1.32.0*
+
+**param**: `string` Wikitext  
+**param**: `string` Page title, optional  
+**param**: `boolean` Whether to be transcluded  
+**returns**: [`LintError[] & {output?: string}`](./types-%28EN%29#linterror)  
+Report potential grammar errors. See the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
+
+</details>
+
 ## normalizeTitle
 
 <details>
@@ -449,6 +469,7 @@ assert.equal(title, 'zhwp:Template:Lang#參考資料');
 	<summary>✅ Expand</summary>
 
 **param**: `string` Wikitext  
+**param**: `string` Page title, optional  
 **param**: `boolean` Whether to be transcluded  
 **param**: `number | string | string[]` Maximum stage of parsing  
 **returns**: [`Token`](./Token-%28EN%29)  
@@ -472,6 +493,29 @@ assert.strictEqual(Parser.parse(wikitext).lastChild.type, 'text');
 assert.strictEqual(
 	Parser.parse(wikitext, false, 'list-range').lastChild.type,
 	'list-range',
+);
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>🌐 Expand</summary>
+
+*version added: 1.32.0*
+
+**param**: `string` Wikitext  
+**param**: `string` Page title, optional  
+**param**: `boolean` Whether to be transcluded  
+**returns**: `string`  
+Output in HTML format. See the documentation for each type of [nodes](./Tokens-%28EN%29) for details.
+
+```js
+// print (print)
+assert.strictEqual(
+	Parser.print('<!-- a -->'),
+	`<span class="wpb-root"><span class="wpb-comment">&lt;!-- a --&gt;</span></span>`,
 );
 ```
 
@@ -516,6 +560,34 @@ Parser.setHook('img', token => `<img src="${token.getAttr('src')}">`);
 assert.strictEqual(
 	Parser.parse('<img src="http://example.com/Foo.jpg"/>').toHtml(),
 	'<p><img src="http://example.com/Foo.jpg">\n</p>',
+);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.32.0*
+
+**param**: `string` Wikitext  
+**param**: `string` Page title, optional  
+**param**: `boolean` Whether to be transcluded  
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+Parser.templates.set('Template:Dt', ';');
+assert.strictEqual(
+	Parser.toHtml('{{dt}}{{dt}}a:b'),
+	'<dl><dt></dt>\n<dt>a</dt>\n<dd>b</dd></dl>',
+);
+assert.strictEqual(
+	Parser.toHtml('[[/a]]', 'Page'),
+	'<p><a href="/wiki/Page%2Fa" title="Page/a">/a</a>\n</p>',
 );
 ```
 

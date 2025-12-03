@@ -1,6 +1,7 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [从 LinkBaseToken 继承的属性](#从-linkbasetoken-继承的属性)
+	- [innerText](#innertext)
 	- [sortkey 🌐](#sortkey)
 	- [type ✅](#type)
 - [Methods](#methods)
@@ -26,6 +27,24 @@
 - [fragment 🌐](./LinkBaseToken#fragment)
 - [link ✅](./LinkBaseToken#link)
 - [name ✅](./LinkBaseToken#name)
+
+## innerText
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.32.0*
+
+**type**: `string`  
+链接显示文字。
+
+```js
+// innerText (main)
+var {firstChild} = Parser.parse('[[category:a_b|c]]');
+assert.strictEqual(firstChild.innerText, 'A b');
+```
+
+</details>
 
 ## sortkey
 

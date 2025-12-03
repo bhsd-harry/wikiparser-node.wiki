@@ -90,6 +90,14 @@ assert.equal(firstChild, '<ref/>');
 assert.deepStrictEqual(root.querySelectorAll('ext#ref'), [firstChild]);
 ```
 
+```js
+// name (main)
+var {firstChild} = Parser.parse('[[()]]');
+assert.equal(firstChild, '[[()]]');
+// Escape special characters
+assert.ok(firstChild.matches('#\\(\\)'));
+```
+
 </details>
 
 # attribute
