@@ -95,7 +95,7 @@ assert.deepStrictEqual(root.querySelectorAll('ext#ref'), [firstChild]);
 var {firstChild} = Parser.parse('[[()]]');
 assert.equal(firstChild, '[[()]]');
 // Escape special characters
-assert.ok(firstChild.matches('#\\(\\)'));
+assert.ok(firstChild.matches(String.raw`#\(\)`));
 ```
 
 </details>

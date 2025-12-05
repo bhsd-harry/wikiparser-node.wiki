@@ -95,7 +95,7 @@ assert.deepStrictEqual(root.querySelectorAll('ext#ref'), [firstChild]);
 var {firstChild} = Parser.parse('[[()]]');
 assert.equal(firstChild, '[[()]]');
 // 转义特殊字符
-assert.ok(firstChild.matches('#\\(\\)'));
+assert.ok(firstChild.matches(String.raw`#\(\)`));
 ```
 
 </details>
