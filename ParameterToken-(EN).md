@@ -64,7 +64,7 @@ assert.strictEqual(named.name, 'c');
 	<summary>✅ Expand</summary>
 
 **type**: `boolean`  
-Whether the parameter is anonymous.
+Whether the parameter is anonymous. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // anon
@@ -91,7 +91,7 @@ assert.equal(anonymous, '1=b');
 	<summary>🌐 Expand</summary>
 
 **type**: `boolean`  
-Whether the parameter is duplicated.
+Whether the parameter is duplicated. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```js
 // duplicated (print)

@@ -22,7 +22,7 @@
 	<summary>🌐 展开</summary>
 
 **type**: `number`  
-缩进数。
+缩进数。在 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // indent (print)

@@ -35,7 +35,7 @@
 	<summary>✅ 展开</summary>
 
 **type**: `'td' | 'th' | 'caption'`  
-单元格类型。
+单元格类型。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // subtype
@@ -63,7 +63,7 @@ assert.equal(th, '\n|');
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
-单元格的跨行数。
+单元格的跨行数。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // rowspan
@@ -87,7 +87,7 @@ assert.equal(td, '\n|rowspan="2"|');
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
-单元格的跨列数。
+单元格的跨列数。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // colspan

@@ -37,7 +37,7 @@ List at the start of the line. This class inherits all the properties and method
 *version added: 1.16.5*
 
 **type**: `number`  
-Indentation.
+Indentation. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```js
 // indent (print)

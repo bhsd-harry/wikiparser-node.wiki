@@ -41,7 +41,7 @@
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-链接显示文字。
+链接显示文字。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // innerText

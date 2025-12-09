@@ -36,7 +36,7 @@
 	<summary>🌐 展开</summary>
 
 **type**: `string`  
-语言变体。
+语言变体。在 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // variant (print)

@@ -65,7 +65,7 @@ assert.strictEqual(
 *version added: 1.1.0*
 
 **type**: `string | undefined`  
-Extension in lowercase.
+Extension in lowercase. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // extension
@@ -92,7 +92,7 @@ assert.equal(title, 'A.json');
 	<summary>✅ Expand</summary>
 
 **type**: `string | undefined`  
-[URI fragment](https://en.wikipedia.org/wiki/URI_fragment).
+[URI fragment](https://en.wikipedia.org/wiki/URI_fragment). Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // fragment
@@ -158,7 +158,7 @@ assert.strictEqual(title.main, 'Birth month');
 	<summary>✅ Expand</summary>
 
 **type**: `number`  
-[Namespace](https://www.mediawiki.org/wiki/Help:Namespaces) number.
+[Namespace](https://www.mediawiki.org/wiki/Help:Namespaces) number. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // ns

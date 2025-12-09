@@ -38,7 +38,7 @@
 	<summary>🌐 展开</summary>
 
 **type**: `string`  
-目标页面的片段（锚点）。
+目标页面的片段（锚点）。在 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // fragment (print)
@@ -88,7 +88,7 @@ assert.equal(firstChild, '[[enwp:A#b]]');
 	<summary>✅ 展开</summary>
 
 **type**: [`Title`](./Title)  
-完整链接。
+完整链接。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // link

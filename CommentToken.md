@@ -45,7 +45,7 @@ assert.equal(firstChild, '<!-- a-->');
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-内部 Wikitext。
+内部 Wikitext。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // innerText

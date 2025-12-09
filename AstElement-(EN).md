@@ -245,7 +245,7 @@ assert.strictEqual(root.lastElementChild, firstChild);
 	<summary>✅ Expand</summary>
 
 **type**: `number`  
-Total number of child nodes.
+Total number of child nodes. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // length
@@ -680,6 +680,9 @@ Insert a child node at the specified position.
 var root = Parser.parse('a');
 root.insertAt('b', 0);
 assert.equal(root, 'ba');
+root = Parser.parse('a');
+root.insertAt('c', -1);
+assert.equal(root, 'ca');
 ```
 
 ```js

@@ -39,7 +39,7 @@
 	<summary>✅ 展开</summary>
 
 **type**: `boolean`  
-表格是否闭合。
+表格是否闭合。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // closed

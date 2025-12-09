@@ -52,7 +52,7 @@ assert.strictEqual(firstChild.innerText, 'A b');
 	<summary>🌐 Expand</summary>
 
 **type**: `string`  
-Sort key.
+Sort key. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```js
 // sortkey (print)

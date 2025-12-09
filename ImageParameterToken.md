@@ -54,7 +54,7 @@ assert.strictEqual(param.name, 'caption');
 	<summary>✅ 展开</summary>
 
 **type**: `string | Title`  
-图片链接。
+图片链接。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // link
@@ -82,7 +82,7 @@ assert.equal(param, 'link=c');
 *加入的版本：1.29.0*
 
 **type**: `Title`  
-缩略图文件名。
+缩略图文件名。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // thumb

@@ -1,7 +1,7 @@
 - [Introduction](#introduction)
 - [Methods](#methods)
-	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
+	- [lint ✅](#lint)
 
 # Other Languages
 
@@ -14,6 +14,23 @@
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 
 # Methods
+
+## cloneNode
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `this`  
+Deep clone the node.
+
+```js
+// cloneNode (main)
+var {firstChild} = Parser.parse('</noinclude>');
+assert.equal(firstChild, '</noinclude>');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
 
 ## lint
 
@@ -47,23 +64,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		],
 	},
 ]);
-```
-
-</details>
-
-## cloneNode
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `this`  
-Deep clone the node.
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('</noinclude>');
-assert.equal(firstChild, '</noinclude>');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
 </details>

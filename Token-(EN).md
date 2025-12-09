@@ -10,22 +10,24 @@
 - [Methods](#methods)
 	- [Inherited methods from AstElement](#inherited-methods-from-astelement)
 	- [Inherited methods from AstNode](#inherited-methods-from-astnode)
-	- [safeReplaceWith](#safereplacewith)
+	- [buildLists](#buildlists)
+	- [cloneNode](#clonenode)
 	- [createComment](#createcomment)
 	- [createElement](#createelement)
-	- [createTextNode](#createtextnode)
 	- [createRange](#createrange)
-	- [isInterwiki](#isinterwiki)
-	- [cloneNode](#clonenode)
-	- [sections](#sections)
-	- [section](#section)
-	- [findEnclosingHtml](#findenclosinghtml)
-	- [getCategories](#getcategories)
+	- [createTextNode](#createtextnode)
 	- [expand](#expand)
-	- [solveConst](#solveconst)
+	- [findEnclosingHtml](#findenclosinghtml)
 	- [flatten](#flatten)
+	- [getCategories](#getcategories)
+	- [isInterwiki](#isinterwiki)
+	- [lint ✅](#lint)
+	- [normalizeTitle ✅](#normalizetitle)
+	- [safeReplaceWith](#safereplacewith)
+	- [section](#section)
+	- [sections](#sections)
+	- [solveConst](#solveconst)
 	- [toHtml](#tohtml)
-	- [buildLists](#buildlists)
 
 </details>
 
@@ -94,9 +96,13 @@ The page name associated with this token. It is `undefined` if no page name is s
 // pageName
 var root = Parser.parse('');
 assert.strictEqual(root.pageName, undefined);
-root.pageName = 'wikiParser#';
-assert.strictEqual(root.pageName, 'WikiParser');
+root.pageName = 'help:wiki parser#fragment';
+assert.strictEqual(root.pageName, 'Help:Wiki_parser');
 root.pageName = '|';
+assert.strictEqual(root.pageName, undefined);
+root.pageName = '';
+assert.strictEqual(root.pageName, '');
+root.pageName = undefined;
 assert.strictEqual(root.pageName, undefined);
 ```
 
@@ -112,7 +118,10 @@ assert.strictEqual(root.pageName, undefined);
 
 ```js
 // type
-assert.strictEqual(Parser.parse('').type, 'root');
+var root = Parser.parse('');
+assert.strictEqual(root.type, 'root');
+root.type = 'plain';
+assert.strictEqual(root.type, 'plain');
 ```
 
 </details>
@@ -136,7 +145,6 @@ assert.strictEqual(Parser.parse('').type, 'root');
 - [insertAt ✅](./AstElement-%28EN%29#insertat)
 - [insertBefore](./AstElement-%28EN%29#insertbefore)
 - [json 🌐](./AstElement-%28EN%29#json)
-- [lint ✅](./AstElement-%28EN%29#lint)
 - [matches](./AstElement-%28EN%29#matches)
 - [normalize](./AstElement-%28EN%29#normalize)
 - [prepend](./AstElement-%28EN%29#prepend)
@@ -173,329 +181,6 @@ assert.strictEqual(Parser.parse('').type, 'root');
 - [removeAllEventListeners](./AstNode-%28EN%29#removealleventlisteners)
 - [removeEventListener](./AstNode-%28EN%29#removeeventlistener)
 - [replaceWith](./AstNode-%28EN%29#replacewith)
-
-## safeReplaceWith
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `this` New node  
-Some nodes with special syntax can only be replaced by nodes of the same type. Note that the use of this method generally requires the use of the [`AstNode.prototype.destroy`](./AstNode-%28EN%29#destroy) method.
-
-```js
-// safeReplaceWith (main)
-var {firstChild, lastChild: {lastChild}} = Parser.parse('<p><p lang="zh">'),
-	attrs = lastChild.cloneNode(),
-	error;
-assert.equal(firstChild, '<p>');
-assert.equal(lastChild, ' lang="zh"');
-assert.equal(attrs, ' lang="zh"');
-try {
-	firstChild.lastChild.replaceWith(attrs);
-} catch (e) {
-	error = e;
-}
-assert.ok(error instanceof Error);
-assert.equal(error.message, 'HtmlToken cannot insert child nodes!');
-firstChild.lastChild.safeReplaceWith(attrs);
-```
-
-</details>
-
-## createComment
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` Text content of the comment  
-**returns**: [`CommentToken`](./CommentToken-%28EN%29)  
-Create an HTML comment.
-
-```js
-// createComment (main)
-var {firstChild} = Parser.parse('<!--a-->');
-assert.equal(firstChild, '<!--a-->');
-assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
-```
-
-</details>
-
-## createElement
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` Tag name  
-**param**: `{closing?: boolean, selfClosing?: boolean}` Options  
-**returns**: `Token`  
-Create an [HTML tag](./HtmlToken-%28EN%29) or [extension tag](./ExtToken-%28EN%29).
-
-```js
-// createElement (main)
-var root = Parser.parse('</p><ref/>'),
-	{firstChild, lastChild} = root;
-assert.equal(firstChild, '</p>');
-assert.equal(lastChild, '<ref/>');
-assert.deepStrictEqual(
-	root.createElement('p', {closing: true}),
-	firstChild,
-);
-assert.deepStrictEqual(
-	root.createElement('ref', {selfClosing: true}),
-	lastChild,
-);
-```
-
-</details>
-
-## createTextNode
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string`  
-**returns**: [`AstText`](./AstText-%28EN%29)  
-Create a text node.
-
-```js
-// createTextNode (main)
-var root = Parser.parse('text');
-assert.deepStrictEqual(root.createTextNode('text'), root.firstChild);
-```
-
-</details>
-
-## createRange
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: [`AstRange`](./AstRange-%28EN%29)  
-Create an `AstRange` object.
-
-```js
-// createRange (main)
-var root = Parser.parse('text'),
-	{firstChild} = root,
-	range = root.createRange();
-range.setStart(firstChild, 1);
-range.setEnd(firstChild, 3);
-assert.equal(range, 'ex');
-```
-
-</details>
-
-## isInterwiki
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` Title  
-**returns**: `RegExpExecArray | null`  
-Similar to [`Parser.isInterwiki`](./Parser-%28EN%29#isinterwiki), but using the same parsing configurations as the current node.
-
-</details>
-
-## cloneNode
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `this`  
-Deep clone the node. Different types of nodes use different algorithms.
-
-</details>
-
-## sections
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: [`AstRange[]`](./AstRange-%28EN%29)  
-Get all sections (including the prelude), each of which is an array. Only available for root nodes.
-
-```js
-// sections (main)
-var root = Parser.parse('a\n==b==\nc'),
-	[s1, s2] = root.sections(),
-	{childNodes: [a, b, c]} = root;
-assert.equal(a, 'a\n');
-assert.equal(b, '==b==');
-assert.equal(c, '\nc');
-assert.deepStrictEqual(s1.startContainer, root);
-assert.deepStrictEqual(s1.endContainer, root);
-assert.equal(s1.startOffset, 0);
-assert.equal(s1.endOffset, 1);
-assert.deepStrictEqual(s2.startContainer, root);
-assert.deepStrictEqual(s2.endContainer, root);
-assert.equal(s2.startOffset, 1);
-assert.equal(s2.endOffset, 3);
-```
-
-</details>
-
-## section
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `number` Number of the section  
-**returns**: [`AstRange`](./AstRange-%28EN%29)  
-Get the specified section. Only available for root nodes.
-
-```js
-// section (main)
-var root = Parser.parse('a\n==b==\nc'),
-	section = root.section(1),
-	{childNodes: [, b, c]} = root;
-assert.equal(b, '==b==');
-assert.equal(c, '\nc');
-assert.deepStrictEqual(section.startContainer, root);
-assert.deepStrictEqual(section.endContainer, root);
-assert.equal(section.startOffset, 1);
-assert.equal(section.endOffset, 3);
-```
-
-</details>
-
-## findEnclosingHtml
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string` Tag name (optional)  
-**returns**: `[HtmlToken, HtmlToken]`  
-Get the specified outer HTML tag. Note that [text nodes](./AstText-%28EN%29) cannot use this method.
-
-```js
-// findEnclosingHtml (main)
-var {childNodes: [start, link, end]} = Parser.parse('<p>[[a]]</p>'),
-	range = link.createRange();
-assert.equal(start, '<p>');
-assert.equal(link, '[[a]]');
-assert.equal(end, '</p>');
-range.setStartBefore(start);
-range.setEndAfter(end);
-assert.deepStrictEqual(link.findEnclosingHtml(), range);
-```
-
-</details>
-
-## getCategories
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `[string, string | undefined][]`  
-Get all categories and their sort keys.
-
-```js
-// getCategories (main)
-assert.deepStrictEqual(
-	Parser.parse('[[category:a]][[category:b|c]]').getCategories(),
-	[
-		['Category:A', undefined],
-		['Category:B', 'c'],
-	],
-);
-```
-
-</details>
-
-## expand
-
-<details>
-	<summary>Expand</summary>
-
-*version added: 1.10.0*
-
-**returns**: `Token`  
-Expand templates and some magic words.
-
-```js
-// expand (main)
-var root, copy;
-Parser.templates.set(
-	'Template:Link_start',
-	`[[{{{1|<noinclude>Template:Link start]]</noinclude>}}}<noinclude>
-{{doc}}</noinclude>`,
-);
-root = Parser.parse('{{link start|a}}b|c]]');
-copy = root.expand();
-assert.deepStrictEqual(copy.childNodes.map(({type}) => type), ['link']);
-assert.equal(copy, '[[ab|c]]');
-```
-
-</details>
-
-## solveConst
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `Token`  
-Parse template parameters and some magic words.
-
-```js
-// solveConst (main)
-var root = Parser.parse(
-		`{{{null}}}{{{|[[a]]}}}{{#if:||[//b]}}{{#switch:|#default={{c}}}}{{#switch:d|d|e=}}`,
-	),
-	copy = root.solveConst();
-assert.deepStrictEqual(
-	copy.childNodes.map(({type}) => type),
-	['text', 'link', 'ext-link', 'template'],
-);
-assert.deepStrictEqual(
-	copy.childNodes.map(String),
-	['{{{null}}}', '[[a]]', '[//b]', '{{c}}'],
-);
-```
-
-</details>
-
-## flatten
-
-<details>
-	<summary>Expand</summary>
-
-Merge the plain child nodes of the current plain node.
-
-```js
-// flatten (main)
-var root = Parser.parse(''),
-	plain = Parser.parse('a'),
-	{firstChild} = plain;
-root.append(plain);
-root.flatten();
-assert.strictEqual(root.lastChild, firstChild);
-```
-
-</details>
-
-## toHtml
-
-<details>
-	<summary>Expand</summary>
-
-*version added: 1.10.0*
-
-**param**: `boolean` Whether to disable line breaks  
-**returns**: `string`  
-Convert to HTML.
-
-```js
-// toHtml (main)
-var root;
-Parser.templates.set('Template:Dt', ';');
-root = Parser.parse('{{dt}}{{dt}}a:b');
-assert.strictEqual(
-	root.toHtml(),
-	'<dl><dt></dt>\n<dt>a</dt>\n<dd>b</dd></dl>',
-);
-```
-
-</details>
 
 ## buildLists
 
@@ -594,6 +279,507 @@ assert.deepStrictEqual(root.json(), {
 		},
 	],
 });
+```
+
+</details>
+
+## cloneNode
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `this`  
+Deep clone the node. Different types of nodes use different algorithms.
+
+```js
+// cloneNode (main)
+var token = Parser.parse('<ref>a[[b]]</ref>').querySelector('ext-inner'),
+	cloned;
+token.pageName = 'A';
+cloned = token.cloneNode();
+assert.strictEqual(cloned.type, token.type);
+assert.strictEqual(cloned.name, token.name);
+assert.strictEqual(cloned.pageName, token.pageName);
+assert.deepStrictEqual(cloned, token);
+```
+
+</details>
+
+## createComment
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Text content of the comment  
+**returns**: [`CommentToken`](./CommentToken-%28EN%29)  
+Create an HTML comment.
+
+```js
+// createComment (main)
+var {firstChild} = Parser.parse('<!--a-->');
+assert.equal(firstChild, '<!--a-->');
+assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
+```
+
+</details>
+
+## createElement
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Tag name  
+**param**: `{closing?: boolean, selfClosing?: boolean}` Options  
+**returns**: `Token`  
+Create an [HTML tag](./HtmlToken-%28EN%29) or [extension tag](./ExtToken-%28EN%29).
+
+```js
+// createElement (main)
+var root = Parser.parse('</p><ref/>'),
+	{firstChild, lastChild} = root;
+assert.equal(firstChild, '</p>');
+assert.equal(lastChild, '<ref/>');
+assert.deepStrictEqual(
+	root.createElement('p', {closing: true}),
+	firstChild,
+);
+assert.deepStrictEqual(
+	root.createElement('ref', {selfClosing: true}),
+	lastChild,
+);
+```
+
+</details>
+
+## createRange
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: [`AstRange`](./AstRange-%28EN%29)  
+Create an `AstRange` object.
+
+```js
+// createRange (main)
+var root = Parser.parse('text'),
+	{firstChild} = root,
+	range = root.createRange();
+range.setStart(firstChild, 1);
+range.setEnd(firstChild, 3);
+assert.equal(range, 'ex');
+```
+
+</details>
+
+## createTextNode
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string`  
+**returns**: [`AstText`](./AstText-%28EN%29)  
+Create a text node.
+
+```js
+// createTextNode (main)
+var root = Parser.parse(''),
+	text = root.createTextNode('a');
+assert.strictEqual(text.type, 'text');
+assert.strictEqual(text.data, 'a');
+text = root.createTextNode();
+assert.strictEqual(text.type, 'text');
+assert.strictEqual(text.data, '');
+```
+
+</details>
+
+## expand
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**returns**: `Token`  
+Expand templates and some magic words.
+
+```js
+// expand (main)
+var root, copy;
+Parser.templates.set(
+	'Template:Link_start',
+	`[[{{{1|<noinclude>Template:Link start]]</noinclude>}}}<noinclude>
+{{doc}}</noinclude>`,
+);
+root = Parser.parse('{{link start|a}}b|c]]');
+copy = root.expand();
+assert.deepStrictEqual(copy.childNodes.map(({type}) => type), ['link']);
+assert.equal(copy, '[[ab|c]]');
+```
+
+</details>
+
+## findEnclosingHtml
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Tag name (optional)  
+**returns**: `[HtmlToken, HtmlToken]`  
+Get the specified outer HTML tag. Note that [text nodes](./AstText-%28EN%29) cannot use this method.
+
+```js
+// findEnclosingHtml (main)
+var {childNodes: [start, link, end]} = Parser.parse('<p>[[a]]</p>'),
+	range = link.createRange();
+assert.equal(start, '<p>');
+assert.equal(link, '[[a]]');
+assert.equal(end, '</p>');
+range.setStartBefore(start);
+range.setEndAfter(end);
+assert.deepStrictEqual(link.findEnclosingHtml(), range);
+```
+
+</details>
+
+## flatten
+
+<details>
+	<summary>Expand</summary>
+
+Merge the plain child nodes of the current plain node.
+
+```js
+// flatten (main)
+var root = Parser.parse(''),
+	plain = Parser.parse('a'),
+	{firstChild} = plain;
+root.append(plain);
+root.flatten();
+assert.strictEqual(root.lastChild, firstChild);
+```
+
+</details>
+
+## getCategories
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `[string, string | undefined][]`  
+Get all categories and their sort keys.
+
+```js
+// getCategories (main)
+assert.deepStrictEqual(
+	Parser.parse('[[category:a]][[category:b|c]]').getCategories(),
+	[
+		['Category:A', undefined],
+		['Category:B', 'c'],
+	],
+);
+```
+
+</details>
+
+## isInterwiki
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Title  
+**returns**: `RegExpExecArray | null`  
+Similar to [`Parser.isInterwiki`](./Parser-%28EN%29#isinterwiki), but using the same parsing configurations as the current node.
+
+</details>
+
+## lint
+
+<details>
+	<summary>✅ Expand</summary>
+
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
+Report potential grammar errors.
+
+```js
+// lint
+var root = Parser.parse(`<br id=a>
+<pre id=a/>
+{|id=a
+|}`);
+assert.deepStrictEqual(root.lint(), [
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate HTML id',
+		startLine: 0,
+		startCol: 4,
+		startIndex: 4,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+	},
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate HTML id',
+		startLine: 1,
+		startCol: 5,
+		startIndex: 15,
+		endLine: 1,
+		endCol: 9,
+		endIndex: 19,
+	},
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate HTML id',
+		startLine: 2,
+		startCol: 2,
+		startIndex: 24,
+		endLine: 2,
+		endCol: 6,
+		endIndex: 28,
+	},
+]);
+root = Parser.parse('[[category:a]][[category:a|b]]');
+assert.deepStrictEqual(root.lint(), [
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate category',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+		suggestions: [
+			{
+				range: [0, 14],
+				text: '',
+				desc: 'remove',
+			},
+		],
+	},
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate category',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 30,
+		endIndex: 30,
+		suggestions: [
+			{
+				range: [14, 30],
+				text: '',
+				desc: 'remove',
+			},
+		],
+	},
+]);
+root = Parser.parse(`<!-- lint-disable no-duplicate -->
+[[category:a]][[category:a]]
+<!-- lint-enable no-duplicate -->
+<a> <!-- lint-disable-line -->
+<!-- lint-disable-next-line no-duplicate, tag-like -->
+[[category:a]][[category:a]]<a>`);
+assert.deepStrictEqual(root.lint(), []);
+Parser.lintConfig = {computeEditInfo: false};
+root = Parser.parse('[[category:a]][[category:a]]');
+assert.deepStrictEqual(root.lint(), [
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate category',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+	},
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate category',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 28,
+		endIndex: 28,
+	},
+]);
+Parser.lintConfig = {fix: true};
+root = Parser.parse('</br>');
+assert.strictEqual(root.lint().output, '<br>');
+```
+
+</details>
+
+## normalizeTitle
+
+<details>
+	<summary>✅ Expand</summary>
+
+**param**: `string` Title (with or without namespace prefix)  
+**param**: `number` Namespace, default to `0`  
+**returns**: [`Title`](./Title-%28EN%29)  
+Normalize the page title.
+
+```js
+// normalizeTitle
+var root = Parser.parse(''),
+	title;
+root.pageName = 'Help:A/1';
+title = root.normalizeTitle('../2');
+assert.strictEqual(title.title, 'Help:A/2');
+```
+
+</details>
+
+## safeReplaceWith
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `this` New node  
+Some nodes with special syntax can only be replaced by nodes of the same type. Note that the use of this method generally requires the use of the [`AstNode.prototype.destroy`](./AstNode-%28EN%29#destroy) method.
+
+```js
+// safeReplaceWith (main)
+var {firstChild, lastChild: {lastChild}} = Parser.parse('<p><p lang="zh">'),
+	attrs = lastChild.cloneNode(),
+	error;
+assert.equal(firstChild, '<p>');
+assert.equal(lastChild, ' lang="zh"');
+assert.equal(attrs, ' lang="zh"');
+try {
+	firstChild.lastChild.replaceWith(attrs);
+} catch (e) {
+	error = e;
+}
+assert.ok(error instanceof Error);
+assert.equal(error.message, 'HtmlToken cannot insert child nodes!');
+firstChild.lastChild.safeReplaceWith(attrs);
+```
+
+</details>
+
+## section
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `number` Number of the section  
+**returns**: [`AstRange`](./AstRange-%28EN%29)  
+Get the specified section. Only available for root nodes.
+
+```js
+// section (main)
+var root = Parser.parse('a\n==b==\nc'),
+	section = root.section(0);
+assert.deepStrictEqual(section.startContainer, root);
+assert.deepStrictEqual(section.endContainer, root);
+assert.equal(section.startOffset, 0);
+assert.equal(section.endOffset, 1);
+section = root.section(1);
+assert.deepStrictEqual(section.startContainer, root);
+assert.deepStrictEqual(section.endContainer, root);
+assert.equal(section.startOffset, 1);
+assert.equal(section.endOffset, 3);
+```
+
+</details>
+
+## sections
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: [`AstRange[]`](./AstRange-%28EN%29)  
+Get all sections (including the prelude), each of which is an array. Only available for root nodes.
+
+```js
+// sections (main)
+var root = Parser.parse('a\n==b==\nc'),
+	[s1, s2] = root.sections();
+assert.deepStrictEqual(s1.startContainer, root);
+assert.deepStrictEqual(s1.endContainer, root);
+assert.equal(s1.startOffset, 0);
+assert.equal(s1.endOffset, 1);
+assert.deepStrictEqual(s2.startContainer, root);
+assert.deepStrictEqual(s2.endContainer, root);
+assert.equal(s2.startOffset, 1);
+assert.equal(s2.endOffset, 3);
+```
+
+</details>
+
+## solveConst
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `Token`  
+Parse template parameters and some magic words.
+
+```js
+// solveConst (main)
+var root = Parser.parse(
+		`{{{null}}}{{{|[[a]]}}}{{#if:||[//b]}}{{#switch:|#default={{c}}}}{{#switch:d|d|e=}}`,
+	),
+	copy = root.solveConst();
+assert.deepStrictEqual(
+	copy.childNodes.map(({type}) => type),
+	['text', 'link', 'ext-link', 'template'],
+);
+assert.deepStrictEqual(
+	copy.childNodes.map(String),
+	['{{{null}}}', '[[a]]', '[//b]', '{{c}}'],
+);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.10.0*
+
+**param**: `boolean` Whether to disable line breaks  
+**returns**: `string`  
+Convert to HTML.
+
+```js
+// toHtml (main)
+var root = Parser.parse(`a
+
+<!-- -->
+
+b
+
+[[category:1]] [[category:2]]
+[[category:3]]
+
+c`);
+root.type = 'plain';
+assert.strictEqual(
+	root.toHtml(),
+	'a\n\nb\n\nc',
+);
+Parser.templates.set('Template:Dt', ';');
+root = Parser.parse('a\n\nb{{dt}}{{dt}}c:d');
+assert.strictEqual(
+	root.toHtml(),
+	'<p>a\n</p><p>b\n</p>\n<dl><dt></dt>\n<dt>c</dt>\n<dd>d</dd></dl>',
+);
 ```
 
 </details>

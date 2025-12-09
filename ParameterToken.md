@@ -64,7 +64,7 @@ assert.strictEqual(named.name, 'c');
 	<summary>✅ 展开</summary>
 
 **type**: `boolean`  
-是否是匿名参数。
+是否是匿名参数。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // anon
@@ -91,7 +91,7 @@ assert.equal(anonymous, '1=b');
 	<summary>🌐 展开</summary>
 
 **type**: `boolean`  
-是否是重复参数。
+是否是重复参数。在 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // duplicated (print)

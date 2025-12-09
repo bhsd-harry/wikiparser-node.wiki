@@ -34,7 +34,7 @@ Template arguments wrapped in `{{{}}}`. This class inherits all the properties a
 	<summary>🌐 Expand</summary>
 
 **type**: `string | false`  
-Default value.
+Default value. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```js
 // default (print)

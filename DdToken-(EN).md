@@ -22,7 +22,7 @@
 	<summary>🌐 Expand</summary>
 
 **type**: `number`  
-Indentation.
+Indentation. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```js
 // indent (print)

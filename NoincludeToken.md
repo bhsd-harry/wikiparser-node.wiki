@@ -1,7 +1,7 @@
 - [简介](#简介)
 - [Methods](#methods)
-	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
+	- [lint ✅](#lint)
 
 # Other Languages
 
@@ -14,6 +14,23 @@
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Methods
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。
+
+```js
+// cloneNode (main)
+var {firstChild} = Parser.parse('</noinclude>');
+assert.equal(firstChild, '</noinclude>');
+assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+```
+
+</details>
 
 ## lint
 
@@ -47,23 +64,6 @@ assert.deepStrictEqual(firstChild.lint(), [
 		],
 	},
 ]);
-```
-
-</details>
-
-## cloneNode
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `this`  
-深拷贝节点。
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('</noinclude>');
-assert.equal(firstChild, '</noinclude>');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
 </details>

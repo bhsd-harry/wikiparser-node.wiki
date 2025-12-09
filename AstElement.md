@@ -245,7 +245,7 @@ assert.strictEqual(root.lastElementChild, firstChild);
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
-子节点总数。
+子节点总数。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // length
@@ -680,6 +680,9 @@ assert.deepStrictEqual(root.getElementsByTagName('pre'), [
 var root = Parser.parse('a');
 root.insertAt('b', 0);
 assert.equal(root, 'ba');
+root = Parser.parse('a');
+root.insertAt('c', -1);
+assert.equal(root, 'ca');
 ```
 
 ```js

@@ -54,7 +54,7 @@ assert.strictEqual(firstChild.name, 'b');
 	<summary>✅ Expand</summary>
 
 **type**: `boolean`  
-Whether the tag is a closing tag.
+Whether the tag is a closing tag. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // closing
@@ -78,7 +78,7 @@ assert.equal(firstChild, '</b>');
 	<summary>✅ Expand</summary>
 
 **type**: `boolean`  
-Whether the tag is self-closing.
+Whether the tag is self-closing. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // selfClosing

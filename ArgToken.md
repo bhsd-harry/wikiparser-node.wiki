@@ -34,7 +34,7 @@
 	<summary>🌐 展开</summary>
 
 **type**: `string | false`  
-预设值。
+预设值。在 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // default (print)

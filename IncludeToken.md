@@ -85,9 +85,9 @@ assert.deepStrictEqual(open.cloneNode(), open);
 
 ```js
 // lint
-var include = Parser.parse('<includeonly name=a>a');
-assert.equal(include, '<includeonly name=a>a');
-assert.deepStrictEqual(include.lint(), [
+var {firstChild} = Parser.parse('<includeonly name=a></includeonly>');
+assert.equal(firstChild, '<includeonly name=a></includeonly>');
+assert.deepStrictEqual(firstChild.lint(), [
 	{
 		rule: 'no-ignored',
 		severity: 'warning',
@@ -106,6 +106,10 @@ assert.deepStrictEqual(include.lint(), [
 			},
 		],
 	},
+]);
+({firstChild} = Parser.parse('<includeonly>a'));
+assert.equal(firstChild, '<includeonly>a');
+assert.deepStrictEqual(firstChild.lint(), [
 	{
 		rule: 'unclosed-comment',
 		severity: 'warning',
@@ -114,12 +118,12 @@ assert.deepStrictEqual(include.lint(), [
 		startCol: 0,
 		startIndex: 0,
 		endLine: 0,
-		endCol: 21,
-		endIndex: 21,
+		endCol: 14,
+		endIndex: 14,
 		suggestions: [
 			{
 				desc: 'close',
-				range: [21, 21],
+				range: [14, 14],
 				text: '</includeonly>',
 			},
 		],

@@ -38,7 +38,7 @@ The parent class of [CategoryToken](./CategoryToken-%28EN%29), [FileToken](./Fil
 	<summary>🌐 Expand</summary>
 
 **type**: `string`  
-Fragment (anchor) of the target page.
+Fragment (anchor) of the target page. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```js
 // fragment (print)
@@ -88,7 +88,7 @@ assert.equal(firstChild, '[[enwp:A#b]]');
 	<summary>✅ Expand</summary>
 
 **type**: [`Title`](./Title-%28EN%29)  
-Full link target.
+Full link target. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // link

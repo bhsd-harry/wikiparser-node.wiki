@@ -36,7 +36,7 @@ A single conversion rule. This class inherits all the properties and methods of 
 	<summary>🌐 Expand</summary>
 
 **type**: `string`  
-The language variant.
+The language variant. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```js
 // variant (print)

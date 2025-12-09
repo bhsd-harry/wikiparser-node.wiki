@@ -53,7 +53,7 @@ assert.strictEqual(firstChild.innerText, 'ftp://a');
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-外链。
+外链。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // link

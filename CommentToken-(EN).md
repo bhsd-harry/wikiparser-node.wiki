@@ -45,7 +45,7 @@ assert.equal(firstChild, '<!-- a-->');
 	<summary>✅ Expand</summary>
 
 **type**: `string`  
-The text content of the comment.
+The text content of the comment. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // innerText

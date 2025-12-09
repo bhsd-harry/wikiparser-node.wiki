@@ -52,7 +52,7 @@ assert.strictEqual(firstChild.innerText, 'A b');
 	<summary>🌐 展开</summary>
 
 **type**: `string`  
-分类关键字。
+分类关键字。在 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // sortkey (print)

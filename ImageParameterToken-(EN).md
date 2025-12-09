@@ -54,7 +54,7 @@ assert.strictEqual(param.name, 'caption');
 	<summary>✅ Expand</summary>
 
 **type**: `string | Title`  
-Image link.
+Image link. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // link
@@ -82,7 +82,7 @@ assert.equal(param, 'link=c');
 *version added: 1.29.0*
 
 **type**: `Title`  
-Thumbnail file title.
+Thumbnail file title. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // thumb

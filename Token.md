@@ -10,22 +10,24 @@
 - [Methods](#methods)
 	- [从 AstElement 继承的方法](#从-astelement-继承的方法)
 	- [从 AstNode 继承的方法](#从-astnode-继承的方法)
-	- [safeReplaceWith](#safereplacewith)
+	- [buildLists](#buildlists)
+	- [cloneNode](#clonenode)
 	- [createComment](#createcomment)
 	- [createElement](#createelement)
-	- [createTextNode](#createtextnode)
 	- [createRange](#createrange)
-	- [isInterwiki](#isinterwiki)
-	- [cloneNode](#clonenode)
-	- [sections](#sections)
-	- [section](#section)
-	- [findEnclosingHtml](#findenclosinghtml)
-	- [getCategories](#getcategories)
+	- [createTextNode](#createtextnode)
 	- [expand](#expand)
-	- [solveConst](#solveconst)
+	- [findEnclosingHtml](#findenclosinghtml)
 	- [flatten](#flatten)
+	- [getCategories](#getcategories)
+	- [isInterwiki](#isinterwiki)
+	- [lint ✅](#lint)
+	- [normalizeTitle ✅](#normalizetitle)
+	- [safeReplaceWith](#safereplacewith)
+	- [section](#section)
+	- [sections](#sections)
+	- [solveConst](#solveconst)
 	- [toHtml](#tohtml)
-	- [buildLists](#buildlists)
 
 </details>
 
@@ -94,9 +96,13 @@
 // pageName
 var root = Parser.parse('');
 assert.strictEqual(root.pageName, undefined);
-root.pageName = 'wikiParser#';
-assert.strictEqual(root.pageName, 'WikiParser');
+root.pageName = 'help:wiki parser#fragment';
+assert.strictEqual(root.pageName, 'Help:Wiki_parser');
 root.pageName = '|';
+assert.strictEqual(root.pageName, undefined);
+root.pageName = '';
+assert.strictEqual(root.pageName, '');
+root.pageName = undefined;
 assert.strictEqual(root.pageName, undefined);
 ```
 
@@ -112,7 +118,10 @@ assert.strictEqual(root.pageName, undefined);
 
 ```js
 // type
-assert.strictEqual(Parser.parse('').type, 'root');
+var root = Parser.parse('');
+assert.strictEqual(root.type, 'root');
+root.type = 'plain';
+assert.strictEqual(root.type, 'plain');
 ```
 
 </details>
@@ -136,7 +145,6 @@ assert.strictEqual(Parser.parse('').type, 'root');
 - [insertAt ✅](./AstElement#insertat)
 - [insertBefore](./AstElement#insertbefore)
 - [json 🌐](./AstElement#json)
-- [lint ✅](./AstElement#lint)
 - [matches](./AstElement#matches)
 - [normalize](./AstElement#normalize)
 - [prepend](./AstElement#prepend)
@@ -173,329 +181,6 @@ assert.strictEqual(Parser.parse('').type, 'root');
 - [removeAllEventListeners](./AstNode#removealleventlisteners)
 - [removeEventListener](./AstNode#removeeventlistener)
 - [replaceWith](./AstNode#replacewith)
-
-## safeReplaceWith
-
-<details>
-	<summary>展开</summary>
-
-**param**: `this` 待替换的节点  
-一些具有特殊语法作用的节点只能使用这个方法替换为同类节点。注意需要使用这个方法的场合一般也需要搭配 [`AstNode.prototype.destroy`](./AstNode#destroy) 方法。
-
-```js
-// safeReplaceWith (main)
-var {firstChild, lastChild: {lastChild}} = Parser.parse('<p><p lang="zh">'),
-	attrs = lastChild.cloneNode(),
-	error;
-assert.equal(firstChild, '<p>');
-assert.equal(lastChild, ' lang="zh"');
-assert.equal(attrs, ' lang="zh"');
-try {
-	firstChild.lastChild.replaceWith(attrs);
-} catch (e) {
-	error = e;
-}
-assert.ok(error instanceof Error);
-assert.equal(error.message, 'HtmlToken cannot insert child nodes!');
-firstChild.lastChild.safeReplaceWith(attrs);
-```
-
-</details>
-
-## createComment
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` 注释内容  
-**returns**: [`CommentToken`](./CommentToken)  
-生成一个 HTML 注释。
-
-```js
-// createComment (main)
-var {firstChild} = Parser.parse('<!--a-->');
-assert.equal(firstChild, '<!--a-->');
-assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
-```
-
-</details>
-
-## createElement
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` 标签名  
-**param**: `{closing?: boolean, selfClosing?: boolean}` 选项  
-**returns**: `Token`  
-生成一个 [HTML 标签](./HtmlToken)或[扩展标签](./ExtToken)。
-
-```js
-// createElement (main)
-var root = Parser.parse('</p><ref/>'),
-	{firstChild, lastChild} = root;
-assert.equal(firstChild, '</p>');
-assert.equal(lastChild, '<ref/>');
-assert.deepStrictEqual(
-	root.createElement('p', {closing: true}),
-	firstChild,
-);
-assert.deepStrictEqual(
-	root.createElement('ref', {selfClosing: true}),
-	lastChild,
-);
-```
-
-</details>
-
-## createTextNode
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string`  
-**returns**: [`AstText`](./AstText)  
-生成一个纯文本节点。
-
-```js
-// createTextNode (main)
-var root = Parser.parse('text');
-assert.deepStrictEqual(root.createTextNode('text'), root.firstChild);
-```
-
-</details>
-
-## createRange
-
-<details>
-	<summary>展开</summary>
-
-**returns**: [`AstRange`](./AstRange)  
-生成一个 `AstRange` 对象。
-
-```js
-// createRange (main)
-var root = Parser.parse('text'),
-	{firstChild} = root,
-	range = root.createRange();
-range.setStart(firstChild, 1);
-range.setEnd(firstChild, 3);
-assert.equal(range, 'ex');
-```
-
-</details>
-
-## isInterwiki
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` 链接标题  
-**returns**: `RegExpExecArray | null`  
-类似 [`Parser.isInterwiki`](./Parser#isinterwiki) 方法，但使用与当前节点相同的解析设置。
-
-</details>
-
-## cloneNode
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `this`  
-深拷贝节点。不同类型的节点采用了不同的深拷贝算法。
-
-</details>
-
-## sections
-
-<details>
-	<summary>展开</summary>
-
-**returns**: [`AstRange[]`](./AstRange)  
-获取全部章节（含序言），每个章节均是一个数组。只可用于根节点。
-
-```js
-// sections (main)
-var root = Parser.parse('a\n==b==\nc'),
-	[s1, s2] = root.sections(),
-	{childNodes: [a, b, c]} = root;
-assert.equal(a, 'a\n');
-assert.equal(b, '==b==');
-assert.equal(c, '\nc');
-assert.deepStrictEqual(s1.startContainer, root);
-assert.deepStrictEqual(s1.endContainer, root);
-assert.equal(s1.startOffset, 0);
-assert.equal(s1.endOffset, 1);
-assert.deepStrictEqual(s2.startContainer, root);
-assert.deepStrictEqual(s2.endContainer, root);
-assert.equal(s2.startOffset, 1);
-assert.equal(s2.endOffset, 3);
-```
-
-</details>
-
-## section
-
-<details>
-	<summary>展开</summary>
-
-**param**: `number` 章节序号  
-**returns**: [`AstRange`](./AstRange)  
-获取指定章节。只可用于根节点。
-
-```js
-// section (main)
-var root = Parser.parse('a\n==b==\nc'),
-	section = root.section(1),
-	{childNodes: [, b, c]} = root;
-assert.equal(b, '==b==');
-assert.equal(c, '\nc');
-assert.deepStrictEqual(section.startContainer, root);
-assert.deepStrictEqual(section.endContainer, root);
-assert.equal(section.startOffset, 1);
-assert.equal(section.endOffset, 3);
-```
-
-</details>
-
-## findEnclosingHtml
-
-<details>
-	<summary>展开</summary>
-
-**param**: `string` HTML 标签名（可省略）  
-**returns**: `[HtmlToken, HtmlToken]`  
-获取指定的外层HTML标签。注意[纯文本节点](./AstText)无法使用此方法。
-
-```js
-// findEnclosingHtml (main)
-var {childNodes: [start, link, end]} = Parser.parse('<p>[[a]]</p>'),
-	range = link.createRange();
-assert.equal(start, '<p>');
-assert.equal(link, '[[a]]');
-assert.equal(end, '</p>');
-range.setStartBefore(start);
-range.setEndAfter(end);
-assert.deepStrictEqual(link.findEnclosingHtml(), range);
-```
-
-</details>
-
-## getCategories
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `[string, string | undefined][]`  
-获取全部分类及其排序关键词。
-
-```js
-// getCategories (main)
-assert.deepStrictEqual(
-	Parser.parse('[[category:a]][[category:b|c]]').getCategories(),
-	[
-		['Category:A', undefined],
-		['Category:B', 'c'],
-	],
-);
-```
-
-</details>
-
-## expand
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本：1.10.0*
-
-**returns**: `Token`  
-展开模板和部分魔术字。
-
-```js
-// expand (main)
-var root, copy;
-Parser.templates.set(
-	'Template:Link_start',
-	`[[{{{1|<noinclude>Template:Link start]]</noinclude>}}}<noinclude>
-{{doc}}</noinclude>`,
-);
-root = Parser.parse('{{link start|a}}b|c]]');
-copy = root.expand();
-assert.deepStrictEqual(copy.childNodes.map(({type}) => type), ['link']);
-assert.equal(copy, '[[ab|c]]');
-```
-
-</details>
-
-## solveConst
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `Token`  
-解析参变量和部分魔术字。
-
-```js
-// solveConst (main)
-var root = Parser.parse(
-		`{{{null}}}{{{|[[a]]}}}{{#if:||[//b]}}{{#switch:|#default={{c}}}}{{#switch:d|d|e=}}`,
-	),
-	copy = root.solveConst();
-assert.deepStrictEqual(
-	copy.childNodes.map(({type}) => type),
-	['text', 'link', 'ext-link', 'template'],
-);
-assert.deepStrictEqual(
-	copy.childNodes.map(String),
-	['{{{null}}}', '[[a]]', '[//b]', '{{c}}'],
-);
-```
-
-</details>
-
-## flatten
-
-<details>
-	<summary>展开</summary>
-
-合并普通节点的普通子节点。
-
-```js
-// flatten (main)
-var root = Parser.parse(''),
-	plain = Parser.parse('a'),
-	{firstChild} = plain;
-root.append(plain);
-root.flatten();
-assert.strictEqual(root.lastChild, firstChild);
-```
-
-</details>
-
-## toHtml
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本：1.10.0*
-
-**param**: `boolean` 是否禁用换行  
-**returns**: `string`  
-转换为 HTML。
-
-```js
-// toHtml (main)
-var root;
-Parser.templates.set('Template:Dt', ';');
-root = Parser.parse('{{dt}}{{dt}}a:b');
-assert.strictEqual(
-	root.toHtml(),
-	'<dl><dt></dt>\n<dt>a</dt>\n<dd>b</dd></dl>',
-);
-```
-
-</details>
 
 ## buildLists
 
@@ -594,6 +279,507 @@ assert.deepStrictEqual(root.json(), {
 		},
 	],
 });
+```
+
+</details>
+
+## cloneNode
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `this`  
+深拷贝节点。不同类型的节点采用了不同的深拷贝算法。
+
+```js
+// cloneNode (main)
+var token = Parser.parse('<ref>a[[b]]</ref>').querySelector('ext-inner'),
+	cloned;
+token.pageName = 'A';
+cloned = token.cloneNode();
+assert.strictEqual(cloned.type, token.type);
+assert.strictEqual(cloned.name, token.name);
+assert.strictEqual(cloned.pageName, token.pageName);
+assert.deepStrictEqual(cloned, token);
+```
+
+</details>
+
+## createComment
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 注释内容  
+**returns**: [`CommentToken`](./CommentToken)  
+生成一个 HTML 注释。
+
+```js
+// createComment (main)
+var {firstChild} = Parser.parse('<!--a-->');
+assert.equal(firstChild, '<!--a-->');
+assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
+```
+
+</details>
+
+## createElement
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 标签名  
+**param**: `{closing?: boolean, selfClosing?: boolean}` 选项  
+**returns**: `Token`  
+生成一个 [HTML 标签](./HtmlToken)或[扩展标签](./ExtToken)。
+
+```js
+// createElement (main)
+var root = Parser.parse('</p><ref/>'),
+	{firstChild, lastChild} = root;
+assert.equal(firstChild, '</p>');
+assert.equal(lastChild, '<ref/>');
+assert.deepStrictEqual(
+	root.createElement('p', {closing: true}),
+	firstChild,
+);
+assert.deepStrictEqual(
+	root.createElement('ref', {selfClosing: true}),
+	lastChild,
+);
+```
+
+</details>
+
+## createRange
+
+<details>
+	<summary>展开</summary>
+
+**returns**: [`AstRange`](./AstRange)  
+生成一个 `AstRange` 对象。
+
+```js
+// createRange (main)
+var root = Parser.parse('text'),
+	{firstChild} = root,
+	range = root.createRange();
+range.setStart(firstChild, 1);
+range.setEnd(firstChild, 3);
+assert.equal(range, 'ex');
+```
+
+</details>
+
+## createTextNode
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string`  
+**returns**: [`AstText`](./AstText)  
+生成一个纯文本节点。
+
+```js
+// createTextNode (main)
+var root = Parser.parse(''),
+	text = root.createTextNode('a');
+assert.strictEqual(text.type, 'text');
+assert.strictEqual(text.data, 'a');
+text = root.createTextNode();
+assert.strictEqual(text.type, 'text');
+assert.strictEqual(text.data, '');
+```
+
+</details>
+
+## expand
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.10.0*
+
+**returns**: `Token`  
+展开模板和部分魔术字。
+
+```js
+// expand (main)
+var root, copy;
+Parser.templates.set(
+	'Template:Link_start',
+	`[[{{{1|<noinclude>Template:Link start]]</noinclude>}}}<noinclude>
+{{doc}}</noinclude>`,
+);
+root = Parser.parse('{{link start|a}}b|c]]');
+copy = root.expand();
+assert.deepStrictEqual(copy.childNodes.map(({type}) => type), ['link']);
+assert.equal(copy, '[[ab|c]]');
+```
+
+</details>
+
+## findEnclosingHtml
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` HTML 标签名（可省略）  
+**returns**: `[HtmlToken, HtmlToken]`  
+获取指定的外层HTML标签。注意[纯文本节点](./AstText)无法使用此方法。
+
+```js
+// findEnclosingHtml (main)
+var {childNodes: [start, link, end]} = Parser.parse('<p>[[a]]</p>'),
+	range = link.createRange();
+assert.equal(start, '<p>');
+assert.equal(link, '[[a]]');
+assert.equal(end, '</p>');
+range.setStartBefore(start);
+range.setEndAfter(end);
+assert.deepStrictEqual(link.findEnclosingHtml(), range);
+```
+
+</details>
+
+## flatten
+
+<details>
+	<summary>展开</summary>
+
+合并普通节点的普通子节点。
+
+```js
+// flatten (main)
+var root = Parser.parse(''),
+	plain = Parser.parse('a'),
+	{firstChild} = plain;
+root.append(plain);
+root.flatten();
+assert.strictEqual(root.lastChild, firstChild);
+```
+
+</details>
+
+## getCategories
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `[string, string | undefined][]`  
+获取全部分类及其排序关键词。
+
+```js
+// getCategories (main)
+assert.deepStrictEqual(
+	Parser.parse('[[category:a]][[category:b|c]]').getCategories(),
+	[
+		['Category:A', undefined],
+		['Category:B', 'c'],
+	],
+);
+```
+
+</details>
+
+## isInterwiki
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 链接标题  
+**returns**: `RegExpExecArray | null`  
+类似 [`Parser.isInterwiki`](./Parser#isinterwiki) 方法，但使用与当前节点相同的解析设置。
+
+</details>
+
+## lint
+
+<details>
+	<summary>✅ 展开</summary>
+
+**returns**: [`LintError[]`](./types#linterror)  
+报告潜在语法错误。
+
+```js
+// lint
+var root = Parser.parse(`<br id=a>
+<pre id=a/>
+{|id=a
+|}`);
+assert.deepStrictEqual(root.lint(), [
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate HTML id',
+		startLine: 0,
+		startCol: 4,
+		startIndex: 4,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+	},
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate HTML id',
+		startLine: 1,
+		startCol: 5,
+		startIndex: 15,
+		endLine: 1,
+		endCol: 9,
+		endIndex: 19,
+	},
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate HTML id',
+		startLine: 2,
+		startCol: 2,
+		startIndex: 24,
+		endLine: 2,
+		endCol: 6,
+		endIndex: 28,
+	},
+]);
+root = Parser.parse('[[category:a]][[category:a|b]]');
+assert.deepStrictEqual(root.lint(), [
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate category',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+		suggestions: [
+			{
+				range: [0, 14],
+				text: '',
+				desc: 'remove',
+			},
+		],
+	},
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate category',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 30,
+		endIndex: 30,
+		suggestions: [
+			{
+				range: [14, 30],
+				text: '',
+				desc: 'remove',
+			},
+		],
+	},
+]);
+root = Parser.parse(`<!-- lint-disable no-duplicate -->
+[[category:a]][[category:a]]
+<!-- lint-enable no-duplicate -->
+<a> <!-- lint-disable-line -->
+<!-- lint-disable-next-line no-duplicate, tag-like -->
+[[category:a]][[category:a]]<a>`);
+assert.deepStrictEqual(root.lint(), []);
+Parser.lintConfig = {computeEditInfo: false};
+root = Parser.parse('[[category:a]][[category:a]]');
+assert.deepStrictEqual(root.lint(), [
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate category',
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+	},
+	{
+		rule: 'no-duplicate',
+		severity: 'warning',
+		message: 'duplicate category',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 28,
+		endIndex: 28,
+	},
+]);
+Parser.lintConfig = {fix: true};
+root = Parser.parse('</br>');
+assert.strictEqual(root.lint().output, '<br>');
+```
+
+</details>
+
+## normalizeTitle
+
+<details>
+	<summary>✅ 展开</summary>
+
+**param**: `string` 标题（含或不含命名空间前缀）  
+**param**: `number` 命名空间，默认为 `0`  
+**returns**: [`Title`](./Title)  
+规范化页面标题。
+
+```js
+// normalizeTitle
+var root = Parser.parse(''),
+	title;
+root.pageName = 'Help:A/1';
+title = root.normalizeTitle('../2');
+assert.strictEqual(title.title, 'Help:A/2');
+```
+
+</details>
+
+## safeReplaceWith
+
+<details>
+	<summary>展开</summary>
+
+**param**: `this` 待替换的节点  
+一些具有特殊语法作用的节点只能使用这个方法替换为同类节点。注意需要使用这个方法的场合一般也需要搭配 [`AstNode.prototype.destroy`](./AstNode#destroy) 方法。
+
+```js
+// safeReplaceWith (main)
+var {firstChild, lastChild: {lastChild}} = Parser.parse('<p><p lang="zh">'),
+	attrs = lastChild.cloneNode(),
+	error;
+assert.equal(firstChild, '<p>');
+assert.equal(lastChild, ' lang="zh"');
+assert.equal(attrs, ' lang="zh"');
+try {
+	firstChild.lastChild.replaceWith(attrs);
+} catch (e) {
+	error = e;
+}
+assert.ok(error instanceof Error);
+assert.equal(error.message, 'HtmlToken cannot insert child nodes!');
+firstChild.lastChild.safeReplaceWith(attrs);
+```
+
+</details>
+
+## section
+
+<details>
+	<summary>展开</summary>
+
+**param**: `number` 章节序号  
+**returns**: [`AstRange`](./AstRange)  
+获取指定章节。只可用于根节点。
+
+```js
+// section (main)
+var root = Parser.parse('a\n==b==\nc'),
+	section = root.section(0);
+assert.deepStrictEqual(section.startContainer, root);
+assert.deepStrictEqual(section.endContainer, root);
+assert.equal(section.startOffset, 0);
+assert.equal(section.endOffset, 1);
+section = root.section(1);
+assert.deepStrictEqual(section.startContainer, root);
+assert.deepStrictEqual(section.endContainer, root);
+assert.equal(section.startOffset, 1);
+assert.equal(section.endOffset, 3);
+```
+
+</details>
+
+## sections
+
+<details>
+	<summary>展开</summary>
+
+**returns**: [`AstRange[]`](./AstRange)  
+获取全部章节（含序言），每个章节均是一个数组。只可用于根节点。
+
+```js
+// sections (main)
+var root = Parser.parse('a\n==b==\nc'),
+	[s1, s2] = root.sections();
+assert.deepStrictEqual(s1.startContainer, root);
+assert.deepStrictEqual(s1.endContainer, root);
+assert.equal(s1.startOffset, 0);
+assert.equal(s1.endOffset, 1);
+assert.deepStrictEqual(s2.startContainer, root);
+assert.deepStrictEqual(s2.endContainer, root);
+assert.equal(s2.startOffset, 1);
+assert.equal(s2.endOffset, 3);
+```
+
+</details>
+
+## solveConst
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `Token`  
+解析参变量和部分魔术字。
+
+```js
+// solveConst (main)
+var root = Parser.parse(
+		`{{{null}}}{{{|[[a]]}}}{{#if:||[//b]}}{{#switch:|#default={{c}}}}{{#switch:d|d|e=}}`,
+	),
+	copy = root.solveConst();
+assert.deepStrictEqual(
+	copy.childNodes.map(({type}) => type),
+	['text', 'link', 'ext-link', 'template'],
+);
+assert.deepStrictEqual(
+	copy.childNodes.map(String),
+	['{{{null}}}', '[[a]]', '[//b]', '{{c}}'],
+);
+```
+
+</details>
+
+## toHtml
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.10.0*
+
+**param**: `boolean` 是否禁用换行  
+**returns**: `string`  
+转换为 HTML。
+
+```js
+// toHtml (main)
+var root = Parser.parse(`a
+
+<!-- -->
+
+b
+
+[[category:1]] [[category:2]]
+[[category:3]]
+
+c`);
+root.type = 'plain';
+assert.strictEqual(
+	root.toHtml(),
+	'a\n\nb\n\nc',
+);
+Parser.templates.set('Template:Dt', ';');
+root = Parser.parse('a\n\nb{{dt}}{{dt}}c:d');
+assert.strictEqual(
+	root.toHtml(),
+	'<p>a\n</p><p>b\n</p>\n<dl><dt></dt>\n<dt>c</dt>\n<dd>d</dd></dl>',
+);
 ```
 
 </details>

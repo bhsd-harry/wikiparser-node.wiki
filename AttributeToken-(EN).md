@@ -3,21 +3,22 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [balanced ✅](#balanced)
 	- [name ✅](#name)
 	- [tag ✅](#tag)
-	- [balanced ✅](#balanced)
+	- [type ✅](#type)
 	- [value](#value)
 - [Methods](#methods)
-	- [lint ✅](#lint)
+	- [cloneNode](#clonenode)
+	- [close](#close)
+	- [css](#css)
+	- [escape](#escape)
 	- [getValue ✅](#getvalue)
 	- [json 🌐](#json)
-	- [cloneNode](#clonenode)
-	- [escape](#escape)
-	- [close](#close)
-	- [setValue](#setvalue)
+	- [lint ✅](#lint)
 	- [rename](#rename)
+	- [setValue](#setvalue)
 	- [toHtml](#tohtml)
-	- [css](#css)
 
 </details>
 
@@ -34,6 +35,40 @@ A single attribute of extension tags, HTML tags and tables. This class inherits 
 
 # Properties
 
+## balanced
+
+<details>
+	<summary>✅ Expand</summary>
+
+**type**: `boolean`  
+Whether the quotes are matched. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+
+```js
+// balanced
+var attr = Parser.parse('<poem compact/>').querySelector('ext-attr');
+assert.equal(attr, 'compact');
+assert.ok(attr.balanced);
+
+attr = Parser.parse('<br id=a/>').querySelector('html-attr');
+assert.equal(attr, 'id=a');
+assert.ok(attr.balanced);
+
+attr = Parser.parse('{|class="wikitable').querySelector('table-attr');
+assert.equal(attr, 'class="wikitable');
+assert.ok(!attr.balanced);
+```
+
+```js
+// balanced (main)
+var attr = Parser.parse('<p id="a>').querySelector('html-attr');
+attr.balanced = true;
+assert.equal(attr, 'id="a"');
+attr.balanced = false; // cannot set to false
+assert.equal(attr, 'id="a"');
+```
+
+</details>
+
 ## name
 
 <details>
@@ -44,9 +79,17 @@ The name of the attribute in lowercase, read-only.
 
 ```js
 // name
-var attr = Parser.parse('<REF name=a/>').querySelector('ext-attr');
-assert.equal(attr, 'name=a');
-assert.strictEqual(attr.name, 'name');
+var attr = Parser.parse('<poem COMPACT/>').querySelector('ext-attr');
+assert.equal(attr, 'COMPACT');
+assert.strictEqual(attr.name, 'compact');
+
+attr = Parser.parse('<br data-a = a/>').querySelector('html-attr');
+assert.equal(attr, 'data-a = a');
+assert.strictEqual(attr.name, 'data-a');
+
+attr = Parser.parse('{|cla<!-- -->ss="wikitable"').querySelector('table-attr');
+assert.equal(attr, 'cla<!-- -->ss="wikitable"');
+assert.strictEqual(attr.name, 'class');
 ```
 
 </details>
@@ -61,37 +104,43 @@ The name of the tag in lowercase, read-only.
 
 ```js
 // tag
-var extAttr = Parser.parse('<REF name=a/>').querySelector('ext-attr'),
-	tableAttr = Parser.parse('{|\n!id = "b"|').querySelector('td')
-		.querySelector('table-attr');
-assert.equal(extAttr, 'name=a');
-assert.strictEqual(extAttr.tag, 'ref');
-assert.equal(tableAttr, 'id = "b"');
-assert.strictEqual(tableAttr.tag, 'th');
+var attr = Parser.parse('<POEM compact/>').querySelector('ext-attr');
+assert.equal(attr, 'compact');
+assert.strictEqual(attr.tag, 'poem');
+
+attr = Parser.parse('<br id=a/>').querySelector('html-attr');
+assert.equal(attr, 'id=a');
+assert.strictEqual(attr.tag, 'br');
+
+attr = Parser.parse('{|\n!class="b"|').querySelector('td')
+	.querySelector('table-attr');
+assert.equal(attr, 'class="b"');
+assert.strictEqual(attr.tag, 'th');
 ```
 
 </details>
 
-## balanced
+## type
 
 <details>
 	<summary>✅ Expand</summary>
 
-**type**: `boolean`  
-Whether the quotes are matched.
+**type**: `string`  
+Type of the token.
 
 ```js
-// balanced
-var attr = Parser.parse('<p id="a>').querySelector('html-attr');
-assert.equal(attr, 'id="a');
-assert.ok(!attr.balanced);
-```
+// type
+var attr = Parser.parse('<poem compact/>').querySelector('ext-attr');
+assert.equal(attr, 'compact');
+assert.strictEqual(attr.type, 'ext-attr');
 
-```js
-// balanced (main)
-var attr = Parser.parse('<p id="a>').querySelector('html-attr');
-attr.balanced = true;
-assert.equal(attr, 'id="a"');
+attr = Parser.parse('<br id=a/>').querySelector('html-attr');
+assert.equal(attr, 'id=a');
+assert.strictEqual(attr.type, 'html-attr');
+
+attr = Parser.parse('{|class="wikitable"').querySelector('table-attr');
+assert.equal(attr, 'class="wikitable"');
+assert.strictEqual(attr.type, 'table-attr');
 ```
 
 </details>
@@ -104,186 +153,111 @@ assert.equal(attr, 'id="a"');
 **type**: `string | true`  
 See [`getValue`](#getvalue) and [`setValue`](#setvalue) methods.
 
+```js
+// value (main)
+var root = Parser.parse('<p id=a>'),
+	attr = root.querySelector('html-attr');
+assert.equal(attr, 'id=a');
+assert.strictEqual(attr.value, 'a');
+attr.value = 'b';
+assert.equal(attr, 'id="b"');
+attr.value = false;
+assert.strictEqual(attr.parentNode, undefined);
+assert.equal(root, '<p >');
+```
+
 </details>
 
 # Methods
 
-## lint
+## cloneNode
 
 <details>
-	<summary>✅ Expand</summary>
+	<summary>Expand</summary>
 
-**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
-Report potential grammar errors.
+**returns**: `this`  
+Deep clone the node.
 
 ```js
-// lint
-var [lang, tabindex, align, style] = Parser.parse(`<p
-xml:lang=zh
-tabindex="1"
-align=center
-style="cursor:url('cursor.png')>`)
-		.querySelectorAll('html-attr'),
-	attr;
-assert.equal(lang, 'xml:lang=zh');
-assert.equal(tabindex, 'tabindex="1"');
-assert.equal(align, 'align=center');
-assert.equal(style, `style="cursor:url('cursor.png')`);
-assert.deepStrictEqual(lang.lint(), [
-	{
-		rule: 'illegal-attr',
-		severity: 'error',
-		message: 'invalid attribute name',
-		startLine: 1,
-		startCol: 0,
-		startIndex: 3,
-		endLine: 1,
-		endCol: 8,
-		endIndex: 11,
-		suggestions: [
-			{
-				desc: 'remove',
-				range: [3, 14],
-				text: '',
-			},
-		],
-	},
-]);
-assert.deepStrictEqual(tabindex.lint(), [
-	{
-		rule: 'illegal-attr',
-		severity: 'error',
-		message: 'nonzero tabindex',
-		startLine: 2,
-		startCol: 10,
-		startIndex: 25,
-		endLine: 2,
-		endCol: 11,
-		endIndex: 26,
-		suggestions: [
-			{
-				desc: 'remove',
-				range: [15, 27],
-				text: '',
-			},
-			{
-				desc: '0 tabindex',
-				range: [25, 26],
-				text: '0',
-			},
-		],
-	},
-]);
-assert.deepStrictEqual(align.lint(), [
-	{
-		rule: 'obsolete-attr',
-		severity: 'warning',
-		message: 'obsolete attribute',
-		startLine: 3,
-		startCol: 0,
-		startIndex: 28,
-		endLine: 3,
-		endCol: 5,
-		endIndex: 33,
-	},
-]);
-assert.deepStrictEqual(style.lint(), [
-	{
-		rule: 'unclosed-quote',
-		severity: 'warning',
-		message: 'unclosed quotes',
-		startLine: 4,
-		startCol: 6,
-		startIndex: 47,
-		endLine: 4,
-		endCol: 31,
-		endIndex: 72,
-		suggestions: [
-			{
-				range: [72, 72],
-				text: '"',
-				desc: 'close',
-			},
-		],
-	},
-	{
-		rule: 'insecure-style',
-		severity: 'error',
-		message: 'insecure style',
-		startLine: 4,
-		startCol: 7,
-		startIndex: 48,
-		endLine: 4,
-		endCol: 31,
-		endIndex: 72,
-	},
-]);
+// cloneNode (main)
+var attr = Parser.parse('<ref name=a/>').querySelector('ext-attr');
+assert.equal(attr, 'name=a');
+assert.deepStrictEqual(attr.cloneNode(), attr);
 
-attr = Parser.parse('<p dir=unknown>').querySelector('html-attr');
-assert.equal(attr, 'dir=unknown');
-assert.deepStrictEqual(attr.lint(), [
-	{
-		rule: 'illegal-attr',
-		severity: 'error',
-		message: 'invalid attribute value',
-		startLine: 0,
-		startCol: 7,
-		startIndex: 7,
-		endLine: 0,
-		endCol: 14,
-		endIndex: 14,
-	},
-]);
+attr = Parser.parse('<p id=b>').querySelector('html-attr');
+assert.equal(attr, 'id=b');
+assert.deepStrictEqual(attr.cloneNode(), attr);
+
+attr = Parser.parse('{|id=c').querySelector('table-attr');
+assert.equal(attr, 'id=c');
+assert.deepStrictEqual(attr.cloneNode(), attr);
 ```
 
+</details>
+
+## close
+
+<details>
+	<summary>Expand</summary>
+
+Close the quotes.
+
 ```js
-// lint (Node.js)
-var attr = Parser.parse('<br style="foo">').querySelector('html-attr');
-assert.equal(attr, 'style="foo"');
-assert.deepStrictEqual(attr.lint(), [
-	{
-		rule: 'invalid-css',
-		code: 'css-semicolonexpected',
-		severity: 'error',
-		message: 'semi-colon expected',
-		startLine: 0,
-		startCol: 14,
-		startIndex: 14,
-		endLine: 0,
-		endCol: 14,
-		endIndex: 14,
-	},
-	{
-		rule: 'invalid-css',
-		code: 'css-colonexpected',
-		severity: 'error',
-		message: 'colon expected',
-		startLine: 0,
-		startCol: 14,
-		startIndex: 14,
-		endLine: 0,
-		endCol: 14,
-		endIndex: 14,
-	},
-]);
-attr = Parser.parse('<br style="-moz-border-radius: 0">')
-	.querySelector('html-attr');
-assert.equal(attr, 'style="-moz-border-radius: 0"');
-assert.deepStrictEqual(attr.lint(), [
-	{
-		rule: 'invalid-css',
-		code: 'vendorPrefix',
-		severity: 'warning',
-		message:
-		"Also define the standard property 'border-radius' for compatibility",
-		startLine: 0,
-		startCol: 11,
-		startIndex: 11,
-		endLine: 0,
-		endCol: 29,
-		endIndex: 29,
-	},
-]);
+// close (main)
+var attr = Parser.parse('<p id="a>').querySelector('html-attr');
+assert.equal(attr, 'id="a');
+attr.close();
+assert.equal(attr, 'id="a"');
+```
+
+</details>
+
+## css
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.17.1*
+
+**param**: `string` property name  
+**param**: `string | undefined` property value (optional)  
+**returns**: `string | undefined`  
+Get the value of a style property.
+
+```js
+// css (main)
+var root = Parser.parse('<p style=margin:0;padding:0>'),
+	style = root.querySelector('html-attr');
+assert.equal(style, 'style=margin:0;padding:0');
+assert.strictEqual(style.css('margin'), '0');
+style.css('margin', '0 0');
+assert.equal(style, 'style="margin:0 0;padding:0"');
+style.css('margin', '');
+assert.equal(style, 'style="padding:0"');
+style.css('left', '0');
+assert.equal(style, 'style="padding:0; left: 0"');
+```
+
+</details>
+
+## escape
+
+<details>
+	<summary>Expand</summary>
+
+Escape equal signs. Used inside templates.
+
+```js
+// escape (main)
+var attr = Parser.parse('<p id=a>').querySelector('html-attr');
+assert.equal(attr, 'id=a');
+attr.escape();
+assert.equal(attr, 'id{{=}}a');
+
+attr = Parser.parse('<pre id=b/>').querySelector('ext-attr');
+assert.equal(attr, 'id=b');
+attr.escape();
+assert.equal(attr, 'id=b');
 ```
 
 </details>
@@ -298,9 +272,17 @@ Get the value of the attribute.
 
 ```js
 // getValue
-var attr = Parser.parse('<p id=a>').querySelector('html-attr');
-assert.equal(attr, 'id=a');
+var attr = Parser.parse('<p id=" a ">').querySelector('html-attr');
+assert.equal(attr, 'id=" a "');
 assert.strictEqual(attr.getValue(), 'a');
+
+attr = Parser.parse('<poem compact/>').querySelector('ext-attr');
+assert.equal(attr, 'compact');
+assert.strictEqual(attr.getValue(), true);
+
+attr = Parser.parse('<p id>').querySelector('html-attr');
+assert.equal(attr, 'id');
+assert.strictEqual(attr.getValue(), '');
 ```
 
 </details>
@@ -348,78 +330,189 @@ assert.deepStrictEqual(attr.json(), {
 
 </details>
 
-## cloneNode
+## lint
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
-**returns**: `this`  
-Deep clone the node.
-
-```js
-// cloneNode (main)
-var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
-	.querySelectorAll('ext-attr, html-attr, table-attr');
-assert.equal(ext, 'name=a');
-assert.equal(html, 'id=b');
-assert.equal(table, 'id=c');
-assert.deepStrictEqual(ext.cloneNode(), ext);
-assert.deepStrictEqual(html.cloneNode(), html);
-assert.deepStrictEqual(table.cloneNode(), table);
-```
-
-</details>
-
-## escape
-
-<details>
-	<summary>Expand</summary>
-
-Escape equal signs. Used inside templates.
+**returns**: [`LintError[]`](./types-%28EN%29#linterror)  
+Report potential grammar errors.
 
 ```js
-// escape (main)
-var attr = Parser.parse('<p id=a>').querySelector('html-attr');
-assert.equal(attr, 'id=a');
-attr.escape();
-assert.equal(attr, 'id{{=}}a');
-```
+// lint
+var attr = Parser.parse('<p xml:lang=zh>').querySelector('html-attr');
+assert.equal(attr, 'xml:lang=zh');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'illegal-attr',
+		severity: 'error',
+		message: 'invalid attribute name',
+		startLine: 0,
+		startCol: 3,
+		startIndex: 3,
+		endLine: 0,
+		endCol: 11,
+		endIndex: 11,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [3, 14],
+				text: '',
+			},
+		],
+	},
+]);
 
-</details>
+attr = Parser.parse(`<p style="cursor:url('cursor.png')">`)
+	.querySelector('html-attr');
+assert.equal(attr, `style="cursor:url('cursor.png')"`);
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'insecure-style',
+		severity: 'error',
+		message: 'insecure style',
+		startLine: 0,
+		startCol: 10,
+		startIndex: 10,
+		endLine: 0,
+		endCol: 34,
+		endIndex: 34,
+	},
+]);
 
-## close
+attr = Parser.parse('<p tabindex="1">').querySelector('html-attr');
+assert.equal(attr, 'tabindex="1"');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'illegal-attr',
+		severity: 'error',
+		message: 'nonzero tabindex',
+		startLine: 0,
+		startCol: 13,
+		startIndex: 13,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+		suggestions: [
+			{
+				desc: 'remove',
+				range: [3, 15],
+				text: '',
+			},
+			{
+				desc: '0 tabindex',
+				range: [13, 14],
+				text: '0',
+			},
+		],
+	},
+]);
 
-<details>
-	<summary>Expand</summary>
+attr = Parser.parse('<p dir=unknown>').querySelector('html-attr');
+assert.equal(attr, 'dir=unknown');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'illegal-attr',
+		severity: 'error',
+		message: 'invalid attribute value',
+		startLine: 0,
+		startCol: 7,
+		startIndex: 7,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+	},
+]);
 
-Close the quotes.
-
-```js
-// close (main)
-var attr = Parser.parse('<p id="a>').querySelector('html-attr');
+attr = Parser.parse('<p id="a>').querySelector('html-attr');
 assert.equal(attr, 'id="a');
-attr.close();
-assert.equal(attr, 'id="a"');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'unclosed-quote',
+		severity: 'warning',
+		message: 'unclosed quotes',
+		startLine: 0,
+		startCol: 6,
+		startIndex: 6,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+		suggestions: [
+			{
+				range: [8, 8],
+				text: '"',
+				desc: 'close',
+			},
+		],
+	},
+]);
+
+attr = Parser.parse('<p align=center>').querySelector('html-attr');
+assert.equal(attr, 'align=center');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'obsolete-attr',
+		severity: 'warning',
+		message: 'obsolete attribute',
+		startLine: 0,
+		startCol: 3,
+		startIndex: 3,
+		endLine: 0,
+		endCol: 8,
+		endIndex: 8,
+	},
+]);
 ```
 
-</details>
-
-## setValue
-
-<details>
-	<summary>Expand</summary>
-
-**param**: `string | boolean` Attribute value  
-Set the value of the attribute.
-
 ```js
-// setValue (main)
-var attr = Parser.parse('<p id=a>').querySelector('html-attr');
-assert.equal(attr, 'id=a');
-attr.setValue('b');
-assert.equal(attr, 'id="b"');
-attr.setValue(false);
-assert.strictEqual(attr.parentNode, undefined);
+// lint (Node.js)
+var attr = Parser.parse('<br style="foo">').querySelector('html-attr');
+assert.equal(attr, 'style="foo"');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'invalid-css',
+		code: 'css-semicolonexpected',
+		severity: 'error',
+		message: 'semi-colon expected',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+	},
+	{
+		rule: 'invalid-css',
+		code: 'css-colonexpected',
+		severity: 'error',
+		message: 'colon expected',
+		startLine: 0,
+		startCol: 14,
+		startIndex: 14,
+		endLine: 0,
+		endCol: 14,
+		endIndex: 14,
+	},
+]);
+
+attr = Parser.parse('<br style="-moz-border-radius: 0">')
+	.querySelector('html-attr');
+assert.equal(attr, 'style="-moz-border-radius: 0"');
+assert.deepStrictEqual(attr.lint(), [
+	{
+		rule: 'invalid-css',
+		code: 'vendorPrefix',
+		severity: 'warning',
+		message:
+		"Also define the standard property 'border-radius' for compatibility",
+		startLine: 0,
+		startCol: 11,
+		startIndex: 11,
+		endLine: 0,
+		endCol: 29,
+		endIndex: 29,
+	},
+]);
 ```
 
 </details>
@@ -442,6 +535,30 @@ assert.equal(attr, 'class=a');
 
 </details>
 
+## setValue
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string | boolean` Attribute value  
+Set the value of the attribute.
+
+```js
+// setValue (main)
+var root = Parser.parse('<p id=a>'),
+	attr = root.querySelector('html-attr');
+assert.equal(attr, 'id=a');
+attr.setValue('b');
+assert.equal(attr, 'id="b"');
+attr.setValue(true);
+assert.equal(attr, 'id');
+attr.setValue(false);
+assert.strictEqual(attr.parentNode, undefined);
+assert.equal(root, '<p >');
+```
+
+</details>
+
 ## toHtml
 
 <details>
@@ -454,43 +571,30 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var root = Parser.parse(
-		`<p foo style="cursor:url(a.cur)" tabindex=1 id=" a  b " title='c\n"'>`,
-	),
-	[foo, style, tabindex, id, title] = root.querySelectorAll('html-attr');
-assert.strictEqual(foo.toHtml(), '');
-assert.strictEqual(style.toHtml(), '');
-assert.strictEqual(tabindex.toHtml(), '');
-assert.strictEqual(id.toHtml(), 'id="a_b"');
-assert.strictEqual(title.toHtml(), 'title="c &quot;"');
-```
+var attr = Parser.parse('<poem compact/>').querySelector('ext-attr');
+assert.equal(attr, 'compact');
+assert.strictEqual(attr.toHtml(), '');
 
-</details>
+attr = Parser.parse('<p dir=unknown>').querySelector('html-attr');
+assert.equal(attr, 'dir=unknown');
+assert.strictEqual(attr.toHtml(), '');
 
-## css
+attr = Parser.parse('<p id=" ">').querySelector('html-attr');
+assert.equal(attr, 'id=" "');
+assert.strictEqual(attr.toHtml(), '');
 
-<details>
-	<summary>Expand</summary>
+attr = Parser.parse('<p aria-describedby=" a  b ">')
+	.querySelector('html-attr');
+assert.equal(attr, 'aria-describedby=" a  b "');
+assert.strictEqual(attr.toHtml(), 'aria-describedby="a b"');
 
-*version added: 1.17.1*
+attr = Parser.parse('<p id=" a  b ">').querySelector('html-attr');
+assert.equal(attr, 'id=" a  b "');
+assert.strictEqual(attr.toHtml(), 'id="a_b"');
 
-**param**: `string` property name  
-**param**: `string | undefined` property value (optional)  
-**returns**: `string | undefined`  
-Get the value of a style property.
-
-```js
-// css (main)
-var root = Parser.parse('<p style=margin:0;padding:0>'),
-	style = root.querySelector('html-attr');
-assert.equal(style, 'style=margin:0;padding:0');
-assert.strictEqual(style.css('margin'), '0');
-style.css('margin', '0 0');
-assert.equal(style, 'style="margin:0 0;padding:0"');
-style.css('margin', '');
-assert.equal(style, 'style="padding:0"');
-style.css('left', '0');
-assert.equal(style, 'style="padding:0; left: 0"');
+attr = Parser.parse(`<p title=' a\n\n" '>`).querySelector('html-attr');
+assert.equal(attr, `title=' a\n\n" '`);
+assert.strictEqual(attr.toHtml(), 'title="a &quot;"');
 ```
 
 </details>

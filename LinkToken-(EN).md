@@ -41,7 +41,7 @@ Internal link, including interwiki link. This class inherits all the properties 
 	<summary>✅ Expand</summary>
 
 **type**: `string`  
-Displayed link text.
+Displayed link text. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // innerText
