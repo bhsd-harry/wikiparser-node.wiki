@@ -1324,7 +1324,7 @@ assert.equal(firstChild, '=\n');
 assert.equal(lastChild, '{|');
 range.selectNodeContents(root);
 range.escape();
-assert.equal(root.toString(), '{{=}}\n{{{!}}');
+assert.equal(root, '{{=}}\n{{{!}}');
 ```
 
 </details>

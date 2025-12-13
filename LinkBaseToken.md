@@ -140,8 +140,18 @@ assert.strictEqual(firstChild.name, 'Category:A_b');
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('[[a|b]]');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
+var link = Parser.parse('[[a|b]]').firstChild;
+assert.deepStrictEqual(link.cloneNode(), link);
+
+link = Parser.parse('[[category:a|b]]').firstChild;
+assert.deepStrictEqual(link.cloneNode(), link);
+
+link = Parser.parse('#redirect [[a#b]]').querySelector('redirect-target');
+assert.equal(link, '[[a#b]]');
+assert.deepStrictEqual(link.cloneNode(), link);
+
+link = Parser.parse('[[file:a|thumb|b|link=c]]').firstChild;
+assert.deepStrictEqual(link.cloneNode(), link);
 ```
 
 </details>
@@ -314,11 +324,12 @@ assert.equal(firstChild, '[[A#%5D]]');
 var {firstChild} = Parser.parse('[[a|a]]');
 firstChild.setLinkText();
 assert.equal(firstChild, '[[a]]');
-firstChild.setLinkText('{{b}}');
-assert.equal(firstChild, '[[a|{{b}}]]');
-assert.ok(firstChild.querySelector('template#Template:B'));
-firstChild.setLinkText('c');
-assert.equal(firstChild, '[[a|c]]');
+firstChild.setLinkText("''b''");
+assert.equal(firstChild, "[[a|''b'']]");
+assert.ok(firstChild.querySelector('quote'));
+firstChild.setLinkText('-{c}-');
+assert.equal(firstChild, '[[a|-{c}-]]');
+assert.ok(firstChild.querySelector('converter'));
 ```
 
 </details>

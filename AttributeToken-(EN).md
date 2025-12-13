@@ -220,22 +220,28 @@ assert.equal(attr, 'id="a"');
 *version added: 1.17.1*
 
 **param**: `string` property name  
-**param**: `string | undefined` property value (optional)  
+**param**: `string | number | undefined` property value (optional)  
 **returns**: `string | undefined`  
 Get the value of a style property.
 
 ```js
 // css (main)
-var root = Parser.parse('<p style=margin:0;padding:0>'),
+var root = Parser.parse('<p style=margin:auto;margin:0;>'),
 	style = root.querySelector('html-attr');
-assert.equal(style, 'style=margin:0;padding:0');
+assert.equal(style, 'style=margin:auto;margin:0;');
 assert.strictEqual(style.css('margin'), '0');
 style.css('margin', '0 0');
-assert.equal(style, 'style="margin:0 0;padding:0"');
+assert.equal(style, 'style="margin:auto;margin:0 0;"');
 style.css('margin', '');
-assert.equal(style, 'style="padding:0"');
-style.css('left', '0');
-assert.equal(style, 'style="padding:0; left: 0"');
+assert.equal(style, 'style=""');
+style.css('padding', '0');
+assert.equal(style, 'style="padding: 0"');
+style.css('left', 0);
+assert.equal(style, 'style="padding: 0; left: 0"');
+style.css('right', '');
+assert.equal(style, 'style="padding: 0; left: 0"');
+style.css('padding', '');
+assert.equal(style, 'style="left: 0"');
 ```
 
 </details>
@@ -531,6 +537,8 @@ var attr = Parser.parse('<p id=a>').querySelector('html-attr');
 assert.equal(attr, 'id=a');
 attr.rename('class');
 assert.equal(attr, 'class=a');
+attr.rename('{{{1}}}');
+assert.equal(attr, '{{{1}}}=a');
 ```
 
 </details>
@@ -550,11 +558,18 @@ var root = Parser.parse('<p id=a>'),
 assert.equal(attr, 'id=a');
 attr.setValue('b');
 assert.equal(attr, 'id="b"');
+attr.setValue('"');
+assert.equal(attr, `id='"'`);
 attr.setValue(true);
 assert.equal(attr, 'id');
 attr.setValue(false);
 assert.strictEqual(attr.parentNode, undefined);
 assert.equal(root, '<p >');
+
+attr = Parser.parse('{{template|<p id>}}').querySelector('html-attr');
+assert.equal(attr, 'id');
+attr.setValue('a');
+assert.equal(attr, 'id{{=}}"a"');
 ```
 
 </details>

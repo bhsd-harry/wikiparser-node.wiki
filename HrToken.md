@@ -1,6 +1,5 @@
 - [简介](#简介)
 - [Methods](#methods)
-	- [cloneNode](#clonenode)
 	- [toHtml](#tohtml)
 
 # Other Languages
@@ -14,23 +13,6 @@
 以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 
 # Methods
-
-## cloneNode
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `this`  
-深拷贝节点。
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('----');
-assert.equal(firstChild, '----');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
-```
-
-</details>
 
 ## toHtml
 

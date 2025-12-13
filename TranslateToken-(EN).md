@@ -23,7 +23,7 @@
 
 # Introduction
 
-`<translate>` tags from [Extension:Translate](https://www.mediawiki.org/wiki/Extension:Translate). This class inherits all the properties and methods of the [TagPairToken](./TagPairToken-%28EN%29) class which are not repeated here.
+`<translate>` tags from [Extension:Translate](https://www.mediawiki.org/wiki/Extension:Translate). This class inherits all the properties and methods of the [TagPairToken](./TagPairToken-%28EN%29) class.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  

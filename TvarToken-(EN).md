@@ -15,7 +15,7 @@
 
 # Introduction
 
-`<tvar>` tags from [Extension:Translate](https://www.mediawiki.org/wiki/Extension:Translate). This class inherits all the properties and methods of the [TagToken](./TagToken-%28EN%29) class which are not repeated here.
+`<tvar>` tags from [Extension:Translate](https://www.mediawiki.org/wiki/Extension:Translate). This class inherits all the properties and methods of the [TagToken](./TagToken-%28EN%29) class.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 

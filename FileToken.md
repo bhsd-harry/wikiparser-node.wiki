@@ -19,7 +19,6 @@
 	- [getFrameArgs](#getframeargs)
 	- [getHorizAlignArgs](#gethorizalignargs)
 	- [getVertAlignArgs](#getvertalignargs)
-	- [cloneNode](#clonenode)
 	- [setTarget](#settarget)
 	- [hasArg](#hasarg)
 	- [removeArg](#removearg)
@@ -35,7 +34,7 @@
 
 # 简介
 
-文件。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法，这里不再列出。
+文件。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
@@ -493,22 +492,6 @@ assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
 // getVertAlignArgs (main)
 var {firstChild} = Parser.parse('[[file:a|top]]');
 assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
-```
-
-</details>
-
-## cloneNode
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `this`  
-深拷贝节点。
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('[[file:a]]');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
 </details>

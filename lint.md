@@ -77,53 +77,6 @@ assert.deepStrictEqual(
 ```
 
 ```js
-// cache (main)
-var {cache} = require('../util/lint');
-var store1,
-	store2,
-	counter = 0,
-	compute = () => counter++,
-	f = () => cache(store1, compute, value => {
-		store1 = value;
-	}),
-	g = () => cache(store2, compute, value => {
-		store2 = value;
-	}, true);
-Parser.viewOnly = true;
-assert.strictEqual(f(), 0);
-assert.strictEqual(f(), 0);
-Parser.viewOnly = false;
-assert.strictEqual(f(), 1);
-assert.strictEqual(g(), 2);
-assert.strictEqual(g(), 2);
-```
-
-```js
-// provideValues (Node.js)
-var {provideValues} = require('../util/lint');
-assert.deepStrictEqual(
-	provideValues('ol', 'type'),
-	['1', 'a', 'A', 'i', 'I'],
-);
-assert.deepStrictEqual(
-	provideValues('th', 'scope'),
-	['row', 'col', 'rowgroup', 'colgroup'],
-);
-assert.deepStrictEqual(
-	provideValues('p', 'dir'),
-	['ltr', 'rtl', 'auto'],
-);
-assert.deepStrictEqual(
-	provideValues('p', 'aria-hidden'),
-	['true', 'false'],
-);
-assert.deepStrictEqual(
-	provideValues('p', 'id'),
-	[],
-);
-```
-
-```js
 // fixBy (Node.js)
 var {fixBy} = require('../util/lint');
 var e = {
@@ -292,5 +245,52 @@ assert.deepStrictEqual(
 		range: [1, 2],
 		text: '&#124;',
 	},
+);
+```
+
+```js
+// cache (main)
+var {cache} = require('../util/lint');
+var store1,
+	store2,
+	counter = 0,
+	compute = () => counter++,
+	f = () => cache(store1, compute, value => {
+		store1 = value;
+	}),
+	g = () => cache(store2, compute, value => {
+		store2 = value;
+	}, true);
+Parser.viewOnly = true;
+assert.strictEqual(f(), 0);
+assert.strictEqual(f(), 0);
+Parser.viewOnly = false;
+assert.strictEqual(f(), 1);
+assert.strictEqual(g(), 2);
+assert.strictEqual(g(), 2);
+```
+
+```js
+// provideValues (Node.js)
+var {provideValues} = require('../util/lint');
+assert.deepStrictEqual(
+	provideValues('ol', 'type'),
+	['1', 'a', 'A', 'i', 'I'],
+);
+assert.deepStrictEqual(
+	provideValues('th', 'scope'),
+	['row', 'col', 'rowgroup', 'colgroup'],
+);
+assert.deepStrictEqual(
+	provideValues('p', 'dir'),
+	['ltr', 'rtl', 'auto'],
+);
+assert.deepStrictEqual(
+	provideValues('p', 'aria-hidden'),
+	['true', 'false'],
+);
+assert.deepStrictEqual(
+	provideValues('p', 'id'),
+	[],
 );
 ```

@@ -11,7 +11,6 @@
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
-	- [cloneNode](#clonenode)
 	- [getRange](#getrange)
 
 </details>
@@ -175,22 +174,6 @@ assert.deepStrictEqual(lastChild.json(), {
 		},
 	],
 });
-```
-
-</details>
-
-## cloneNode
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `this`  
-深拷贝节点。
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse(';');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
 </details>

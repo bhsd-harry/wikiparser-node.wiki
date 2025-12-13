@@ -18,12 +18,14 @@ WikiParser-Node 解析生成的语法树的每个非[纯文本节点](./AstText)
 |[ext](./ExtToken)|扩展标签|
 |[ext-attrs<br>html-attrs<br>table-attrs](./AttributesToken)|扩展标签、HTML 标签或表格的属性|
 |[ext-attr<br>html-attr<br>table-attr](./AttributeToken)|单项扩展标签、HTML 标签或表格的属性|
-|[attr-key<br>attr-value](./Token)|属性键、值|
+|[attr-key<br>attr-value](./AtomToken)|属性键、值|
 |[ext-inner](./Extensions)|扩展标签内部，由具体的扩展标签决定|
 |[arg](./ArgToken)|`{{{}}}`包裹的参数|
-|[arg-name<br>arg-default](./Token)|参数名和预设值|
+|[arg-name](./AtomToken)|参数名|
+|[arg-default](./Token)|参数预设值|
 |[magic-word<br>template](./TranscludeToken)|魔术字或模板|
-|[magic-word-name<br>template-name<br>invoke-module<br>invoke-function](./Token)|魔术字名、模板名、Lua 模块名或Lua 函数名|
+|[magic-word-name](./SyntaxToken)|魔术字名|
+|[template-name<br>invoke-module<br>invoke-function](./AtomToken)|模板名、Lua 模块名或Lua 函数名|
 |[parameter](./ParameterToken)|模板参数|
 |[parameter-key<br>parameter-value](./Token)|模板参数名和值|
 |[heading](./HeadingToken)|章节标题|
@@ -36,7 +38,8 @@ WikiParser-Node 解析生成的语法树的每个非[纯文本节点](./AstText)
 |[double-underscore](./DoubleUnderscoreToken)|状态开关|
 |[hr](./HrToken)|水平线|
 |[redirect-target<br>link](./LinkToken)|内链|
-|[link-target<br>link-text<br>ext-link-text](./Token)|内链目标和显示文本|
+|[link-target](./AtomToken)|内链目标|
+|[link-text<br>ext-link-text](./Token)|链接显示文本|
 |[category](./CategoryToken)|分类|
 |[file](./FileToken)|文件内链|
 |[image-parameter](./ImageParameterToken)|图片内链参数|
@@ -46,7 +49,8 @@ WikiParser-Node 解析生成的语法树的每个非[纯文本节点](./AstText)
 |[list](./ListToken)|位于行首的各类列表|
 |[dd](./DdToken)|不在行首的`:`缩进|
 |[converter](./ConverterToken)|转换语法|
-|[converter-flags](./ConverterFlagsToken)|转换 flag 集|
-|[converter-flag](./Token)|单个转换 flag|
+|[converter-flags](./ConverterFlagsToken)|转换旗标集|
+|[converter-flag](./AtomToken)|单个转换旗标|
 |[converter-rule](./ConverterRuleToken)|单条转换规则|
-|[converter-rule-noconvert<br>converter-rule-variant<br>converter-rule-to<br>converter-rule-from](./Token)|单条转换规则的各组成部分|
+|[converter-rule-noconvert<br>converter-rule-to<br>converter-rule-from](./Token)|单条转换规则的各组成部分|
+|[converter-rule-variant](./AtomToken)|转换规则的语言变体|

@@ -232,22 +232,33 @@ assert.deepStrictEqual(table.cloneNode(), table);
 *version added: 1.17.1*
 
 **param**: `string` property name  
-**param**: `string | undefined` property value (optional)  
+**param**: `string | number | undefined` property value (optional)  
 **returns**: `string | undefined`  
 Get the value of a style property.
 
 ```js
 // css (main)
-var root = Parser.parse('<p style=margin:0;padding:0>'),
-	style = root.querySelector('html-attr');
-assert.equal(style, 'style=margin:0;padding:0');
-assert.strictEqual(style.css('margin'), '0');
-style.css('margin', '0 0');
-assert.equal(style, 'style="margin:0 0;padding:0"');
-style.css('margin', '');
-assert.equal(style, 'style="padding:0"');
-style.css('left', '0');
-assert.equal(style, 'style="padding:0; left: 0"');
+var attrs = Parser.parse('<p style=margin:auto;margin:0;>')
+	.querySelector('html-attrs');
+assert.equal(attrs, ' style=margin:auto;margin:0;');
+assert.strictEqual(attrs.css('margin'), '0');
+attrs.css('margin', '0 0');
+assert.equal(attrs, ' style="margin:auto;margin:0 0;"');
+attrs.css('margin', '');
+assert.equal(attrs, ' style=""');
+attrs.css('padding', '0');
+assert.equal(attrs, ' style="padding: 0"');
+attrs.css('left', 0);
+assert.equal(attrs, ' style="padding: 0; left: 0"');
+attrs.css('right', '');
+assert.equal(attrs, ' style="padding: 0; left: 0"');
+attrs.css('padding', '');
+assert.equal(attrs, ' style="left: 0"');
+
+attrs = Parser.parse('<poem/>').querySelector('ext-attrs');
+assert.equal(attrs, '');
+attrs.css('left', 0);
+assert.equal(attrs, ' style="left: 0"');
 ```
 
 </details>
@@ -522,10 +533,10 @@ Remove invalid attributes.
 
 ```js
 // sanitize (main)
-var attrs = Parser.parse('<p / id=a>').querySelector('html-attrs');
-assert.equal(attrs, ' / id=a');
+var attrs = Parser.parse('<p / id=a | class=b >').querySelector('html-attrs');
+assert.equal(attrs, ' / id=a | class=b ');
 attrs.sanitize();
-assert.equal(attrs, ' id=a');
+assert.equal(attrs, ' id=a class=b ');
 ```
 
 </details>
@@ -541,13 +552,18 @@ Set the specified attribute.
 
 ```js
 // setAttr (main)
-var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
+var attrs = Parser.parse('<poem id=a/>').querySelector('ext-attrs');
 assert.equal(attrs, ' id=a');
-attrs.setAttr('title', 'b');
-attrs.setAttr('id', false);
-assert.equal(attrs, '  title="b"');
-attrs.setAttr({title: false, id: 'a'});
-assert.equal(attrs, '  id="a"');
+attrs.setAttr('class', false);
+assert.equal(attrs, ' id=a');
+attrs.setAttr('id', 'b');
+assert.equal(attrs, ' id="b"');
+attrs.setAttr('TITLE', 'b');
+assert.equal(attrs, ' id="b" title="b"');
+attrs.setAttr('compact', true);
+assert.equal(attrs, ' id="b" title="b" compact');
+attrs.setAttr({id: 'c', title: false});
+assert.equal(attrs, ' id="c"  compact');
 
 attrs = Parser.parse('{{template|<p>}}').querySelector('html-attrs');
 assert.equal(attrs, '');
@@ -567,11 +583,12 @@ Toggle the specified attribute.
 
 ```js
 // toggleAttr (main)
-var attrs = Parser.parse('<gallery mode="slideshow" showthumbnails></gallery>')
-	.querySelector('ext-attrs');
-assert.equal(attrs, ' mode="slideshow" showthumbnails');
-attrs.toggleAttr('showthumbnails');
-assert.equal(attrs, ' mode="slideshow" ');
+var attrs = Parser.parse('<poem/>').querySelector('ext-attrs');
+assert.equal(attrs, '');
+attrs.toggleAttr('compact');
+assert.equal(attrs, ' compact');
+attrs.toggleAttr('COMPACT');
+assert.equal(attrs, '');
 ```
 
 </details>

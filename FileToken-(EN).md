@@ -19,7 +19,6 @@
 	- [getFrameArgs](#getframeargs)
 	- [getHorizAlignArgs](#gethorizalignargs)
 	- [getVertAlignArgs](#getvertalignargs)
-	- [cloneNode](#clonenode)
 	- [setTarget](#settarget)
 	- [hasArg](#hasarg)
 	- [removeArg](#removearg)
@@ -35,7 +34,7 @@
 
 # Introduction
 
-File. This class inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class which are not repeated here.
+File. This class inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
@@ -493,22 +492,6 @@ Get image vertical alignment parameter nodes.
 // getVertAlignArgs (main)
 var {firstChild} = Parser.parse('[[file:a|top]]');
 assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
-```
-
-</details>
-
-## cloneNode
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `this`  
-Deep clone the node.
-
-```js
-// cloneNode (main)
-var {firstChild} = Parser.parse('[[file:a]]');
-assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
 </details>

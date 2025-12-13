@@ -1,8 +1,6 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [indent 🌐](#indent)
-- [Methods](#methods)
-	- [cloneNode](#clonenode)
 
 # Other Languages
 
@@ -36,25 +34,6 @@ assert.strictEqual(lastChild.indent, 2);
 var {lastChild} = Parser.parse(';;a::');
 lastChild.indent = 1;
 assert.equal(lastChild, ':');
-```
-
-</details>
-
-# Methods
-
-## cloneNode
-
-<details>
-	<summary>Expand</summary>
-
-**returns**: `this`  
-Deep clone the node.
-
-```js
-// cloneNode (main)
-var {lastElementChild} = Parser.parse(';a::');
-assert.equal(lastElementChild, ':');
-assert.deepStrictEqual(lastElementChild.cloneNode(), lastElementChild);
 ```
 
 </details>

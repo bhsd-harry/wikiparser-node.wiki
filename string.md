@@ -84,6 +84,16 @@ assert.strictEqual(decodeNumber('&#x7B;'), '{');
 ```
 
 ```js
+// replaceEntities (main)
+var {replaceEntities} = require('../util/string'),
+	anchorencode = replaceEntities();
+assert.strictEqual(
+	anchorencode('&<>"{}[]|'),
+	'&amp;&lt;&gt;&quot;&#123;&#125;&#91;&#93;&#124;',
+);
+```
+
+```js
 // escape (main)
 var {escape: esc} = require('../util/string');
 assert.strictEqual(esc('&<>'), '&amp;&lt;&gt;');
@@ -186,5 +196,15 @@ assert.strictEqual(
 assert.strictEqual(
 	removeCommentLine(`a\n \n${'\0'}0c\x7F ${'\0'}1c\x7F\nb`, true),
 	'a\n \nb',
+);
+```
+
+```js
+// isInterwiki (main)
+var {isInterwiki} = require('../util/string');
+assert.strictEqual(isInterwiki('a', {interwiki: ['a']}), null);
+assert.deepStrictEqual(
+	[...isInterwiki('_:_a_:_A', {interwiki: ['a']})],
+	['a :', 'a'],
 );
 ```

@@ -316,9 +316,9 @@ Create an HTML comment.
 
 ```js
 // createComment (main)
-var {firstChild} = Parser.parse('<!--a-->');
-assert.equal(firstChild, '<!--a-->');
-assert.deepStrictEqual(firstChild.createComment('a'), firstChild);
+var root = Parser.parse('');
+assert.equal(root.createComment('a-->'), '<!--a--&gt;-->');
+assert.equal(root.createComment(), '<!---->');
 ```
 
 </details>
@@ -335,17 +335,34 @@ Create an [HTML tag](./HtmlToken-%28EN%29) or [extension tag](./ExtToken-%28EN%2
 
 ```js
 // createElement (main)
-var root = Parser.parse('</p><ref/>'),
-	{firstChild, lastChild} = root;
-assert.equal(firstChild, '</p>');
-assert.equal(lastChild, '<ref/>');
-assert.deepStrictEqual(
-	root.createElement('p', {closing: true}),
-	firstChild,
+var root = Parser.parse('');
+assert.equal(
+	root.createElement('includeonly'),
+	'<includeonly></includeonly>',
 );
-assert.deepStrictEqual(
+assert.equal(
+	root.createElement('includeonly', {selfClosing: true}),
+	'<includeonly/>',
+);
+assert.equal(
+	root.createElement('REF'),
+	'<ref></ref>',
+);
+assert.equal(
 	root.createElement('ref', {selfClosing: true}),
-	lastChild,
+	'<ref/>',
+);
+assert.equal(
+	root.createElement('li'),
+	'<li>',
+);
+assert.equal(
+	root.createElement('li', {closing: true}),
+	'</li>',
+);
+assert.equal(
+	root.createElement('li', {selfClosing: true}),
+	'<li/>',
 );
 ```
 
@@ -425,19 +442,33 @@ assert.equal(copy, '[[ab|c]]');
 	<summary>Expand</summary>
 
 **param**: `string` Tag name (optional)  
-**returns**: `[HtmlToken, HtmlToken]`  
+**returns**: [`AstRange | undefined`](./AstRange-%28EN%29)  
 Get the specified outer HTML tag. Note that [text nodes](./AstText-%28EN%29) cannot use this method.
 
 ```js
 // findEnclosingHtml (main)
-var {childNodes: [start, link, end]} = Parser.parse('<p>[[a]]</p>'),
-	range = link.createRange();
-assert.equal(start, '<p>');
+var root = Parser.parse('<p><b><li/><br><i>{{{|[[a]]}}}</b></p>'),
+	arg = root.querySelector('arg'),
+	link = arg.querySelector('link');
+assert.equal(arg, '{{{|[[a]]}}}');
 assert.equal(link, '[[a]]');
-assert.equal(end, '</p>');
-range.setStartBefore(start);
-range.setEndAfter(end);
-assert.deepStrictEqual(link.findEnclosingHtml(), range);
+assert.strictEqual(root.findEnclosingHtml(), undefined);
+assert.equal(
+	arg.findEnclosingHtml(),
+	'<b><li/><br><i>{{{|[[a]]}}}</b>',
+);
+assert.equal(
+	arg.findEnclosingHtml('p'),
+	'<p><b><li/><br><i>{{{|[[a]]}}}</b></p>',
+);
+assert.equal(
+	link.findEnclosingHtml(),
+	'<b><li/><br><i>{{{|[[a]]}}}</b>',
+);
+assert.equal(
+	link.findEnclosingHtml('p'),
+	'<p><b><li/><br><i>{{{|[[a]]}}}</b></p>',
+);
 ```
 
 </details>
@@ -681,17 +712,14 @@ Get the specified section. Only available for root nodes.
 
 ```js
 // section (main)
-var root = Parser.parse('a\n==b==\nc'),
-	section = root.section(0);
-assert.deepStrictEqual(section.startContainer, root);
-assert.deepStrictEqual(section.endContainer, root);
-assert.equal(section.startOffset, 0);
-assert.equal(section.endOffset, 1);
-section = root.section(1);
-assert.deepStrictEqual(section.startContainer, root);
-assert.deepStrictEqual(section.endContainer, root);
-assert.equal(section.startOffset, 1);
-assert.equal(section.endOffset, 3);
+var root = Parser.parse('a\n==1==\nb\n===2===\nc\n==3==\nd');
+assert.equal(root.section(0), 'a\n');
+assert.equal(root.section(1), '==1==\nb\n===2===\nc\n');
+assert.equal(root.section(2), '===2===\nc\n');
+assert.equal(root.section(3), '==3==\nd');
+
+root = Parser.parse('a');
+assert.equal(root.section(0), 'a');
 ```
 
 </details>
@@ -706,16 +734,16 @@ Get all sections (including the prelude), each of which is an array. Only availa
 
 ```js
 // sections (main)
-var root = Parser.parse('a\n==b==\nc'),
-	[s1, s2] = root.sections();
-assert.deepStrictEqual(s1.startContainer, root);
-assert.deepStrictEqual(s1.endContainer, root);
-assert.equal(s1.startOffset, 0);
-assert.equal(s1.endOffset, 1);
-assert.deepStrictEqual(s2.startContainer, root);
-assert.deepStrictEqual(s2.endContainer, root);
-assert.equal(s2.startOffset, 1);
-assert.equal(s2.endOffset, 3);
+var root = Parser.parse('a\n==1==\nb\n===2===\nc\n==3==\nd'),
+	[s0, s1, s2, s3] = root.sections();
+assert.equal(s0, 'a\n');
+assert.equal(s1, '==1==\nb\n===2===\nc\n');
+assert.equal(s2, '===2===\nc\n');
+assert.equal(s3, '==3==\nd');
+
+root = Parser.parse('a');
+[s0] = root.sections();
+assert.equal(s0, 'a');
 ```
 
 </details>

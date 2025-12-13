@@ -1,8 +1,6 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [indent 🌐](#indent)
-- [Methods](#methods)
-	- [cloneNode](#clonenode)
 
 # Other Languages
 
@@ -36,25 +34,6 @@ assert.strictEqual(lastChild.indent, 2);
 var {lastChild} = Parser.parse(';;a::');
 lastChild.indent = 1;
 assert.equal(lastChild, ':');
-```
-
-</details>
-
-# Methods
-
-## cloneNode
-
-<details>
-	<summary>展开</summary>
-
-**returns**: `this`  
-深拷贝节点。
-
-```js
-// cloneNode (main)
-var {lastElementChild} = Parser.parse(';a::');
-assert.equal(lastElementChild, ':');
-assert.deepStrictEqual(lastElementChild.cloneNode(), lastElementChild);
 ```
 
 </details>

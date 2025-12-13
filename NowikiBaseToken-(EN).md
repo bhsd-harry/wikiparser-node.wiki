@@ -45,9 +45,16 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild: {lastChild}} = Parser.parse('<nowiki>a</nowiki>');
-assert.equal(lastChild, 'a');
-assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
+var nowiki = Parser.parse('<nowiki>a</nowiki>').firstChild.lastChild;
+assert.equal(nowiki, 'a');
+assert.deepStrictEqual(nowiki.cloneNode(), nowiki);
+
+nowiki = Parser.parse('----').firstChild;
+assert.deepStrictEqual(nowiki.cloneNode(), nowiki);
+
+nowiki = Parser.parse('* a').firstChild;
+assert.equal(nowiki, '* ');
+assert.deepStrictEqual(nowiki.cloneNode(), nowiki);
 ```
 
 </details>

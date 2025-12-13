@@ -21,6 +21,27 @@ assert.ok(!isRoot(token));
 ```
 
 ```js
+// isRowEnd (Node.js)
+var {isRowEnd} = require('../util/debug'),
+	{childNodes} = Parser.parse('{|\n|\n|-\n|}').firstChild;
+for (const child of childNodes) {
+	assert.strictEqual(
+		isRowEnd(child),
+		child.type !== 'table-attrs' && child.type !== 'td',
+	);
+}
+```
+
+```js
+// isLink (Node.js)
+var {isLink} = require('../util/debug');
+assert.ok(isLink('redirect-target'));
+assert.ok(isLink('link'));
+assert.ok(!isLink('category'));
+assert.ok(!isLink('file'));
+```
+
+```js
 // setChildNodes (Node.js)
 var {setChildNodes} = require('../util/debug'),
 	{Token} = require('../src/index'),
@@ -82,6 +103,36 @@ assert.strictEqual(a.previousSibling, undefined);
 assert.strictEqual(c.previousSibling, undefined);
 assert.strictEqual(a.nextSibling, undefined);
 assert.strictEqual(c.nextSibling, undefined);
+```
+
+```js
+// getMagicWordInfo (Node.js)
+var {getMagicWordInfo} = require('../util/debug'),
+	parserFunction = [
+		{'#if': 'if'},
+		{PAGENAME: 'pagename'},
+	];
+assert.deepStrictEqual(
+	getMagicWordInfo('PAGENAME', parserFunction),
+	['pagename', true, 'pagename'],
+);
+assert.deepStrictEqual(
+	getMagicWordInfo('IF', parserFunction),
+	['if', false, false],
+);
+assert.deepStrictEqual(
+	getMagicWordInfo('#IF', parserFunction),
+	['#if', false, 'if'],
+);
+```
+
+```js
+// emptyArray (Node.js)
+var {emptyArray} = require('../util/debug');
+assert.deepStrictEqual(
+	emptyArray(3, i => i + 1),
+	[1, 2, 3],
+);
 ```
 
 ```js
@@ -159,4 +210,25 @@ try {
 	firstChild.safeReplaceWith(cloned);
 } catch {}
 assert.equal(token, 'zh-cn:a');
+```
+
+```js
+// getCanonicalName (main)
+var {getCanonicalName} = require('../util/debug'),
+	parserFunction = [
+		{'#if': 'if'},
+		{PAGENAME: 'pagename'},
+	];
+assert.deepStrictEqual(
+	getCanonicalName('PAGENAME', parserFunction),
+	['pagename', 'pagename'],
+);
+assert.deepStrictEqual(
+	getCanonicalName('IF', parserFunction),
+	['if', false],
+);
+assert.deepStrictEqual(
+	getCanonicalName('#IF', parserFunction),
+	['if', 'if'],
+);
 ```
