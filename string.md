@@ -85,8 +85,8 @@ assert.strictEqual(decodeNumber('&#x7B;'), '{');
 
 ```js
 // replaceEntities (main)
-var {replaceEntities} = require('../util/string'),
-	anchorencode = replaceEntities();
+var {replaceEntities} = require('../util/string');
+var anchorencode = replaceEntities();
 assert.strictEqual(
 	anchorencode('&<>"{}[]|'),
 	'&amp;&lt;&gt;&quot;&#123;&#125;&#91;&#93;&#124;',

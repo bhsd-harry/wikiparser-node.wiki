@@ -22,8 +22,8 @@ assert.ok(!isRoot(token));
 
 ```js
 // isRowEnd (Node.js)
-var {isRowEnd} = require('../util/debug'),
-	{childNodes} = Parser.parse('{|\n|\n|-\n|}').firstChild;
+var {isRowEnd} = require('../util/debug');
+var {childNodes} = Parser.parse('{|\n|\n|-\n|}').firstChild;
 for (const child of childNodes) {
 	assert.strictEqual(
 		isRowEnd(child),
@@ -107,11 +107,11 @@ assert.strictEqual(c.nextSibling, undefined);
 
 ```js
 // getMagicWordInfo (Node.js)
-var {getMagicWordInfo} = require('../util/debug'),
-	parserFunction = [
-		{'#if': 'if'},
-		{PAGENAME: 'pagename'},
-	];
+var {getMagicWordInfo} = require('../util/debug');
+var parserFunction = [
+	{'#if': 'if'},
+	{PAGENAME: 'pagename'},
+];
 assert.deepStrictEqual(
 	getMagicWordInfo('PAGENAME', parserFunction),
 	['pagename', true, 'pagename'],
@@ -214,11 +214,11 @@ assert.equal(token, 'zh-cn:a');
 
 ```js
 // getCanonicalName (main)
-var {getCanonicalName} = require('../util/debug'),
-	parserFunction = [
-		{'#if': 'if'},
-		{PAGENAME: 'pagename'},
-	];
+var {getCanonicalName} = require('../util/debug');
+var parserFunction = [
+	{'#if': 'if'},
+	{PAGENAME: 'pagename'},
+];
 assert.deepStrictEqual(
 	getCanonicalName('PAGENAME', parserFunction),
 	['pagename', 'pagename'],

@@ -25,7 +25,19 @@ Examples of **correct** code for `{ "no-ignored": 2 }`:
 
 ## Extension tag name
 
-This rule can be configured for specific extension tags (e.g., [`<references>`](https://www.mediawiki.org/wiki/Extension:Cite) and [`<inpubox>`](https://www.mediawiki.org/wiki/Extension:InputBox)) by providing an object with the tag name as the key and the severity as the value.
+This rule can be configured for specific extension tags (e.g., [`<categorytree>`](https://www.mediawiki.org/wiki/Extension:CategoryTree), [`<references>`](https://www.mediawiki.org/wiki/Extension:Cite) and [`<inpubox>`](https://www.mediawiki.org/wiki/Extension:InputBox)) by providing an object with the tag name as the key and the severity as the value.
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "categorytree": 2 } ] }`:
+
+```wikitext
+<categorytree>A<!-- --></categorytree>
+```
+
+Examples of **correct** code for `{ "no-ignored": [ 2, { "categorytree": 0 } ] }`:
+
+```wikitext
+<categorytree>A<!-- --></categorytree>
+```
 
 Examples of **incorrect** code for `{ "no-ignored": [ 0, { "inputbox": 2 } ] }`:
 

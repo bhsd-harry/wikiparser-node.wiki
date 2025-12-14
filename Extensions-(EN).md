@@ -8,14 +8,56 @@ WikiParser-Node always parses the content of extension tags into `ext-inner` nod
 
 |Node|Extension Tag|Child Type|
 |:-:|-|:-:|
-|[Token](./Token-%28EN%29)|`<combooption>`<br>`<indicator>`<br>`<langconvert>`<br>`<option>`<br>`<phonos>`<br>`<poem>`<br>`<poll>`<br>`<ref>`<br>`<seo>`<br>`<tab>`<br>`<tabs>`| |
-|[CommentedToken](./CommentedToken-%28EN%29)|`<hiero>`| |
+|[Token](./Token-%28EN%29)|`<combooption>`<br>`<indicator>`<br>`<langconvert>`<br>`<option>`<br>`<phonos>`<br>`<poem>`<br>`<poll>`<br>`<ref>`<br>`<seo>`<br>`<tab>`<br>`<tabs>`||
+|[CategorytreeToken](./CategorytreeToken)|`<categorytree>`||
+|[CommentedToken](./CommentedToken-%28EN%29)|`<hiero>`||
 |[GalleryToken](./GalleryToken-%28EN%29)|`<gallery>`|[gallery-image](./GalleryImageToken-%28EN%29)|
 |[ImagemapToken](./ImagemapToken-%28EN%29)|`<imagemap>`|[imagemap-image](./GalleryImageToken-%28EN%29)<br>[imagemap-link](./ImagemapLinkToken-%28EN%29)|
-|[InputboxToken](./InputboxToken-%28EN%29)|`<inputbox>`|[param-line](./ParamLineToken-%28EN%29)|
-|[NestedToken](./NestedToken-%28EN%29)|`<choose>`<br>`<combobox>`<br>`<references>`| |
-|[NowikiToken](./NowikiToken-%28EN%29)|All unsupported extension tags| |
-|[ParamTagToken](./ParamTagToken-%28EN%29)|`<dynamicpagelist>`|[param-line](./ParamLineToken-%28EN%29)|
-|[PreToken](./PreToken-%28EN%29)|`<pre>`| |
+|[NestedToken](./NestedToken-%28EN%29)|`<choose>`<br>`<combobox>`<br>`<references>`||
+|[NowikiToken](./NowikiToken-%28EN%29)|All unsupported extension tags||
+|[ParamTagToken](./ParamTagToken-%28EN%29)|`<dynamicpagelist>`<br>`<inputbox>`|[param-line](./ParamLineToken-%28EN%29)|
+|[PreToken](./PreToken-%28EN%29)|`<pre>`||
 |[TranslateToken](./TranslateToken-%28EN%29)|`<translate>`|[translate-attr](./SyntaxToken-%28EN%29)<br>[translate-inner](./Token-%28EN%29)|
 |[TvarToken](./TvarToken-%28EN%29)|`<tvar>`|[tvar-name](./SyntaxToken-%28EN%29)|
+
+# Support
+
+The following table summarizes the support status of various extension tags.
+
+|Extension Tag|Parse|Lint|Convert to HTML|
+|:-:|:-:|:-:|:-:|
+|`<categorytree>`|✓|✓|⨉|
+|`<ce>`|⨉|✓|？|
+|`<chem>`|⨉|✓|？|
+|`<choose>`|✓|✓|？|
+|`<combobox>`|✓|✓|⨉|
+|`<combooption>`|✓||⨉|
+|`<dynamicpagelist>`|✓|✓|⨉|
+|`<gallery>`|✓|✓|✓|
+|`<hiero>`|✓|？|⨉|
+|`<imagemap>`|✓|✓|？|
+|`<indicator>`|✓||⨉|
+|`<inputbox>`|✓|✓|？|
+|`<langconvert>`|？|？|？|
+|`<languages>`||✓||
+|`<mapframe>`|⨉|✓|⨉|
+|`<maplink>`|⨉|✓|⨉|
+|`<math>`|⨉|✓|？|
+|`<nowiki>`|||✓|
+|`<phonos>`|？|？|？|
+|`<poem>`|✓|？|✓|
+|`<poll>`|？|？|？|
+|`<pre>`|✓||✓|
+|`<ref>`|✓||？|
+|`<references>`|✓|✓|？|
+|`<score>`|⨉|✓|⨉|
+|`<section>`||✓|？|
+|`<seo>`|？|？|⨉|
+|`<source>`|⨉||✓|
+|`<syntaxhighlight>`|⨉||✓|
+|`<tab>`|✓||？|
+|`<tabs>`|？|？|？|
+|`<templatedata>`|⨉|✓|？|
+|`<templatestyles>`||✓|？|
+|`<translate>`|✓||✓|
+|`<tvar>`|✓||✓|

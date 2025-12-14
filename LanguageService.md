@@ -695,6 +695,36 @@ assert.deepStrictEqual(
 			},
 		],
 	);
+	assert.deepStrictEqual(
+		(await lsp.provideCompletionItems(
+			'<inputbox>t</inputbox>',
+			{line: 0, character: 11},
+		))?.filter(({label}) => label.startsWith('t')),
+		[
+			{
+				label: 'type',
+				kind: 'Property',
+				textEdit: {
+					range: {
+						start: {line: 0, character: 10},
+						end: {line: 0, character: 11},
+					},
+					newText: 'type',
+				},
+			},
+			{
+				label: 'tour',
+				kind: 'Property',
+				textEdit: {
+					range: {
+						start: {line: 0, character: 10},
+						end: {line: 0, character: 11},
+					},
+					newText: 'tour',
+				},
+			},
+		],
+	);
 })();
 ```
 
