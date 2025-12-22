@@ -46,6 +46,30 @@ Examples of **correct** code for `{ "invalid-gallery": [ 2, { "image": 0 } ] }`:
 <gallery>Help:Foo</gallery>
 ```
 
+## link
+
+This option can be configured to specify the severity of invalid links in gallery images.
+
+Examples of **incorrect** code for `{ "invalid-gallery": [ 0, { "link": 2 } ] }`:
+
+```wikitext
+<gallery>Foo.jpg|link=http://foo bar</gallery>
+```
+
+```wikitext
+<gallery>Foo.jpg|link={</gallery>
+```
+
+Examples of **correct** code for `{ "invalid-gallery": [ 2, { "link": 0 } ] }`:
+
+```wikitext
+<gallery>Foo.jpg|link=http://foo bar</gallery>
+```
+
+```wikitext
+<gallery>Foo.jpg|link={</gallery>
+```
+
 ## parameter
 
 ⚠️ By default, this rule reports invalid image parameters as warnings. This can be configured by providing a `parameter` option with a severity value.
