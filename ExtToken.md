@@ -1,7 +1,6 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [name ✅](#name)
-	- [selfClosing ✅](#selfclosing)
 	- [innerText ✅](#innertext)
 - [Methods](#methods)
 	- [lint ✅](#lint)
@@ -33,25 +32,6 @@
 var {firstChild} = Parser.parse('<pre>a</pre>');
 assert.equal(firstChild, '<pre>a</pre>');
 assert.strictEqual(firstChild.name, 'pre');
-```
-
-</details>
-
-## selfClosing
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `boolean`  
-是否自封闭。
-
-```js
-// selfClosing
-var {firstChild} = Parser.parse('<ref/>');
-assert.equal(firstChild, '<ref/>');
-assert.ok(firstChild.selfClosing);
-firstChild.selfClosing = false;
-assert.equal(firstChild, '<ref></ref>');
 ```
 
 </details>

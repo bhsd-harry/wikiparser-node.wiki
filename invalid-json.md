@@ -1,0 +1,33 @@
+❌ By default, this rule reports invalid JSON in `<templatedata>` tags. This rule is superseded by the more advanced [vscode-json-languageservice](https://www.npmjs.com/package/vscode-json-languageservice) in [`LanguageService.prototype.provideDiagnostics`](./LanguageService-%28EN%29#provideDiagnostics).
+
+# Examples
+
+Examples of **incorrect** code for `{ "invalid-json": 2 }`:
+
+```wikitext
+<templatedata>a</templatedata>
+```
+
+Examples of **correct** code for `{ "invalid-json": 2 }`:
+
+```wikitext
+<templatedata></templatedata>
+```
+
+# Options
+
+## duplicate
+
+⚠️ By default, this rule reports duplicate object keys as warnings. This can be configured by providing a `duplicate` option with a severity value.
+
+Examples of **incorrect** code for `{ "invalid-json": [ 0, { "duplicate": 2 } ] }`:
+
+```wikitext
+<templatedata>{"a": 1, "a": 2}</templatedata>
+```
+
+Examples of **correct** code for `{ "invalid-json": [ 2, { "duplicate": 0 } ] }`:
+
+```wikitext
+<templatedata>{"a": 1, "a": 2}</templatedata>
+```

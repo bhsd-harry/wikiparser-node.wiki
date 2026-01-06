@@ -5,6 +5,7 @@
 	- [name ✅](#name)
 	- [selfClosing ✅](#selfclosing)
 - [Methods](#methods)
+	- [json 🌐](#json)
 	- [print 🌐](#print)
 
 # Other Languages
@@ -98,16 +99,63 @@ assert.strictEqual(firstChild.name, 'includeonly');
 
 ```js
 // selfClosing
-var {firstChild} = Parser.parse('<nowiki>a</nowiki>');
-assert.equal(firstChild, '<nowiki>a</nowiki>');
+var {firstChild} = Parser.parse('<translate>a</translate>');
+assert.equal(firstChild, '<translate>a</translate>');
 assert.ok(!firstChild.selfClosing);
+```
+
+```js
+// selfClosing (main)
+var {firstChild, lastChild} = Parser.parse(`<nowiki>a</nowiki>
+<categorytree>b</categorytree>`);
+assert.equal(firstChild, '<nowiki>a</nowiki>');
+assert.equal(lastChild, '<categorytree>b</categorytree>');
 firstChild.selfClosing = true;
 assert.equal(firstChild, '<nowiki/>');
+lastChild.selfClosing = true;
+assert.equal(lastChild, '<categorytree/>');
 ```
 
 </details>
 
 # Methods
+
+## json
+
+<details>
+	<summary>🌐 展开</summary>
+
+将语法树保存为 JSON。
+
+```js
+// json (print)
+var {firstChild} = Parser.parse('<translate>a</translate>');
+assert.deepStrictEqual(firstChild.json(), {
+	range: [0, 24],
+	type: 'translate',
+	name: 'translate',
+	selfClosing: false,
+	childNodes: [
+		{
+			range: [10, 10],
+			type: 'translate-attr',
+			childNodes: [],
+		},
+		{
+			range: [11, 12],
+			type: 'translate-inner',
+			childNodes: [
+				{
+					range: [11, 12],
+					data: 'a',
+				},
+			],
+		},
+	],
+});
+```
+
+</details>
 
 ## print
 
