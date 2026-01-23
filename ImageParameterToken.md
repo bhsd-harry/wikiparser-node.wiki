@@ -211,6 +211,30 @@ assert.deepStrictEqual(param.lint(), [
 		},
 	},
 ]);
+
+param = Parser.parse('<gallery>a|link=http://b/| c</gallery>')
+	.querySelector('image-parameter');
+assert.equal(param, 'link=http://b/| c');
+assert.deepStrictEqual(param.lint(), [
+	{
+		rule: 'invalid-gallery',
+		severity: 'error',
+		message: 'invalid link in gallery image',
+		startLine: 0,
+		startCol: 11,
+		startIndex: 11,
+		endLine: 0,
+		endCol: 28,
+		endIndex: 28,
+		suggestions: [
+			{
+				desc: 'whitespace',
+				range: [25, 25],
+				text: ' ',
+			},
+		],
+	},
+]);
 ```
 
 </details>

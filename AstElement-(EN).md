@@ -722,11 +722,13 @@ assert.equal(root, 'acb');
 	<summary>🌐 Expand</summary>
 
 **param**: `string` file name  
+**param**: `number` search depth  
 Save the syntax tree as JSON. The saved JSON files are in the `printed/` path of WikiParser-Node.
 
 ```js
 // json (print)
-assert.deepStrictEqual(Parser.parse('<!-- a -->').json(), {
+var root = Parser.parse('<!-- a -->');
+assert.deepStrictEqual(root.json(), {
 	range: [0, 10],
 	type: 'root',
 	childNodes: [
@@ -742,6 +744,23 @@ assert.deepStrictEqual(Parser.parse('<!-- a -->').json(), {
 			],
 		},
 	],
+});
+assert.deepStrictEqual(root.json(undefined, 1), {
+	range: [0, 10],
+	type: 'root',
+	childNodes: [
+		{
+			range: [0, 10],
+			type: 'comment',
+			closed: true,
+			childNodes: [],
+		},
+	],
+});
+assert.deepStrictEqual(root.json(undefined, 0), {
+	range: [0, 10],
+	type: 'root',
+	childNodes: [],
 });
 ```
 

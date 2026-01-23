@@ -722,11 +722,13 @@ assert.equal(root, 'acb');
 	<summary>🌐 展开</summary>
 
 **param**: `string` 文件名  
+**param**: `number` 搜索深度  
 将语法树保存为 JSON。保存的 JSON 文件都在 WikiParser-Node 的 `printed/` 路径下。
 
 ```js
 // json (print)
-assert.deepStrictEqual(Parser.parse('<!-- a -->').json(), {
+var root = Parser.parse('<!-- a -->');
+assert.deepStrictEqual(root.json(), {
 	range: [0, 10],
 	type: 'root',
 	childNodes: [
@@ -742,6 +744,23 @@ assert.deepStrictEqual(Parser.parse('<!-- a -->').json(), {
 			],
 		},
 	],
+});
+assert.deepStrictEqual(root.json(undefined, 1), {
+	range: [0, 10],
+	type: 'root',
+	childNodes: [
+		{
+			range: [0, 10],
+			type: 'comment',
+			closed: true,
+			childNodes: [],
+		},
+	],
+});
+assert.deepStrictEqual(root.json(undefined, 0), {
+	range: [0, 10],
+	type: 'root',
+	childNodes: [],
 });
 ```
 

@@ -1,20 +1,4 @@
 {
-	"ul-indent": {
-		"indent": 1
-	},
-	"no-hard-tabs": false,
-	"line-length": false,
-	"single-h1": false,
-	"no-inline-html": {
-		"allowed_elements": [
-			"br",
-			"details",
-			"summary"
-		]
-	},
-	"no-emphasis-as-heading": false,
-	"first-line-h1": {
-		"allow_preamble": true
-	},
-	"descriptive-link-text": false
+	"extends": "@bhsd/code-standard/markdownlint",
+	"single-h1": false
 }
