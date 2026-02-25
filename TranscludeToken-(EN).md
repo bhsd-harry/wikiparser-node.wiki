@@ -7,13 +7,14 @@
 	- [name ✅](#name)
 	- [module ✅](#module)
 	- [function ✅](#function)
+	- [anonCount](#anoncount)
 	- [duplication](#duplication)
 - [Methods](#methods)
 	- [setModifier ✅](#setmodifier)
 	- [isTemplate ✅](#istemplate)
 	- [lint ✅](#lint)
-	- [getAllArgs ✅](#getallargs)
-	- [getAnonArgs ✅](#getanonargs)
+	- [getAllArgs](#getallargs)
+	- [getAnonArgs](#getanonargs)
 	- [getArgs ✅](#getargs)
 	- [getDuplicatedArgs ✅](#getduplicatedargs)
 	- [getPossibleValues ✅](#getpossiblevalues)
@@ -139,6 +140,25 @@ assert.strictEqual(firstChild.function, 'b');
 assert.strictEqual(lastChild.function, undefined);
 firstChild.childNodes[2].setText('a', 0);
 assert.strictEqual(firstChild.function, 'a');
+```
+
+</details>
+
+## anonCount
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 1.36.0*
+
+**type**: `number`  
+Number of anonymous parameters, read-only.
+
+```js
+// anonCount (main)
+var {firstChild} = Parser.parse('{{a|b|1=b}}');
+assert.equal(firstChild, '{{a|b|1=b}}');
+assert.strictEqual(firstChild.anonCount, 1);
 ```
 
 </details>
@@ -300,13 +320,13 @@ assert.deepStrictEqual(b.lint(), [
 ## getAllArgs
 
 <details>
-	<summary>✅ Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: [`ParameterToken[]`](./ParameterToken-%28EN%29)  
 Get all parameters.
 
 ```js
-// getAllArgs
+// getAllArgs (main)
 var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
 assert.deepStrictEqual(
@@ -320,13 +340,13 @@ assert.deepStrictEqual(
 ## getAnonArgs
 
 <details>
-	<summary>✅ Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: [`ParameterToken[]`](./ParameterToken-%28EN%29)  
 Get all anonymous parameters.
 
 ```js
-// getAnonArgs
+// getAnonArgs (main)
 var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
 assert.deepStrictEqual(

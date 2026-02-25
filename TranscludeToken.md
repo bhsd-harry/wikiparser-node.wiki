@@ -7,13 +7,14 @@
 	- [name ✅](#name)
 	- [module ✅](#module)
 	- [function ✅](#function)
+	- [anonCount](#anoncount)
 	- [duplication](#duplication)
 - [Methods](#methods)
 	- [setModifier ✅](#setmodifier)
 	- [isTemplate ✅](#istemplate)
 	- [lint ✅](#lint)
-	- [getAllArgs ✅](#getallargs)
-	- [getAnonArgs ✅](#getanonargs)
+	- [getAllArgs](#getallargs)
+	- [getAnonArgs](#getanonargs)
 	- [getArgs ✅](#getargs)
 	- [getDuplicatedArgs ✅](#getduplicatedargs)
 	- [getPossibleValues ✅](#getpossiblevalues)
@@ -139,6 +140,25 @@ assert.strictEqual(firstChild.function, 'b');
 assert.strictEqual(lastChild.function, undefined);
 firstChild.childNodes[2].setText('a', 0);
 assert.strictEqual(firstChild.function, 'a');
+```
+
+</details>
+
+## anonCount
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.36.0*
+
+**type**: `number`  
+匿名参数的个数，只读。
+
+```js
+// anonCount (main)
+var {firstChild} = Parser.parse('{{a|b|1=b}}');
+assert.equal(firstChild, '{{a|b|1=b}}');
+assert.strictEqual(firstChild.anonCount, 1);
 ```
 
 </details>
@@ -300,13 +320,13 @@ assert.deepStrictEqual(b.lint(), [
 ## getAllArgs
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
 **returns**: [`ParameterToken[]`](./ParameterToken)  
 获取所有参数。
 
 ```js
-// getAllArgs
+// getAllArgs (main)
 var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
 assert.deepStrictEqual(
@@ -320,13 +340,13 @@ assert.deepStrictEqual(
 ## getAnonArgs
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
 **returns**: [`ParameterToken[]`](./ParameterToken)  
 获取所有匿名参数。
 
 ```js
-// getAnonArgs
+// getAnonArgs (main)
 var {firstChild} = Parser.parse('{{a|b|c=1}}');
 assert.equal(firstChild, '{{a|b|c=1}}');
 assert.deepStrictEqual(

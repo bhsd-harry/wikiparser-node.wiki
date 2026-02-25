@@ -2207,7 +2207,7 @@ See [help](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:Pars
 
 Syntax: content\-box | border\-box
 
-[MDN Reference](https://developer.mozilla.org/docs/Web/CSS/box-sizing)`,
+[MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-sizing)`,
 			},
 			range: {
 				start: {line: 0, character: 9},
