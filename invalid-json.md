@@ -8,10 +8,21 @@ Examples of **incorrect** code for `{ "invalid-json": 2 }`:
 <templatedata>a</templatedata>
 ```
 
+```wikitext
+<maplink>{"type": // "Feature"}</maplink>
+```
+
 Examples of **correct** code for `{ "invalid-json": 2 }`:
 
 ```wikitext
 <templatedata></templatedata>
+```
+
+```wikitext
+<maplink>{
+	"type": //
+	"Feature",
+}</maplink>
 ```
 
 # Options
@@ -26,8 +37,16 @@ Examples of **incorrect** code for `{ "invalid-json": [ 0, { "duplicate": 2 } ] 
 <templatedata>{"a": 1, "a": 2}</templatedata>
 ```
 
+```wikitext
+<mapframe>{"a": 1, /* comment */ "a": 2,}</mapframe>
+```
+
 Examples of **correct** code for `{ "invalid-json": [ 2, { "duplicate": 0 } ] }`:
 
 ```wikitext
 <templatedata>{"a": 1, "a": 2}</templatedata>
+```
+
+```wikitext
+<mapframe>{"a": 1, /* comment */ "a": 2,}</mapframe>
 ```
