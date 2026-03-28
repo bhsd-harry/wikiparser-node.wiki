@@ -888,17 +888,6 @@ An empty or wrong input expression (an error message is treated as an empty stri
 		))?.filter(({label}) => /^\\ce/iu.test(label)),
 		[
 			{
-				label: String.raw`\centerdot`,
-				kind: 'Function',
-				textEdit: {
-					range: {
-						start: {line: 0, character: 11},
-						end: {line: 0, character: 14},
-					},
-					newText: String.raw`\centerdot`,
-				},
-			},
-			{
 				label: String.raw`\ce`,
 				kind: 'Function',
 				textEdit: {
@@ -907,6 +896,17 @@ An empty or wrong input expression (an error message is treated as an empty stri
 						end: {line: 0, character: 14},
 					},
 					newText: String.raw`\ce`,
+				},
+			},
+			{
+				label: String.raw`\centerdot`,
+				kind: 'Function',
+				textEdit: {
+					range: {
+						start: {line: 0, character: 11},
+						end: {line: 0, character: 14},
+					},
+					newText: String.raw`\centerdot`,
 				},
 			},
 		],
