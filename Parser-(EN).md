@@ -200,6 +200,7 @@ assert.deepStrictEqual(
 	Parser.rules,
 	[
 		'arg-in-ext',
+		'blank-alt',
 		'bold-header',
 		'format-leakage',
 		'fostered-content',

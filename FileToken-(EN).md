@@ -173,7 +173,7 @@ Report potential grammar errors.
 ```js
 // lint
 var {firstChild} = Parser
-	.parse('[[file:a|frameless|framed|left|none|sub|top|b|c]]');
+	.parse('[[file:a|frameless|framed|left|none|sub|top|b|c|alt=]]');
 assert.deepStrictEqual(firstChild.lint(), [
 	{
 		rule: 'invalid-gallery',
@@ -183,8 +183,24 @@ assert.deepStrictEqual(firstChild.lint(), [
 		startCol: 0,
 		startIndex: 0,
 		endLine: 0,
-		endCol: 49,
-		endIndex: 49,
+		endCol: 54,
+		endIndex: 54,
+	},
+	{
+		rule: 'blank-alt',
+		severity: 'warning',
+		message: 'blank alt attribute',
+		startLine: 0,
+		startCol: 48,
+		startIndex: 48,
+		endLine: 0,
+		endCol: 52,
+		endIndex: 52,
+		fix: {
+			desc: 'remove',
+			range: [47, 52],
+			text: '',
+		},
 	},
 	{
 		rule: 'no-duplicate',
