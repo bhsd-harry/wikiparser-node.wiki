@@ -101,11 +101,15 @@ The path to the LilyPond executable.
 
 Destroy the instance.
 
+**returns**: `Promise<void>`
+
 ```js
 // destroy
-var lsp = Parser.createLanguageService();
-lsp.destroy();
-assert.strictEqual(lsp.provideDiagnostics, undefined);
+(async () => {
+	var lsp = Parser.createLanguageService();
+	await lsp.destroy();
+	assert.strictEqual(lsp.provideDiagnostics, undefined);
+})();
 ```
 
 </details>

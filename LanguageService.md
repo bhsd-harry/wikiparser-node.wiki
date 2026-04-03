@@ -101,11 +101,15 @@ LilyPond 路径。
 
 销毁实例。
 
+**returns**: `Promise<void>`
+
 ```js
 // destroy
-var lsp = Parser.createLanguageService();
-lsp.destroy();
-assert.strictEqual(lsp.provideDiagnostics, undefined);
+(async () => {
+	var lsp = Parser.createLanguageService();
+	await lsp.destroy();
+	assert.strictEqual(lsp.provideDiagnostics, undefined);
+})();
 ```
 
 </details>
