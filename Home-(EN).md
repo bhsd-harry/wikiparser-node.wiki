@@ -6,6 +6,7 @@
 	- [Node.js](#nodejs)
 	- [Browser](#browser-compatible)
 - [Usage](#usage)
+- [Examples](#examples)
 - [Rules](#rules)
 - [Tests](#tests)
 
@@ -15,7 +16,7 @@
 
 # Introduction
 
-WikiParser-Node is an offline [Wikitext](https://www.mediawiki.org/wiki/Wikitext) parser developed by Bhsd for the [Node.js](https://nodejs.org/) environment. It can parse almost all wiki syntax and generate an [Abstract Syntax Tree (AST)](https://en.wikipedia.org/wiki/Abstract_syntax_tree). It also allows for easy querying and modification of the AST, and returns the modified Wikitext.
+WikiParser-Node is an offline [Wikitext](https://www.mediawiki.org/wiki/Wikitext) parser developed by [Bhsd](https://github.com/bhsd-harry) for the [Node.js](https://nodejs.org/) environment. It can parse almost all [wiki syntax](https://www.mediawiki.org/wiki/Help:Advanced_editing) and generate an [Abstract Syntax Tree (AST)](https://en.wikipedia.org/wiki/Abstract_syntax_tree). It also allows for easy querying and modification of the AST, and returns the modified Wikitext.
 
 Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled after the [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) class. This Wiki will introduce the properties and methods available for each type of Token corresponding to different wiki syntax.
 
@@ -23,13 +24,13 @@ Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled a
 
 ## Mini
 
-See [WikiLint](https://www.npmjs.com/package/wikilint). This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing functionality and linting functionality. The parsed AST cannot be modified. It powers the [Wikitext LSP](https://www.npmjs.com/package/wikitext-lsp), which provides multiple language services for editors such as [VS Code](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser), [Sublime Text](https://lsp.sublimetext.io/language_servers/#mediawiki), and [Helix](https://github.com/helix-editor/helix/wiki/Language-Server-Configurations#wikitext).
+See [WikiLint](https://www.npmjs.com/package/wikilint). This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing and linting functionality. The parsed AST cannot be modified. It powers the [Wikitext LSP](https://www.npmjs.com/package/wikitext-lsp), which provides multiple language services for editors such as [VS Code](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser), [Sublime Text](https://lsp.sublimetext.io/language_servers/#mediawiki), and [Helix](https://github.com/helix-editor/helix/wiki/Language-Server-Configurations#wikitext).
 
 A list of available linting rules can be found [here](./Rules).
 
 ## Browser-compatible
 
-A browser-compatible version, which can be used for code highlighting or as a linting plugin in conjunction with editors such as [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) and [Monaco](https://www.npmjs.com/package/monaco-wiki) ([Usage example](https://bhsd-harry.github.io/wikiparser-node)). It has been integrated into the MediaWiki official [CodeMirror extension](https://www.mediawiki.org/wiki/Extension:CodeMirror) since Release 1.45.
+A browser-compatible version, which can be used for code highlighting or as a [LSP](https://microsoft.github.io/language-server-protocol/) plugin in conjunction with editors such as [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) and [Monaco](https://www.npmjs.com/package/monaco-wiki) ([Usage example](https://bhsd-harry.github.io/wikiparser-node)). It has been integrated into the MediaWiki official [CodeMirror extension](https://www.mediawiki.org/wiki/Extension:CodeMirror) since Release 1.45.
 
 # Installation
 
@@ -52,20 +53,31 @@ npm i wikilint
 You can download the code via CDN, for example:
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node/bundle/bundle-lsp.min.js"></script>
 ```
 
 or
 
 ```html
-<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
+<script src="//unpkg.com/wikiparser-node/bundle/bundle-lsp.min.js"></script>
 ```
 
 For more browser extensions, please refer to the corresponding [documentation](./Browser-%28EN%29).
 
 # Usage
 
-Please refer to the document of the [main entry](./Parser-%28EN%29) and the corresponding documents of each type of Token.
+Please refer to the document of the [main entry](./Parser-%28EN%29) and the corresponding documents of each type of [Token](./Tokens-%28EN%29).
+
+# Examples
+
+- [Examples about redirects](./Examples-redirect)
+- [Examples about templates](./Examples-template)
+- [Examples about section headers](./Examples-heading)
+- [Examples about extension/HTML tags](./Examples-html)
+- [Examples about tables](./Examples-table)
+- [Examples about internal links](./Examples-link)
+- [Examples about external links](./Examples-ext-link)
+- [Examples about lists](./Examples-list)
 
 # Rules
 

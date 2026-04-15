@@ -1955,7 +1955,7 @@ var {execSync} = require('child_process');
 				severity: 1,
 				source: 'Stylelint',
 				code: 'declaration-block-no-duplicate-properties',
-				message: 'Unexpected duplicate "left"',
+				message: 'Duplicate property "left"',
 				data: [
 					{
 						range: {
@@ -1976,7 +1976,7 @@ var {execSync} = require('child_process');
 				severity: 1,
 				source: 'Stylelint',
 				code: 'declaration-property-value-no-unknown',
-				message: 'Unexpected unknown value "1" for property "left"',
+				message: 'Unknown value "1" for property "left"',
 			},
 		],
 	);

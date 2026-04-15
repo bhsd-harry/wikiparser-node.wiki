@@ -32,6 +32,7 @@ export default extend(
 				},
 			],
 			'no-var': 0,
+			'vars-on-top': 0,
 			'n/no-missing-require': 0,
 			'@stylistic/max-len': [
 				2,

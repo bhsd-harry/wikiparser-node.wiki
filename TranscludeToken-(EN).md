@@ -569,10 +569,10 @@ Remove specified parameter.
 
 ```js
 // removeArg (main)
-var {firstChild} = Parser.parse('{{a|b}}');
-assert.equal(firstChild, '{{a|b}}');
+var {firstChild} = Parser.parse('{{a|b|c}}');
+assert.equal(firstChild, '{{a|b|c}}');
 firstChild.removeArg(1);
-assert.equal(firstChild, '{{a}}');
+assert.equal(firstChild, '{{a|2=c}}');
 ```
 
 </details>

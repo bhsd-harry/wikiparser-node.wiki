@@ -20,7 +20,7 @@ Examples of **correct** code for `{ "parsing-order": [ 2, { "ext": 0 } ] }`:
 
 ## heading
 
-This option can be configured to specify the severity of section headings in tag attributes.
+This option can be configured to specify the severity of section headers in tag attributes.
 
 Examples of **incorrect** code for `{ "parsing-order": [ 0, { "heading": 2 } ] }`:
 

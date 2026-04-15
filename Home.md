@@ -6,6 +6,7 @@
 	- [Node.js](#nodejs)
 	- [浏览器](#浏览器)
 - [使用方法](#使用方法)
+- [示例](#示例)
 - [规则](#规则)
 - [测试](#测试)
 
@@ -15,7 +16,7 @@
 
 # 简介
 
-WikiParser-Node 是一款由 Bhsd 开发的基于 [Node.js](https://nodejs.org/) 环境的离线[维基文本](https://www.mediawiki.org/wiki/Wikitext)语法解析器，可以解析几乎全部的维基语法并生成[语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree)，还可以很方便地对语法树进行查询和修改，最后返回修改后的维基文本。
+WikiParser-Node 是一款由 [Bhsd](https://github.com/bhsd-harry) 开发的基于 [Node.js](https://nodejs.org/) 环境的离线[维基文本](https://www.mediawiki.org/wiki/Wikitext)语法解析器，可以解析几乎全部的[维基语法](https://www.mediawiki.org/wiki/Help:Advanced_editing)并生成[语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree)，还可以很方便地对语法树进行查询和修改，最后返回修改后的维基文本。
 
 语法树的每个节点对应一个仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的类 [Token](./Tokens)。本 Wiki 将依次介绍不同维基语法对应的各类 Token 可用的属性和方法。
 
@@ -23,13 +24,13 @@ WikiParser-Node 是一款由 Bhsd 开发的基于 [Node.js](https://nodejs.org/)
 
 ## Mini
 
-参见 [WikiLint](https://www.npmjs.com/package/wikilint)。这个轻量版本提供了 [CLI](https://en.wikipedia.org/wiki/Command-line_interface)，但仅保留了解析功能和语法错误分析功能，解析生成的语法树不能修改。这个版本为 [Wikitext 语言服务器协议](https://www.npmjs.com/package/wikitext-lsp)提供支持，可为 [VS Code](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser)、[Sublime Text](https://lsp.sublimetext.io/language_servers/#mediawiki) 和 [Helix](https://github.com/helix-editor/helix/wiki/Language-Server-Configurations#wikitext) 等编辑器提供多种语言服务。
+参见 [WikiLint](https://www.npmjs.com/package/wikilint)。这个轻量版本提供了 [CLI](https://en.wikipedia.org/wiki/Command-line_interface)，但仅保留了解析和语法错误分析功能，解析生成的语法树不能修改。这个版本为 [Wikitext 语言服务器协议](https://www.npmjs.com/package/wikitext-lsp)提供支持，可为 [VS Code](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser)、[Sublime Text](https://lsp.sublimetext.io/language_servers/#mediawiki) 和 [Helix](https://github.com/helix-editor/helix/wiki/Language-Server-Configurations#wikitext) 等编辑器提供多种语言服务。
 
 可用的语法检查规则列表请见[这里](./Rules)。
 
 ## Browser-compatible
 
-兼容浏览器的版本，可用于代码高亮或是搭配 [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) 和 [Monaco](https://www.npmjs.com/package/monaco-wiki) 等编辑器作为语法分析插件（[使用实例展示](https://bhsd-harry.github.io/wikiparser-node)）。自 1.45 版本起已集成到 MediaWiki 官方 [CodeMirror 扩展](https://www.mediawiki.org/wiki/Extension:CodeMirror)中。
+兼容浏览器的版本，可用于代码高亮或是搭配 [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) 和 [Monaco](https://www.npmjs.com/package/monaco-wiki) 等编辑器作为[语言服务器协议（LSP）](https://microsoft.github.io/language-server-protocol/)插件（[使用实例展示](https://bhsd-harry.github.io/wikiparser-node)）。自 1.45 版本起已集成到 MediaWiki 官方 [CodeMirror 扩展](https://www.mediawiki.org/wiki/Extension:CodeMirror)中。
 
 # 安装方法
 
@@ -52,20 +53,31 @@ npm i wikilint
 可以通过 CDN 下载代码，如：
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node/bundle/bundle-lsp.min.js"></script>
 ```
 
 或
 
 ```html
-<script src="//unpkg.com/wikiparser-node@browser/bundle/bundle-lsp.min.js"></script>
+<script src="//unpkg.com/wikiparser-node/bundle/bundle-lsp.min.js"></script>
 ```
 
 更多浏览器端可用的插件请查阅对应[文档](./Browser)。
 
 # 使用方法
 
-请查阅[主入口](./Parser)文档和各类 Token 对应的文档。
+请查阅[主入口](./Parser)文档和各类 [Token](./Tokens) 对应的文档。
+
+# 示例
+
+- [关于重定向的示例](./Examples-redirect)
+- [关于模板的示例](./Examples-template)
+- [关于章节标题的示例](./Examples-heading)
+- [关于扩展标签/HTML 标签的示例](./Examples-html)
+- [关于表格的示例](./Examples-table)
+- [关于内部链接的示例](./Examples-link)
+- [关于外部链接的示例](./Examples-ext-link)
+- [关于列表的示例](./Examples-list)
 
 # 规则
 
