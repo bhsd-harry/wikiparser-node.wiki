@@ -1,13 +1,17 @@
-# Renaming a section
+# Other Languages
+
+- [English](./Examples-%28section-header%29-%28EN%29)
+
+# 重命名章节
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can rename a section from `Reference` to `References` in the content of a page. This example demonstrates the use of [HeadingToken](./HeadingToken-(EN)).
+你可以将页面中的章节名从 `Reference` 重命名为 `References`。此示例演示了 [HeadingToken](./HeadingToken) 的用法。
 
 ```js
 // Renaming a section (main)
-// The content of a page containing a section named `Reference`
+// 包含章节 `Reference` 的页面内容
 var content = `Foo
 
 == Reference ==
@@ -29,16 +33,16 @@ Bar`,
 
 </details>
 
-# Ordering sections
+# 调整章节顺序
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can put the section named `Notes` before the section named `References` in the content of a page. This example demonstrates the use of [`Token.prototype.sections`](./Token-(EN)#sections) and [AstRange](./AstRange-(EN)).
+你可以将页面中名为 `Notes` 的章节放在 `References` 章节之前。此示例演示了 [`Token.prototype.sections`](./Token#sections) 和 [AstRange](./AstRange) 的用法。
 
 ```js
 // Ordering sections (main)
-// The content of a page containing sections `Notes` and `References`
+// 包含 `Notes` 和 `References` 章节的页面内容
 var content = `Foo
 
 == References ==
@@ -58,7 +62,7 @@ Baz`,
 	);
 if (references && notes) {
 	const {childNodes} = notes;
-	// Must remove `notes` before inserting its children before `references`
+	// 必须先移除 `notes`，再将其子节点插入到 `references` 前
 	notes.remove();
 	references.before(...childNodes);
 }
@@ -77,16 +81,16 @@ Bar
 
 </details>
 
-# Inserting TOC before the first section
+# 在第一个章节前插入 TOC
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can insert the [magic word](https://www.mediawiki.org/wiki/Help:Magic_words#Behavior_switches) `__TOC__` before the first section. This example demonstrates the use of [`AstNode.prototype.before`](./AstNode-(EN)#before).
+你可以在第一个章节前插入 [魔术字](https://www.mediawiki.org/wiki/Help:Magic_words#Behavior_switches) `__TOC__`。此示例演示了 [`AstNode.prototype.before`](./AstNode#before) 的用法。
 
 ```js
 // Inserting TOC before the first section (main)
-// The content of a page containing a section
+// 包含章节的页面内容
 var content = `Foo
 
 == Bar ==
@@ -108,25 +112,25 @@ Baz`,
 
 </details>
 
-# Getting the hash of a section
+# 获取章节的片段标识符
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can get the hash of a section in the content of a page. This example demonstrates the use of [HeadingToken](./HeadingToken-(EN)).
+你可以获取页面中某个章节的片段标识符。此示例演示了 [HeadingToken](./HeadingToken) 的用法。
 
 ```js
-// Getting the hash of a section (main)
-// The content of a page containing a section
+// Getting the URL fragment of a section (main)
+// 包含章节的页面内容
 var content = `Foo
 
 == <i>Bar</i> ==
 Baz`,
 	root = Parser.parse(content),
 	heading = root.querySelector('heading'),
-	hash = heading && `#${heading.id}`;
+	fragment = heading && `#${heading.id}`;
 assert.equal(
-	hash,
+	fragment,
 	'#Bar',
 );
 ```

@@ -485,10 +485,16 @@ assert.equal(Parser.parse(wikitext, false, 'template').lastChild, ' [[b]] ');
 assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
 ```
 
+默认情况下，列表项的内容不会被[整合为一个单一的 `list-range` 节点](./Token#buildlists)。但这一行为可以通过将解析阶段参数设置为 `Infinity` 或 `'list-range'` 来改变。
+
 ```js
 // parse (main)
 var wikitext = '*a';
 assert.strictEqual(Parser.parse(wikitext).lastChild.type, 'text');
+assert.strictEqual(
+	Parser.parse(wikitext, false, Infinity).lastChild.type,
+	'list-range',
+);
 assert.strictEqual(
 	Parser.parse(wikitext, false, 'list-range').lastChild.type,
 	'list-range',

@@ -1,13 +1,17 @@
-# Making a table sortable
+# Other Languages
+
+- [English](./Examples-%28table%29-%28EN%29)
+
+# 让表格可排序
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can remove bolding from section headers in the content of a page. This example demonstrates the use of [TableToken](./TableToken-(EN)).
+你可以让页面中的表格支持排序。此示例演示了 [TableToken](./TableToken) 的用法。
 
 ```js
 // Making a table sortable (main)
-// The content of a page containing a table
+// 包含表格的页面内容
 var content = `{| class="wikitable"
 ! Word
 |-
@@ -34,16 +38,16 @@ assert.equal(
 
 </details>
 
-# Adding a row to a table
+# 向表格添加一行
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can add a row to a table in the content of a page. This example demonstrates the use of [TableToken](./TableToken-(EN)) and [`TdToken.innerText`](./TdToken-(EN)#innerText).
+你可以在页面中的表格添加一行。此示例演示了 [TableToken](./TableToken) 和 [`TdToken.innerText`](./TdToken#innerText) 的用法。
 
 ```js
 // Adding a row to a table (main)
-// The content of a page containing a table
+// 包含表格的页面内容
 var content = `{|
 ! Rank !! Word
 |-
@@ -55,7 +59,7 @@ var content = `{|
 	table = root.querySelector('table'),
 	rowCount = table?.getRowCount();
 if (table) {
-	// Insert an empty row at the end of the table
+	// 在表格末尾插入一行空行
 	table.insertTableRow(rowCount, undefined, '');
 	table.getNthCell({row: rowCount, column: 0}).innerText = '3';
 	table.getNthCell({row: rowCount, column: 1}).innerText = 'Baz';

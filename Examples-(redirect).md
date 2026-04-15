@@ -1,15 +1,19 @@
-# Fixing double redirects
+# Other Languages
+
+- [English](./Examples-%28redirect%29-%28EN%29)
+
+# 修复双重重定向
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-Given a double redirect from `Foo` to `Bar` to `Baz`, you can fix it by editing the page `Foo` and changing the redirect target from `Bar` to `Baz`. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects) and [RedirectTargetToken](./RedirectTargetToken-(EN)).
+假设存在从 `Foo` 到 `Bar` 再到 `Baz` 的双重重定向，你可以通过编辑页面 `Foo`，将重定向目标从 `Bar` 改为 `Baz` 来修复它。此示例演示了 [`Parser.redirects`](./Parser#redirects) 和 [RedirectTargetToken](./RedirectTargetToken) 的用法。
 
 ```js
 // Fixing double redirects (main)
 Parser.redirects.set('Bar', 'Baz');
 
-// The content of the page `Foo`, which may contain extra wikitext
+// 页面 `Foo` 的内容，可能包含额外的维基文本
 var content = `#REDIRECT [[Bar]]
 
 {{Redirect category shell}}`,
@@ -28,23 +32,23 @@ assert.equal(
 
 </details>
 
-# Replacing links to redirects
+# 替换指向重定向的链接
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-Given a redirect from `Foo` to `Bar`, you can replace all links to `Foo` with links to `Bar` in the content of a page. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects), [LinkToken](./LinkToken) and [`Title.prototype.getRedirection`](./Title-(EN)#getredirection).
+假设存在从 `Foo` 到 `Bar` 的重定向，你可以将页面中所有指向 `Foo` 的链接替换为指向 `Bar` 的链接。此示例演示了 [`Parser.redirects`](./Parser#redirects)、[LinkToken](./LinkToken) 和 [`Title.prototype.isRedirect`](./Title#isredirect) 的用法。
 
 ```js
 // Replacing links to redirects (main)
 Parser.redirects.set('Foo', 'Bar');
 
-// The content of a page containing links to `Foo`
+// 包含指向 `Foo` 链接的页面内容
 var content = '[[Foo]] is a redirect to [[Foo|Bar]].',
 	root = Parser.parse(content);
 for (const link of root.querySelectorAll('link#Bar')) {
-	if (link.link.getRedirection()[0]) {
-		// Preserve the link text, but change the target to `Bar`
+	if (link.link.isRedirect()) {
+		// 保持链接文本不变，但将目标改为 `Bar`
 		link.setLinkText(link.innerText);
 		link.setTarget('Bar');
 	}
@@ -57,25 +61,25 @@ assert.equal(
 
 </details>
 
-# Fixing category redirects
+# 修复分类重定向
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-Given a redirect from `Category:Foo` to `Category:Bar`, you can fix category redirects in the content of a page by replacing category links to `Category:Foo` with category links to `Category:Bar`. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects), [CategoryToken](./CategoryToken) and [`Title.prototype.getRedirection`](./Title-(EN)#getredirection).
+假设存在从 `Category:Foo` 到 `Category:Bar` 的重定向，你可以通过将页面中指向 `Category:Foo` 的分类链接替换为指向 `Category:Bar` 的分类链接来修复分类重定向。此示例演示了 [`Parser.redirects`](./Parser#redirects)、[CategoryToken](./CategoryToken) 和 [`Title.prototype.isRedirect`](./Title#isredirect) 的用法。
 
 ```js
 // Fixing category redirects (main)
 Parser.redirects.set('Category:Foo', 'Category:Bar');
 
-// The content of a page containing category links to `Category:Foo`
+// 包含指向 `Category:Foo` 分类链接的页面内容
 var content = `Foo is Bar.
 
 [[Category:Foo]]`,
 	root = Parser.parse(content);
 for (const category of root.querySelectorAll('category#Category:Bar')) {
-	if (category.link.getRedirection()[0]) {
-		// Change the target to `Category:Bar`
+	if (category.link.isRedirect()) {
+		// 将目标改为 `Category:Bar`
 		category.setTarget('Category:Bar');
 	}
 }

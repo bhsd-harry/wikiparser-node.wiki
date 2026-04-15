@@ -1,20 +1,24 @@
-# Replacing non-secure URLs with secure ones
+# Other Languages
+
+- [English](./Examples-%28external-link%29-%28EN%29)
+
+# 用安全 URL 替换非安全 URL
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can replace `http://` URLs from known domains with `https://` URLs in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-(EN)).
+你可以将页面中已知域名的 `http://` 链接替换为 `https://` 链接。此示例演示了 [MagicLinkToken](./MagicLinkToken) 的用法。
 
 ```js
 // Replacing non-secure URLs with secure ones (main)
-// The content of a page containing non-secure URLs
+// 包含非安全 URL 的页面内容
 var content = `http://www.mediawiki.org/wiki/Foo
 
 [http://www.mediawiki.org/wiki/Bar Baz]`,
 	root = Parser.parse(content);
 for (const link of root.querySelectorAll('free-ext-link, ext-link-url')) {
 	try {
-		// May throw if the URL is invalid
+		// 如果 URL 无效可能会抛出错误
 		const url = link.getUrl();
 		if (url.host === 'www.mediawiki.org' && url.protocol === 'http:') {
 			link.protocol = 'https://';
@@ -31,16 +35,16 @@ assert.equal(
 
 </details>
 
-# Replacing bare URLs with citation templates
+# 用引用模板替换裸链接
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can replace bare URLs with citation templates in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-(EN)) and [ExtLinkToken](./ExtLinkToken-(EN)).
+你可以将页面中的裸链接替换为引用模板。此示例演示了 [MagicLinkToken](./MagicLinkToken) 和 [ExtLinkToken](./ExtLinkToken) 的用法。
 
 ```js
 // Replacing bare URLs with citation templates (main)
-// The content of a page containing bare URLs
+// 包含裸链接的页面内容
 var content = `<ref>https://www.mediawiki.org/wiki/Foo</ref>
 
 <ref>[https://www.mediawiki.org/wiki/Bar Baz]</ref>`,
@@ -65,16 +69,16 @@ assert.equal(
 
 </details>
 
-# Replacing ISBN magic links with templates
+# 用模板替换 ISBN 魔术链接
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can replace deprecated ISBN magic links with templates in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-(EN)).
+你可以将已弃用的 ISBN 魔术链接替换为模板。此示例演示了 [MagicLinkToken](./MagicLinkToken) 的用法。
 
 ```js
 // Replacing bare URLs with citation templates (main)
-// The content of a page containing bare URLs
+// 包含 ISBN 魔术链接的页面内容
 var content = 'ISBN 1234567890',
 	root = Parser.parse(content);
 for (const isbn of root.querySelectorAll('magic-link[protocol=ISBN]')) {

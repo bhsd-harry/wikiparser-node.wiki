@@ -17,6 +17,7 @@
 	- [getFileUrl](#getfileurl)
 	- [getRedirection](#getredirection)
 	- [getUrl ✅](#geturl)
+	- [isRedirect](#isredirect)
 	- [isTalkPage](#istalkpage)
 	- [toBasePage](#tobasepage)
 	- [toRootPage](#torootpage)
@@ -381,6 +382,32 @@ var title;
 Parser.redirects.set('C', 'D#C');
 title = Parser.normalizeTitle('C');
 assert.strictEqual(title.getUrl(), '/wiki/D#C');
+```
+
+</details>
+
+## isRedirect
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.38.2*
+
+**returns**: `boolean`  
+检测标题是否是一个重定向。
+
+```js
+// isRedirect (main)
+var title;
+Parser.redirects.set('File:A', 'File:B');
+title = Parser.normalizeTitle('media:a');
+assert.strictEqual(title.isRedirect(), true);
+Parser.conversionTable.set('漢', '汉');
+Parser.redirects.set('汉', 'Chinese#Chinese');
+title = Parser.normalizeTitle('漢');
+assert.strictEqual(title.isRedirect(), true);
+title = Parser.normalizeTitle('c');
+assert.strictEqual(title.isRedirect(), false);
 ```
 
 </details>

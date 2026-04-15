@@ -1,13 +1,17 @@
-# Replacing deprecated template parameters
+# Other Languages
+
+- [English](./Examples-%28template%29-%28EN%29)
+
+# 替换已弃用的模板参数
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-Given a template `Template:Foo` with an anonymouse parameter `1` which is deprecated in favor of a named parameter `bar`, you can replace the deprecated parameter with the new one in the content of a page. This example demonstrates the use of [TranscludeToken](./TranscludeToken-(EN)).
+假设有一个模板 `Template:Foo`，其中匿名参数 `1` 已弃用，推荐使用命名参数 `bar`，你可以在页面中将已弃用的参数替换为新参数。此示例演示了 [TranscludeToken](./TranscludeToken) 的用法。
 
 ```js
 // Replacing deprecated template parameters (main)
-// The content of a page containing `Template:Foo`
+// 包含 `Template:Foo` 的页面内容
 var content = `{{Foo|Baz|Baz}}`,
 	root = Parser.parse(content);
 for (const template of root.querySelectorAll('template#Template:Foo')) {
@@ -24,16 +28,16 @@ assert.equal(
 
 </details>
 
-# Replacing deprecated templates
+# 替换已弃用的模板
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-Given a template `Template:Foo` which is deprecated in favor of `Template:Bar` with the same parameters, you can replace the deprecated template with the new one in the content of a page. This example demonstrates the use of [TranscludeToken](./TranscludeToken-(EN)).
+假设有一个模板 `Template:Foo` 已弃用，推荐使用参数相同的新模板 `Template:Bar`，你可以在页面中将已弃用的模板替换为新模板。此示例演示了 [TranscludeToken](./TranscludeToken) 的用法。
 
 ```js
 // Replacing deprecated templates (main)
-// The content of a page containing `Template:Foo`
+// 包含 `Template:Foo` 的页面内容
 var content = `{{Foo|Bar|Baz}}`,
 	root = Parser.parse(content);
 for (const template of root.querySelectorAll('template#Template:Foo')) {
@@ -47,20 +51,20 @@ assert.equal(
 
 </details>
 
-# Substituting templates
+# 替换模板为展开内容
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can substitute a template in the content of a page if the template is not too complex. This example demonstrates the use of [`Token.prototype.expand`](./Token-(EN)#expand).
+如果模板不太复杂，你可以在页面中将模板直接替换为其展开后的内容。此示例演示了 [`Token.prototype.expand`](./Token#expand) 的用法。
 
 ```js
 // Substituting templates (main)
-// The content of `Template:Foo`
+// `Template:Foo` 的内容
 Parser.templates.set('Template:Foo', '{{Bar|{{{a|}}}|{{{b|}}}|true}}');
-// The content of `Template:Bar`
+// `Template:Bar` 的内容
 Parser.templates.set('Template:Bar', '{{#if:{{{3|}}}|{{{1|}}}\n{{{2|}}}\n}}');
-// The content of a page containing `Template:Foo`
+// 包含 `Template:Foo` 的页面内容
 var content = `{{Foo|a=Bar|b=Baz}}`,
 	root = Parser.parse(content);
 for (const template of root.querySelectorAll('template#Template:Foo')) {

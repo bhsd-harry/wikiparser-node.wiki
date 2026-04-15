@@ -1,13 +1,17 @@
-# Setting the sort key of a category
+# Other Languages
+
+- [English](./Examples-%28internal-link%29-%28EN%29)
+
+# 设置分类的排序关键字
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can set the sort key of a category in the content of a page. This example demonstrates the use of [CategoryToken](./CategoryToken-(EN)).
+你可以在页面中设置分类的排序关键字。此示例演示了 [CategoryToken](./CategoryToken) 的用法。
 
 ```js
 // Setting the sort key of a category (main)
-// The content of a page containing `Category:Foo`
+// 包含 `Category:Foo` 的页面内容
 var content = `Foo
 
 [[Category:Foo]]`,
@@ -26,16 +30,16 @@ assert.equal(
 
 </details>
 
-# Removing blank alt attributes from images
+# 移除图片空白的 alt 属性
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can removing blank alt attributes from images in the content of a page to improve accessibility. This example demonstrates the use of [ImageParameterToken](./ImageParameterToken-(EN)).
+你可以在页面中移除图片空白的 alt 属性，以提升无障碍性。此示例演示了 [ImageParameterToken](./ImageParameterToken) 的用法。
 
 ```js
 // Removing blank alt attributes from images (main)
-// The content of a page containing images
+// 包含图片的页面内容
 var content = `[[File:Foo.jpg|alt=]]
 
 <gallery>

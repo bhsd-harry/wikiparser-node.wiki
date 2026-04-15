@@ -1,13 +1,17 @@
-# Removing bolding from section headers
+# Other Languages
+
+- [English](./Examples-%28tag%29-%28EN%29)
+
+# 移除章节标题的加粗标签
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can remove bolding from section headers in the content of a page. This example demonstrates the use of [`AstNode.prototype.remove`](./AstNode-(EN)#remove).
+你可以移除页面中章节标题的加粗标签。此示例演示了 [`AstNode.prototype.remove`](./AstNode#remove) 的用法。
 
 ```js
 // Removing bolding from section headers (main)
-// The content of a page
+// 页面内容
 var content = `Foo
 
 == <b>Bar</b> ==
@@ -30,16 +34,16 @@ assert.equal(
 
 </details>
 
-# Replacing the syntaxhighlight language
+# 替换 syntaxhighlight 的语言属性
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can replace the `lang` attribute of `<syntaxhighlight>` tags from `moin` to `wikitext` in the content of a page. This example demonstrates the use of [ExtToken](./ExtToken-(EN)).
+你可以将页面中 `<syntaxhighlight>` 标签的 `lang` 属性从 `moin` 替换为 `wikitext`。此示例演示了 [ExtToken](./ExtToken) 的用法。
 
 ```js
 // Replacing the syntaxhighlight language (main)
-// The content of a page containing `<syntaxhighlight>` tags
+// 包含 `<syntaxhighlight>` 标签的页面内容
 var content = `<syntaxhighlight lang="moin">
 Foo
 </syntaxhighlight>`,
@@ -57,21 +61,21 @@ Foo
 
 </details>
 
-# Fixing invalid self-closing tags
+# 修复无效的自封闭标签
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can easily fix invalid self-closing tags in the content of a page using [`HtmlToken.prototype.fix`](./HtmlToken-(EN)#fix).
+你可以使用 [`HtmlToken.prototype.fix`](./HtmlToken#fix) 轻松修复页面中的无效自封闭标签。
 
 ```js
 // Replacing the syntaxhighlight language (main)
-// The content of a page containing `<syntaxhighlight>` tags
+// 包含无效自封闭标签的页面内容
 var content = '<div>Foo<div/>',
 	root = Parser.parse(content);
 for (const html of root.querySelectorAll('html[selfClosing]')) {
 	try {
-		// May throw if it cannot be automatically fixed
+		// 如果无法自动修复可能会抛出错误
 		html.fix();
 	} catch {}
 }

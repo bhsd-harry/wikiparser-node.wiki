@@ -1,13 +1,17 @@
-# Increasing indentation of list items
+# Other Languages
+
+- [English](./Examples-%28list%29-%28EN%29)
+
+# 增加列表项的缩进
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can increase the indentation of a definition list in the content of a page. This example demonstrates the use of [ListToken](./ListToken-(EN)).
+你可以在页面中增加定义列表的缩进。此示例演示了 [ListToken](./ListToken) 的用法。
 
 ```js
 // Increasing indentation of list items (main)
-// The content of a page containing a definition list
+// 包含定义列表的页面内容
 var content = `: Foo
 :: Bar`,
 	root = Parser.parse(content);
@@ -25,16 +29,16 @@ assert.equal(
 
 </details>
 
-# Converting definition terms to section headers
+# 将定义项转换为章节标题
 
 <details>
-	<summary>Expand</summary>
+	<summary>展开</summary>
 
-You can convert definition terms to section headers in the content of a page. This example demonstrates the use of [`Token.prototype.buildLists`](./Token-(EN)#buildlists) and [ListToken](./ListToken-(EN)).
+你可以在页面中将定义项转换为章节标题。此示例演示了 [`Token.prototype.buildLists`](./Token#buildlists) 和 [ListToken](./ListToken) 的用法。
 
 ```js
 // Converting definition terms to section headers (main)
-// The content of a page containing definition terms
+// 包含定义项的页面内容
 var content = `== Foo ==
 ; Bar
 Baz`,
@@ -47,7 +51,7 @@ for (const dt of root.querySelectorAll('root > list')) {
 		dt.ul || dt.ol || dt.dl
 		|| nextSibling?.type !== 'list-range'
 		|| !nextSibling.text().trim()
-		// Not a lonely definition term
+		// 不是孤立的定义项
 		|| nextSibling.nextSibling?.type === 'dd'
 		|| nextSibling.nextSibling?.text() === '\n'
 		&& nextSibling.nextSibling.nextSibling?.type === 'list'
