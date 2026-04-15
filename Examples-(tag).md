@@ -3,7 +3,7 @@
 <details>
 	<summary>Expand</summary>
 
-You can remove bolding from section headers in the content of a page. This example demonstrates the use of [`AstNode.prototype.remove`](./AstNode-%28EN%29#remove).
+You can remove bolding from section headers in the content of a page. This example demonstrates the use of [`AstNode.prototype.remove`](./AstNode-(EN)#remove).
 
 ```js
 // Removing bolding from section headers (main)
@@ -35,7 +35,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-You can replace the `lang` attribute of `<syntaxhighlight>` tags from `moin` to `wikitext` in the content of a page. This example demonstrates the use of [ExtToken](./ExtToken-%28EN%29).
+You can replace the `lang` attribute of `<syntaxhighlight>` tags from `moin` to `wikitext` in the content of a page. This example demonstrates the use of [ExtToken](./ExtToken-(EN)).
 
 ```js
 // Replacing the syntaxhighlight language (main)
@@ -62,7 +62,7 @@ Foo
 <details>
 	<summary>Expand</summary>
 
-You can easily fix invalid self-closing tags in the content of a page using [`HtmlToken.prototype.fix`](./HtmlToken-%28EN%29#fix).
+You can easily fix invalid self-closing tags in the content of a page using [`HtmlToken.prototype.fix`](./HtmlToken-(EN)#fix).
 
 ```js
 // Replacing the syntaxhighlight language (main)

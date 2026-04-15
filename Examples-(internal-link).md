@@ -3,7 +3,7 @@
 <details>
 	<summary>Expand</summary>
 
-You can set the sort key of a category in the content of a page. This example demonstrates the use of [CategoryToken](./CategoryToken-%28EN%29).
+You can set the sort key of a category in the content of a page. This example demonstrates the use of [CategoryToken](./CategoryToken-(EN)).
 
 ```js
 // Setting the sort key of a category (main)
@@ -31,7 +31,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-You can removing blank alt attributes from images in the content of a page to improve accessibility. This example demonstrates the use of [ImageParameterToken](./ImageParameterToken-%28EN%29).
+You can removing blank alt attributes from images in the content of a page to improve accessibility. This example demonstrates the use of [ImageParameterToken](./ImageParameterToken-(EN)).
 
 ```js
 // Removing blank alt attributes from images (main)

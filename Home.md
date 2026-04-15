@@ -70,14 +70,14 @@ npm i wikilint
 
 # 示例
 
-- [关于重定向的示例](./Examples-redirect)
-- [关于模板的示例](./Examples-template)
-- [关于章节标题的示例](./Examples-heading)
-- [关于扩展标签/HTML 标签的示例](./Examples-html)
-- [关于表格的示例](./Examples-table)
-- [关于内部链接的示例](./Examples-link)
-- [关于外部链接的示例](./Examples-ext-link)
-- [关于列表的示例](./Examples-list)
+- [关于重定向的示例](./Examples-%28redirect%29)
+- [关于模板的示例](./Examples-%28template%29)
+- [关于章节标题的示例](./Examples-%28section-header%29)
+- [关于扩展标签/HTML 标签的示例](./Examples-%28tag%29)
+- [关于表格的示例](./Examples-%28table%29)
+- [关于内部链接的示例](./Examples-%28internal-link%29)
+- [关于外部链接的示例](./Examples-%28external-link%29)
+- [关于列表的示例](./Examples-%28list%29)
 
 # 规则
 

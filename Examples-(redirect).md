@@ -3,7 +3,7 @@
 <details>
 	<summary>Expand</summary>
 
-Given a double redirect from `Foo` to `Bar` to `Baz`, you can fix it by editing the page `Foo` and changing the redirect target from `Bar` to `Baz`. This example demonstrates the use of [`Parser.redirects`](./Parser-%28EN%29#redirects) and [RedirectTargetToken](./RedirectTargetToken-%28EN%29).
+Given a double redirect from `Foo` to `Bar` to `Baz`, you can fix it by editing the page `Foo` and changing the redirect target from `Bar` to `Baz`. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects) and [RedirectTargetToken](./RedirectTargetToken-(EN)).
 
 ```js
 // Fixing double redirects (main)
@@ -33,7 +33,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-Given a redirect from `Foo` to `Bar`, you can replace all links to `Foo` with links to `Bar` in the content of a page. This example demonstrates the use of [`Parser.redirects`](./Parser-%28EN%29#redirects), [LinkToken](./LinkToken) and [`Title.prototype.getRedirection`](./Title-%28EN%29#getredirection).
+Given a redirect from `Foo` to `Bar`, you can replace all links to `Foo` with links to `Bar` in the content of a page. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects), [LinkToken](./LinkToken) and [`Title.prototype.getRedirection`](./Title-(EN)#getredirection).
 
 ```js
 // Replacing links to redirects (main)
@@ -62,7 +62,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-Given a redirect from `Category:Foo` to `Category:Bar`, you can fix category redirects in the content of a page by replacing category links to `Category:Foo` with category links to `Category:Bar`. This example demonstrates the use of [`Parser.redirects`](./Parser-%28EN%29#redirects), [CategoryToken](./CategoryToken) and [`Title.prototype.getRedirection`](./Title-%28EN%29#getredirection).
+Given a redirect from `Category:Foo` to `Category:Bar`, you can fix category redirects in the content of a page by replacing category links to `Category:Foo` with category links to `Category:Bar`. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects), [CategoryToken](./CategoryToken) and [`Title.prototype.getRedirection`](./Title-(EN)#getredirection).
 
 ```js
 // Fixing category redirects (main)

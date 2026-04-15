@@ -3,7 +3,7 @@
 <details>
 	<summary>Expand</summary>
 
-You can remove bolding from section headers in the content of a page. This example demonstrates the use of [TableToken](./TableToken-%28EN%29).
+You can remove bolding from section headers in the content of a page. This example demonstrates the use of [TableToken](./TableToken-(EN)).
 
 ```js
 // Making a table sortable (main)
@@ -39,7 +39,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-You can add a row to a table in the content of a page. This example demonstrates the use of [TableToken](./TableToken-%28EN%29) and [`TdToken.innerText`](./TdToken-%28EN%29#innerText).
+You can add a row to a table in the content of a page. This example demonstrates the use of [TableToken](./TableToken-(EN)) and [`TdToken.innerText`](./TdToken-(EN)#innerText).
 
 ```js
 // Adding a row to a table (main)

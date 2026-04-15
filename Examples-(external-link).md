@@ -3,7 +3,7 @@
 <details>
 	<summary>Expand</summary>
 
-You can replace `http://` URLs from known domains with `https://` URLs in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-%28EN%29).
+You can replace `http://` URLs from known domains with `https://` URLs in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-(EN)).
 
 ```js
 // Replacing non-secure URLs with secure ones (main)
@@ -36,7 +36,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-You can replace bare URLs with citation templates in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-%28EN%29) and [ExtLinkToken](./ExtLinkToken-%28EN%29).
+You can replace bare URLs with citation templates in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-(EN)) and [ExtLinkToken](./ExtLinkToken-(EN)).
 
 ```js
 // Replacing bare URLs with citation templates (main)
@@ -70,7 +70,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-You can replace deprecated ISBN magic links with templates in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-%28EN%29).
+You can replace deprecated ISBN magic links with templates in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-(EN)).
 
 ```js
 // Replacing bare URLs with citation templates (main)

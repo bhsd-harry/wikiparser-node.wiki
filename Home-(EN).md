@@ -70,14 +70,14 @@ Please refer to the document of the [main entry](./Parser-%28EN%29) and the corr
 
 # Examples
 
-- [Examples about redirects](./Examples-redirect)
-- [Examples about templates](./Examples-template)
-- [Examples about section headers](./Examples-heading)
-- [Examples about extension/HTML tags](./Examples-html)
-- [Examples about tables](./Examples-table)
-- [Examples about internal links](./Examples-link)
-- [Examples about external links](./Examples-ext-link)
-- [Examples about lists](./Examples-list)
+- [Examples about redirects](./Examples-%28redirect%29)
+- [Examples about templates](./Examples-%28template%29)
+- [Examples about section headers](./Examples-%28section-header%29)
+- [Examples about extension/HTML tags](./Examples-%28tag%29)
+- [Examples about tables](./Examples-%28table%29)
+- [Examples about internal links](./Examples-%28internal-link%29)
+- [Examples about external links](./Examples-%28external-link%29)
+- [Examples about lists](./Examples-%28list%29)
 
 # Rules
 

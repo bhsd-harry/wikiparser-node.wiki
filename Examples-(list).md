@@ -3,7 +3,7 @@
 <details>
 	<summary>Expand</summary>
 
-You can increase the indentation of a definition list in the content of a page. This example demonstrates the use of [ListToken](./ListToken-%28EN%29).
+You can increase the indentation of a definition list in the content of a page. This example demonstrates the use of [ListToken](./ListToken-(EN)).
 
 ```js
 // Increasing indentation of list items (main)
@@ -30,7 +30,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-You can convert definition terms to section headers in the content of a page. This example demonstrates the use of [`Token.prototype.buildLists`](./Token-%28EN%29#buildlists) and [ListToken](./ListToken-%28EN%29).
+You can convert definition terms to section headers in the content of a page. This example demonstrates the use of [`Token.prototype.buildLists`](./Token-(EN)#buildlists) and [ListToken](./ListToken-(EN)).
 
 ```js
 // Converting definition terms to section headers (main)

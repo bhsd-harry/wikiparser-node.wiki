@@ -3,7 +3,7 @@
 <details>
 	<summary>Expand</summary>
 
-You can rename a section from `Reference` to `References` in the content of a page. This example demonstrates the use of [HeadingToken](./HeadingToken-%28EN%29).
+You can rename a section from `Reference` to `References` in the content of a page. This example demonstrates the use of [HeadingToken](./HeadingToken-(EN)).
 
 ```js
 // Renaming a section (main)
@@ -34,7 +34,7 @@ Bar`,
 <details>
 	<summary>Expand</summary>
 
-You can put the section named `Notes` before the section named `References` in the content of a page. This example demonstrates the use of [`Token.prototype.sections`](./Token-%28EN%29#sections) and [AstRange](./AstRange-%28EN%29).
+You can put the section named `Notes` before the section named `References` in the content of a page. This example demonstrates the use of [`Token.prototype.sections`](./Token-(EN)#sections) and [AstRange](./AstRange-(EN)).
 
 ```js
 // Ordering sections (main)
@@ -82,7 +82,7 @@ Bar
 <details>
 	<summary>Expand</summary>
 
-You can insert the [magic word](https://www.mediawiki.org/wiki/Help:Magic_words#Behavior_switches) `__TOC__` before the first section. This example demonstrates the use of [`AstNode.prototype.before`](./AstNode-%28EN%29#before).
+You can insert the [magic word](https://www.mediawiki.org/wiki/Help:Magic_words#Behavior_switches) `__TOC__` before the first section. This example demonstrates the use of [`AstNode.prototype.before`](./AstNode-(EN)#before).
 
 ```js
 // Inserting TOC before the first section (main)
@@ -113,7 +113,7 @@ Baz`,
 <details>
 	<summary>Expand</summary>
 
-You can get the hash of a section in the content of a page. This example demonstrates the use of [HeadingToken](./HeadingToken-%28EN%29).
+You can get the hash of a section in the content of a page. This example demonstrates the use of [HeadingToken](./HeadingToken-(EN)).
 
 ```js
 // Getting the hash of a section (main)
