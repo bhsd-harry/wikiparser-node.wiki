@@ -9,12 +9,14 @@
 
 假设有一个模板 `Template:Foo`，其中匿名参数 `1` 已弃用，推荐使用命名参数 `bar`，你可以在页面中将已弃用的参数替换为新参数。此示例演示了 [TranscludeToken](./TranscludeToken) 的用法。
 
-```js
+```ts
 // Replacing deprecated template parameters (main)
 // 包含 `Template:Foo` 的页面内容
-var content = `{{Foo|Baz|Baz}}`,
-	root = Parser.parse(content);
-for (const template of root.querySelectorAll('template#Template:Foo')) {
+import type {TranscludeToken} from 'wikiparser-node';
+const content = `{{Foo|Baz|Baz}}`,
+	root = Parser.parse(content),
+	templates = root.querySelectorAll<TranscludeToken>('template#Template:Foo');
+for (const template of templates) {
 	if (template.hasArg(1)) {
 		template.setValue('bar', template.getValue(1));
 		template.removeArg(1);
@@ -35,12 +37,14 @@ assert.equal(
 
 假设有一个模板 `Template:Foo` 已弃用，推荐使用参数相同的新模板 `Template:Bar`，你可以在页面中将已弃用的模板替换为新模板。此示例演示了 [TranscludeToken](./TranscludeToken) 的用法。
 
-```js
+```ts
 // Replacing deprecated templates (main)
 // 包含 `Template:Foo` 的页面内容
-var content = `{{Foo|Bar|Baz}}`,
-	root = Parser.parse(content);
-for (const template of root.querySelectorAll('template#Template:Foo')) {
+import type {TranscludeToken} from 'wikiparser-node';
+const content = `{{Foo|Bar|Baz}}`,
+	root = Parser.parse(content),
+	templates = root.querySelectorAll<TranscludeToken>('template#Template:Foo');
+for (const template of templates) {
 	template.replaceTemplate('Bar');
 }
 assert.equal(
@@ -58,16 +62,18 @@ assert.equal(
 
 如果模板不太复杂，你可以在页面中将模板直接替换为其展开后的内容。此示例演示了 [`Token.prototype.expand`](./Token#expand) 的用法。
 
-```js
+```ts
 // Substituting templates (main)
 // `Template:Foo` 的内容
+import type {TranscludeToken} from 'wikiparser-node';
 Parser.templates.set('Template:Foo', '{{Bar|{{{a|}}}|{{{b|}}}|true}}');
 // `Template:Bar` 的内容
 Parser.templates.set('Template:Bar', '{{#if:{{{3|}}}|{{{1|}}}\n{{{2|}}}\n}}');
 // 包含 `Template:Foo` 的页面内容
-var content = `{{Foo|a=Bar|b=Baz}}`,
-	root = Parser.parse(content);
-for (const template of root.querySelectorAll('template#Template:Foo')) {
+const content = `{{Foo|a=Bar|b=Baz}}`,
+	root = Parser.parse(content),
+	templates = root.querySelectorAll<TranscludeToken>('template#Template:Foo');
+for (const template of templates) {
 	template.replaceWith(template.expand());
 }
 assert.equal(

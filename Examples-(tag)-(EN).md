@@ -9,16 +9,19 @@
 
 You can remove bolding from section headers in the content of a page. This example demonstrates the use of [`AstNode.prototype.remove`](./AstNode-(EN)#remove).
 
-```js
+```ts
 // Removing bolding from section headers (main)
 // The content of a page
-var content = `Foo
+import type {HtmlToken} from 'wikiparser-node';
+const content = `Foo
 
 == <b>Bar</b> ==
 
 === <strong>Baz</strong> ===`,
 	root = Parser.parse(content),
-	boldings = root.querySelectorAll('heading-title > html:is(#b, #strong)');
+	boldings = root.querySelectorAll<HtmlToken>(
+		'heading-title > html:is(#b, #strong)',
+	);
 for (const html of boldings) {
 	html.remove();
 }
@@ -41,14 +44,16 @@ assert.equal(
 
 You can replace the `lang` attribute of `<syntaxhighlight>` tags from `moin` to `wikitext` in the content of a page. This example demonstrates the use of [ExtToken](./ExtToken-(EN)).
 
-```js
+```ts
 // Replacing the syntaxhighlight language (main)
 // The content of a page containing `<syntaxhighlight>` tags
-var content = `<syntaxhighlight lang="moin">
+import type {ExtToken} from 'wikiparser-node';
+const content = `<syntaxhighlight lang="moin">
 Foo
 </syntaxhighlight>`,
-	root = Parser.parse(content);
-for (const ext of root.querySelectorAll('ext#syntaxhighlight[lang=moin]')) {
+	root = Parser.parse(content),
+	exts = root.querySelectorAll<ExtToken>('ext#syntaxhighlight[lang=moin]');
+for (const ext of exts) {
 	ext.setAttr('lang', 'wikitext');
 }
 assert.equal(
@@ -68,12 +73,13 @@ Foo
 
 You can easily fix invalid self-closing tags in the content of a page using [`HtmlToken.prototype.fix`](./HtmlToken-(EN)#fix).
 
-```js
+```ts
 // Replacing the syntaxhighlight language (main)
 // The content of a page containing invalid self-closing tags
-var content = '<div>Foo<div/>',
+import type {HtmlToken} from 'wikiparser-node';
+const content = '<div>Foo<div/>',
 	root = Parser.parse(content);
-for (const html of root.querySelectorAll('html[selfClosing]')) {
+for (const html of root.querySelectorAll<HtmlToken>('html[selfClosing]')) {
 	try {
 		// May throw if it cannot be automatically fixed
 		html.fix();

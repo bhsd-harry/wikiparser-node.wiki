@@ -1,11 +1,12 @@
 import {node, extend} from '@bhsd/code-standard';
 import markdown from '@eslint/markdown';
+import tseslint from '@typescript-eslint/eslint-plugin';
 
 export default extend(
 	...node,
 	{
 		ignores: [
-			'**/*.ts',
+			'**/*.cts',
 			'**/*.cjs',
 			'**/*.mjs',
 		],
@@ -54,5 +55,14 @@ export default extend(
 	{
 		files: ['**/*.md'],
 		processor: markdown.processors.markdown,
+	},
+	{
+		files: ['**/*.ts'],
+		languageOptions: {
+			parserOptions: {
+				project: null,
+			},
+		},
+		rules: tseslint.configs['disable-type-checked'].rules,
 	},
 );

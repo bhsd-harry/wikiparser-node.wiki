@@ -9,13 +9,14 @@
 
 You can increase the indentation of a definition list in the content of a page. This example demonstrates the use of [ListToken](./ListToken-(EN)).
 
-```js
+```ts
 // Increasing indentation of list items (main)
 // The content of a page containing a definition list
-var content = `: Foo
+import type {ListToken} from 'wikiparser-node';
+const content = `: Foo
 :: Bar`,
 	root = Parser.parse(content);
-for (const list of root.querySelectorAll('list')) {
+for (const list of root.querySelectorAll<ListToken>('list')) {
 	if (!list.ul && !list.ol && !list.dt) {
 		list.indent++;
 	}
@@ -36,23 +37,24 @@ assert.equal(
 
 You can convert definition terms to section headers in the content of a page. This example demonstrates the use of [`Token.prototype.buildLists`](./Token-(EN)#buildlists) and [ListToken](./ListToken-(EN)).
 
-```js
+```ts
 // Converting definition terms to section headers (main)
 // The content of a page containing definition terms
-var content = `== Foo ==
+import type {ListToken, HeadingToken, DdToken} from 'wikiparser-node';
+const content = `== Foo ==
 ; Bar
 Baz`,
 	root = Parser.parse(content);
 root.buildLists();
-var sections = root.sections();
-for (const dt of root.querySelectorAll('root > list')) {
+const sections = root.sections();
+for (const dt of root.querySelectorAll<ListToken>('root > list')) {
 	const {nextSibling} = dt;
 	if (
 		dt.ul || dt.ol || dt.dl
 		|| nextSibling?.type !== 'list-range'
 		|| !nextSibling.text().trim()
 		// Not a lonely definition term
-		|| nextSibling.nextSibling?.type === 'dd'
+		|| nextSibling.nextSibling?.is<DdToken>('dd')
 		|| nextSibling.nextSibling?.text() === '\n'
 		&& nextSibling.nextSibling.nextSibling?.type === 'list'
 	) {
@@ -60,7 +62,7 @@ for (const dt of root.querySelectorAll('root > list')) {
 	}
 	const level = sections.findLast(
 		({childNodes}) => childNodes.includes(dt),
-	)?.querySelector('heading')?.level;
+	)?.querySelector<HeadingToken>('heading')?.level;
 	if (level) {
 		const title = nextSibling.text().trim(),
 			equals = '='.repeat(level + 1);

@@ -55,7 +55,7 @@ import Parser from 'wikiparser-node'; // ES module
 
 or
 
-```ts
+```cts
 import Parser = require('wikiparser-node'); // TypeScript
 ```
 

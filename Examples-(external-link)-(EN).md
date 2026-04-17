@@ -9,14 +9,18 @@
 
 You can replace `http://` URLs from known domains with `https://` URLs in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-(EN)).
 
-```js
+```ts
 // Replacing non-secure URLs with secure ones (main)
 // The content of a page containing non-secure URLs
-var content = `http://www.mediawiki.org/wiki/Foo
+import type {MagicLinkToken} from 'wikiparser-node';
+const content = `http://www.mediawiki.org/wiki/Foo
 
 [http://www.mediawiki.org/wiki/Bar Baz]`,
-	root = Parser.parse(content);
-for (const link of root.querySelectorAll('free-ext-link, ext-link-url')) {
+	root = Parser.parse(content),
+	links = root.querySelectorAll<MagicLinkToken>(
+		'free-ext-link, ext-link-url',
+	);
+for (const link of links) {
 	try {
 		// May throw if the URL is invalid
 		const url = link.getUrl();
@@ -42,18 +46,19 @@ assert.equal(
 
 You can replace bare URLs with citation templates in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-(EN)) and [ExtLinkToken](./ExtLinkToken-(EN)).
 
-```js
+```ts
 // Replacing bare URLs with citation templates (main)
 // The content of a page containing bare URLs
-var content = `<ref>https://www.mediawiki.org/wiki/Foo</ref>
+import type {ExtLinkToken, MagicLinkToken} from 'wikiparser-node';
+const content = `<ref>https://www.mediawiki.org/wiki/Foo</ref>
 
 <ref>[https://www.mediawiki.org/wiki/Bar Baz]</ref>`,
 	root = Parser.parse(content),
-	links = root.querySelectorAll(
+	links = root.querySelectorAll<ExtLinkToken | MagicLinkToken>(
 		'ext-inner#ref > ext-link, ext-inner#ref > free-ext-link',
 	);
 for (const link of links) {
-	if (link.type === 'ext-link' && link.length === 2) {
+	if (link.is<ExtLinkToken>('ext-link') && link.length === 2) {
 		link.replaceWith(`{{Cite web|url=${link.link}|title=${link.innerText}}}`);
 	} else {
 		link.replaceWith(`{{Cite web|url=${link.link}}}`);
@@ -76,12 +81,14 @@ assert.equal(
 
 You can replace deprecated ISBN magic links with templates in the content of a page. This example demonstrates the use of [MagicLinkToken](./MagicLinkToken-(EN)).
 
-```js
-// Replacing bare URLs with citation templates (main)
+```ts
+// Replacing ISBN magic links with templates (main)
 // The content of a page containing ISBN magic links
-var content = 'ISBN 1234567890',
-	root = Parser.parse(content);
-for (const isbn of root.querySelectorAll('magic-link[protocol=ISBN]')) {
+import type {MagicLinkToken} from 'wikiparser-node';
+const content = 'ISBN 1234567890',
+	root = Parser.parse(content),
+	isbns = root.querySelectorAll<MagicLinkToken>('magic-link[protocol=ISBN]');
+for (const isbn of isbns) {
 	isbn.replaceWith(`{{ISBN|${isbn.link.slice(5)}}}`);
 }
 assert.equal(

@@ -9,10 +9,11 @@
 
 你可以让页面中的表格支持排序。此示例演示了 [TableToken](./TableToken) 的用法。
 
-```js
+```ts
 // Making a table sortable (main)
 // 包含表格的页面内容
-var content = `{| class="wikitable"
+import type {TableToken} from 'wikiparser-node';
+const content = `{| class="wikitable"
 ! Word
 |-
 | Foo
@@ -20,7 +21,7 @@ var content = `{| class="wikitable"
 | Bar
 |}`,
 	root = Parser.parse(content),
-	table = root.querySelector('table');
+	table = root.querySelector<TableToken>('table');
 if (table) {
 	table.classList.add('sortable');
 }
@@ -45,10 +46,11 @@ assert.equal(
 
 你可以在页面中的表格添加一行。此示例演示了 [TableToken](./TableToken) 和 [`TdToken.innerText`](./TdToken#innerText) 的用法。
 
-```js
+```ts
 // Adding a row to a table (main)
 // 包含表格的页面内容
-var content = `{|
+import type {TableToken} from 'wikiparser-node';
+const content = `{|
 ! Rank !! Word
 |-
 | 1 | Foo
@@ -56,7 +58,7 @@ var content = `{|
 | 2 | Bar
 |}`,
 	root = Parser.parse(content),
-	table = root.querySelector('table'),
+	table = root.querySelector<TableToken>('table'),
 	rowCount = table?.getRowCount();
 if (table) {
 	// 在表格末尾插入一行空行

@@ -9,10 +9,11 @@
 
 You can make a table sortable in the content of a page. This example demonstrates the use of [TableToken](./TableToken-(EN)).
 
-```js
+```ts
 // Making a table sortable (main)
 // The content of a page containing a table
-var content = `{| class="wikitable"
+import type {TableToken} from 'wikiparser-node';
+const content = `{| class="wikitable"
 ! Word
 |-
 | Foo
@@ -20,7 +21,7 @@ var content = `{| class="wikitable"
 | Bar
 |}`,
 	root = Parser.parse(content),
-	table = root.querySelector('table');
+	table = root.querySelector<TableToken>('table');
 if (table) {
 	table.classList.add('sortable');
 }
@@ -45,10 +46,11 @@ assert.equal(
 
 You can add a row to a table in the content of a page. This example demonstrates the use of [TableToken](./TableToken-(EN)) and [`TdToken.innerText`](./TdToken-(EN)#innerText).
 
-```js
+```ts
 // Adding a row to a table (main)
 // The content of a page containing a table
-var content = `{|
+import type {TableToken} from 'wikiparser-node';
+const content = `{|
 ! Rank !! Word
 |-
 | 1 | Foo
@@ -56,7 +58,7 @@ var content = `{|
 | 2 | Bar
 |}`,
 	root = Parser.parse(content),
-	table = root.querySelector('table'),
+	table = root.querySelector<TableToken>('table'),
 	rowCount = table?.getRowCount();
 if (table) {
 	// Insert an empty row at the end of the table

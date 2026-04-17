@@ -9,15 +9,16 @@
 
 You can rename a section from `Reference` to `References` in the content of a page. This example demonstrates the use of [HeadingToken](./HeadingToken-(EN)).
 
-```js
+```ts
 // Renaming a section (main)
 // The content of a page containing a section named `Reference`
-var content = `Foo
+import type {HeadingToken} from 'wikiparser-node';
+const content = `Foo
 
 == Reference ==
 Bar`,
 	root = Parser.parse(content);
-for (const heading of root.querySelectorAll('heading')) {
+for (const heading of root.querySelectorAll<HeadingToken>('heading')) {
 	if (heading.innerText === 'Reference') {
 		heading.innerText = 'References';
 	}
@@ -40,10 +41,11 @@ Bar`,
 
 You can put the section named `Notes` before the section named `References` in the content of a page. This example demonstrates the use of [`Token.prototype.sections`](./Token-(EN)#sections) and [AstRange](./AstRange-(EN)).
 
-```js
+```ts
 // Ordering sections (main)
 // The content of a page containing sections `Notes` and `References`
-var content = `Foo
+import type {HeadingToken} from 'wikiparser-node';
+const content = `Foo
 
 == References ==
 Bar
@@ -53,12 +55,12 @@ Baz`,
 	root = Parser.parse(content),
 	sections = root.sections(),
 	references = sections.find(
-		section => section.querySelector('heading[level=2]')?.innerText
-			=== 'References',
+		section => section.querySelector<HeadingToken>('heading[level=2]')
+			?.innerText === 'References',
 	),
 	notes = sections.find(
-		section => section.querySelector('heading[level=2]')?.innerText
-			=== 'Notes',
+		section => section.querySelector<HeadingToken>('heading[level=2]')
+			?.innerText === 'Notes',
 	);
 if (references && notes) {
 	const {childNodes} = notes;
@@ -88,15 +90,16 @@ Bar
 
 You can insert the [magic word](https://www.mediawiki.org/wiki/Help:Magic_words#Behavior_switches) `__TOC__` before the first section. This example demonstrates the use of [`AstNode.prototype.before`](./AstNode-(EN)#before).
 
-```js
+```ts
 // Inserting TOC before the first section (main)
 // The content of a page containing a section
-var content = `Foo
+import type {HeadingToken} from 'wikiparser-node';
+const content = `Foo
 
 == Bar ==
 Baz`,
 	root = Parser.parse(content),
-	heading = root.querySelector('heading');
+	heading = root.querySelector<HeadingToken>('heading');
 if (heading) {
 	heading.before('__TOC__\n');
 }
@@ -119,15 +122,16 @@ Baz`,
 
 You can get the URL fragment of a section in the content of a page. This example demonstrates the use of [HeadingToken](./HeadingToken-(EN)).
 
-```js
+```ts
 // Getting the URL fragment of a section (main)
 // The content of a page containing a section
-var content = `Foo
+import type {HeadingToken} from 'wikiparser-node';
+const content = `Foo
 
 == <i>Bar</i> ==
 Baz`,
 	root = Parser.parse(content),
-	heading = root.querySelector('heading'),
+	heading = root.querySelector<HeadingToken>('heading'),
 	fragment = heading && `#${heading.id}`;
 assert.equal(
 	fragment,

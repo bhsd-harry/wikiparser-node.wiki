@@ -9,14 +9,15 @@
 
 你可以在页面中设置分类的排序关键字。此示例演示了 [CategoryToken](./CategoryToken) 的用法。
 
-```js
+```ts
 // Setting the sort key of a category (main)
 // 包含 `Category:Foo` 的页面内容
-var content = `Foo
+import type {CategoryToken} from 'wikiparser-node';
+const content = `Foo
 
 [[Category:Foo]]`,
 	root = Parser.parse(content),
-	category = root.querySelector('category#Category:Foo');
+	category = root.querySelector<CategoryToken>('category#Category:Foo');
 if (category) {
 	category.setSortkey('*');
 }
@@ -37,16 +38,20 @@ assert.equal(
 
 你可以在页面中移除图片空白的 alt 属性，以提升无障碍性。此示例演示了 [ImageParameterToken](./ImageParameterToken) 的用法。
 
-```js
+```ts
 // Removing blank alt attributes from images (main)
 // 包含图片的页面内容
-var content = `[[File:Foo.jpg|alt=]]
+import type {ImageParameterToken} from 'wikiparser-node';
+const content = `[[File:Foo.jpg|alt=]]
 
 <gallery>
 Bar.jpg|alt=
 </gallery>`,
-	root = Parser.parse(content);
-for (const parameter of root.querySelectorAll('image-parameter#alt')) {
+	root = Parser.parse(content),
+	parameters = root.querySelectorAll<ImageParameterToken>(
+		'image-parameter#alt',
+	);
+for (const parameter of parameters) {
 	if (parameter.value === '') {
 		parameter.remove();
 	}

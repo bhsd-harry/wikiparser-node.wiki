@@ -9,14 +9,15 @@
 
 You can set the sort key of a category in the content of a page. This example demonstrates the use of [CategoryToken](./CategoryToken-(EN)).
 
-```js
+```ts
 // Setting the sort key of a category (main)
 // The content of a page containing `Category:Foo`
-var content = `Foo
+import type {CategoryToken} from 'wikiparser-node';
+const content = `Foo
 
 [[Category:Foo]]`,
 	root = Parser.parse(content),
-	category = root.querySelector('category#Category:Foo');
+	category = root.querySelector<CategoryToken>('category#Category:Foo');
 if (category) {
 	category.setSortkey('*');
 }
@@ -37,16 +38,20 @@ assert.equal(
 
 You can removing blank alt attributes from images in the content of a page to improve accessibility. This example demonstrates the use of [ImageParameterToken](./ImageParameterToken-(EN)).
 
-```js
+```ts
 // Removing blank alt attributes from images (main)
 // The content of a page containing images
-var content = `[[File:Foo.jpg|alt=]]
+import type {ImageParameterToken} from 'wikiparser-node';
+const content = `[[File:Foo.jpg|alt=]]
 
 <gallery>
 Bar.jpg|alt=
 </gallery>`,
-	root = Parser.parse(content);
-for (const parameter of root.querySelectorAll('image-parameter#alt')) {
+	root = Parser.parse(content),
+	parameters = root.querySelectorAll<ImageParameterToken>(
+		'image-parameter#alt',
+	);
+for (const parameter of parameters) {
 	if (parameter.value === '') {
 		parameter.remove();
 	}
