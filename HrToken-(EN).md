@@ -26,8 +26,8 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var {firstChild} = Parser.parse('----');
-assert.strictEqual(firstChild.toHtml(), '<hr>');
+var {firstChild} = Parser.parse("----");
+assert.strictEqual(firstChild.toHtml(), "<hr>");
 ```
 
 </details>

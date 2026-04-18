@@ -40,15 +40,15 @@
 
 ```js
 // variant (print)
-var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
-assert.strictEqual(rule.variant, 'zh-hans');
+var rule = Parser.parse("-{繁體=>zh-hans:繁体}-").querySelector("converter-rule");
+assert.strictEqual(rule.variant, "zh-hans");
 ```
 
 ```js
 // variant (main)
-var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
-rule.variant = 'zh-hant';
-assert.equal(rule, '繁體=>zh-hant:繁体');
+var rule = Parser.parse("-{繁體=>zh-hans:繁体}-").querySelector("converter-rule");
+rule.variant = "zh-hant";
+assert.equal(rule, "繁體=>zh-hant:繁体");
 ```
 
 </details>
@@ -63,10 +63,10 @@ assert.equal(rule, '繁體=>zh-hant:繁体');
 
 ```js
 // unidirectional (main)
-var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+var rule = Parser.parse("-{繁體=>zh-hans:繁体}-").querySelector("converter-rule");
 assert.ok(rule.unidirectional);
 rule.unidirectional = false;
-assert.equal(rule, 'zh-hans:繁体');
+assert.equal(rule, "zh-hans:繁体");
 ```
 
 </details>
@@ -81,10 +81,10 @@ assert.equal(rule, 'zh-hans:繁体');
 
 ```js
 // bidirectional (main)
-var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+var rule = Parser.parse("-{繁體=>zh-hans:繁体}-").querySelector("converter-rule");
 assert.ok(!rule.bidirectional);
 rule.bidirectional = true;
-assert.equal(rule, 'zh-hans:繁体');
+assert.equal(rule, "zh-hans:繁体");
 ```
 
 </details>
@@ -100,20 +100,20 @@ assert.equal(rule, 'zh-hans:繁体');
 
 ```js
 // json (print)
-var rule = Parser.parse('-{a}-').querySelector('converter-rule');
-assert.equal(rule, 'a');
+var rule = Parser.parse("-{a}-").querySelector("converter-rule");
+assert.equal(rule, "a");
 assert.deepStrictEqual(rule.json(), {
 	range: [2, 3],
-	type: 'converter-rule',
-	variant: '',
+	type: "converter-rule",
+	variant: "",
 	childNodes: [
 		{
 			range: [2, 3],
-			type: 'converter-rule-to',
+			type: "converter-rule-to",
 			childNodes: [
 				{
 					range: [2, 3],
-					data: 'a',
+					data: "a",
 				},
 			],
 		},
@@ -133,7 +133,7 @@ assert.deepStrictEqual(rule.json(), {
 
 ```js
 // cloneNode (main)
-var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+var rule = Parser.parse("-{繁體=>zh-hans:繁体}-").querySelector("converter-rule");
 assert.deepStrictEqual(rule.cloneNode(), rule);
 ```
 
@@ -148,9 +148,9 @@ assert.deepStrictEqual(rule.cloneNode(), rule);
 
 ```js
 // noConvert (main)
-var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-rule');
+var rule = Parser.parse("-{繁體=>zh-hans:繁體}-").querySelector("converter-rule");
 rule.noConvert();
-assert.equal(rule, '繁體');
+assert.equal(rule, "繁體");
 ```
 
 </details>
@@ -165,9 +165,9 @@ assert.equal(rule, '繁體');
 
 ```js
 // setTo (main)
-var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-rule');
-rule.setTo('繁体');
-assert.equal(rule, '繁體=>zh-hans:繁体');
+var rule = Parser.parse("-{繁體=>zh-hans:繁體}-").querySelector("converter-rule");
+rule.setTo("繁体");
+assert.equal(rule, "繁體=>zh-hans:繁体");
 ```
 
 </details>
@@ -182,9 +182,9 @@ assert.equal(rule, '繁體=>zh-hans:繁体');
 
 ```js
 // setVariant (main)
-var rule = Parser.parse('-{繁體=>zh-hans:繁體}-').querySelector('converter-rule');
-rule.setVariant('zh-cn');
-assert.equal(rule, '繁體=>zh-cn:繁體');
+var rule = Parser.parse("-{繁體=>zh-hans:繁體}-").querySelector("converter-rule");
+rule.setVariant("zh-cn");
+assert.equal(rule, "繁體=>zh-cn:繁體");
 ```
 
 </details>
@@ -199,9 +199,9 @@ assert.equal(rule, '繁體=>zh-cn:繁體');
 
 ```js
 // setFrom (main)
-var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
-rule.setFrom('正體');
-assert.equal(rule, '正體=>zh-hans:繁体');
+var rule = Parser.parse("-{繁體=>zh-hans:繁体}-").querySelector("converter-rule");
+rule.setFrom("正體");
+assert.equal(rule, "正體=>zh-hans:繁体");
 ```
 
 </details>
@@ -225,9 +225,9 @@ assert.equal(rule, '正體=>zh-hans:繁体');
 
 ```js
 // makeBidirectional (main)
-var rule = Parser.parse('-{繁體=>zh-hans:繁体}-').querySelector('converter-rule');
+var rule = Parser.parse("-{繁體=>zh-hans:繁体}-").querySelector("converter-rule");
 rule.makeBidirectional();
-assert.equal(rule, 'zh-hans:繁体');
+assert.equal(rule, "zh-hans:繁体");
 ```
 
 </details>

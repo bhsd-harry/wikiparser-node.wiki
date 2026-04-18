@@ -26,10 +26,10 @@ The parent class of [GalleryToken](./GalleryToken-%28EN%29), [ImagemapToken](./I
 
 ```js
 // type
-var token = Parser.parse('<inputbox>type=create</inputbox>')
+var token = Parser.parse("<inputbox>type=create</inputbox>")
 	.firstChild.lastChild;
-assert.equal(token, 'type=create');
-assert.strictEqual(token.type, 'ext-inner');
+assert.equal(token, "type=create");
+assert.strictEqual(token.type, "ext-inner");
 ```
 
 </details>
@@ -46,9 +46,9 @@ Output in HTML format.
 
 ```js
 // print (print)
-var token = Parser.parse('<inputbox>\ntype=create\nbreak=no</inputbox>')
+var token = Parser.parse("<inputbox>\ntype=create\nbreak=no</inputbox>")
 	.firstChild.lastChild;
-assert.equal(token, '\ntype=create\nbreak=no');
+assert.equal(token, "\ntype=create\nbreak=no");
 assert.strictEqual(
 	token.print(),
 	`<span class="wpb-ext-inner">

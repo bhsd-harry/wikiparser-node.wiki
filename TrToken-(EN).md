@@ -31,13 +31,13 @@ Report potential grammar errors.
 
 ```js
 // lint
-var tr = Parser.parse('{|\n|-\na\n|}').querySelector('tr');
-assert.equal(tr, '\n|-\na');
+var tr = Parser.parse("{|\n|-\na\n|}").querySelector("tr");
+assert.equal(tr, "\n|-\na");
 assert.deepStrictEqual(tr.lint(), [
 	{
-		rule: 'fostered-content',
-		severity: 'warning',
-		message: 'content to be moved outside the table',
+		rule: "fostered-content",
+		severity: "warning",
+		message: "content to be moved outside the table",
 		startLine: 2,
 		startCol: 0,
 		startIndex: 6,
@@ -60,8 +60,8 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
-assert.equal(tr, '\n|-\n|a');
+var tr = Parser.parse("{|\n|-\n|a\n|}").querySelector("tr");
+assert.equal(tr, "\n|-\n|a");
 assert.deepStrictEqual(tr.cloneNode(), tr);
 ```
 
@@ -77,8 +77,8 @@ Get the number of columns.
 
 ```js
 // getColCount (main)
-var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
-assert.equal(tr, '\n|-\n|a');
+var tr = Parser.parse("{|\n|-\n|a\n|}").querySelector("tr");
+assert.equal(tr, "\n|-\n|a");
 assert.strictEqual(tr.getColCount(), 1);
 ```
 
@@ -94,9 +94,9 @@ Get the next row.
 
 ```js
 // getNextRow (main)
-var [a, b] = Parser.parse('{|\n|-\n|a\n|-\n!b\n|}').querySelectorAll('tr');
-assert.equal(a, '\n|-\n|a');
-assert.equal(b, '\n|-\n!b');
+var [a, b] = Parser.parse("{|\n|-\n|a\n|-\n!b\n|}").querySelectorAll("tr");
+assert.equal(a, "\n|-\n|a");
+assert.equal(b, "\n|-\n!b");
 assert.strictEqual(a.getNextRow(), b);
 ```
 
@@ -112,9 +112,9 @@ Get the previous row.
 
 ```js
 // getPreviousRow (main)
-var [a, b] = Parser.parse('{|\n|-\n|a\n|-\n!b\n|}').querySelectorAll('tr');
-assert.equal(a, '\n|-\n|a');
-assert.equal(b, '\n|-\n!b');
+var [a, b] = Parser.parse("{|\n|-\n|a\n|-\n!b\n|}").querySelectorAll("tr");
+assert.equal(a, "\n|-\n|a");
+assert.equal(b, "\n|-\n!b");
 assert.strictEqual(b.getPreviousRow(), a);
 ```
 
@@ -131,9 +131,9 @@ Get the `n`th column.
 
 ```js
 // getNthCol (main)
-var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr'),
+var tr = Parser.parse("{|\n|-\n|a\n|}").querySelector("tr"),
 	{lastChild} = tr;
-assert.equal(tr, '\n|-\n|a');
+assert.equal(tr, "\n|-\n|a");
 assert.deepStrictEqual(tr.getNthCol(0), lastChild);
 ```
 
@@ -153,9 +153,9 @@ Insert a new cell.
 
 ```js
 // insertTableCell (main)
-var tr = Parser.parse('{|\n|-\n|a\n|}').querySelector('tr');
-assert.equal(tr, '\n|-\n|a');
-tr.insertTableCell('b', {column: 1}, 'th', {rowspan: 2});
+var tr = Parser.parse("{|\n|-\n|a\n|}").querySelector("tr");
+assert.equal(tr, "\n|-\n|a");
+tr.insertTableCell("b", {column: 1}, "th", {rowspan: 2});
 assert.equal(tr, '\n|-\n|a\n!rowspan="2"|b');
 ```
 
@@ -174,14 +174,14 @@ Convert to HTML.
 ```js
 // toHtml (main)
 var [caption, td, empty] = Parser
-	.parse('{|\n|-id=a\n|+a\n|-id=b\n|b\n|-id=c\n\n|}')
-	.querySelectorAll('tr');
-assert.equal(caption, '\n|-id=a\n|+a');
-assert.equal(td, '\n|-id=b\n|b');
-assert.equal(empty, '\n|-id=c\n');
-assert.strictEqual(caption.toHtml(), '\n<caption>a</caption>');
+	.parse("{|\n|-id=a\n|+a\n|-id=b\n|b\n|-id=c\n\n|}")
+	.querySelectorAll("tr");
+assert.equal(caption, "\n|-id=a\n|+a");
+assert.equal(td, "\n|-id=b\n|b");
+assert.equal(empty, "\n|-id=c\n");
+assert.strictEqual(caption.toHtml(), "\n<caption>a</caption>");
 assert.strictEqual(td.toHtml(), '<tr id="b">\n<td>b\n</td></tr>');
-assert.strictEqual(empty.toHtml(), '');
+assert.strictEqual(empty.toHtml(), "");
 ```
 
 </details>

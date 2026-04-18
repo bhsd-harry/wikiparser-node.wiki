@@ -69,13 +69,13 @@ Set the language. The default language is English, and other preset languages in
 
 ```javascript
 (async () => {
-	const wikitext = '{{';
+	const wikitext = "{{";
 	assert.strictEqual(
 		(await wikiparse.lint(wikitext))[0].message,
 		'lonely "{"',
 	);
 	const i18n = await (await fetch(
-		'https://cdn.jsdelivr.net/npm/wikiparser-node/i18n/zh-hans.json',
+		"https://cdn.jsdelivr.net/npm/wikiparser-node/i18n/zh-hans.json",
 	)).json();
 	wikiparse.setI18N(i18n);
 	assert.strictEqual(
@@ -98,12 +98,12 @@ Set the linter configuration.
 ```js
 // setLintConfig (browser)
 (async () => {
-	const wikitext = '{{';
+	const wikitext = "{{";
 	assert.strictEqual(
 		(await wikiparse.lint(wikitext))[0].message,
 		'lonely "{"',
 	);
-	wikiparse.setLintConfig({'lonely-bracket': 0});
+	wikiparse.setLintConfig({"lonely-bracket": 0});
 	assert.strictEqual(
 		(await wikiparse.lint(wikitext)).length,
 		0,
@@ -158,12 +158,12 @@ Report potential grammar errors.
 // lint (browser)
 (async () => {
 	assert.deepStrictEqual(
-		await wikiparse.lint('[[a]'),
+		await wikiparse.lint("[[a]"),
 		[
 			{
-				rule: 'lonely-bracket',
+				rule: "lonely-bracket",
 				message: 'lonely "["',
-				severity: 'warning',
+				severity: "warning",
 				startIndex: 0,
 				startLine: 0,
 				startCol: 0,
@@ -192,23 +192,23 @@ Produce an abstract syntax tree in JSON format.
 // json (browser)
 (async () => {
 	assert.deepStrictEqual(
-		await wikiparse.json('[[a]]'),
+		await wikiparse.json("[[a]]"),
 		{
 			range: [0, 5],
-			type: 'root',
+			type: "root",
 			childNodes: [
 				{
 					range: [0, 5],
-					type: 'link',
-					name: 'A',
+					type: "link",
+					name: "A",
 					childNodes: [
 						{
 							range: [2, 3],
-							type: 'link-target',
+							type: "link-target",
 							childNodes: [
 								{
 									range: [2, 3],
-									data: 'a',
+									data: "a",
 								},
 							],
 						},

@@ -26,43 +26,43 @@ Type of the token.
 
 ```js
 // type
-var {firstChild: {firstChild}} = Parser.parse('{{{arg}}}'),
+var {firstChild: {firstChild}} = Parser.parse("{{{arg}}}"),
 	lastChild, variant, previousSibling;
-assert.equal(firstChild, 'arg');
-assert.strictEqual(firstChild.type, 'arg-name');
+assert.equal(firstChild, "arg");
+assert.strictEqual(firstChild.type, "arg-name");
 
 ({firstChild: {firstChild: {lastChild: {firstChild, lastChild}}}} =
-	Parser.parse('<p id=value>'));
-assert.equal(firstChild, 'id');
-assert.equal(lastChild, 'value');
-assert.strictEqual(firstChild.type, 'attr-key');
-assert.strictEqual(lastChild.type, 'attr-value');
+	Parser.parse("<p id=value>"));
+assert.equal(firstChild, "id");
+assert.equal(lastChild, "value");
+assert.strictEqual(firstChild.type, "attr-key");
+assert.strictEqual(lastChild.type, "attr-value");
 
 ({firstChild: {firstChild: {firstChild}, lastChild}} =
-	Parser.parse('-{R|zh-cn:to}-'));
+	Parser.parse("-{R|zh-cn:to}-"));
 ({childNodes: [variant]} = lastChild);
-assert.equal(firstChild, 'R');
-assert.equal(variant, 'zh-cn');
-assert.strictEqual(firstChild.type, 'converter-flag');
-assert.strictEqual(variant.type, 'converter-rule-variant');
+assert.equal(firstChild, "R");
+assert.equal(variant, "zh-cn");
+assert.strictEqual(firstChild.type, "converter-flag");
+assert.strictEqual(variant.type, "converter-rule-variant");
 
-({firstChild: {firstChild}} = Parser.parse('{{template}}'));
-assert.equal(firstChild, 'template');
-assert.strictEqual(firstChild.type, 'template-name');
+({firstChild: {firstChild}} = Parser.parse("{{template}}"));
+assert.equal(firstChild, "template");
+assert.strictEqual(firstChild.type, "template-name");
 
-({firstChild: {lastChild}} = Parser.parse('{{#invoke:module|function}}'));
+({firstChild: {lastChild}} = Parser.parse("{{#invoke:module|function}}"));
 ({previousSibling} = lastChild);
-assert.equal(lastChild, 'function');
-assert.equal(previousSibling, 'module');
-assert.strictEqual(lastChild.type, 'invoke-function');
-assert.strictEqual(previousSibling.type, 'invoke-module');
+assert.equal(lastChild, "function");
+assert.equal(previousSibling, "module");
+assert.strictEqual(lastChild.type, "invoke-function");
+assert.strictEqual(previousSibling.type, "invoke-module");
 
-({firstChild: {firstChild}} = Parser.parse('[[link]]'));
-assert.equal(firstChild, 'link');
-assert.strictEqual(firstChild.type, 'link-target');
+({firstChild: {firstChild}} = Parser.parse("[[link]]"));
+assert.equal(firstChild, "link");
+assert.strictEqual(firstChild.type, "link-target");
 
-firstChild.type = 'arg-name';
-assert.strictEqual(firstChild.type, 'arg-name');
+firstChild.type = "arg-name";
+assert.strictEqual(firstChild.type, "arg-name");
 ```
 
 </details>
@@ -79,8 +79,8 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild: {firstChild}} = Parser.parse('{{{a}}}');
-assert.equal(firstChild, 'a');
+var {firstChild: {firstChild}} = Parser.parse("{{{a}}}");
+assert.equal(firstChild, "a");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 

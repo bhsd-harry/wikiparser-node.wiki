@@ -41,19 +41,19 @@ Name of the parameter, read-only.
 
 ```js
 // name
-var [anonymous, named] = Parser.parse('{{a|b|c=}}')
-	.querySelectorAll('parameter');
-assert.equal(anonymous, 'b');
-assert.equal(named, 'c=');
-assert.strictEqual(anonymous.name, '1');
-assert.strictEqual(named.name, 'c');
+var [anonymous, named] = Parser.parse("{{a|b|c=}}")
+	.querySelectorAll("parameter");
+assert.equal(anonymous, "b");
+assert.equal(named, "c=");
+assert.strictEqual(anonymous.name, "1");
+assert.strictEqual(named.name, "c");
 ```
 
 ```js
 // name (main)
-var named = Parser.parse('{{a|b=1}}').querySelector('parameter');
-named.firstChild.replaceChildren('c');
-assert.strictEqual(named.name, 'c');
+var named = Parser.parse("{{a|b=1}}").querySelector("parameter");
+named.firstChild.replaceChildren("c");
+assert.strictEqual(named.name, "c");
 ```
 
 </details>
@@ -68,19 +68,19 @@ Whether the parameter is anonymous. Read-only in the [Mini](./Home-%28EN%29#mini
 
 ```js
 // anon
-var [anonymous, named] = Parser.parse('{{a|b|c=}}')
-	.querySelectorAll('parameter');
-assert.equal(anonymous, 'b');
-assert.equal(named, 'c=');
+var [anonymous, named] = Parser.parse("{{a|b|c=}}")
+	.querySelectorAll("parameter");
+assert.equal(anonymous, "b");
+assert.equal(named, "c=");
 assert.ok(anonymous.anon);
 assert.ok(!named.anon);
 ```
 
 ```js
 // anon (main)
-var [anonymous] = Parser.parse('{{a|b}}').querySelectorAll('parameter');
+var [anonymous] = Parser.parse("{{a|b}}").querySelectorAll("parameter");
 anonymous.anon = false;
-assert.equal(anonymous, '1=b');
+assert.equal(anonymous, "1=b");
 ```
 
 </details>
@@ -95,21 +95,21 @@ Whether the parameter is duplicated. Read-only in the [Browser](./Home-%28EN%29#
 
 ```js
 // duplicated (print)
-var root = Parser.parse('{{a|b|1=}}'),
-	[anonymous, named] = root.querySelectorAll('parameter');
-assert.equal(anonymous, 'b');
-assert.equal(named, '1=');
+var root = Parser.parse("{{a|b|1=}}"),
+	[anonymous, named] = root.querySelectorAll("parameter");
+assert.equal(anonymous, "b");
+assert.equal(named, "1=");
 assert.ok(anonymous.duplicated);
 assert.ok(named.duplicated);
 ```
 
 ```js
 // duplicated (main)
-var root = Parser.parse('{{a|b|1=}}'),
-	[anonymous] = root.querySelectorAll('parameter');
-assert.equal(anonymous, 'b');
+var root = Parser.parse("{{a|b|1=}}"),
+	[anonymous] = root.querySelectorAll("parameter");
+assert.equal(anonymous, "b");
 anonymous.duplicated = false;
-assert.equal(root, '{{a|b}}');
+assert.equal(root, "{{a|b}}");
 ```
 
 </details>
@@ -136,14 +136,14 @@ Report potential grammar errors.
 
 ```js
 // lint
-var parameter = Parser.parse('{{a|http://a.com/index.php?a=1}}')
-	.querySelector('parameter');
-assert.equal(parameter, 'http://a.com/index.php?a=1');
+var parameter = Parser.parse("{{a|http://a.com/index.php?a=1}}")
+	.querySelector("parameter");
+assert.equal(parameter, "http://a.com/index.php?a=1");
 assert.deepStrictEqual(parameter.lint(), [
 	{
-		rule: 'unescaped',
-		severity: 'error',
-		message: 'unescaped query string in an anonymous parameter',
+		rule: "unescaped",
+		severity: "error",
+		message: "unescaped query string in an anonymous parameter",
 		startLine: 0,
 		startCol: 28,
 		startIndex: 28,
@@ -152,8 +152,8 @@ assert.deepStrictEqual(parameter.lint(), [
 		endIndex: 29,
 		fix: {
 			range: [28, 29],
-			text: '{{=}}',
-			desc: 'escape',
+			text: "{{=}}",
+			desc: "escape",
 		},
 	},
 ]);
@@ -170,32 +170,32 @@ Save the syntax tree as JSON.
 
 ```js
 // json (print)
-var parameter = Parser.parse('{{a|1=|}}').querySelector('parameter');
-assert.equal(parameter, '1=');
+var parameter = Parser.parse("{{a|1=|}}").querySelector("parameter");
+assert.equal(parameter, "1=");
 assert.deepStrictEqual(parameter.json(), {
 	range: [4, 6],
-	type: 'parameter',
-	name: '1',
+	type: "parameter",
+	name: "1",
 	anon: false,
 	duplicated: true,
 	childNodes: [
 		{
 			range: [4, 5],
-			type: 'parameter-key',
+			type: "parameter-key",
 			childNodes: [
 				{
 					range: [4, 5],
-					data: '1',
+					data: "1",
 				},
 			],
 		},
 		{
 			range: [6, 6],
-			type: 'parameter-value',
+			type: "parameter-value",
 			childNodes: [
 				{
 					range: [6, 6],
-					data: '',
+					data: "",
 				},
 			],
 		},
@@ -215,10 +215,10 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var [anonymous, named] = Parser.parse('{{a|b|c=}}')
-	.querySelectorAll('parameter');
-assert.equal(anonymous, 'b');
-assert.equal(named, 'c=');
+var [anonymous, named] = Parser.parse("{{a|b|c=}}")
+	.querySelectorAll("parameter");
+assert.equal(anonymous, "b");
+assert.equal(named, "c=");
 assert.deepStrictEqual(anonymous.cloneNode(), anonymous);
 assert.deepStrictEqual(named.cloneNode(), named);
 ```
@@ -235,12 +235,12 @@ Get the value of the parameter.
 
 ```js
 // getValue (main)
-var [anonymous, named] = Parser.parse('{{a| b | c = 1 }}')
-	.querySelectorAll('parameter');
-assert.equal(anonymous, ' b ');
-assert.equal(named, ' c = 1 ');
-assert.strictEqual(anonymous.getValue(), ' b '); // 模板的匿名参数保留首尾的空白字符
-assert.strictEqual(named.getValue(), '1'); // 模板的命名参数不保留首尾的空白字符
+var [anonymous, named] = Parser.parse("{{a| b | c = 1 }}")
+	.querySelectorAll("parameter");
+assert.equal(anonymous, " b ");
+assert.equal(named, " c = 1 ");
+assert.strictEqual(anonymous.getValue(), " b "); // 模板的匿名参数保留首尾的空白字符
+assert.strictEqual(named.getValue(), "1"); // 模板的命名参数不保留首尾的空白字符
 ```
 
 </details>
@@ -255,10 +255,10 @@ Set the value of the parameter.
 
 ```js
 // setValue (main)
-var parameter = Parser.parse('{{a|b=1}}').querySelector('parameter');
-assert.equal(parameter, 'b=1');
-parameter.setValue(' 2 ');
-assert.equal(parameter, 'b= 2 '); // setValue方法总是保留空白字符，哪怕是无效的
+var parameter = Parser.parse("{{a|b=1}}").querySelector("parameter");
+assert.equal(parameter, "b=1");
+parameter.setValue(" 2 ");
+assert.equal(parameter, "b= 2 "); // setValue方法总是保留空白字符，哪怕是无效的
 ```
 
 </details>
@@ -273,10 +273,10 @@ Rename the parameter.
 
 ```js
 // rename (main)
-var parameter = Parser.parse('{{a|b=1}}').querySelector('parameter');
-assert.equal(parameter, 'b=1');
-parameter.rename('c');
-assert.equal(parameter, 'c=1');
+var parameter = Parser.parse("{{a|b=1}}").querySelector("parameter");
+assert.equal(parameter, "b=1");
+parameter.rename("c");
+assert.equal(parameter, "c=1");
 ```
 
 </details>
@@ -292,10 +292,10 @@ Escape `=` in the value of the parameter.
 
 ```js
 // escape (main)
-var parameter = Parser.parse('{{a|1=b=c}}').querySelector('parameter');
-assert.equal(parameter, '1=b=c');
+var parameter = Parser.parse("{{a|1=b=c}}").querySelector("parameter");
+assert.equal(parameter, "1=b=c");
 parameter.escape();
-assert.equal(parameter, '1=b{{=}}c');
+assert.equal(parameter, "1=b{{=}}c");
 ```
 
 </details>

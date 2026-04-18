@@ -2,7 +2,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // fixed (main)
-var {fixedToken} = require('../mixin/fixed');
+var {fixedToken} = require("../mixin/fixed");
 var FixedToken, token;
 class S {}
 FixedToken = fixedToken(S);
@@ -12,11 +12,11 @@ assert.ok(token.fixed);
 
 ```js
 // removeAt (main)
-var {fixedToken} = require('../mixin/fixed');
+var {fixedToken} = require("../mixin/fixed");
 var FixedToken, token, error;
 class S {
 	constructorError() {
-		throw new Error('test');
+		throw new Error("test");
 	}
 }
 FixedToken = fixedToken(S);
@@ -26,16 +26,16 @@ try {
 } catch (e) {
 	error = e;
 }
-assert.strictEqual(error.message, 'test');
+assert.strictEqual(error.message, "test");
 ```
 
 ```js
 // insertAt (main)
-var {fixedToken} = require('../mixin/fixed');
+var {fixedToken} = require("../mixin/fixed");
 var FixedToken, token, error;
 class S {
 	constructorError() {
-		throw new Error('test');
+		throw new Error("test");
 	}
 }
 FixedToken = fixedToken(S);
@@ -45,5 +45,5 @@ try {
 } catch (e) {
 	error = e;
 }
-assert.strictEqual(error.message, 'test');
+assert.strictEqual(error.message, "test");
 ```

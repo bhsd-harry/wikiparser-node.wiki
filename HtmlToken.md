@@ -41,9 +41,9 @@ HTML标签，未进行匹配。这个类混合了 [AttributesToken](./Attributes
 
 ```js
 // name
-var {firstChild} = Parser.parse('<b>');
-assert.equal(firstChild, '<b>');
-assert.strictEqual(firstChild.name, 'b');
+var {firstChild} = Parser.parse("<b>");
+assert.equal(firstChild, "<b>");
+assert.strictEqual(firstChild.name, "b");
 ```
 
 </details>
@@ -58,16 +58,16 @@ assert.strictEqual(firstChild.name, 'b');
 
 ```js
 // closing
-var {firstChild} = Parser.parse('<b>');
-assert.equal(firstChild, '<b>');
+var {firstChild} = Parser.parse("<b>");
+assert.equal(firstChild, "<b>");
 assert.ok(!firstChild.closing);
 ```
 
 ```js
 // closing (main)
-var {firstChild} = Parser.parse('<b>');
+var {firstChild} = Parser.parse("<b>");
 firstChild.closing = true;
-assert.equal(firstChild, '</b>');
+assert.equal(firstChild, "</b>");
 ```
 
 </details>
@@ -82,16 +82,16 @@ assert.equal(firstChild, '</b>');
 
 ```js
 // selfClosing
-var {firstChild} = Parser.parse('<br/>');
-assert.equal(firstChild, '<br/>');
+var {firstChild} = Parser.parse("<br/>");
+assert.equal(firstChild, "<br/>");
 assert.ok(firstChild.selfClosing);
 ```
 
 ```js
 // selfClosing (main)
-var {firstChild} = Parser.parse('<br/>');
+var {firstChild} = Parser.parse("<br/>");
 firstChild.selfClosing = false;
-assert.equal(firstChild, '<br>');
+assert.equal(firstChild, "<br>");
 ```
 
 </details>
@@ -110,18 +110,18 @@ assert.equal(firstChild, '<br>');
 // lint
 var [h1, li, i, big, i2, wbr] = Parser.parse(`<h1/></li/><i></big><i>
 {|</wbr>
-|}`).querySelectorAll('html');
-assert.equal(h1, '<h1/>');
-assert.equal(li, '</li/>');
-assert.equal(i, '<i>');
-assert.equal(big, '</big>');
-assert.equal(i2, '<i>');
-assert.equal(wbr, '</wbr>');
+|}`).querySelectorAll("html");
+assert.equal(h1, "<h1/>");
+assert.equal(li, "</li/>");
+assert.equal(i, "<i>");
+assert.equal(big, "</big>");
+assert.equal(i2, "<i>");
+assert.equal(wbr, "</wbr>");
 assert.deepStrictEqual(h1.lint(), [
 	{
-		rule: 'h1',
-		severity: 'warning',
-		message: '<h1>',
+		rule: "h1",
+		severity: "warning",
+		message: "<h1>",
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -130,16 +130,16 @@ assert.deepStrictEqual(h1.lint(), [
 		endIndex: 5,
 		suggestions: [
 			{
-				desc: 'h2',
+				desc: "h2",
 				range: [2, 3],
-				text: '2',
+				text: "2",
 			},
 		],
 	},
 	{
-		rule: 'unmatched-tag',
-		severity: 'error',
-		message: 'invalid self-closing tag',
+		rule: "unmatched-tag",
+		severity: "error",
+		message: "invalid self-closing tag",
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -148,23 +148,23 @@ assert.deepStrictEqual(h1.lint(), [
 		endIndex: 5,
 		suggestions: [
 			{
-				desc: 'no self-closing',
+				desc: "no self-closing",
 				range: [3, 4],
-				text: '',
+				text: "",
 			},
 			{
-				desc: 'close',
+				desc: "close",
 				range: [3, 5],
-				text: '></h1>',
+				text: "></h1>",
 			},
 		],
 	},
 ]);
 assert.deepStrictEqual(li.lint(), [
 	{
-		rule: 'unmatched-tag',
-		severity: 'error',
-		message: 'tag that is both closing and self-closing',
+		rule: "unmatched-tag",
+		severity: "error",
+		message: "tag that is both closing and self-closing",
 		startLine: 0,
 		startCol: 5,
 		startIndex: 5,
@@ -173,23 +173,23 @@ assert.deepStrictEqual(li.lint(), [
 		endIndex: 11,
 		suggestions: [
 			{
-				desc: 'open',
+				desc: "open",
 				range: [6, 7],
-				text: '',
+				text: "",
 			},
 			{
-				desc: 'no self-closing',
+				desc: "no self-closing",
 				range: [9, 10],
-				text: '',
+				text: "",
 			},
 		],
 	},
 ]);
 assert.deepStrictEqual(i.lint(), [
 	{
-		rule: 'unmatched-tag',
-		severity: 'warning',
-		message: 'unclosed tag',
+		rule: "unmatched-tag",
+		severity: "warning",
+		message: "unclosed tag",
 		startLine: 0,
 		startCol: 11,
 		startIndex: 11,
@@ -200,9 +200,9 @@ assert.deepStrictEqual(i.lint(), [
 ]);
 assert.deepStrictEqual(big.lint(), [
 	{
-		rule: 'obsolete-tag',
-		severity: 'warning',
-		message: 'obsolete HTML tag',
+		rule: "obsolete-tag",
+		severity: "warning",
+		message: "obsolete HTML tag",
 		startLine: 0,
 		startCol: 14,
 		startIndex: 14,
@@ -211,9 +211,9 @@ assert.deepStrictEqual(big.lint(), [
 		endIndex: 20,
 	},
 	{
-		rule: 'unmatched-tag',
-		severity: 'warning',
-		message: 'unmatched closing tag',
+		rule: "unmatched-tag",
+		severity: "warning",
+		message: "unmatched closing tag",
 		startLine: 0,
 		startCol: 14,
 		startIndex: 14,
@@ -222,18 +222,18 @@ assert.deepStrictEqual(big.lint(), [
 		endIndex: 20,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [14, 20],
-				text: '',
+				text: "",
 			},
 		],
 	},
 ]);
 assert.deepStrictEqual(i2.lint(), [
 	{
-		rule: 'unmatched-tag',
-		severity: 'warning',
-		message: 'unclosed tag',
+		rule: "unmatched-tag",
+		severity: "warning",
+		message: "unclosed tag",
 		startLine: 0,
 		startCol: 20,
 		startIndex: 20,
@@ -242,18 +242,18 @@ assert.deepStrictEqual(i2.lint(), [
 		endIndex: 23,
 		suggestions: [
 			{
-				desc: 'close',
+				desc: "close",
 				range: [21, 21],
-				text: '/',
+				text: "/",
 			},
 		],
 	},
 ]);
 assert.deepStrictEqual(wbr.lint(), [
 	{
-		rule: 'parsing-order',
-		severity: 'error',
-		message: 'HTML tag in table attributes',
+		rule: "parsing-order",
+		severity: "error",
+		message: "HTML tag in table attributes",
 		startLine: 1,
 		startCol: 2,
 		startIndex: 26,
@@ -262,16 +262,16 @@ assert.deepStrictEqual(wbr.lint(), [
 		endIndex: 32,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [26, 32],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'unmatched-tag',
-		severity: 'error',
-		message: 'tag that is both closing and self-closing',
+		rule: "unmatched-tag",
+		severity: "error",
+		message: "tag that is both closing and self-closing",
 		startLine: 1,
 		startCol: 2,
 		startIndex: 26,
@@ -279,9 +279,9 @@ assert.deepStrictEqual(wbr.lint(), [
 		endCol: 8,
 		endIndex: 32,
 		fix: {
-			desc: 'open',
+			desc: "open",
 			range: [27, 28],
-			text: '',
+			text: "",
 		},
 	},
 ]);
@@ -299,9 +299,9 @@ assert.deepStrictEqual(wbr.lint(), [
 
 ```js
 // findMatchingTag
-var {firstChild, lastChild} = Parser.parse('<p></p>');
-assert.equal(firstChild, '<p>');
-assert.equal(lastChild, '</p>');
+var {firstChild, lastChild} = Parser.parse("<p></p>");
+assert.equal(firstChild, "<p>");
+assert.equal(lastChild, "</p>");
 assert.strictEqual(firstChild.findMatchingTag(), lastChild);
 assert.strictEqual(lastChild.findMatchingTag(), firstChild);
 ```
@@ -317,18 +317,18 @@ assert.strictEqual(lastChild.findMatchingTag(), firstChild);
 
 ```js
 // json (print)
-var {lastChild} = Parser.parse(' <p>');
+var {lastChild} = Parser.parse(" <p>");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 4],
-	type: 'html',
-	name: 'p',
+	type: "html",
+	name: "p",
 	closing: false,
 	selfClosing: false,
 	childNodes: [
 		{
 			range: [3, 3],
-			type: 'html-attrs',
-			name: 'p',
+			type: "html-attrs",
+			name: "p",
 			childNodes: [],
 		},
 	],
@@ -347,8 +347,8 @@ assert.deepStrictEqual(lastChild.json(), {
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('<p>');
-assert.equal(firstChild, '<p>');
+var {firstChild} = Parser.parse("<p>");
+assert.equal(firstChild, "<p>");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -364,10 +364,10 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 ```js
 // replaceTag (main)
-var {firstChild} = Parser.parse('<b>');
-assert.equal(firstChild, '<b>');
-firstChild.replaceTag('i');
-assert.equal(firstChild, '<i>');
+var {firstChild} = Parser.parse("<b>");
+assert.equal(firstChild, "<b>");
+firstChild.replaceTag("i");
+assert.equal(firstChild, "<i>");
 ```
 
 </details>
@@ -381,10 +381,10 @@ assert.equal(firstChild, '<i>');
 
 ```js
 // fix (main)
-var {lastChild} = Parser.parse('<b><b/>');
-assert.equal(lastChild, '<b/>');
+var {lastChild} = Parser.parse("<b><b/>");
+assert.equal(lastChild, "<b/>");
 lastChild.fix();
-assert.equal(lastChild, '</b>');
+assert.equal(lastChild, "</b>");
 ```
 
 </details>
@@ -401,10 +401,10 @@ assert.equal(lastChild, '</b>');
 
 ```js
 // getRange (main)
-var root = Parser.parse('<b>x</b>'),
+var root = Parser.parse("<b>x</b>"),
 	{lastChild} = root,
 	range = lastChild.getRange();
-assert.equal(lastChild, '</b>');
+assert.equal(lastChild, "</b>");
 assert.strictEqual(range.startContainer, root);
 assert.strictEqual(range.startOffset, 1);
 assert.strictEqual(range.endContainer, root);
@@ -425,13 +425,13 @@ assert.strictEqual(range.endOffset, 2);
 
 ```js
 // toHtml (main)
-var {firstChild} = Parser.parse('</wbr id=a>');
-assert.strictEqual(firstChild.toHtml(), '');
-({firstChild} = Parser.parse('</br id=a>'));
-assert.strictEqual(firstChild.toHtml(), '<br>');
-({firstChild} = Parser.parse('<p id=a />'));
+var {firstChild} = Parser.parse("</wbr id=a>");
+assert.strictEqual(firstChild.toHtml(), "");
+({firstChild} = Parser.parse("</br id=a>"));
+assert.strictEqual(firstChild.toHtml(), "<br>");
+({firstChild} = Parser.parse("<p id=a />"));
 assert.strictEqual(firstChild.toHtml(), '<p id="a">');
-({firstChild} = Parser.parse('<li id=a />'));
+({firstChild} = Parser.parse("<li id=a />"));
 assert.strictEqual(firstChild.toHtml(), '<li id="a"></li>');
 ```
 

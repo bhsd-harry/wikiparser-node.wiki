@@ -38,16 +38,16 @@
 
 ```js
 // default (print)
-var {firstChild} = Parser.parse('{{{a}}}');
-assert.equal(firstChild, '{{{a}}}');
+var {firstChild} = Parser.parse("{{{a}}}");
+assert.equal(firstChild, "{{{a}}}");
 assert.strictEqual(firstChild.default, false);
 ```
 
 ```js
 // default (main)
-var {firstChild} = Parser.parse('{{{a}}}');
-firstChild.default = 'b';
-assert.equal(firstChild, '{{{a|b}}}');
+var {firstChild} = Parser.parse("{{{a}}}");
+firstChild.default = "b";
+assert.equal(firstChild, "{{{a|b}}}");
 ```
 
 </details>
@@ -62,17 +62,17 @@ assert.equal(firstChild, '{{{a|b}}}');
 
 ```js
 // name
-var {firstChild} = Parser.parse('{{{a}}}');
-assert.equal(firstChild, '{{{a}}}');
-assert.strictEqual(firstChild.name, 'a');
+var {firstChild} = Parser.parse("{{{a}}}");
+assert.equal(firstChild, "{{{a}}}");
+assert.strictEqual(firstChild.name, "a");
 ```
 
 ```js
 // name (main)
-var {firstChild} = Parser.parse('{{{a}}}'),
+var {firstChild} = Parser.parse("{{{a}}}"),
 	argName = firstChild.firstChild;
-argName.replaceChildren('b');
-assert.strictEqual(firstChild.name, 'b');
+argName.replaceChildren("b");
+assert.strictEqual(firstChild.name, "b");
 ```
 
 </details>
@@ -89,14 +89,14 @@ assert.strictEqual(firstChild.name, 'b');
 
 ```js
 // lint
-var noinclude = Parser.parse('<ref>{{{a|b}}}</ref>').querySelector('arg'),
-	include = Parser.parse('{{{a|b|c}}}', true).firstChild;
-assert.equal(noinclude, '{{{a|b}}}');
+var noinclude = Parser.parse("<ref>{{{a|b}}}</ref>").querySelector("arg"),
+	include = Parser.parse("{{{a|b|c}}}", true).firstChild;
+assert.equal(noinclude, "{{{a|b}}}");
 assert.deepStrictEqual(noinclude.lint(), [
 	{
-		rule: 'no-arg',
-		severity: 'warning',
-		message: 'unexpected template argument',
+		rule: "no-arg",
+		severity: "warning",
+		message: "unexpected template argument",
 		startLine: 0,
 		startCol: 5,
 		startIndex: 5,
@@ -105,16 +105,16 @@ assert.deepStrictEqual(noinclude.lint(), [
 		endIndex: 14,
 		suggestions: [
 			{
-				desc: 'expand',
+				desc: "expand",
 				range: [5, 14],
-				text: 'b',
+				text: "b",
 			},
 		],
 	},
 	{
-		rule: 'arg-in-ext',
-		severity: 'warning',
-		message: 'template argument inside an extension tag',
+		rule: "arg-in-ext",
+		severity: "warning",
+		message: "template argument inside an extension tag",
 		startLine: 0,
 		startCol: 5,
 		startIndex: 5,
@@ -123,12 +123,12 @@ assert.deepStrictEqual(noinclude.lint(), [
 		endIndex: 14,
 	},
 ]);
-assert.equal(include, '{{{a|b|c}}}');
+assert.equal(include, "{{{a|b|c}}}");
 assert.deepStrictEqual(include.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'error',
-		message: 'invisible content inside triple braces',
+		rule: "no-ignored",
+		severity: "error",
+		message: "invisible content inside triple braces",
 		startLine: 0,
 		startCol: 6,
 		startIndex: 6,
@@ -137,14 +137,14 @@ assert.deepStrictEqual(include.lint(), [
 		endIndex: 8,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [6, 8],
-				text: '',
+				text: "",
 			},
 			{
-				desc: 'escape',
+				desc: "escape",
 				range: [6, 7],
-				text: '{{!}}',
+				text: "{{!}}",
 			},
 		],
 	},
@@ -162,20 +162,20 @@ assert.deepStrictEqual(include.lint(), [
 
 ```js
 // json (print)
-var {lastChild} = Parser.parse(' {{{a}}}');
+var {lastChild} = Parser.parse(" {{{a}}}");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 8],
-	type: 'arg',
-	name: 'a',
+	type: "arg",
+	name: "a",
 	default: false,
 	childNodes: [
 		{
 			range: [4, 5],
-			type: 'arg-name',
+			type: "arg-name",
 			childNodes: [
 				{
 					range: [4, 5],
-					data: 'a',
+					data: "a",
 				},
 			],
 		},
@@ -195,8 +195,8 @@ assert.deepStrictEqual(lastChild.json(), {
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('{{{a}}}');
-assert.equal(firstChild, '{{{a}}}');
+var {firstChild} = Parser.parse("{{{a}}}");
+assert.equal(firstChild, "{{{a}}}");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -211,10 +211,10 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 ```js
 // removeRedundant (main)
-var {firstChild} = Parser.parse('{{{a|b|c}}}');
-assert.equal(firstChild, '{{{a|b|c}}}');
+var {firstChild} = Parser.parse("{{{a|b|c}}}");
+assert.equal(firstChild, "{{{a|b|c}}}");
 firstChild.removeRedundant();
-assert.equal(firstChild, '{{{a|b}}}');
+assert.equal(firstChild, "{{{a|b}}}");
 ```
 
 </details>
@@ -229,10 +229,10 @@ assert.equal(firstChild, '{{{a|b}}}');
 
 ```js
 // setName (main)
-var {firstChild} = Parser.parse('{{{a}}}');
-assert.equal(firstChild, '{{{a}}}');
-firstChild.setName('b');
-assert.equal(firstChild, '{{{b}}}');
+var {firstChild} = Parser.parse("{{{a}}}");
+assert.equal(firstChild, "{{{a}}}");
+firstChild.setName("b");
+assert.equal(firstChild, "{{{b}}}");
 ```
 
 </details>
@@ -247,10 +247,10 @@ assert.equal(firstChild, '{{{b}}}');
 
 ```js
 // setDefault (main)
-var {firstChild} = Parser.parse('{{{a}}}');
-assert.equal(firstChild, '{{{a}}}');
-firstChild.setDefault('b');
-assert.equal(firstChild, '{{{a|b}}}');
+var {firstChild} = Parser.parse("{{{a}}}");
+assert.equal(firstChild, "{{{a}}}");
+firstChild.setDefault("b");
+assert.equal(firstChild, "{{{a|b}}}");
 ```
 
 </details>

@@ -2,15 +2,15 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // getAttribute (Node.js)
-var {padded} = require('../mixin/padded');
+var {padded} = require("../mixin/padded");
 var PaddedToken, token;
 class S {
 	getAttribute(key) {
 		return key;
 	}
 }
-PaddedToken = padded('test')(S);
+PaddedToken = padded("test")(S);
 token = new PaddedToken();
-assert.strictEqual(token.getAttribute('test'), 'test');
-assert.strictEqual(token.getAttribute('padding'), 4);
+assert.strictEqual(token.getAttribute("test"), "test");
+assert.strictEqual(token.getAttribute("padding"), 4);
 ```

@@ -74,7 +74,7 @@
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			'{{#tag:font|color=#f000}}',
+			"{{#tag:font|color=#f000}}",
 		),
 		[
 			{
@@ -88,7 +88,7 @@
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			'{{color|rgb(0 0 255 / 50%)}}',
+			"{{color|rgb(0 0 255 / 50%)}}",
 		),
 		[
 			{
@@ -129,8 +129,8 @@
 		}),
 		[
 			{
-				label: 'rgba(255,0,0,0.5)',
-				textEdit: {range, newText: 'rgba(255,0,0,0.5)'},
+				label: "rgba(255,0,0,0.5)",
+				textEdit: {range, newText: "rgba(255,0,0,0.5)"},
 			},
 		],
 	);
@@ -141,8 +141,8 @@
 		}),
 		[
 			{
-				label: '#00e600',
-				textEdit: {range, newText: '#00e600'},
+				label: "#00e600",
+				textEdit: {range, newText: "#00e600"},
 			},
 		],
 	);
@@ -166,29 +166,29 @@
 (async () => {
 	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems('<Im', {line: 0, character: 3}))
-			?.filter(({label}) => label.startsWith('im')),
+		(await lsp.provideCompletionItems("<Im", {line: 0, character: 3}))
+			?.filter(({label}) => label.startsWith("im")),
 		[
 			{
-				label: 'imagemap',
-				kind: 'Class',
+				label: "imagemap",
+				kind: "Class",
 				textEdit: {
 					range: {
 						start: {line: 0, character: 1},
 						end: {line: 0, character: 3},
 					},
-					newText: 'imagemap',
+					newText: "imagemap",
 				},
 			},
 			{
-				label: 'img',
-				kind: 'Class',
+				label: "img",
+				kind: "Class",
 				textEdit: {
 					range: {
 						start: {line: 0, character: 1},
 						end: {line: 0, character: 3},
 					},
-					newText: 'img',
+					newText: "img",
 				},
 			},
 		],
@@ -245,15 +245,15 @@ y }} z
 	assert.deepStrictEqual(
 		await lsp.provideFoldingRanges(wikitext),
 		[
-			{startLine: 15, endLine: 17, kind: 'region'},
-			{startLine: 7, endLine: 19, kind: 'region'},
-			{startLine: 11, endLine: 19, kind: 'region'},
-			{startLine: 17, endLine: 19, kind: 'region'},
-			{startLine: 3, endLine: 22, kind: 'region'},
-			{startLine: 20, endLine: 22, kind: 'region'},
-			{startLine: 25, endLine: 27, kind: 'region'},
-			{startLine: 23, endLine: 30, kind: 'region'},
-			{startLine: 27, endLine: 30, kind: 'region'},
+			{startLine: 15, endLine: 17, kind: "region"},
+			{startLine: 7, endLine: 19, kind: "region"},
+			{startLine: 11, endLine: 19, kind: "region"},
+			{startLine: 17, endLine: 19, kind: "region"},
+			{startLine: 3, endLine: 22, kind: "region"},
+			{startLine: 20, endLine: 22, kind: "region"},
+			{startLine: 25, endLine: 27, kind: "region"},
+			{startLine: 23, endLine: 30, kind: "region"},
+			{startLine: 27, endLine: 30, kind: "region"},
 		],
 	);
 })();
@@ -275,14 +275,14 @@ y }} z
 (async () => {
 	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		await lsp.provideLinks('RFC 1'),
+		await lsp.provideLinks("RFC 1"),
 		[
 			{
 				range: {
 					start: {line: 0, character: 0},
 					end: {line: 0, character: 5},
 				},
-				target: 'https://datatracker.ietf.org/doc/html/rfc1',
+				target: "https://datatracker.ietf.org/doc/html/rfc1",
 			},
 		],
 	);
@@ -381,7 +381,7 @@ y }} z
 (async () => {
 	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		await lsp.resolveRenameLocation('{{{ a }}}', {line: 0, character: 4}),
+		await lsp.resolveRenameLocation("{{{ a }}}", {line: 0, character: 4}),
 		{
 			start: {line: 0, character: 3},
 			end: {line: 0, character: 6},
@@ -412,23 +412,23 @@ y }} z
 {{{a|}}}
 `;
 	assert.deepStrictEqual(
-		await lsp.provideRenameEdits(wikitext, {line: 1, character: 4}, 'x'),
+		await lsp.provideRenameEdits(wikitext, {line: 1, character: 4}, "x"),
 		{
 			changes: {
-				'': [
+				"": [
 					{
 						range: {
 							start: {line: 1, character: 3},
 							end: {line: 1, character: 6},
 						},
-						newText: 'x',
+						newText: "x",
 					},
 					{
 						range: {
 							start: {line: 2, character: 3},
 							end: {line: 2, character: 4},
 						},
-						newText: 'x',
+						newText: "x",
 					},
 				].reverse(),
 			},
@@ -454,7 +454,7 @@ y }} z
 (async () => {
 	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics('http://a]'),
+		await lsp.provideDiagnostics("http://a]"),
 		[
 			{
 				range: {
@@ -462,8 +462,8 @@ y }} z
 					end: {line: 0, character: 9},
 				},
 				severity: 1,
-				source: 'WikiLint',
-				code: 'lonely-bracket',
+				source: "WikiLint",
+				code: "lonely-bracket",
 				message: 'lonely "]"',
 				data: [
 					{
@@ -471,8 +471,8 @@ y }} z
 							start: {line: 0, character: 0},
 							end: {line: 0, character: 0},
 						},
-						newText: '[',
-						title: 'Suggestion: opening bracket',
+						newText: "[",
+						title: "Suggestion: opening bracket",
 						fix: false,
 					},
 				],
@@ -480,7 +480,7 @@ y }} z
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics('</p>'),
+		await lsp.provideDiagnostics("</p>"),
 		[
 			{
 				range: {
@@ -488,17 +488,17 @@ y }} z
 					end: {line: 0, character: 4},
 				},
 				severity: 2,
-				source: 'WikiLint',
-				code: 'unmatched-tag',
-				message: 'unmatched closing tag',
+				source: "WikiLint",
+				code: "unmatched-tag",
+				message: "unmatched closing tag",
 				data: [
 					{
 						range: {
 							start: {line: 0, character: 0},
 							end: {line: 0, character: 4},
 						},
-						newText: '',
-						title: 'Suggestion: remove',
+						newText: "",
+						title: "Suggestion: remove",
 						fix: false,
 					},
 				],
@@ -506,7 +506,7 @@ y }} z
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics('['),
+		await lsp.provideDiagnostics("["),
 		[
 			{
 				range: {
@@ -514,15 +514,15 @@ y }} z
 					end: {line: 0, character: 1},
 				},
 				severity: 2,
-				source: 'WikiLint',
-				code: 'lonely-bracket',
+				source: "WikiLint",
+				code: "lonely-bracket",
 				message: 'lonely "["',
 				data: [],
 			},
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics('[', false),
+		await lsp.provideDiagnostics("[", false),
 		[],
 	);
 })();
@@ -546,7 +546,7 @@ y }} z
 (async () => {
 	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics('</br>'),
+		await lsp.provideDiagnostics("</br>"),
 		[
 			{
 				range: {
@@ -554,17 +554,17 @@ y }} z
 					end: {line: 0, character: 5},
 				},
 				severity: 1,
-				source: 'WikiLint',
-				code: 'unmatched-tag',
-				message: 'tag that is both closing and self-closing',
+				source: "WikiLint",
+				code: "unmatched-tag",
+				message: "tag that is both closing and self-closing",
 				data: [
 					{
 						range: {
 							start: {line: 0, character: 1},
 							end: {line: 0, character: 2},
 						},
-						newText: '',
-						title: 'Fix: open',
+						newText: "",
+						title: "Fix: open",
 						fix: true,
 					},
 				],
@@ -572,20 +572,20 @@ y }} z
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.resolveCodeAction('unmatched-tag'),
+		await lsp.resolveCodeAction("unmatched-tag"),
 		{
-			title: 'Fix all: unmatched-tag',
-			kind: 'source.fixAll',
-			data: {rule: 'unmatched-tag'},
+			title: "Fix all: unmatched-tag",
+			kind: "source.fixAll",
+			data: {rule: "unmatched-tag"},
 			edit: {
 				changes: {
-					'': [
+					"": [
 						{
 							range: {
 								start: {line: 0, character: 0},
 								end: {line: 0, character: 5},
 							},
-							newText: '<br>',
+							newText: "<br>",
 						},
 					],
 				},
@@ -595,18 +595,18 @@ y }} z
 	assert.deepStrictEqual(
 		await lsp.resolveCodeAction(),
 		{
-			title: 'Fix all: WikiLint',
-			kind: 'source.fixAll',
-			data: {rule: ''},
+			title: "Fix all: WikiLint",
+			kind: "source.fixAll",
+			data: {rule: ""},
 			edit: {
 				changes: {
-					'': [
+					"": [
 						{
 							range: {
 								start: {line: 0, character: 0},
 								end: {line: 0, character: 5},
 							},
-							newText: '<br>',
+							newText: "<br>",
 						},
 					],
 				},
@@ -634,22 +634,22 @@ y }} z
 (async () => {
 	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		await lsp.provideInlayHints('{{a|b=|c}}'),
+		await lsp.provideInlayHints("{{a|b=|c}}"),
 		[
 			{
 				position: {line: 0, character: 7},
 				kind: 2,
-				label: '1=',
+				label: "1=",
 			},
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideInlayHints('{{#invoke:a|b|c}}'),
+		await lsp.provideInlayHints("{{#invoke:a|b|c}}"),
 		[
 			{
 				position: {line: 0, character: 14},
 				kind: 2,
-				label: '1=',
+				label: "1=",
 			},
 		].reverse(),
 	);
@@ -675,23 +675,23 @@ y }} z
 (async () => {
 	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(
-		await lsp.provideRefactoringAction('=', {
+		await lsp.provideRefactoringAction("=", {
 			start: {line: 0, character: 0},
 			end: {line: 0, character: 1},
 		}),
 		[
 			{
-				title: 'Escape with magic words',
-				kind: 'refactor.rewrite',
+				title: "Escape with magic words",
+				kind: "refactor.rewrite",
 				edit: {
 					changes: {
-						'': [
+						"": [
 							{
 								range: {
 									start: {line: 0, character: 0},
 									end: {line: 0, character: 1},
 								},
-								newText: '{{=}}',
+								newText: "{{=}}",
 							},
 						],
 					},
@@ -700,23 +700,23 @@ y }} z
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideRefactoringAction('{|\n|}', {
+		await lsp.provideRefactoringAction("{|\n|}", {
 			start: {line: 0, character: 0},
 			end: {line: 1, character: 2},
 		}),
 		[
 			{
-				title: 'Escape with magic words',
-				kind: 'refactor.rewrite',
+				title: "Escape with magic words",
+				kind: "refactor.rewrite",
 				edit: {
 					changes: {
-						'': [
+						"": [
 							{
 								range: {
 									start: {line: 0, character: 0},
 									end: {line: 1, character: 2},
 								},
-								newText: '{{{!}}\n{{!}}}',
+								newText: "{{{!}}\n{{!}}}",
 							},
 						],
 					},

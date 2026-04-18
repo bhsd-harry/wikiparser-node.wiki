@@ -2,7 +2,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // attributes (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -25,7 +25,7 @@ assert.strictEqual(token.attributes, 1);
 
 ```js
 // className (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -48,7 +48,7 @@ assert.strictEqual(token.className, 1);
 
 ```js
 // classList (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -65,7 +65,7 @@ assert.strictEqual(token.classList, 0);
 
 ```js
 // id (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -88,7 +88,7 @@ assert.strictEqual(token.id, 1);
 
 ```js
 // hasAttr (Node.js)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -105,7 +105,7 @@ assert.strictEqual(token.hasAttr(), 0);
 
 ```js
 // getAttr (Node.js)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -122,7 +122,7 @@ assert.strictEqual(token.getAttr(), 0);
 
 ```js
 // getAttrNames (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -139,7 +139,7 @@ assert.strictEqual(token.getAttrNames(), 0);
 
 ```js
 // getAttrs (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -156,7 +156,7 @@ assert.strictEqual(token.getAttrs(), 0);
 
 ```js
 // setAttr (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -174,7 +174,7 @@ assert.strictEqual(token.childNodes[0].x, 1);
 
 ```js
 // removeAttr (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -192,7 +192,7 @@ assert.strictEqual(token.childNodes[0].x, 1);
 
 ```js
 // toggleAttr (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
@@ -210,7 +210,7 @@ assert.strictEqual(token.childNodes[0].x, 1);
 
 ```js
 // css (main)
-var {attributesParent} = require('../mixin/attributesParent');
+var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;

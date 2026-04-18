@@ -12,15 +12,15 @@
 ```ts
 // Renaming a section (main)
 // 包含章节 `Reference` 的页面内容
-import type {HeadingToken} from 'wikiparser-node';
+import type {HeadingToken} from "wikiparser-node";
 const content = `Foo
 
 == Reference ==
 Bar`,
 	root = Parser.parse(content);
-for (const heading of root.querySelectorAll<HeadingToken>('heading')) {
-	if (heading.innerText === 'Reference') {
-		heading.innerText = 'References';
+for (const heading of root.querySelectorAll<HeadingToken>("heading")) {
+	if (heading.innerText === "Reference") {
+		heading.innerText = "References";
 	}
 }
 assert.equal(
@@ -44,7 +44,7 @@ Bar`,
 ```ts
 // Ordering sections (main)
 // 包含 `Notes` 和 `References` 章节的页面内容
-import type {HeadingToken} from 'wikiparser-node';
+import type {HeadingToken} from "wikiparser-node";
 const content = `Foo
 
 == References ==
@@ -55,12 +55,12 @@ Baz`,
 	root = Parser.parse(content),
 	sections = root.sections(),
 	references = sections.find(
-		section => section.querySelector<HeadingToken>('heading[level=2]')
-			?.innerText === 'References',
+		section => section.querySelector<HeadingToken>("heading[level=2]")
+			?.innerText === "References",
 	),
 	notes = sections.find(
-		section => section.querySelector<HeadingToken>('heading[level=2]')
-			?.innerText === 'Notes',
+		section => section.querySelector<HeadingToken>("heading[level=2]")
+			?.innerText === "Notes",
 	);
 if (references && notes) {
 	const {childNodes} = notes;
@@ -93,15 +93,15 @@ Bar
 ```ts
 // Inserting TOC before the first section (main)
 // 包含章节的页面内容
-import type {HeadingToken} from 'wikiparser-node';
+import type {HeadingToken} from "wikiparser-node";
 const content = `Foo
 
 == Bar ==
 Baz`,
 	root = Parser.parse(content),
-	heading = root.querySelector<HeadingToken>('heading');
+	heading = root.querySelector<HeadingToken>("heading");
 if (heading) {
-	heading.before('__TOC__\n');
+	heading.before("__TOC__\n");
 }
 assert.equal(
 	root,
@@ -125,17 +125,17 @@ Baz`,
 ```ts
 // Getting the URL fragment of a section (main)
 // 包含章节的页面内容
-import type {HeadingToken} from 'wikiparser-node';
+import type {HeadingToken} from "wikiparser-node";
 const content = `Foo
 
 == <i>Bar</i> ==
 Baz`,
 	root = Parser.parse(content),
-	heading = root.querySelector<HeadingToken>('heading'),
+	heading = root.querySelector<HeadingToken>("heading"),
 	fragment = heading && `#${heading.id}`;
 assert.equal(
 	fragment,
-	'#Bar',
+	"#Bar",
 );
 ```
 

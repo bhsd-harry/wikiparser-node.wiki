@@ -27,7 +27,7 @@
 
 ```js
 // noConvert (main)
-var {firstChild} = Parser.parse('-{x}-');
+var {firstChild} = Parser.parse("-{x}-");
 assert.ok(firstChild.noConvert);
 ```
 
@@ -45,7 +45,7 @@ assert.ok(firstChild.noConvert);
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('-{}-');
+var {firstChild} = Parser.parse("-{}-");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -64,14 +64,14 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 ```js
 // toHtml (main)
-var {firstChild} = Parser.parse('-{ a }-');
-assert.strictEqual(firstChild.toHtml(), ' a ');
-({firstChild} = Parser.parse('-{ a ; zh-cn : b }-'));
-assert.strictEqual(firstChild.toHtml(), 'b');
-({firstChild} = Parser.parse('-{R| a ; zh-cn : b }-'));
-assert.strictEqual(firstChild.toHtml(), ' a ; zh-cn : b ');
-({firstChild} = Parser.parse('-{H|a}-'));
-assert.strictEqual(firstChild.toHtml(), '');
+var {firstChild} = Parser.parse("-{ a }-");
+assert.strictEqual(firstChild.toHtml(), " a ");
+({firstChild} = Parser.parse("-{ a ; zh-cn : b }-"));
+assert.strictEqual(firstChild.toHtml(), "b");
+({firstChild} = Parser.parse("-{R| a ; zh-cn : b }-"));
+assert.strictEqual(firstChild.toHtml(), " a ; zh-cn : b ");
+({firstChild} = Parser.parse("-{H|a}-"));
+assert.strictEqual(firstChild.toHtml(), "");
 ```
 
 </details>

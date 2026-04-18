@@ -29,9 +29,9 @@ The name of the tag, read-only.
 
 ```js
 // name
-var {firstChild} = Parser.parse('<pre>a</pre>');
-assert.equal(firstChild, '<pre>a</pre>');
-assert.strictEqual(firstChild.name, 'pre');
+var {firstChild} = Parser.parse("<pre>a</pre>");
+assert.equal(firstChild, "<pre>a</pre>");
+assert.strictEqual(firstChild.name, "pre");
 ```
 
 </details>
@@ -46,9 +46,9 @@ The text content of the tag, read-only.
 
 ```js
 // innerText
-var {firstChild} = Parser.parse('<pre>a</pre>');
-assert.equal(firstChild, '<pre>a</pre>');
-assert.strictEqual(firstChild.innerText, 'a');
+var {firstChild} = Parser.parse("<pre>a</pre>");
+assert.equal(firstChild, "<pre>a</pre>");
+assert.strictEqual(firstChild.innerText, "a");
 ```
 
 </details>
@@ -66,13 +66,13 @@ Report potential grammar errors.
 ```js
 // lint
 var root = Parser.parse('<b title="a<ref>aa</ref>">aaa</b>'),
-	ref = root.querySelector('ext');
-assert.equal(ref, '<ref>aa</ref>');
+	ref = root.querySelector("ext");
+assert.equal(ref, "<ref>aa</ref>");
 assert.deepStrictEqual(ref.lint(), [
 	{
-		rule: 'parsing-order',
-		severity: 'error',
-		message: 'extension tag in HTML tag attributes',
+		rule: "parsing-order",
+		severity: "error",
+		message: "extension tag in HTML tag attributes",
 		startLine: 0,
 		startCol: 11,
 		startIndex: 11,
@@ -121,11 +121,11 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var {firstChild} = Parser.parse('<nowiki>a\nb</nowiki>');
-assert.strictEqual(firstChild.toHtml(), 'a&#10;b');
-({firstChild} = Parser.parse('<pre id=a><nowiki>-{a\nb}-</nowiki></pre>'));
+var {firstChild} = Parser.parse("<nowiki>a\nb</nowiki>");
+assert.strictEqual(firstChild.toHtml(), "a&#10;b");
+({firstChild} = Parser.parse("<pre id=a><nowiki>-{a\nb}-</nowiki></pre>"));
 assert.strictEqual(firstChild.toHtml(), '<pre id="a">a&#10;b</pre>');
-({firstChild} = Parser.parse('<poem class=b>a\nb</poem>'));
+({firstChild} = Parser.parse("<poem class=b>a\nb</poem>"));
 assert.strictEqual(
 	firstChild.toHtml(),
 	'<div class="b poem">\na<br>\nb\n</div>',

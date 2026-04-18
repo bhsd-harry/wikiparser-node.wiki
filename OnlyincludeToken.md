@@ -29,12 +29,12 @@
 
 ```js
 // innerText (main)
-var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
-assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
-assert.strictEqual(firstChild.innerText, 'a');
-firstChild.innerText = '[[a]]';
-assert.equal(firstChild, '<onlyinclude>[[a]]</onlyinclude>');
-assert.strictEqual(firstChild.firstChild.type, 'link');
+var {firstChild} = Parser.parse("<onlyinclude>a</onlyinclude>", true);
+assert.equal(firstChild, "<onlyinclude>a</onlyinclude>");
+assert.strictEqual(firstChild.innerText, "a");
+firstChild.innerText = "[[a]]";
+assert.equal(firstChild, "<onlyinclude>[[a]]</onlyinclude>");
+assert.strictEqual(firstChild.firstChild.type, "link");
 ```
 
 </details>
@@ -48,9 +48,9 @@ assert.strictEqual(firstChild.firstChild.type, 'link');
 
 ```js
 // type
-var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
-assert.equal(firstChild, '<onlyinclude>a</onlyinclude>');
-assert.strictEqual(firstChild.type, 'onlyinclude');
+var {firstChild} = Parser.parse("<onlyinclude>a</onlyinclude>", true);
+assert.equal(firstChild, "<onlyinclude>a</onlyinclude>");
+assert.strictEqual(firstChild.type, "onlyinclude");
 ```
 
 </details>
@@ -67,7 +67,7 @@ assert.strictEqual(firstChild.type, 'onlyinclude');
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+var {firstChild} = Parser.parse("<onlyinclude>a</onlyinclude>", true);
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -83,7 +83,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 ```js
 // print (print)
-var {firstChild} = Parser.parse('<onlyinclude>a</onlyinclude>', true);
+var {firstChild} = Parser.parse("<onlyinclude>a</onlyinclude>", true);
 assert.equal(
 	firstChild.print(),
 	`<span class="wpb-onlyinclude"><span class="wpb-ext">&lt;onlyinclude&gt;</span>a<span class="wpb-ext">&lt;/onlyinclude&gt;</span></span>`,

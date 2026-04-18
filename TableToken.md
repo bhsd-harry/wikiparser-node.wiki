@@ -43,16 +43,16 @@
 
 ```js
 // closed
-var {firstChild} = Parser.parse('{|\n!a');
-assert.equal(firstChild, '{|\n!a');
+var {firstChild} = Parser.parse("{|\n!a");
+assert.equal(firstChild, "{|\n!a");
 assert.ok(!firstChild.closed);
 ```
 
 ```js
 // closed (main)
-var {firstChild} = Parser.parse('{|\n!a');
+var {firstChild} = Parser.parse("{|\n!a");
 firstChild.closed = true;
-assert.equal(firstChild, '{|\n!a\n|}');
+assert.equal(firstChild, "{|\n!a\n|}");
 ```
 
 </details>
@@ -70,12 +70,12 @@ assert.equal(firstChild, '{|\n!a\n|}');
 ```js
 // lint
 assert.deepStrictEqual(
-	Parser.parse('{|\na\n|a\n|-\n|b||c').firstChild.lint(),
+	Parser.parse("{|\na\n|a\n|-\n|b||c").firstChild.lint(),
 	[
 		{
-			rule: 'fostered-content',
-			severity: 'warning',
-			message: 'content to be moved outside the table',
+			rule: "fostered-content",
+			severity: "warning",
+			message: "content to be moved outside the table",
 			startLine: 1,
 			startCol: 0,
 			startIndex: 3,
@@ -84,9 +84,9 @@ assert.deepStrictEqual(
 			endIndex: 4,
 		},
 		{
-			rule: 'unclosed-table',
-			severity: 'error',
-			message: 'unclosed table',
+			rule: "unclosed-table",
+			severity: "error",
+			message: "unclosed table",
 			startLine: 0,
 			startCol: 0,
 			startIndex: 0,
@@ -95,9 +95,9 @@ assert.deepStrictEqual(
 			endIndex: 2,
 		},
 		{
-			rule: 'table-layout',
-			severity: 'warning',
-			message: 'inconsistent table layout',
+			rule: "table-layout",
+			severity: "warning",
+			message: "inconsistent table layout",
 			startLine: 3,
 			startCol: 0,
 			startIndex: 8,
@@ -108,20 +108,20 @@ assert.deepStrictEqual(
 	],
 );
 assert.deepStrictEqual(
-	Parser.parse('{|\n{{#switch:|1=!|2={{!}}|3={{!-}}|4=<td></td>}}\n|}')
+	Parser.parse("{|\n{{#switch:|1=!|2={{!}}|3={{!-}}|4=<td></td>}}\n|}")
 		.firstChild
 		.lint(),
 	[],
 );
 assert.deepStrictEqual(
-	Parser.parse('{|\n{{{a|a}}}\n|-\n{{{b|!}}}\n|-\n{{{c}}}|\n|}', true)
+	Parser.parse("{|\n{{{a|a}}}\n|-\n{{{b|!}}}\n|-\n{{{c}}}|\n|}", true)
 		.firstChild
 		.lint(),
 	[
 		{
-			rule: 'fostered-content',
-			severity: 'warning',
-			message: 'content to be moved outside the table',
+			rule: "fostered-content",
+			severity: "warning",
+			message: "content to be moved outside the table",
 			startLine: 1,
 			startCol: 0,
 			startIndex: 3,
@@ -132,12 +132,12 @@ assert.deepStrictEqual(
 	],
 );
 assert.deepStrictEqual(
-	Parser.parse('{|\n{{#if:|{{x}}|{{#invoke:y|y}}}}\n|}').firstChild.lint(),
+	Parser.parse("{|\n{{#if:|{{x}}|{{#invoke:y|y}}}}\n|}").firstChild.lint(),
 	[
 		{
-			rule: 'fostered-content',
-			severity: 'warning',
-			message: 'content to be moved outside the table',
+			rule: "fostered-content",
+			severity: "warning",
+			message: "content to be moved outside the table",
 			startLine: 1,
 			startCol: 0,
 			startIndex: 3,
@@ -147,11 +147,11 @@ assert.deepStrictEqual(
 		},
 	],
 );
-assert.deepStrictEqual(Parser.parse('{|\n{{#if:|x}}\n|}').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse("{|\n{{#if:|x}}\n|}").firstChild.lint(), [
 	{
-		rule: 'fostered-content',
-		severity: 'warning',
-		message: 'content to be moved outside the table',
+		rule: "fostered-content",
+		severity: "warning",
+		message: "content to be moved outside the table",
 		startLine: 1,
 		startCol: 0,
 		startIndex: 3,
@@ -174,9 +174,9 @@ assert.deepStrictEqual(Parser.parse('{|\n{{#if:|x}}\n|}').firstChild.lint(), [
 
 ```js
 // getAllRows
-var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-	tr = firstChild.querySelector('tr');
-assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
+var {firstChild} = Parser.parse("{|\n!a\n|-\n|b\n|}"),
+	tr = firstChild.querySelector("tr");
+assert.equal(firstChild, "{|\n!a\n|-\n|b\n|}");
 assert.deepStrictEqual(firstChild.getAllRows(), [firstChild, tr]);
 ```
 
@@ -193,9 +193,9 @@ assert.deepStrictEqual(firstChild.getAllRows(), [firstChild, tr]);
 
 ```js
 // getNthRow
-var {firstChild} = Parser.parse('{|\n!a\n|-\n|b\n|}'),
-	tr = firstChild.querySelector('tr');
-assert.equal(firstChild, '{|\n!a\n|-\n|b\n|}');
+var {firstChild} = Parser.parse("{|\n!a\n|-\n|b\n|}"),
+	tr = firstChild.querySelector("tr");
+assert.equal(firstChild, "{|\n!a\n|-\n|b\n|}");
 assert.strictEqual(firstChild.getNthRow(0), firstChild);
 assert.strictEqual(firstChild.getNthRow(1), tr);
 ```
@@ -212,8 +212,8 @@ assert.strictEqual(firstChild.getNthRow(1), tr);
 
 ```js
 // getRowCount
-var {firstChild} = Parser.parse('{|\n|a\n|-\n|}');
-assert.equal(firstChild, '{|\n|a\n|-\n|}');
+var {firstChild} = Parser.parse("{|\n|a\n|-\n|}");
+assert.equal(firstChild, "{|\n|a\n|-\n|}");
 // 表格首行可以直接写在 TableToken 下，没有内容的表格行是无效行。
 assert.strictEqual(firstChild.getRowCount(), 1);
 ```
@@ -229,26 +229,26 @@ assert.strictEqual(firstChild.getRowCount(), 1);
 
 ```js
 // json (print)
-var {lastChild} = Parser.parse(' {|');
+var {lastChild} = Parser.parse(" {|");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 3],
-	type: 'table',
+	type: "table",
 	closed: false,
 	childNodes: [
 		{
 			range: [1, 3],
-			type: 'table-syntax',
+			type: "table-syntax",
 			childNodes: [
 				{
 					range: [1, 3],
-					data: '{|',
+					data: "{|",
 				},
 			],
 		},
 		{
 			range: [3, 3],
-			type: 'table-attrs',
-			name: 'table',
+			type: "table-attrs",
+			name: "table",
 			childNodes: [],
 		},
 	],
@@ -268,9 +268,9 @@ assert.deepStrictEqual(lastChild.json(), {
 
 ```js
 // getNthCol (main)
-var {firstChild} = Parser.parse('{|\n!a\n|}'),
-	td = firstChild.querySelector('td');
-assert.equal(firstChild, '{|\n!a\n|}');
+var {firstChild} = Parser.parse("{|\n!a\n|}"),
+	td = firstChild.querySelector("td");
+assert.equal(firstChild, "{|\n!a\n|}");
 assert.strictEqual(firstChild.getNthCol(0), td);
 ```
 
@@ -285,10 +285,10 @@ assert.strictEqual(firstChild.getNthCol(0), td);
 
 ```js
 // close (main)
-var {firstChild} = Parser.parse('{|\n!a');
-assert.equal(firstChild, '{|\n!a');
+var {firstChild} = Parser.parse("{|\n!a");
+assert.equal(firstChild, "{|\n!a");
 firstChild.close();
-assert.equal(firstChild, '{|\n!a\n|}');
+assert.equal(firstChild, "{|\n!a\n|}");
 ```
 
 </details>
@@ -303,8 +303,8 @@ assert.equal(firstChild, '{|\n!a\n|}');
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('{|\n!a');
-assert.equal(firstChild, '{|\n!a');
+var {firstChild} = Parser.parse("{|\n!a");
+assert.equal(firstChild, "{|\n!a");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -319,10 +319,10 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 ```js
 // escape (main)
-var {firstChild} = Parser.parse('{|\n|-\n|a\n|}');
-assert.equal(firstChild, '{|\n|-\n|a\n|}');
+var {firstChild} = Parser.parse("{|\n|-\n|a\n|}");
+assert.equal(firstChild, "{|\n|-\n|a\n|}");
 firstChild.escape();
-assert.equal(firstChild, '{{{!}}\n{{!}}-\n{{!}}a\n{{!}}}');
+assert.equal(firstChild, "{{{!}}\n{{!}}-\n{{!}}a\n{{!}}}");
 ```
 
 </details>
@@ -337,8 +337,8 @@ assert.equal(firstChild, '{{{!}}\n{{!}}-\n{{!}}a\n{{!}}}');
 
 ```js
 // getColCount (main)
-var {firstChild} = Parser.parse('{|\n|a\n|}');
-assert.equal(firstChild, '{|\n|a\n|}');
+var {firstChild} = Parser.parse("{|\n|a\n|}");
+assert.equal(firstChild, "{|\n|a\n|}");
 assert.strictEqual(firstChild.getColCount(), 1);
 ```
 
@@ -354,9 +354,9 @@ assert.strictEqual(firstChild.getColCount(), 1);
 
 ```js
 // getNextRow (main)
-var {firstChild} = Parser.parse('{|\n|-\n|a\n|}'),
-	tr = firstChild.querySelector('tr');
-assert.equal(firstChild, '{|\n|-\n|a\n|}');
+var {firstChild} = Parser.parse("{|\n|-\n|a\n|}"),
+	tr = firstChild.querySelector("tr");
+assert.equal(firstChild, "{|\n|-\n|a\n|}");
 assert.strictEqual(firstChild.getNextRow(), tr);
 ```
 
@@ -374,7 +374,7 @@ assert.strictEqual(firstChild.getNextRow(), tr);
 
 ```js
 // toHtml (main)
-var {firstChild} = Parser.parse('{|id=t\na\nb\n|c\n|-\nd\ne\n|-\n|f\n|}');
+var {firstChild} = Parser.parse("{|id=t\na\nb\n|c\n|-\nd\ne\n|-\n|f\n|}");
 assert.strictEqual(
 	firstChild.toHtml(),
 	`a b d e<table id="t">

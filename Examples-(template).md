@@ -12,19 +12,19 @@
 ```ts
 // Replacing deprecated template parameters (main)
 // 包含 `Template:Foo` 的页面内容
-import type {TranscludeToken} from 'wikiparser-node';
+import type {TranscludeToken} from "wikiparser-node";
 const content = `{{Foo|Baz|Baz}}`,
 	root = Parser.parse(content),
-	templates = root.querySelectorAll<TranscludeToken>('template#Template:Foo');
+	templates = root.querySelectorAll<TranscludeToken>("template#Template:Foo");
 for (const template of templates) {
 	if (template.hasArg(1)) {
-		template.setValue('bar', template.getValue(1));
+		template.setValue("bar", template.getValue(1));
 		template.removeArg(1);
 	}
 }
 assert.equal(
 	root,
-	'{{Foo|2=Baz|bar=Baz}}',
+	"{{Foo|2=Baz|bar=Baz}}",
 );
 ```
 
@@ -40,16 +40,16 @@ assert.equal(
 ```ts
 // Replacing deprecated templates (main)
 // 包含 `Template:Foo` 的页面内容
-import type {TranscludeToken} from 'wikiparser-node';
+import type {TranscludeToken} from "wikiparser-node";
 const content = `{{Foo|Bar|Baz}}`,
 	root = Parser.parse(content),
-	templates = root.querySelectorAll<TranscludeToken>('template#Template:Foo');
+	templates = root.querySelectorAll<TranscludeToken>("template#Template:Foo");
 for (const template of templates) {
-	template.replaceTemplate('Bar');
+	template.replaceTemplate("Bar");
 }
 assert.equal(
 	root,
-	'{{Bar|Bar|Baz}}',
+	"{{Bar|Bar|Baz}}",
 );
 ```
 
@@ -65,14 +65,14 @@ assert.equal(
 ```ts
 // Substituting templates (main)
 // `Template:Foo` 的内容
-import type {TranscludeToken} from 'wikiparser-node';
-Parser.templates.set('Template:Foo', '{{Bar|{{{a|}}}|{{{b|}}}|true}}');
+import type {TranscludeToken} from "wikiparser-node";
+Parser.templates.set("Template:Foo", "{{Bar|{{{a|}}}|{{{b|}}}|true}}");
 // `Template:Bar` 的内容
-Parser.templates.set('Template:Bar', '{{#if:{{{3|}}}|{{{1|}}}\n{{{2|}}}\n}}');
+Parser.templates.set("Template:Bar", "{{#if:{{{3|}}}|{{{1|}}}\n{{{2|}}}\n}}");
 // 包含 `Template:Foo` 的页面内容
 const content = `{{Foo|a=Bar|b=Baz}}`,
 	root = Parser.parse(content),
-	templates = root.querySelectorAll<TranscludeToken>('template#Template:Foo');
+	templates = root.querySelectorAll<TranscludeToken>("template#Template:Foo");
 for (const template of templates) {
 	template.replaceWith(template.expand());
 }

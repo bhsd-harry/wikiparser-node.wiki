@@ -51,8 +51,8 @@ Normalized title with namespace prefix, read-only. Note that the first letter wi
 ```js
 // displayTitle (main)
 assert.strictEqual(
-	Parser.normalizeTitle('user talk:a b').displayTitle,
-	'User talk:A b',
+	Parser.normalizeTitle("user talk:a b").displayTitle,
+	"User talk:A b",
 );
 ```
 
@@ -70,19 +70,19 @@ Extension in lowercase. Read-only in the [Mini](./Home-%28EN%29#mini) and [Brows
 
 ```js
 // extension
-assert.strictEqual(Parser.normalizeTitle('A.CSS').extension, 'css');
-assert.strictEqual(Parser.normalizeTitle('A').extension, undefined);
+assert.strictEqual(Parser.normalizeTitle("A.CSS").extension, "css");
+assert.strictEqual(Parser.normalizeTitle("A").extension, undefined);
 ```
 
 ```js
 // extension (main)
-var title = Parser.normalizeTitle('A.CSS');
-title.extension = 'JS';
-assert.equal(title, 'A.JS');
+var title = Parser.normalizeTitle("A.CSS");
+title.extension = "JS";
+assert.equal(title, "A.JS");
 title.extension = undefined;
-assert.equal(title, 'A');
-title.extension = 'json';
-assert.equal(title, 'A.json');
+assert.equal(title, "A");
+title.extension = "json";
+assert.equal(title, "A.json");
 ```
 
 </details>
@@ -97,18 +97,18 @@ assert.equal(title, 'A.json');
 
 ```js
 // fragment
-assert.strictEqual(Parser.normalizeTitle('Wikitext').fragment, undefined);
-assert.strictEqual(Parser.normalizeTitle('#&nbsp;  %3C ').fragment, '_<');
+assert.strictEqual(Parser.normalizeTitle("Wikitext").fragment, undefined);
+assert.strictEqual(Parser.normalizeTitle("#&nbsp;  %3C ").fragment, "_<");
 ```
 
 ```js
 // fragment (main)
 var title;
-title = Parser.normalizeTitle('a#%3C');
-title.fragment = 'a%20 b&nbsp;';
-assert.equal(title, 'A#a_b');
+title = Parser.normalizeTitle("a#%3C");
+title.fragment = "a%20 b&nbsp;";
+assert.equal(title, "A#a_b");
 title.fragment = undefined;
-assert.equal(title, 'A');
+assert.equal(title, "A");
 ```
 
 </details>
@@ -124,13 +124,13 @@ Interwiki prefix of the title. Note that it does not contain `:` and will be emp
 ```js
 // interwiki (main)
 var title;
-assert.strictEqual(Parser.normalizeTitle('mw:Main Page', 0).interwiki, '');
+assert.strictEqual(Parser.normalizeTitle("mw:Main Page", 0).interwiki, "");
 Parser.getConfig();
-Parser.config.interwiki = ['mw', 'metawiki'];
-title = Parser.normalizeTitle('mw:Main Page');
-assert.strictEqual(title.interwiki, 'mw');
-title.interwiki = 'metawiki';
-assert.equal(title, 'metawiki:Main_Page');
+Parser.config.interwiki = ["mw", "metawiki"];
+title = Parser.normalizeTitle("mw:Main Page");
+assert.strictEqual(title.interwiki, "mw");
+title.interwiki = "metawiki";
+assert.equal(title, "metawiki:Main_Page");
 ```
 
 </details>
@@ -145,10 +145,10 @@ Title main part without namespace. Note that the first letter will be capitalize
 
 ```js
 // main
-var title = Parser.normalizeTitle('template:birth_ date:mm');
-assert.strictEqual(title.main, 'Birth date:mm');
-title.main = 'birth_month';
-assert.strictEqual(title.main, 'Birth month');
+var title = Parser.normalizeTitle("template:birth_ date:mm");
+assert.strictEqual(title.main, "Birth date:mm");
+title.main = "birth_month";
+assert.strictEqual(title.main, "Birth month");
 ```
 
 </details>
@@ -163,21 +163,21 @@ assert.strictEqual(title.main, 'Birth month');
 
 ```js
 // ns
-assert.strictEqual(Parser.normalizeTitle(':File:a', 10).ns, 6);
-assert.strictEqual(Parser.normalizeTitle('File:a', 10).ns, 6);
-assert.strictEqual(Parser.normalizeTitle('A', 10).ns, 10);
-assert.strictEqual(Parser.normalizeTitle('../a', 10).ns, 0);
+assert.strictEqual(Parser.normalizeTitle(":File:a", 10).ns, 6);
+assert.strictEqual(Parser.normalizeTitle("File:a", 10).ns, 6);
+assert.strictEqual(Parser.normalizeTitle("A", 10).ns, 10);
+assert.strictEqual(Parser.normalizeTitle("../a", 10).ns, 0);
 ```
 
 ```js
 // ns (main)
 var title;
 Parser.getConfig();
-Parser.config.interwiki = ['mw'];
-title = Parser.normalizeTitle('mw:File:a');
+Parser.config.interwiki = ["mw"];
+title = Parser.normalizeTitle("mw:File:a");
 assert.strictEqual(title.ns, 6);
 title.ns = 0;
-assert.equal(title, 'mw:A');
+assert.equal(title, "mw:A");
 ```
 
 </details>
@@ -192,15 +192,15 @@ Standard namespace prefix of the title, read-only.
 
 ```js
 // prefix
-assert.strictEqual(Parser.normalizeTitle('A').prefix, '');
-assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
+assert.strictEqual(Parser.normalizeTitle("A").prefix, "");
+assert.strictEqual(Parser.normalizeTitle("Wikipedia:A").prefix, "Project:");
 ```
 
 ```js
 // prefix (main)
 Parser.getConfig();
-Parser.config.interwiki = ['mw'];
-assert.strictEqual(Parser.normalizeTitle('mw:user:a').prefix, 'User:');
+Parser.config.interwiki = ["mw"];
+assert.strictEqual(Parser.normalizeTitle("mw:user:a").prefix, "User:");
 ```
 
 </details>
@@ -216,19 +216,19 @@ Normalized title with namespace prefix, read-only. Note that the first letter wi
 ```js
 // title
 assert.strictEqual(
-	Parser.normalizeTitle('user talk:a b').title,
-	'User_talk:A_b',
+	Parser.normalizeTitle("user talk:a b").title,
+	"User_talk:A_b",
 );
 ```
 
 ```js
 // title (main)
-Parser.conversionTable.set('漢', '汉');
-assert.strictEqual(Parser.normalizeTitle('漢').title, '汉');
-Parser.redirects.set('汉', 'Chinese#Chinese');
-assert.strictEqual(Parser.normalizeTitle('漢').title, 'Chinese');
-Parser.config.interwiki = ['mw'];
-assert.strictEqual(Parser.normalizeTitle('mw:a').title, 'mw:A');
+Parser.conversionTable.set("漢", "汉");
+assert.strictEqual(Parser.normalizeTitle("漢").title, "汉");
+Parser.redirects.set("汉", "Chinese#Chinese");
+assert.strictEqual(Parser.normalizeTitle("漢").title, "Chinese");
+Parser.config.interwiki = ["mw"];
+assert.strictEqual(Parser.normalizeTitle("mw:a").title, "mw:A");
 ```
 
 </details>
@@ -243,22 +243,22 @@ Whether the title is valid according to the [MediaWiki rules](https://www.mediaw
 
 ```js
 // valid
-assert.ok(!Parser.normalizeTitle('').valid);
-assert.ok(!Parser.normalizeTitle('#a').valid);
-assert.ok(!Parser.normalizeTitle('<').valid);
-assert.ok(!Parser.normalizeTitle('&#60;').valid);
-assert.ok(!Parser.normalizeTitle('%3c').valid);
-assert.ok(Parser.normalizeTitle('a#a<').valid);
-assert.ok(!Parser.normalizeTitle('&amp;nbsp;').valid);
-assert.ok(!Parser.normalizeTitle('&#x25;25').valid);
-assert.ok(!Parser.normalizeTitle('::a').valid);
-assert.ok(Parser.normalizeTitle(':a').valid);
-assert.ok(!Parser.normalizeTitle('./a').valid);
-assert.ok(!Parser.normalizeTitle('a/..').valid);
-assert.ok(Parser.normalizeTitle('../a').valid);
-assert.ok(!Parser.normalizeTitle('<nowiki/>a').valid);
-assert.ok(Parser.normalizeTitle('{{a}}').valid);
-assert.ok(!Parser.normalizeTitle('{{!}}').valid);
+assert.ok(!Parser.normalizeTitle("").valid);
+assert.ok(!Parser.normalizeTitle("#a").valid);
+assert.ok(!Parser.normalizeTitle("<").valid);
+assert.ok(!Parser.normalizeTitle("&#60;").valid);
+assert.ok(!Parser.normalizeTitle("%3c").valid);
+assert.ok(Parser.normalizeTitle("a#a<").valid);
+assert.ok(!Parser.normalizeTitle("&amp;nbsp;").valid);
+assert.ok(!Parser.normalizeTitle("&#x25;25").valid);
+assert.ok(!Parser.normalizeTitle("::a").valid);
+assert.ok(Parser.normalizeTitle(":a").valid);
+assert.ok(!Parser.normalizeTitle("./a").valid);
+assert.ok(!Parser.normalizeTitle("a/..").valid);
+assert.ok(Parser.normalizeTitle("../a").valid);
+assert.ok(!Parser.normalizeTitle("<nowiki/>a").valid);
+assert.ok(Parser.normalizeTitle("{{a}}").valid);
+assert.ok(!Parser.normalizeTitle("{{!}}").valid);
 ```
 
 </details>
@@ -275,12 +275,12 @@ Perform unidirectional conversion. This will modify the [`main`](#main) property
 ```js
 // autoConvert (main)
 var title;
-Parser.conversionTable.set('頁', '页');
-Parser.conversionTable.set('首頁', 'Main page');
-Parser.conversionTable.set('首', 'Head');
-title = Parser.normalizeTitle('首頁');
+Parser.conversionTable.set("頁", "页");
+Parser.conversionTable.set("首頁", "Main page");
+Parser.conversionTable.set("首", "Head");
+title = Parser.normalizeTitle("首頁");
 title.autoConvert();
-assert.strictEqual(title.main, 'Main page');
+assert.strictEqual(title.main, "Main page");
 ```
 
 </details>
@@ -299,22 +299,22 @@ Get the URL of the file.
 
 ```js
 // getFileUrl (main)
-var title = Parser.normalizeTitle('File:A.jpg');
+var title = Parser.normalizeTitle("File:A.jpg");
 assert.strictEqual(
 	title.getFileUrl(),
-	'/wiki/Special%3ARedirect%2Ffile%2FA.jpg',
+	"/wiki/Special%3ARedirect%2Ffile%2FA.jpg",
 );
 assert.strictEqual(
 	title.getFileUrl(100),
-	'/wiki/Special%3ARedirect%2Ffile%2FA.jpg?width=100',
+	"/wiki/Special%3ARedirect%2Ffile%2FA.jpg?width=100",
 );
 assert.strictEqual(
 	title.getFileUrl(false, 100),
-	'/wiki/Special%3ARedirect%2Ffile%2FA.jpg?width=10000&height=100',
+	"/wiki/Special%3ARedirect%2Ffile%2FA.jpg?width=10000&height=100",
 );
 assert.strictEqual(
 	title.getFileUrl(100, 100),
-	'/wiki/Special%3ARedirect%2Ffile%2FA.jpg?width=100&height=100',
+	"/wiki/Special%3ARedirect%2Ffile%2FA.jpg?width=100&height=100",
 );
 ```
 
@@ -333,15 +333,15 @@ Check if the title is a redirection and get the target title.
 ```js
 // getRedirection (main)
 var title;
-Parser.redirects.set('File:A', 'File:B');
-title = Parser.normalizeTitle('media:a');
-assert.deepStrictEqual(title.getRedirection(), [true, 'Media:B']);
-Parser.conversionTable.set('漢', '汉');
-Parser.redirects.set('汉', 'Chinese#Chinese');
-title = Parser.normalizeTitle('漢');
-assert.deepStrictEqual(title.getRedirection(), [true, 'Chinese']);
-title = Parser.normalizeTitle('c');
-assert.deepStrictEqual(title.getRedirection(), [false, 'C']);
+Parser.redirects.set("File:A", "File:B");
+title = Parser.normalizeTitle("media:a");
+assert.deepStrictEqual(title.getRedirection(), [true, "Media:B"]);
+Parser.conversionTable.set("漢", "汉");
+Parser.redirects.set("汉", "Chinese#Chinese");
+title = Parser.normalizeTitle("漢");
+assert.deepStrictEqual(title.getRedirection(), [true, "Chinese"]);
+title = Parser.normalizeTitle("c");
+assert.deepStrictEqual(title.getRedirection(), [false, "C"]);
 ```
 
 </details>
@@ -359,29 +359,29 @@ Get the URL of the title.
 ```js
 // getUrl
 var title;
-Parser.config.articlePath = '/wiki/$1';
-title = Parser.normalizeTitle('?/a#b');
-assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
-Parser.config.articlePath = '/wiki/';
-title = Parser.normalizeTitle('?/a#b');
-assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
-Parser.config.articlePath = '/wiki';
-title = Parser.normalizeTitle('?/a#b');
-assert.strictEqual(title.getUrl(), '/wiki/%3F%2Fa#b');
-title = Parser.normalizeTitle('x');
-assert.strictEqual(title.getUrl(), '/wiki/X');
-title = Parser.normalizeTitle('#<');
-assert.strictEqual(title.getUrl(), '#%3C');
-title = Parser.normalizeTitle('');
-assert.strictEqual(title.getUrl(), '');
+Parser.config.articlePath = "/wiki/$1";
+title = Parser.normalizeTitle("?/a#b");
+assert.strictEqual(title.getUrl(), "/wiki/%3F%2Fa#b");
+Parser.config.articlePath = "/wiki/";
+title = Parser.normalizeTitle("?/a#b");
+assert.strictEqual(title.getUrl(), "/wiki/%3F%2Fa#b");
+Parser.config.articlePath = "/wiki";
+title = Parser.normalizeTitle("?/a#b");
+assert.strictEqual(title.getUrl(), "/wiki/%3F%2Fa#b");
+title = Parser.normalizeTitle("x");
+assert.strictEqual(title.getUrl(), "/wiki/X");
+title = Parser.normalizeTitle("#<");
+assert.strictEqual(title.getUrl(), "#%3C");
+title = Parser.normalizeTitle("");
+assert.strictEqual(title.getUrl(), "");
 ```
 
 ```js
 // getUrl (main)
 var title;
-Parser.redirects.set('C', 'D#C');
-title = Parser.normalizeTitle('C');
-assert.strictEqual(title.getUrl(), '/wiki/D#C');
+Parser.redirects.set("C", "D#C");
+title = Parser.normalizeTitle("C");
+assert.strictEqual(title.getUrl(), "/wiki/D#C");
 ```
 
 </details>
@@ -399,14 +399,14 @@ Check if the title is a redirection.
 ```js
 // isRedirect (main)
 var title;
-Parser.redirects.set('File:A', 'File:B');
-title = Parser.normalizeTitle('media:a');
+Parser.redirects.set("File:A", "File:B");
+title = Parser.normalizeTitle("media:a");
 assert.strictEqual(title.isRedirect(), true);
-Parser.conversionTable.set('漢', '汉');
-Parser.redirects.set('汉', 'Chinese#Chinese');
-title = Parser.normalizeTitle('漢');
+Parser.conversionTable.set("漢", "汉");
+Parser.redirects.set("汉", "Chinese#Chinese");
+title = Parser.normalizeTitle("漢");
 assert.strictEqual(title.isRedirect(), true);
-title = Parser.normalizeTitle('c');
+title = Parser.normalizeTitle("c");
 assert.strictEqual(title.isRedirect(), false);
 ```
 
@@ -424,9 +424,9 @@ Whether it is a talk page.
 
 ```js
 // isTalkPage (main)
-var title = Parser.normalizeTitle('file talk:a.jpg');
+var title = Parser.normalizeTitle("file talk:a.jpg");
 assert.ok(title.isTalkPage());
-title = Parser.normalizeTitle('file:a.jpg');
+title = Parser.normalizeTitle("file:a.jpg");
 assert.ok(!title.isTalkPage());
 ```
 
@@ -444,11 +444,11 @@ Switch to the base page.
 
 ```js
 // toBasePage (main)
-var title = Parser.normalizeTitle('A/AA/AAA');
-assert.equal(title.toBasePage(), 'A/AA');
-assert.equal(title, 'A/AA');
-assert.equal(title.toBasePage(), 'A');
-assert.equal(title, 'A');
+var title = Parser.normalizeTitle("A/AA/AAA");
+assert.equal(title.toBasePage(), "A/AA");
+assert.equal(title, "A/AA");
+assert.equal(title.toBasePage(), "A");
+assert.equal(title, "A");
 ```
 
 </details>
@@ -465,9 +465,9 @@ Switch to the root page.
 
 ```js
 // toRootPage (main)
-var title = Parser.normalizeTitle('A/AA/AAA');
-assert.equal(title.toRootPage(), 'A');
-assert.equal(title, 'A');
+var title = Parser.normalizeTitle("A/AA/AAA");
+assert.equal(title.toRootPage(), "A");
+assert.equal(title, "A");
 ```
 
 </details>
@@ -484,9 +484,9 @@ Switch to the subject page.
 
 ```js
 // toSubjectPage (main)
-var title = Parser.normalizeTitle('file talk:a.jpg');
-assert.equal(title.toSubjectPage(), 'File:A.jpg');
-assert.equal(title, 'File:A.jpg');
+var title = Parser.normalizeTitle("file talk:a.jpg");
+assert.equal(title.toSubjectPage(), "File:A.jpg");
+assert.equal(title, "File:A.jpg");
 ```
 
 </details>
@@ -503,9 +503,9 @@ Switch to the talk page.
 
 ```js
 // toTalkPage (main)
-var title = Parser.normalizeTitle('file:a.jpg');
-assert.equal(title.toTalkPage(), 'File_talk:A.jpg');
-assert.equal(title, 'File_talk:A.jpg');
+var title = Parser.normalizeTitle("file:a.jpg");
+assert.equal(title.toTalkPage(), "File_talk:A.jpg");
+assert.equal(title, "File_talk:A.jpg");
 ```
 
 </details>

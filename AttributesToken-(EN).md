@@ -50,13 +50,13 @@ Attribute object.
 
 ```js
 // attributes (main)
-var attrs = Parser.parse('<poem COMPACT id="a/>').querySelector('ext-attrs');
+var attrs = Parser.parse('<poem COMPACT id="a/>').querySelector("ext-attrs");
 assert.equal(attrs, ' COMPACT id="a');
 assert.deepStrictEqual(attrs.attributes, {
 	compact: true,
-	id: 'a',
+	id: "a",
 });
-attrs.attributes = {title: 'b'};
+attrs.attributes = {title: "b"};
 assert.equal(attrs, ' title="b"');
 ```
 
@@ -72,12 +72,12 @@ The `class` attribute as a Set, read-only.
 
 ```js
 // classList (main)
-var attrs = Parser.parse('{|class="a  b"\n|}').querySelector('table-attrs');
+var attrs = Parser.parse('{|class="a  b"\n|}').querySelector("table-attrs");
 assert.equal(attrs, 'class="a  b"');
-assert.deepStrictEqual(attrs.classList, new Set(['a', 'b']));
-attrs.classList.add('c');
+assert.deepStrictEqual(attrs.classList, new Set(["a", "b"]));
+attrs.classList.add("c");
 assert.equal(attrs, 'class="a b c"');
-attrs.classList.delete('a');
+attrs.classList.delete("a");
 assert.equal(attrs, 'class="b c"');
 attrs.classList.clear();
 assert.equal(attrs, 'class=""');
@@ -95,15 +95,15 @@ The `class` attribute as a string.
 
 ```js
 // className (main)
-var attrs = Parser.parse('<p class>').querySelector('html-attrs');
-assert.equal(attrs, ' class');
-assert.strictEqual(attrs.className, '');
-attrs.className = 'a  b';
+var attrs = Parser.parse("<p class>").querySelector("html-attrs");
+assert.equal(attrs, " class");
+assert.strictEqual(attrs.className, "");
+attrs.className = "a  b";
 assert.equal(attrs, ' class="a  b"');
-assert.strictEqual(attrs.className, 'a  b');
-attrs.className = '';
-assert.equal(attrs, ' ');
-assert.strictEqual(attrs.className, '');
+assert.strictEqual(attrs.className, "a  b");
+attrs.className = "";
+assert.equal(attrs, " ");
+assert.strictEqual(attrs.className, "");
 ```
 
 </details>
@@ -118,15 +118,15 @@ The `id` attribute.
 
 ```js
 // id (main)
-var attrs = Parser.parse('<p id=a>').querySelector('html-attrs');
-assert.equal(attrs, ' id=a');
-assert.strictEqual(attrs.id, 'a');
-attrs.id = 'b';
+var attrs = Parser.parse("<p id=a>").querySelector("html-attrs");
+assert.equal(attrs, " id=a");
+assert.strictEqual(attrs.id, "a");
+attrs.id = "b";
 assert.equal(attrs, ' id="b"');
-assert.strictEqual(attrs.id, 'b');
-attrs.id = '';
-assert.equal(attrs, ' ');
-assert.strictEqual(attrs.id, '');
+assert.strictEqual(attrs.id, "b");
+attrs.id = "";
+assert.equal(attrs, " ");
+assert.strictEqual(attrs.id, "");
 ```
 
 </details>
@@ -141,11 +141,11 @@ The name of the tag in lowercase, read-only.
 
 ```js
 // name
-var extAttrs = Parser.parse('<REF/>').querySelector('ext-attrs'),
-	tableAttrs = Parser.parse('{|\n!').querySelector('td')
-		.querySelector('table-attrs');
-assert.strictEqual(extAttrs.name, 'ref');
-assert.strictEqual(tableAttrs.name, 'th');
+var extAttrs = Parser.parse("<REF/>").querySelector("ext-attrs"),
+	tableAttrs = Parser.parse("{|\n!").querySelector("td")
+		.querySelector("table-attrs");
+assert.strictEqual(extAttrs.name, "ref");
+assert.strictEqual(tableAttrs.name, "th");
 ```
 
 </details>
@@ -161,13 +161,13 @@ Whether the attributes contain invalid characters.
 ```js
 // sanitized (main)
 var root = Parser.parse('{|id=a | class=b\n!! title="c"|\n|}'),
-	tableAttrs = root.querySelector('table>table-attrs'),
-	thAttrs = root.querySelector('td>table-attrs');
-assert.equal(tableAttrs, 'id=a | class=b');
+	tableAttrs = root.querySelector("table>table-attrs"),
+	thAttrs = root.querySelector("td>table-attrs");
+assert.equal(tableAttrs, "id=a | class=b");
 assert.equal(thAttrs, '! title="c"');
 assert.ok(!tableAttrs.sanitized);
 tableAttrs.sanitized = true;
-assert.equal(tableAttrs, 'id=a class=b');
+assert.equal(tableAttrs, "id=a class=b");
 assert.ok(!thAttrs.sanitized);
 thAttrs.sanitized = true;
 assert.equal(thAttrs, 'title="c"');
@@ -185,17 +185,17 @@ Type of the token.
 
 ```js
 // type
-var attr = Parser.parse('<poem compact/>').querySelector('ext-attrs');
-assert.equal(attr, ' compact');
-assert.strictEqual(attr.type, 'ext-attrs');
+var attr = Parser.parse("<poem compact/>").querySelector("ext-attrs");
+assert.equal(attr, " compact");
+assert.strictEqual(attr.type, "ext-attrs");
 
-attr = Parser.parse('<br id=a/>').querySelector('html-attrs');
-assert.equal(attr, ' id=a');
-assert.strictEqual(attr.type, 'html-attrs');
+attr = Parser.parse("<br id=a/>").querySelector("html-attrs");
+assert.equal(attr, " id=a");
+assert.strictEqual(attr.type, "html-attrs");
 
-attr = Parser.parse('{|class="wikitable"').querySelector('table-attrs');
+attr = Parser.parse('{|class="wikitable"').querySelector("table-attrs");
 assert.equal(attr, 'class="wikitable"');
-assert.strictEqual(attr.type, 'table-attrs');
+assert.strictEqual(attr.type, "table-attrs");
 ```
 
 </details>
@@ -212,11 +212,11 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var [ext, html, table] = Parser.parse('<ref name=a/><p id=b>\n{|id=c\n|}')
-	.querySelectorAll('ext-attrs, html-attrs, table-attrs');
-assert.equal(ext, ' name=a');
-assert.equal(html, ' id=b');
-assert.equal(table, 'id=c');
+var [ext, html, table] = Parser.parse("<ref name=a/><p id=b>\n{|id=c\n|}")
+	.querySelectorAll("ext-attrs, html-attrs, table-attrs");
+assert.equal(ext, " name=a");
+assert.equal(html, " id=b");
+assert.equal(table, "id=c");
 assert.deepStrictEqual(ext.cloneNode(), ext);
 assert.deepStrictEqual(html.cloneNode(), html);
 assert.deepStrictEqual(table.cloneNode(), table);
@@ -238,26 +238,26 @@ Get the value of a style property.
 
 ```js
 // css (main)
-var attrs = Parser.parse('<p style=margin:auto;margin:0;>')
-	.querySelector('html-attrs');
-assert.equal(attrs, ' style=margin:auto;margin:0;');
-assert.strictEqual(attrs.css('margin'), '0');
-attrs.css('margin', '0 0');
+var attrs = Parser.parse("<p style=margin:auto;margin:0;>")
+	.querySelector("html-attrs");
+assert.equal(attrs, " style=margin:auto;margin:0;");
+assert.strictEqual(attrs.css("margin"), "0");
+attrs.css("margin", "0 0");
 assert.equal(attrs, ' style="margin:auto;margin:0 0;"');
-attrs.css('margin', '');
+attrs.css("margin", "");
 assert.equal(attrs, ' style=""');
-attrs.css('padding', '0');
+attrs.css("padding", "0");
 assert.equal(attrs, ' style="padding: 0"');
-attrs.css('left', 0);
+attrs.css("left", 0);
 assert.equal(attrs, ' style="padding: 0; left: 0"');
-attrs.css('right', '');
+attrs.css("right", "");
 assert.equal(attrs, ' style="padding: 0; left: 0"');
-attrs.css('padding', '');
+attrs.css("padding", "");
 assert.equal(attrs, ' style="left: 0"');
 
-attrs = Parser.parse('<poem/>').querySelector('ext-attrs');
-assert.equal(attrs, '');
-attrs.css('left', 0);
+attrs = Parser.parse("<poem/>").querySelector("ext-attrs");
+assert.equal(attrs, "");
+attrs.css("left", 0);
 assert.equal(attrs, ' style="left: 0"');
 ```
 
@@ -275,11 +275,11 @@ Get the value of the specified attribute.
 ```js
 // getAttr
 var attrs = Parser.parse('<poem id="a" ID = b compact/>')
-	.querySelector('ext-attrs');
+	.querySelector("ext-attrs");
 assert.equal(attrs, ' id="a" ID = b compact');
-assert.strictEqual(attrs.getAttr('id'), 'b');
-assert.strictEqual(attrs.getAttr('COMPACT'), true);
-assert.strictEqual(attrs.getAttr('title'), undefined);
+assert.strictEqual(attrs.getAttr("id"), "b");
+assert.strictEqual(attrs.getAttr("COMPACT"), true);
+assert.strictEqual(attrs.getAttr("title"), undefined);
 ```
 
 </details>
@@ -294,10 +294,10 @@ Get all attribute names.
 
 ```js
 // getAttrNames (main)
-var attrs = Parser.parse('<poem id=a id=b COMPACT/>')
-	.querySelector('ext-attrs');
-assert.equal(attrs, ' id=a id=b COMPACT');
-assert.deepStrictEqual(attrs.getAttrNames(), new Set(['id', 'compact']));
+var attrs = Parser.parse("<poem id=a id=b COMPACT/>")
+	.querySelector("ext-attrs");
+assert.equal(attrs, " id=a id=b COMPACT");
+assert.deepStrictEqual(attrs.getAttrNames(), new Set(["id", "compact"]));
 ```
 
 </details>
@@ -312,10 +312,10 @@ Get all attributes.
 
 ```js
 // getAttrs (main)
-var attrs = Parser.parse('<poem id=a COMPACT/>').querySelector('ext-attrs');
-assert.equal(attrs, ' id=a COMPACT');
+var attrs = Parser.parse("<poem id=a COMPACT/>").querySelector("ext-attrs");
+assert.equal(attrs, " id=a COMPACT");
 assert.deepStrictEqual(attrs.getAttrs(), {
-	id: 'a',
+	id: "a",
 	compact: true,
 });
 ```
@@ -333,12 +333,12 @@ The last AttributeToken with the specified attribute name.
 
 ```js
 // getAttrToken
-var attrs = Parser.parse('<p id=a ID = b>').querySelector('html-attrs'),
-	[, attr] = attrs.querySelectorAll('html-attr');
-assert.equal(attrs, ' id=a ID = b');
-assert.equal(attr, 'ID = b');
-assert.deepStrictEqual(attrs.getAttrToken('id'), attr);
-assert.strictEqual(attrs.getAttrToken('title'), undefined);
+var attrs = Parser.parse("<p id=a ID = b>").querySelector("html-attrs"),
+	[, attr] = attrs.querySelectorAll("html-attr");
+assert.equal(attrs, " id=a ID = b");
+assert.equal(attr, "ID = b");
+assert.deepStrictEqual(attrs.getAttrToken("id"), attr);
+assert.strictEqual(attrs.getAttrToken("title"), undefined);
 ```
 
 </details>
@@ -354,14 +354,14 @@ All AttributeTokens with the specified attribute name.
 
 ```js
 // getAttrTokens
-var attrs = Parser.parse('<poem id = a COMPACT/>').querySelector('ext-attrs'),
-	[id, compact] = attrs.querySelectorAll('ext-attr');
-assert.equal(attrs, ' id = a COMPACT');
-assert.equal(id, 'id = a');
-assert.equal(compact, 'COMPACT');
+var attrs = Parser.parse("<poem id = a COMPACT/>").querySelector("ext-attrs"),
+	[id, compact] = attrs.querySelectorAll("ext-attr");
+assert.equal(attrs, " id = a COMPACT");
+assert.equal(id, "id = a");
+assert.equal(compact, "COMPACT");
 assert.deepStrictEqual(attrs.getAttrTokens(), [id, compact]);
-assert.deepStrictEqual(attrs.getAttrTokens('ID'), [id]);
-assert.deepStrictEqual(attrs.getAttrTokens('compact'), [compact]);
+assert.deepStrictEqual(attrs.getAttrTokens("ID"), [id]);
+assert.deepStrictEqual(attrs.getAttrTokens("compact"), [compact]);
 ```
 
 </details>
@@ -377,11 +377,11 @@ Whether the tag has a certain attribute.
 
 ```js
 // hasAttr
-var attrs = Parser.parse('<poem id = a COMPACT/>').querySelector('ext-attrs');
-assert.equal(attrs, ' id = a COMPACT');
-assert.ok(attrs.hasAttr('ID'));
-assert.ok(attrs.hasAttr('compact'));
-assert.ok(!attrs.hasAttr('title'));
+var attrs = Parser.parse("<poem id = a COMPACT/>").querySelector("ext-attrs");
+assert.equal(attrs, " id = a COMPACT");
+assert.ok(attrs.hasAttr("ID"));
+assert.ok(attrs.hasAttr("compact"));
+assert.ok(!attrs.hasAttr("title"));
 ```
 
 </details>
@@ -396,13 +396,13 @@ Report potential grammar errors.
 
 ```js
 // lint
-var attrs = Parser.parse('</p id=a>').querySelector('html-attrs');
-assert.equal(attrs, ' id=a');
+var attrs = Parser.parse("</p id=a>").querySelector("html-attrs");
+assert.equal(attrs, " id=a");
 assert.deepStrictEqual(attrs.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'error',
-		message: 'attributes of a closing tag',
+		rule: "no-ignored",
+		severity: "error",
+		message: "attributes of a closing tag",
 		startLine: 0,
 		startCol: 3,
 		startIndex: 3,
@@ -411,26 +411,26 @@ assert.deepStrictEqual(attrs.lint(), [
 		endIndex: 8,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [3, 8],
-				text: '',
+				text: "",
 			},
 			{
-				desc: 'open',
+				desc: "open",
 				range: [1, 2],
-				text: '',
+				text: "",
 			},
 		],
 	},
 ]);
 
-attrs = Parser.parse('<p / >').querySelector('html-attrs');
-assert.equal(attrs, ' / ');
+attrs = Parser.parse("<p / >").querySelector("html-attrs");
+assert.equal(attrs, " / ");
 assert.deepStrictEqual(attrs.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'warning',
-		message: 'element containing an invalid attribute name',
+		rule: "no-ignored",
+		severity: "warning",
+		message: "element containing an invalid attribute name",
 		startLine: 0,
 		startCol: 2,
 		startIndex: 2,
@@ -439,22 +439,22 @@ assert.deepStrictEqual(attrs.lint(), [
 		endIndex: 5,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [2, 5],
-				text: ' ',
+				text: " ",
 			},
 		],
 	},
 ]);
 
 attrs = Parser.parse('<gallery mode mode="packed" MODE = packed/>')
-	.querySelector('ext-attrs');
+	.querySelector("ext-attrs");
 assert.equal(attrs, ' mode mode="packed" MODE = packed');
 assert.deepStrictEqual(attrs.lint(), [
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'duplicate mode attribute',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "duplicate mode attribute",
 		startLine: 0,
 		startCol: 9,
 		startIndex: 9,
@@ -462,15 +462,15 @@ assert.deepStrictEqual(attrs.lint(), [
 		endCol: 13,
 		endIndex: 13,
 		fix: {
-			desc: 'remove',
+			desc: "remove",
 			range: [9, 13],
-			text: '',
+			text: "",
 		},
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'duplicate mode attribute',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "duplicate mode attribute",
 		startLine: 0,
 		startCol: 14,
 		startIndex: 14,
@@ -479,16 +479,16 @@ assert.deepStrictEqual(attrs.lint(), [
 		endIndex: 27,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [14, 27],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'duplicate mode attribute',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "duplicate mode attribute",
 		startLine: 0,
 		startCol: 28,
 		startIndex: 28,
@@ -496,9 +496,9 @@ assert.deepStrictEqual(attrs.lint(), [
 		endCol: 41,
 		endIndex: 41,
 		fix: {
-			desc: 'remove',
+			desc: "remove",
 			range: [28, 41],
-			text: '',
+			text: "",
 		},
 	},
 ]);
@@ -516,10 +516,10 @@ Remove the specified attribute.
 
 ```js
 // removeAttr (main)
-var attrs = Parser.parse('<p id id=a>').querySelector('html-attrs');
-assert.equal(attrs, ' id id=a');
-attrs.removeAttr('id');
-assert.equal(attrs, '  ');
+var attrs = Parser.parse("<p id id=a>").querySelector("html-attrs");
+assert.equal(attrs, " id id=a");
+attrs.removeAttr("id");
+assert.equal(attrs, "  ");
 ```
 
 </details>
@@ -533,10 +533,10 @@ Remove invalid attributes.
 
 ```js
 // sanitize (main)
-var attrs = Parser.parse('<p / id=a | class=b >').querySelector('html-attrs');
-assert.equal(attrs, ' / id=a | class=b ');
+var attrs = Parser.parse("<p / id=a | class=b >").querySelector("html-attrs");
+assert.equal(attrs, " / id=a | class=b ");
 attrs.sanitize();
-assert.equal(attrs, ' id=a class=b ');
+assert.equal(attrs, " id=a class=b ");
 ```
 
 </details>
@@ -552,22 +552,22 @@ Set the specified attribute.
 
 ```js
 // setAttr (main)
-var attrs = Parser.parse('<poem id=a/>').querySelector('ext-attrs');
-assert.equal(attrs, ' id=a');
-attrs.setAttr('class', false);
-assert.equal(attrs, ' id=a');
-attrs.setAttr('id', 'b');
+var attrs = Parser.parse("<poem id=a/>").querySelector("ext-attrs");
+assert.equal(attrs, " id=a");
+attrs.setAttr("class", false);
+assert.equal(attrs, " id=a");
+attrs.setAttr("id", "b");
 assert.equal(attrs, ' id="b"');
-attrs.setAttr('TITLE', 'b');
+attrs.setAttr("TITLE", "b");
 assert.equal(attrs, ' id="b" title="b"');
-attrs.setAttr('compact', true);
+attrs.setAttr("compact", true);
 assert.equal(attrs, ' id="b" title="b" compact');
-attrs.setAttr({id: 'c', title: false});
+attrs.setAttr({id: "c", title: false});
 assert.equal(attrs, ' id="c"  compact');
 
-attrs = Parser.parse('{{template|<p>}}').querySelector('html-attrs');
-assert.equal(attrs, '');
-attrs.setAttr('id', 'a');
+attrs = Parser.parse("{{template|<p>}}").querySelector("html-attrs");
+assert.equal(attrs, "");
+attrs.setAttr("id", "a");
 assert.equal(attrs, ' id{{=}}"a"');
 ```
 
@@ -583,12 +583,12 @@ Toggle the specified attribute.
 
 ```js
 // toggleAttr (main)
-var attrs = Parser.parse('<poem/>').querySelector('ext-attrs');
-assert.equal(attrs, '');
-attrs.toggleAttr('compact');
-assert.equal(attrs, ' compact');
-attrs.toggleAttr('COMPACT');
-assert.equal(attrs, '');
+var attrs = Parser.parse("<poem/>").querySelector("ext-attrs");
+assert.equal(attrs, "");
+attrs.toggleAttr("compact");
+assert.equal(attrs, " compact");
+attrs.toggleAttr("COMPACT");
+assert.equal(attrs, "");
 ```
 
 </details>
@@ -605,8 +605,8 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var {firstChild: {firstChild}} = Parser.parse('<p / id=a\nID = b>');
-assert.equal(firstChild, ' / id=a\nID = b');
+var {firstChild: {firstChild}} = Parser.parse("<p / id=a\nID = b>");
+assert.equal(firstChild, " / id=a\nID = b");
 assert.strictEqual(firstChild.toHtml(), ' id="b"');
 ```
 

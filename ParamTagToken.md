@@ -34,9 +34,9 @@
 // name
 var {
 	firstChild: {lastChild},
-} = Parser.parse('<inputbox>type=create</inputbox>');
-assert.equal(lastChild, 'type=create');
-assert.strictEqual(lastChild.name, 'inputbox');
+} = Parser.parse("<inputbox>type=create</inputbox>");
+assert.equal(lastChild, "type=create");
+assert.strictEqual(lastChild.name, "inputbox");
 ```
 
 </details>
@@ -59,8 +59,8 @@ assert.strictEqual(lastChild.name, 'inputbox');
 // cloneNode (main)
 var {
 	firstChild: {lastChild},
-} = Parser.parse('<dynamicpagelist>category = A</dynamicpagelist>');
-assert.equal(lastChild, 'category = A');
+} = Parser.parse("<dynamicpagelist>category = A</dynamicpagelist>");
+assert.equal(lastChild, "category = A");
 assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 ```
 

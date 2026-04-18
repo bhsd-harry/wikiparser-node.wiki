@@ -12,7 +12,7 @@ You can make a table sortable in the content of a page. This example demonstrate
 ```ts
 // Making a table sortable (main)
 // The content of a page containing a table
-import type {TableToken} from 'wikiparser-node';
+import type {TableToken} from "wikiparser-node";
 const content = `{| class="wikitable"
 ! Word
 |-
@@ -21,9 +21,9 @@ const content = `{| class="wikitable"
 | Bar
 |}`,
 	root = Parser.parse(content),
-	table = root.querySelector<TableToken>('table');
+	table = root.querySelector<TableToken>("table");
 if (table) {
-	table.classList.add('sortable');
+	table.classList.add("sortable");
 }
 assert.equal(
 	root,
@@ -49,7 +49,7 @@ You can add a row to a table in the content of a page. This example demonstrates
 ```ts
 // Adding a row to a table (main)
 // The content of a page containing a table
-import type {TableToken} from 'wikiparser-node';
+import type {TableToken} from "wikiparser-node";
 const content = `{|
 ! Rank !! Word
 |-
@@ -58,13 +58,13 @@ const content = `{|
 | 2 | Bar
 |}`,
 	root = Parser.parse(content),
-	table = root.querySelector<TableToken>('table'),
+	table = root.querySelector<TableToken>("table"),
 	rowCount = table?.getRowCount();
 if (table) {
 	// Insert an empty row at the end of the table
-	table.insertTableRow(rowCount, undefined, '');
-	table.getNthCell({row: rowCount, column: 0}).innerText = '3';
-	table.getNthCell({row: rowCount, column: 1}).innerText = 'Baz';
+	table.insertTableRow(rowCount, undefined, "");
+	table.getNthCell({row: rowCount, column: 0}).innerText = "3";
+	table.getNthCell({row: rowCount, column: 1}).innerText = "Baz";
 }
 assert.equal(
 	root,

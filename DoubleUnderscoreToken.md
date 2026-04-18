@@ -26,9 +26,9 @@
 
 ```js
 // name
-var {firstChild} = Parser.parse('__NOTOC__');
-assert.equal(firstChild, '__NOTOC__');
-assert.strictEqual(firstChild.name, 'notoc');
+var {firstChild} = Parser.parse("__NOTOC__");
+assert.equal(firstChild, "__NOTOC__");
+assert.strictEqual(firstChild.name, "notoc");
 ```
 
 </details>
@@ -45,8 +45,8 @@ assert.strictEqual(firstChild.name, 'notoc');
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('__NOTOC__');
-assert.equal(firstChild, '__NOTOC__');
+var {firstChild} = Parser.parse("__NOTOC__");
+assert.equal(firstChild, "__NOTOC__");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 

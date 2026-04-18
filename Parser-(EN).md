@@ -75,10 +75,10 @@ For MediaWiki sites with [Extension:CodeMirror](https://mediawiki.org/wiki/Exten
 // config (Node.js)
 var config;
 // Use the default configuration of Chinese Wikipedia
-Parser.config = 'zhwiki';
+Parser.config = "zhwiki";
 config = Parser.getConfig();
 // Equivalent to the above using relative paths
-Parser.config = './config/zhwiki';
+Parser.config = "./config/zhwiki";
 assert.deepStrictEqual(Parser.getConfig(), config);
 ```
 
@@ -96,9 +96,9 @@ Additional paths to search for parsing configurations. The default value is an e
 
 ```js
 // configPaths (Node.js)
-Parser.configPaths.push('config');
-Parser.config = './enwiki';
-assert.strictEqual(Parser.getConfig().articlePath, '/wiki/$1');
+Parser.configPaths.push("config");
+Parser.config = "./enwiki";
+assert.strictEqual(Parser.getConfig().articlePath, "/wiki/$1");
 ```
 
 </details>
@@ -113,8 +113,8 @@ Used to define unidirectional [language variant conversion](https://zh.wikipedia
 
 ```js
 // conversionTable (main)
-Parser.conversionTable.set('頁', '页');
-assert.strictEqual(Parser.normalizeTitle('首頁').title, '首页');
+Parser.conversionTable.set("頁", "页");
+assert.strictEqual(Parser.normalizeTitle("首頁").title, "首页");
 ```
 
 </details>
@@ -140,15 +140,15 @@ The absolute path or relative path to the language file used to specify the lint
 ```js
 // i18n (Node.js)
 var message;
-Parser.i18n = 'zh-hans';
-[{message}] = Parser.parse('<!--').lint();
-assert.strictEqual(message, '未闭合的HTML注释');
-Parser.i18n = './i18n/zh-hans'; // Equivalent to the above using relative paths
-[{message}] = Parser.parse('<!--').lint();
-assert.strictEqual(message, '未闭合的HTML注释');
-Parser.i18n = {'unclosed-comment': 'unclosed HTML comment'};
-[{message}] = Parser.parse('<!--').lint();
-assert.strictEqual(message, 'unclosed HTML comment');
+Parser.i18n = "zh-hans";
+[{message}] = Parser.parse("<!--").lint();
+assert.strictEqual(message, "未闭合的HTML注释");
+Parser.i18n = "./i18n/zh-hans"; // Equivalent to the above using relative paths
+[{message}] = Parser.parse("<!--").lint();
+assert.strictEqual(message, "未闭合的HTML注释");
+Parser.i18n = {"unclosed-comment": "unclosed HTML comment"};
+[{message}] = Parser.parse("<!--").lint();
+assert.strictEqual(message, "unclosed HTML comment");
 ```
 
 </details>
@@ -176,10 +176,10 @@ Used to define [redirects](https://www.mediawiki.org/wiki/Help:Redirects). Note 
 ```js
 // redirects (main)
 var title;
-Parser.redirects.set('main_page', 'project : 首页#EN');
-title = Parser.normalizeTitle('main page');
-assert.strictEqual(title.title, 'Project:首页');
-assert.equal(title, 'Project:首页#EN');
+Parser.redirects.set("main_page", "project : 首页#EN");
+title = Parser.normalizeTitle("main page");
+assert.strictEqual(title.title, "Project:首页");
+assert.equal(title, "Project:首页#EN");
 ```
 
 </details>
@@ -199,47 +199,47 @@ All linting rules.
 assert.deepStrictEqual(
 	Parser.rules,
 	[
-		'arg-in-ext',
-		'blank-alt',
-		'bold-header',
-		'format-leakage',
-		'fostered-content',
-		'h1',
-		'illegal-attr',
-		'insecure-style',
-		'invalid-gallery',
-		'invalid-imagemap',
-		'invalid-invoke',
-		'invalid-isbn',
-		'invalid-json',
-		'invalid-url',
-		'lonely-apos',
-		'lonely-bracket',
-		'lonely-http',
-		'nested-link',
-		'no-arg',
-		'no-duplicate',
-		'no-ignored',
-		'obsolete-attr',
-		'obsolete-tag',
-		'parsing-order',
-		'pipe-like',
-		'syntax-like',
-		'table-layout',
-		'tag-like',
-		'unbalanced-header',
-		'unclosed-comment',
-		'unclosed-quote',
-		'unclosed-table',
-		'unescaped',
-		'unknown-page',
-		'unmatched-tag',
-		'unterminated-url',
-		'url-encoding',
-		'var-anchor',
-		'void-ext',
-		'invalid-css',
-		'invalid-math',
+		"arg-in-ext",
+		"blank-alt",
+		"bold-header",
+		"format-leakage",
+		"fostered-content",
+		"h1",
+		"illegal-attr",
+		"insecure-style",
+		"invalid-gallery",
+		"invalid-imagemap",
+		"invalid-invoke",
+		"invalid-isbn",
+		"invalid-json",
+		"invalid-url",
+		"lonely-apos",
+		"lonely-bracket",
+		"lonely-http",
+		"nested-link",
+		"no-arg",
+		"no-duplicate",
+		"no-ignored",
+		"obsolete-attr",
+		"obsolete-tag",
+		"parsing-order",
+		"pipe-like",
+		"syntax-like",
+		"table-layout",
+		"tag-like",
+		"unbalanced-header",
+		"unclosed-comment",
+		"unclosed-quote",
+		"unclosed-table",
+		"unescaped",
+		"unknown-page",
+		"unmatched-tag",
+		"unterminated-url",
+		"url-encoding",
+		"var-anchor",
+		"void-ext",
+		"invalid-css",
+		"invalid-math",
 	],
 );
 ```
@@ -270,8 +270,8 @@ Instead of [`Parser.templateDir`](#templatedir), the templates can also be manua
 
 ```js
 // templates (main)
-Parser.templates.set('template:a', '1');
-assert.equal(Parser.parse('{{a}}').expand(), '1');
+Parser.templates.set("template:a", "1");
+assert.equal(Parser.parse("{{a}}").expand(), "1");
 ```
 
 </details>
@@ -314,15 +314,15 @@ Call a parser function.
 
 ```js
 // callParserFunction (main)
-assert.strictEqual(Parser.callParserFunction('articlepath'), '/wiki/$1');
-assert.strictEqual(Parser.callParserFunction('lcfirst', 'HELLO'), 'hELLO');
-assert.strictEqual(Parser.callParserFunction('ns', ['3']), 'User talk');
+assert.strictEqual(Parser.callParserFunction("articlepath"), "/wiki/$1");
+assert.strictEqual(Parser.callParserFunction("lcfirst", "HELLO"), "hELLO");
+assert.strictEqual(Parser.callParserFunction("ns", ["3"]), "User talk");
 assert.strictEqual(
-	Parser.callParserFunction('localurl', {1: 'Hello World', action: 'edit'}),
-	'/wiki/Hello_World?action=edit',
+	Parser.callParserFunction("localurl", {1: "Hello World", action: "edit"}),
+	"/wiki/Hello_World?action=edit",
 );
-Parser.setFunctionHook('invoke', () => 'LuaModule');
-assert.strictEqual(Parser.callParserFunction('invoke'), 'LuaModule');
+Parser.setFunctionHook("invoke", () => "LuaModule");
+assert.strictEqual(Parser.callParserFunction("invoke"), "LuaModule");
 ```
 
 </details>
@@ -354,7 +354,7 @@ Create a language service task. Note that calling this method will automatically
 Fetch the parsing configurations for the specified MediaWiki site with [Extension:CodeMirror](https://mediawiki.org/wiki/Extension:CodeMirror) installed.
 
 ```javascript
-Parser.fetchConfig('frwiki', 'https://fr.wikipedia.org/w/', 'user@example.net');
+Parser.fetchConfig("frwiki", "https://fr.wikipedia.org/w/", "user@example.net");
 ```
 
 </details>
@@ -383,12 +383,12 @@ Get the nickname and hostname of a WMF site.
 ```js
 // getWMFSite (Node.js)
 assert.deepStrictEqual(
-	Parser.getWMFSite('https://en.wikipedia.org/w/'),
-	['enwiki', 'https://en.wikipedia.org'],
+	Parser.getWMFSite("https://en.wikipedia.org/w/"),
+	["enwiki", "https://en.wikipedia.org"],
 );
 assert.deepStrictEqual(
-	Parser.getWMFSite('https://zh.wiktionary.org/w/'),
-	['zhwiktionary', 'https://zh.wiktionary.org'],
+	Parser.getWMFSite("https://zh.wiktionary.org/w/"),
+	["zhwiktionary", "https://zh.wiktionary.org"],
 );
 ```
 
@@ -406,12 +406,12 @@ Determine whether it is an [interwiki link](https://www.mediawiki.org/wiki/Manua
 ```js
 // isInterwiki (main)
 Parser.getConfig();
-Parser.config.interwiki = ['mw'];
+Parser.config.interwiki = ["mw"];
 assert.deepStrictEqual(
-	Parser.isInterwiki('mw :Main_Page'),
-	Object.assign(['mw :', 'mw'], {
+	Parser.isInterwiki("mw :Main_Page"),
+	Object.assign(["mw :", "mw"], {
 		index: 0,
-		input: 'mw :Main Page',
+		input: "mw :Main Page",
 		groups: undefined,
 		indices: Object.assign([[0, 4], [0, 2]], {groups: undefined}),
 	}),
@@ -447,10 +447,10 @@ Normalize the page title. Note that when using the default parsing configuration
 
 ```js
 // normalizeTitle
-var title = Parser.normalizeTitle('lang#參考資料', 10);
-assert.strictEqual(title.title, 'Template:Lang');
-assert.strictEqual(title.fragment, '參考資料');
-title = Parser.normalizeTitle('File:<');
+var title = Parser.normalizeTitle("lang#參考資料", 10);
+assert.strictEqual(title.title, "Template:Lang");
+assert.strictEqual(title.fragment, "參考資料");
+title = Parser.normalizeTitle("File:<");
 assert.ok(!title.valid);
 ```
 
@@ -458,9 +458,9 @@ assert.ok(!title.valid);
 // normalizeTitle (main)
 var title;
 Parser.getConfig();
-Parser.config.interwiki = ['zhwp'];
-title = Parser.normalizeTitle('zhwp : 模板 : lang#參考資料');
-assert.equal(title, 'zhwp:Template:Lang#參考資料');
+Parser.config.interwiki = ["zhwp"];
+title = Parser.normalizeTitle("zhwp : 模板 : lang#參考資料");
+assert.equal(title, "zhwp:Template:Lang#參考資料");
 ```
 
 </details>
@@ -479,28 +479,28 @@ Parse Wikitext. Note that the list elements (`ul`, `ol`, `dl`) will not be fully
 
 ```js
 // parse
-var wikitext = '<includeonly>i</includeonly><noinclude>n</noinclude>';
-assert.strictEqual(Parser.parse(wikitext).text(), 'n');
-assert.strictEqual(Parser.parse(wikitext, true).text(), 'i');
-wikitext = '{{a}} [[b]] ';
-assert.equal(Parser.parse(wikitext, false, 'template').lastChild, ' [[b]] ');
+var wikitext = "<includeonly>i</includeonly><noinclude>n</noinclude>";
+assert.strictEqual(Parser.parse(wikitext).text(), "n");
+assert.strictEqual(Parser.parse(wikitext, true).text(), "i");
+wikitext = "{{a}} [[b]] ";
+assert.equal(Parser.parse(wikitext, false, "template").lastChild, " [[b]] ");
 // When there is an unknown stage, the text will be parsed to the last stage
-assert.equal(Parser.parse(wikitext, false, ['ext', 'unknown']).lastChild, ' ');
+assert.equal(Parser.parse(wikitext, false, ["ext", "unknown"]).lastChild, " ");
 ```
 
 By default, the content of a list item will not be [grouped into a single `list-range` token](./Token-%28EN%29#buildlists). However, this behavior can be changed by setting the maximum stage of parsing to `Infinity` or `'list-range'`.
 
 ```js
 // parse (main)
-var wikitext = '*a';
-assert.strictEqual(Parser.parse(wikitext).lastChild.type, 'text');
+var wikitext = "*a";
+assert.strictEqual(Parser.parse(wikitext).lastChild.type, "text");
 assert.strictEqual(
 	Parser.parse(wikitext, false, Infinity).lastChild.type,
-	'list-range',
+	"list-range",
 );
 assert.strictEqual(
-	Parser.parse(wikitext, false, 'list-range').lastChild.type,
-	'list-range',
+	Parser.parse(wikitext, false, "list-range").lastChild.type,
+	"list-range",
 );
 ```
 
@@ -522,7 +522,7 @@ Output in HTML format. See the documentation for each type of [nodes](./Tokens-%
 ```js
 // print (print)
 assert.strictEqual(
-	Parser.print('<!-- a -->'),
+	Parser.print("<!-- a -->"),
 	`<span class="wpb-root"><span class="wpb-comment">&lt;!-- a --&gt;</span></span>`,
 );
 ```
@@ -542,10 +542,10 @@ Define a custom parser function hook. The handler function will be called during
 
 ```js
 // setFunctionHook (main)
-Parser.setFunctionHook('invoke', token => `[[${token.module}]]`);
+Parser.setFunctionHook("invoke", token => `[[${token.module}]]`);
 assert.equal(
-	Parser.parse('{{#invoke:Foo|Bar}}').expand(),
-	'[[Module:Foo]]',
+	Parser.parse("{{#invoke:Foo|Bar}}").expand(),
+	"[[Module:Foo]]",
 );
 ```
 
@@ -564,7 +564,7 @@ Define a custom extension tag hook. The handler function will be called during [
 
 ```js
 // setHook (main)
-Parser.setHook('img', token => `<img src="${token.getAttr('src')}">`);
+Parser.setHook("img", token => `<img src="${token.getAttr("src")}">`);
 assert.strictEqual(
 	Parser.parse('<img src="http://example.com/Foo.jpg"/>').toHtml(),
 	'<p><img src="http://example.com/Foo.jpg">\n</p>',
@@ -588,13 +588,13 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-Parser.templates.set('Template:Dt', ';');
+Parser.templates.set("Template:Dt", ";");
 assert.strictEqual(
-	Parser.toHtml('{{dt}}{{dt}}a:b'),
-	'<dl><dt></dt>\n<dt>a</dt>\n<dd>b</dd></dl>',
+	Parser.toHtml("{{dt}}{{dt}}a:b"),
+	"<dl><dt></dt>\n<dt>a</dt>\n<dd>b</dd></dl>",
 );
 assert.strictEqual(
-	Parser.toHtml('[[/a]]', 'Page'),
+	Parser.toHtml("[[/a]]", "Page"),
 	'<p><a href="/wiki/Page%2Fa" title="Page/a">/a</a>\n</p>',
 );
 ```

@@ -75,10 +75,10 @@
 
 ```js
 // startContainer (main)
-var root = Parser.parse('[[a]]bc'),
+var root = Parser.parse("[[a]]bc"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, 'bc');
+assert.equal(lastChild, "bc");
 range.setStart(root, 1);
 assert.strictEqual(range.startContainer, root);
 range.setStart(lastChild, 0);
@@ -97,10 +97,10 @@ assert.strictEqual(range.startContainer, lastChild);
 
 ```js
 // startOffset (main)
-var root = Parser.parse('[[a]]bc'),
+var root = Parser.parse("[[a]]bc"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, 'bc');
+assert.equal(lastChild, "bc");
 range.setStart(root, 1);
 assert.strictEqual(range.startOffset, 1);
 range.setStart(lastChild, 1);
@@ -119,10 +119,10 @@ assert.strictEqual(range.startOffset, 1);
 
 ```js
 // startIndex (main)
-var root = Parser.parse('[[a]]bc'),
+var root = Parser.parse("[[a]]bc"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, 'bc');
+assert.equal(lastChild, "bc");
 range.setStart(root, 1);
 assert.strictEqual(range.startIndex, 5);
 range.setStart(lastChild, 1);
@@ -141,10 +141,10 @@ assert.strictEqual(range.startIndex, 6);
 
 ```js
 // startPos (main)
-var root = Parser.parse('[[a]]\nb'),
+var root = Parser.parse("[[a]]\nb"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, '\nb');
+assert.equal(lastChild, "\nb");
 range.setStart(root, 1);
 assert.deepStrictEqual(range.startPos, {top: 0, left: 5});
 range.setStart(lastChild, 1);
@@ -163,10 +163,10 @@ assert.deepStrictEqual(range.startPos, {top: 1, left: 0});
 
 ```js
 // endContainer (main)
-var root = Parser.parse('[[a]]bc'),
+var root = Parser.parse("[[a]]bc"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, 'bc');
+assert.equal(lastChild, "bc");
 range.setEnd(root, 1);
 assert.strictEqual(range.endContainer, root);
 range.setEnd(lastChild, 0);
@@ -185,10 +185,10 @@ assert.strictEqual(range.endContainer, lastChild);
 
 ```js
 // endOffset (main)
-var root = Parser.parse('[[a]]bc'),
+var root = Parser.parse("[[a]]bc"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, 'bc');
+assert.equal(lastChild, "bc");
 range.setEnd(root, 1);
 assert.strictEqual(range.endOffset, 1);
 range.setEnd(lastChild, 1);
@@ -207,11 +207,11 @@ assert.strictEqual(range.endOffset, 1);
 
 ```js
 // endIndex (main)
-var root = Parser.parse('[[a]]bc'),
+var root = Parser.parse("[[a]]bc"),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, '[[a]]');
-assert.equal(lastChild, 'bc');
+assert.equal(firstChild, "[[a]]");
+assert.equal(lastChild, "bc");
 range.setEnd(root, 1);
 assert.strictEqual(range.endIndex, 5);
 range.setEnd(lastChild, 1);
@@ -234,10 +234,10 @@ assert.strictEqual(range.endIndex, 3);
 
 ```js
 // endPos (main)
-var root = Parser.parse('[[a]]\nb'),
+var root = Parser.parse("[[a]]\nb"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, '\nb');
+assert.equal(lastChild, "\nb");
 range.setEnd(root, 1);
 assert.deepStrictEqual(range.endPos, {top: 0, left: 5});
 range.setEnd(lastChild, 1);
@@ -256,10 +256,10 @@ assert.deepStrictEqual(range.endPos, {top: 1, left: 0});
 
 ```js
 // collapsed (main)
-var root = Parser.parse('[[a]]b'),
+var root = Parser.parse("[[a]]b"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, 'b');
+assert.equal(lastChild, "b");
 range.setStart(root, 1);
 range.setEnd(root, 1);
 assert.ok(range.collapsed);
@@ -279,10 +279,10 @@ assert.ok(!range.collapsed);
 
 ```js
 // commonAncestorContainer (main)
-var root = Parser.parse('[[a]]b'),
+var root = Parser.parse("[[a]]b"),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, '[[a]]');
+assert.equal(firstChild, "[[a]]");
 range.setStart(lastChild, 0);
 range.setEnd(lastChild, 1);
 assert.strictEqual(range.commonAncestorContainer, lastChild);
@@ -316,7 +316,7 @@ Range 内包含的第一个节点，只读。
 
 ```js
 // firstChild (main)
-var root = Parser.parse('[[a]]b'),
+var root = Parser.parse("[[a]]b"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.strictEqual(range.firstChild, root.firstChild);
@@ -336,7 +336,7 @@ Range 内包含的最后一个节点，只读。
 
 ```js
 // lastChild (main)
-var root = Parser.parse('[[a]]b'),
+var root = Parser.parse("[[a]]b"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.strictEqual(range.lastChild, root.lastChild);
@@ -356,7 +356,7 @@ Range 内包含的非文本节点，只读。
 
 ```js
 // children (main)
-var root = Parser.parse('[[a]]b'),
+var root = Parser.parse("[[a]]b"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.deepStrictEqual(range.children, root.children);
@@ -376,7 +376,7 @@ Range 内的第一个非文本节点，只读。
 
 ```js
 // firstElementChild (main)
-var root = Parser.parse('a[[b]]'),
+var root = Parser.parse("a[[b]]"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.strictEqual(range.firstElementChild, root.lastChild);
@@ -396,7 +396,7 @@ Range 内的最后一个非文本节点，只读。
 
 ```js
 // lastElementChild (main)
-var root = Parser.parse('[[a]]b'),
+var root = Parser.parse("[[a]]b"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.strictEqual(range.lastElementChild, root.firstChild);
@@ -416,7 +416,7 @@ Range 内包含的非文本节点数量，只读。
 
 ```js
 // childElementCount (main)
-var root = Parser.parse('[[a]]b'),
+var root = Parser.parse("[[a]]b"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.strictEqual(range.childElementCount, 1);
@@ -436,7 +436,7 @@ Range 的行数，只读。
 
 ```js
 // offsetHeight (main)
-var root = Parser.parse('[[a]]\nb'),
+var root = Parser.parse("[[a]]\nb"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.strictEqual(range.offsetHeight, 2);
@@ -456,7 +456,7 @@ Range 内最后一行的列数，只读。
 
 ```js
 // offsetWidth (main)
-var root = Parser.parse('[[a]]\nb'),
+var root = Parser.parse("[[a]]\nb"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.strictEqual(range.offsetWidth, 1);
@@ -498,7 +498,7 @@ assert.strictEqual(range.offsetWidth, 1);
 
 ```js
 // setStartAfter (main)
-var root = Parser.parse('a'),
+var root = Parser.parse("a"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStartAfter(firstChild);
@@ -518,7 +518,7 @@ assert.strictEqual(range.startOffset, 1);
 
 ```js
 // setEndAfter (main)
-var root = Parser.parse('a'),
+var root = Parser.parse("a"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setEndAfter(firstChild);
@@ -538,7 +538,7 @@ assert.strictEqual(range.endOffset, 1);
 
 ```js
 // setStartBefore (main)
-var root = Parser.parse('a'),
+var root = Parser.parse("a"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStartBefore(firstChild);
@@ -558,7 +558,7 @@ assert.strictEqual(range.startOffset, 0);
 
 ```js
 // setEndBefore (main)
-var root = Parser.parse('a'),
+var root = Parser.parse("a"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setEndBefore(firstChild);
@@ -578,7 +578,7 @@ assert.strictEqual(range.endOffset, 0);
 
 ```js
 // selectNodeContents (main)
-var root = Parser.parse('[[a]]b'),
+var root = Parser.parse("[[a]]b"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.strictEqual(range.startContainer, root);
@@ -599,10 +599,10 @@ assert.strictEqual(range.endOffset, 2);
 
 ```js
 // selectNode (main)
-var root = Parser.parse('[[a]]b'),
+var root = Parser.parse("[[a]]b"),
 	{firstChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, '[[a]]');
+assert.equal(firstChild, "[[a]]");
 range.selectNode(firstChild);
 assert.strictEqual(range.startContainer, root);
 assert.strictEqual(range.startOffset, 0);
@@ -622,7 +622,7 @@ assert.strictEqual(range.endOffset, 1);
 
 ```js
 // collapse (main)
-var root = Parser.parse('a'),
+var root = Parser.parse("a"),
 	range = root.createRange();
 range.setEnd(root, 1);
 range.collapse();
@@ -648,12 +648,12 @@ assert.strictEqual(range.endOffset, 0);
 
 ```js
 // comparePoint (main)
-var root = Parser.parse('abcd'),
+var root = Parser.parse("abcd"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 3);
-assert.equal(range, 'bc');
+assert.equal(range, "bc");
 assert.strictEqual(range.comparePoint(firstChild, 0), -1);
 assert.strictEqual(range.comparePoint(firstChild, 2), 0);
 assert.strictEqual(range.comparePoint(firstChild, 4), 1);
@@ -676,12 +676,12 @@ assert.strictEqual(range.comparePoint(root, 1), 1);
 
 ```js
 // isPointInRange (main)
-var root = Parser.parse('abcd'),
+var root = Parser.parse("abcd"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 3);
-assert.equal(range, 'bc');
+assert.equal(range, "bc");
 assert.ok(!range.isPointInRange(firstChild, 0));
 assert.ok(range.isPointInRange(firstChild, 2));
 assert.ok(!range.isPointInRange(firstChild, 4));
@@ -702,7 +702,7 @@ assert.ok(!range.isPointInRange(root, 1));
 
 ```js
 // cloneRange (main)
-var root = Parser.parse('a'),
+var root = Parser.parse("a"),
 	range = root.createRange();
 range.setStart(root, 0);
 range.setEnd(root, 1);
@@ -720,7 +720,7 @@ assert.deepStrictEqual(range.cloneRange(), range);
 
 ```js
 // detach (main)
-var root = Parser.parse('a'),
+var root = Parser.parse("a"),
 	range = root.createRange();
 range.setStart(root, 0);
 range.setEnd(root, 1);
@@ -738,16 +738,16 @@ range.detach();
 
 ```js
 // deleteContents (main)
-var root = Parser.parse('ab[[c]]{{d}}e'),
+var root = Parser.parse("ab[[c]]{{d}}e"),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, 'ab');
-assert.equal(lastChild, 'e');
+assert.equal(firstChild, "ab");
+assert.equal(lastChild, "e");
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
-assert.equal(range, 'b');
+assert.equal(range, "b");
 range.deleteContents();
-assert.equal(root, 'a[[c]]{{d}}e');
+assert.equal(root, "a[[c]]{{d}}e");
 assert.strictEqual(range.startContainer, firstChild);
 assert.strictEqual(range.startOffset, 1);
 assert.strictEqual(range.endContainer, firstChild);
@@ -755,17 +755,17 @@ assert.strictEqual(range.endOffset, 1);
 range.detach();
 range.setStart(root, 2);
 range.setEnd(lastChild, 1);
-assert.equal(range, '{{d}}e');
+assert.equal(range, "{{d}}e");
 range.deleteContents();
-assert.equal(root, 'a[[c]]');
+assert.equal(root, "a[[c]]");
 assert.strictEqual(range.startContainer, root);
 assert.strictEqual(range.startOffset, 2);
 assert.strictEqual(range.endContainer, root);
 assert.strictEqual(range.endOffset, 2);
 range.setStart(firstChild, 0);
-assert.equal(range, 'a[[c]]');
+assert.equal(range, "a[[c]]");
 range.deleteContents();
-assert.equal(root, '');
+assert.equal(root, "");
 assert.strictEqual(range.startContainer, root);
 assert.strictEqual(range.startOffset, 1);
 assert.strictEqual(range.endContainer, root);
@@ -795,13 +795,13 @@ assert.strictEqual(range.endOffset, 1);
 
 ```js
 // getBoundingClientRect (main)
-var root = Parser.parse('ab\n[[c]]'),
+var root = Parser.parse("ab\n[[c]]"),
 	{firstChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, 'ab\n');
+assert.equal(firstChild, "ab\n");
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
-assert.equal(range, 'b');
+assert.equal(range, "b");
 assert.deepStrictEqual(range.getBoundingClientRect(), {
 	top: 0,
 	left: 1,
@@ -809,7 +809,7 @@ assert.deepStrictEqual(range.getBoundingClientRect(), {
 	width: 1,
 });
 range.setEnd(root, 2);
-assert.equal(range, 'b\n[[c]]');
+assert.equal(range, "b\n[[c]]");
 assert.deepStrictEqual(range.getBoundingClientRect(), {
 	top: 0,
 	left: 1,
@@ -832,7 +832,7 @@ assert.deepStrictEqual(range.getBoundingClientRect(), {
 
 ```js
 // getClientRects (main)
-var root = Parser.parse('ab\n[[c]]'),
+var root = Parser.parse("ab\n[[c]]"),
 	range = root.createRange();
 range.selectNodeContents(root);
 assert.deepStrictEqual(range.getClientRects(), [
@@ -864,18 +864,18 @@ assert.deepStrictEqual(range.getClientRects(), [
 
 ```js
 // insertNode (main)
-var root = Parser.parse('abcd'),
+var root = Parser.parse("abcd"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 3);
-assert.equal(range, 'bc');
-range.insertNode('e');
-assert.equal(root, 'aebcd');
-assert.equal(range, 'bc');
-range.insertNode('f', true);
-assert.equal(root, 'aebcfd');
-assert.equal(range, 'bc');
+assert.equal(range, "bc");
+range.insertNode("e");
+assert.equal(root, "aebcd");
+assert.equal(range, "bc");
+range.insertNode("f", true);
+assert.equal(root, "aebcfd");
+assert.equal(range, "bc");
 ```
 
 </details>
@@ -892,15 +892,15 @@ assert.equal(range, 'bc');
 
 ```js
 // before (main)
-var root = Parser.parse('ab[[c]]'),
+var root = Parser.parse("ab[[c]]"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(root, 2);
-assert.equal(range, 'b[[c]]');
-range.before('d', 'e');
-assert.equal(root, 'adeb[[c]]');
-assert.equal(range, 'b[[c]]');
+assert.equal(range, "b[[c]]");
+range.before("d", "e");
+assert.equal(root, "adeb[[c]]");
+assert.equal(range, "b[[c]]");
 ```
 
 </details>
@@ -917,15 +917,15 @@ assert.equal(range, 'b[[c]]');
 
 ```js
 // after (main)
-var root = Parser.parse('abc'),
+var root = Parser.parse("abc"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
-assert.equal(range, 'b');
-range.after('d', 'e');
-assert.equal(root, 'abdec');
-assert.equal(range, 'b');
+assert.equal(range, "b");
+range.after("d", "e");
+assert.equal(root, "abdec");
+assert.equal(range, "b");
 ```
 
 </details>
@@ -942,15 +942,15 @@ assert.equal(range, 'b');
 
 ```js
 // replaceWith (main)
-var root = Parser.parse('abc'),
+var root = Parser.parse("abc"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
-assert.equal(range, 'b');
-range.replaceWith('d', 'e');
-assert.equal(root, 'adec');
-assert.equal(range, 'de');
+assert.equal(range, "b");
+range.replaceWith("d", "e");
+assert.equal(root, "adec");
+assert.equal(range, "de");
 ```
 
 </details>
@@ -967,15 +967,15 @@ assert.equal(range, 'de');
 
 ```js
 // append (main)
-var root = Parser.parse('abc'),
+var root = Parser.parse("abc"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
-assert.equal(range, 'b');
-range.append('d', 'e');
-assert.equal(root, 'abdec');
-assert.equal(range, 'bde');
+assert.equal(range, "b");
+range.append("d", "e");
+assert.equal(root, "abdec");
+assert.equal(range, "bde");
 ```
 
 </details>
@@ -992,15 +992,15 @@ assert.equal(range, 'bde');
 
 ```js
 // prepend (main)
-var root = Parser.parse('abc'),
+var root = Parser.parse("abc"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
-assert.equal(range, 'b');
-range.prepend('d', 'e');
-assert.equal(root, 'adebc');
-assert.equal(range, 'deb');
+assert.equal(range, "b");
+range.prepend("d", "e");
+assert.equal(root, "adebc");
+assert.equal(range, "deb");
 ```
 
 </details>
@@ -1017,14 +1017,14 @@ assert.equal(range, 'deb');
 
 ```js
 // removeChild (main)
-var root = Parser.parse('a[[b]]c'),
+var root = Parser.parse("a[[b]]c"),
 	{firstElementChild} = root,
 	range = root.createRange();
-assert.equal(firstElementChild, '[[b]]');
+assert.equal(firstElementChild, "[[b]]");
 range.selectNodeContents(root);
 range.removeChild(firstElementChild);
-assert.equal(root, 'ac');
-assert.equal(range, 'ac');
+assert.equal(root, "ac");
+assert.equal(range, "ac");
 ```
 
 </details>
@@ -1039,39 +1039,39 @@ assert.equal(range, 'ac');
 
 ```js
 // extractContents (main)
-var root = Parser.parse('abc'),
+var root = Parser.parse("abc"),
 	{firstChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, 'abc');
+assert.equal(firstChild, "abc");
 range.setStart(firstChild, 0);
 range.setEnd(firstChild, 0);
-assert.equal(range, '');
+assert.equal(range, "");
 assert.deepStrictEqual(range.extractContents(), []);
 range.setEnd(firstChild, 3);
-assert.equal(range, 'abc');
+assert.equal(range, "abc");
 assert.deepStrictEqual(
 	range.extractContents(),
-	[root.createTextNode('abc')],
+	[root.createTextNode("abc")],
 );
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
-assert.equal(range, 'b');
+assert.equal(range, "b");
 assert.deepStrictEqual(
 	range.extractContents(),
-	[root.createTextNode('b')],
+	[root.createTextNode("b")],
 );
 range.setEnd(root, 3);
-assert.equal(range, 'bc');
+assert.equal(range, "bc");
 assert.deepStrictEqual(range.extractContents(), [
-	root.createTextNode('b'),
-	root.createTextNode('c'),
+	root.createTextNode("b"),
+	root.createTextNode("c"),
 ]);
 range.setStart(root, 0);
-assert.equal(range, 'abc');
+assert.equal(range, "abc");
 assert.deepStrictEqual(range.extractContents(), [
-	root.createTextNode('a'),
-	root.createTextNode('b'),
-	root.createTextNode('c'),
+	root.createTextNode("a"),
+	root.createTextNode("b"),
+	root.createTextNode("c"),
 ]);
 ```
 
@@ -1087,18 +1087,18 @@ assert.deepStrictEqual(range.extractContents(), [
 
 ```js
 // cloneContents (main)
-var root = Parser.parse('ab<p>'),
+var root = Parser.parse("ab<p>"),
 	{firstChild} = root,
 	range = root.createRange(),
 	cloned;
-assert.equal(firstChild, 'ab');
+assert.equal(firstChild, "ab");
 range.setStart(firstChild, 1);
 range.setEnd(root, 2);
-assert.equal(range, 'b<p>');
+assert.equal(range, "b<p>");
 cloned = range.cloneContents();
 assert.deepStrictEqual(cloned, [
-	root.createTextNode('b'),
-	root.createElement('p'),
+	root.createTextNode("b"),
+	root.createElement("p"),
 ]);
 ```
 
@@ -1116,7 +1116,7 @@ assert.deepStrictEqual(cloned, [
 
 ```js
 // getRootNode (main)
-var root = Parser.parse('abc'),
+var root = Parser.parse("abc"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
@@ -1138,12 +1138,12 @@ assert.strictEqual(range.getRootNode(), root);
 
 ```js
 // closest (main)
-var root = Parser.parse('abc'),
+var root = Parser.parse("abc"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
-assert.strictEqual(range.closest('root'), root);
+assert.strictEqual(range.closest("root"), root);
 ```
 
 </details>
@@ -1161,12 +1161,12 @@ assert.strictEqual(range.closest('root'), root);
 
 ```js
 // querySelector (main)
-var root = Parser.parse('[[a]]{{b}}'),
+var root = Parser.parse("[[a]]{{b}}"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, '{{b}}');
+assert.equal(lastChild, "{{b}}");
 range.selectNodeContents(root);
-assert.strictEqual(range.querySelector('template'), lastChild);
+assert.strictEqual(range.querySelector("template"), lastChild);
 ```
 
 </details>
@@ -1184,12 +1184,12 @@ assert.strictEqual(range.querySelector('template'), lastChild);
 
 ```js
 // getElementByTypes (main)
-var root = Parser.parse('[[a]]{{b}}'),
+var root = Parser.parse("[[a]]{{b}}"),
 	{lastChild} = root,
 	range = root.createRange();
-assert.equal(lastChild, '{{b}}');
+assert.equal(lastChild, "{{b}}");
 range.selectNodeContents(root);
-assert.strictEqual(range.getElementByTypes('template'), lastChild);
+assert.strictEqual(range.getElementByTypes("template"), lastChild);
 ```
 
 </details>
@@ -1212,7 +1212,7 @@ var root = Parser.parse('[[a]]<b id="c">'),
 	range = root.createRange();
 assert.equal(lastChild, '<b id="c">');
 range.selectNodeContents(root);
-assert.strictEqual(range.getElementById('c'), lastChild);
+assert.strictEqual(range.getElementById("c"), lastChild);
 ```
 
 </details>
@@ -1230,14 +1230,14 @@ assert.strictEqual(range.getElementById('c'), lastChild);
 
 ```js
 // querySelectorAll (main)
-var root = Parser.parse('[[a]][[b]]'),
+var root = Parser.parse("[[a]][[b]]"),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, '[[a]]');
-assert.equal(lastChild, '[[b]]');
+assert.equal(firstChild, "[[a]]");
+assert.equal(lastChild, "[[b]]");
 range.selectNodeContents(root);
 assert.deepStrictEqual(
-	range.querySelectorAll('link'),
+	range.querySelectorAll("link"),
 	[firstChild, lastChild],
 );
 ```
@@ -1264,7 +1264,7 @@ assert.equal(firstChild, '<b class="c">');
 assert.equal(lastChild, '<p class="c">');
 range.selectNodeContents(root);
 assert.deepStrictEqual(
-	range.getElementsByClassName('c'),
+	range.getElementsByClassName("c"),
 	[firstChild, firstChild.firstChild, lastChild, lastChild.firstChild],
 );
 ```
@@ -1284,14 +1284,14 @@ assert.deepStrictEqual(
 
 ```js
 // getElementsByTagName (main)
-var root = Parser.parse('<b>[[a]]<b>'),
+var root = Parser.parse("<b>[[a]]<b>"),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, '<b>');
-assert.equal(lastChild, '<b>');
+assert.equal(firstChild, "<b>");
+assert.equal(lastChild, "<b>");
 range.selectNodeContents(root);
 assert.deepStrictEqual(
-	range.getElementsByTagName('b'),
+	range.getElementsByTagName("b"),
 	[firstChild, lastChild],
 );
 ```
@@ -1309,14 +1309,14 @@ assert.deepStrictEqual(
 
 ```js
 // escape (main)
-var root = Parser.parse('=\n{|'),
+var root = Parser.parse("=\n{|"),
 	{firstChild, lastChild} = root,
 	range = root.createRange();
-assert.equal(firstChild, '=\n');
-assert.equal(lastChild, '{|');
+assert.equal(firstChild, "=\n");
+assert.equal(lastChild, "{|");
 range.selectNodeContents(root);
 range.escape();
-assert.equal(root, '{{=}}\n{{{!}}');
+assert.equal(root, "{{=}}\n{{{!}}");
 ```
 
 </details>

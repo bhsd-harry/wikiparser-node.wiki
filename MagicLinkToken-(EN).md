@@ -41,8 +41,8 @@ Link text, read-only.
 
 ```js
 // innerText
-var {firstChild} = Parser.parse('ftp://a');
-assert.strictEqual(firstChild.innerText, 'ftp://a');
+var {firstChild} = Parser.parse("ftp://a");
+assert.strictEqual(firstChild.innerText, "ftp://a");
 ```
 
 </details>
@@ -57,15 +57,15 @@ The external link. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](.
 
 ```js
 // link
-var {firstChild} = Parser.parse('ftp://a');
-assert.strictEqual(firstChild.link, 'ftp://a');
+var {firstChild} = Parser.parse("ftp://a");
+assert.strictEqual(firstChild.link, "ftp://a");
 ```
 
 ```js
 // link (main)
-var {firstChild} = Parser.parse('ftp://a');
-firstChild.link = 'https://b';
-assert.equal(firstChild, 'https://b');
+var {firstChild} = Parser.parse("ftp://a");
+firstChild.link = "https://b";
+assert.equal(firstChild, "https://b");
 ```
 
 </details>
@@ -80,10 +80,10 @@ Protocol of the external link.
 
 ```js
 // protocol (main)
-var {firstChild} = Parser.parse('ftp://a');
-assert.strictEqual(firstChild.protocol, 'ftp://');
-firstChild.protocol = 'https://';
-assert.equal(firstChild, 'https://a');
+var {firstChild} = Parser.parse("ftp://a");
+assert.strictEqual(firstChild.protocol, "ftp://");
+firstChild.protocol = "https://";
+assert.equal(firstChild, "https://a");
 ```
 
 </details>
@@ -100,13 +100,13 @@ Report potential grammar errors.
 
 ```js
 // lint
-var {firstChild} = Parser.parse('http://a。b');
-assert.equal(firstChild, 'http://a。b');
+var {firstChild} = Parser.parse("http://a。b");
+assert.equal(firstChild, "http://a。b");
 assert.deepStrictEqual(firstChild.lint(), [
 	{
-		rule: 'unterminated-url',
-		severity: 'warning',
-		message: 'full-width punctuation in URL',
+		rule: "unterminated-url",
+		severity: "warning",
+		message: "full-width punctuation in URL",
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -115,14 +115,14 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 10,
 		suggestions: [
 			{
-				desc: 'whitespace',
+				desc: "whitespace",
 				range: [8, 8],
-				text: ' ',
+				text: " ",
 			},
 			{
-				desc: 'encode',
+				desc: "encode",
 				range: [8, 9],
-				text: '%E3%80%82',
+				text: "%E3%80%82",
 			},
 		],
 	},
@@ -141,8 +141,8 @@ Get the URL object.
 
 ```js
 // getUrl
-var {firstChild} = Parser.parse('http://a');
-assert.deepStrictEqual(firstChild.getUrl(), new URL('http://a/'));
+var {firstChild} = Parser.parse("http://a");
+assert.deepStrictEqual(firstChild.getUrl(), new URL("http://a/"));
 ```
 
 </details>
@@ -157,7 +157,7 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('http://a');
+var {firstChild} = Parser.parse("http://a");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -173,9 +173,9 @@ Set the target of the external link.
 
 ```js
 // setTarget (main)
-var {firstChild} = Parser.parse('http://a');
-firstChild.setTarget('https://b');
-assert.equal(firstChild, 'https://b');
+var {firstChild} = Parser.parse("http://a");
+firstChild.setTarget("https://b");
+assert.equal(firstChild, "https://b");
 ```
 
 </details>
@@ -190,8 +190,8 @@ Whether it is a template or magic word parameter.
 
 ```js
 // isParamValue (main)
-var link = Parser.parse('{{a|http://a}}').querySelector('free-ext-link');
-assert.equal(link, 'http://a');
+var link = Parser.parse("{{a|http://a}}").querySelector("free-ext-link");
+assert.equal(link, "http://a");
 assert.ok(link.isParamValue());
 ```
 
@@ -208,10 +208,10 @@ Escape `=`.
 
 ```js
 // escape (main)
-var {firstChild} = Parser.parse('http://a/b?c=');
-assert.equal(firstChild, 'http://a/b?c=');
+var {firstChild} = Parser.parse("http://a/b?c=");
+assert.equal(firstChild, "http://a/b?c=");
 firstChild.escape();
-assert.equal(firstChild, 'http://a/b?c{{=}}');
+assert.equal(firstChild, "http://a/b?c{{=}}");
 ```
 
 </details>
@@ -228,22 +228,22 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var {firstChild} = Parser.parse('ftp://a');
+var {firstChild} = Parser.parse("ftp://a");
 assert.strictEqual(
 	firstChild.toHtml(),
 	'<a rel="nofollow" class="external free" href="ftp://a/">ftp://a</a>',
 );
-({firstChild} = Parser.parse('ISBN 1-2-3-4-5-6-7-8-9-0'));
+({firstChild} = Parser.parse("ISBN 1-2-3-4-5-6-7-8-9-0"));
 assert.strictEqual(
 	firstChild.toHtml(),
 	`<a href="/wiki/Special%3ABookSources%2F1234567890">ISBN 1-2-3-4-5-6-7-8-9-0</a>`,
 );
-({firstChild} = Parser.parse('PMID 1'));
+({firstChild} = Parser.parse("PMID 1"));
 assert.strictEqual(
 	firstChild.toHtml(),
 	`<a class="external" rel="nofollow" href="https://pubmed.ncbi.nlm.nih.gov/1">PMID 1</a>`,
 );
-({firstChild} = Parser.parse('RFC 1'));
+({firstChild} = Parser.parse("RFC 1"));
 assert.strictEqual(
 	firstChild.toHtml(),
 	`<a class="external" rel="nofollow" href="https://datatracker.ietf.org/doc/html/rfc1">RFC 1</a>`,

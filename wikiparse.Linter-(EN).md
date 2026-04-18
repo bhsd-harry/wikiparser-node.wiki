@@ -41,12 +41,12 @@ Report potential grammar errors. The default language is English. To use other p
 // queue (browser)
 (async () => {
 	assert.deepStrictEqual(
-		await new wikiparse.Linter().queue('{{{a}}}'),
+		await new wikiparse.Linter().queue("{{{a}}}"),
 		[
 			{
-				rule: 'no-arg',
-				message: 'unexpected template argument',
-				severity: 'warning',
+				rule: "no-arg",
+				message: "unexpected template argument",
+				severity: "warning",
 				startIndex: 0,
 				startLine: 0,
 				startCol: 0,
@@ -57,7 +57,7 @@ Report potential grammar errors. The default language is English. To use other p
 		],
 	);
 	assert.deepStrictEqual(
-		await new wikiparse.Linter(true).queue('{{{a}}}'),
+		await new wikiparse.Linter(true).queue("{{{a}}}"),
 		[],
 	);
 })();
@@ -77,28 +77,28 @@ Similar to [queue](#queue) method, but the result has been converted to the form
 ```js
 // codemirror (browser)
 (async () => {
-	const errors = await new wikiparse.Linter().codemirror('http://a]'),
+	const errors = await new wikiparse.Linter().codemirror("http://a]"),
 		[{actions: [{apply}]}] = errors;
 	assert.deepStrictEqual(
 		errors,
 		[
 			{
-				source: 'WikiLint',
-				rule: 'lonely-bracket',
+				source: "WikiLint",
+				rule: "lonely-bracket",
 				message: 'lonely "]" (lonely-bracket)',
-				severity: 'error',
+				severity: "error",
 				from: 8,
 				to: 9,
 				actions: [
 					{
-						name: 'Suggestion: opening bracket',
+						name: "Suggestion: opening bracket",
 						apply,
 					},
 				],
 			},
 		],
 	);
-	assert.equal(typeof apply, 'function');
+	assert.equal(typeof apply, "function");
 })();
 ```
 
@@ -119,11 +119,11 @@ Similar to [queue](#queue) method, but the result has been converted to the form
 // monaco (browser)
 (async () => {
 	assert.deepStrictEqual(
-		await new wikiparse.Linter().monaco('http://a]'),
+		await new wikiparse.Linter().monaco("http://a]"),
 		[
 			{
-				source: 'WikiLint',
-				code: 'lonely-bracket',
+				source: "WikiLint",
+				code: "lonely-bracket",
 				message: 'lonely "]"',
 				severity: 8,
 				startLineNumber: 1,

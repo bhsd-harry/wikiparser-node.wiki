@@ -94,14 +94,14 @@ The page name associated with this token. It is `undefined` if no page name is s
 
 ```js
 // pageName
-var root = Parser.parse('');
+var root = Parser.parse("");
 assert.strictEqual(root.pageName, undefined);
-root.pageName = 'help:wiki parser#fragment';
-assert.strictEqual(root.pageName, 'Help:Wiki_parser');
-root.pageName = '|';
+root.pageName = "help:wiki parser#fragment";
+assert.strictEqual(root.pageName, "Help:Wiki_parser");
+root.pageName = "|";
 assert.strictEqual(root.pageName, undefined);
-root.pageName = '';
-assert.strictEqual(root.pageName, '');
+root.pageName = "";
+assert.strictEqual(root.pageName, "");
 root.pageName = undefined;
 assert.strictEqual(root.pageName, undefined);
 ```
@@ -118,10 +118,10 @@ assert.strictEqual(root.pageName, undefined);
 
 ```js
 // type
-var root = Parser.parse('');
-assert.strictEqual(root.type, 'root');
-root.type = 'plain';
-assert.strictEqual(root.type, 'plain');
+var root = Parser.parse("");
+assert.strictEqual(root.type, "root");
+root.type = "plain";
+assert.strictEqual(root.type, "plain");
 ```
 
 </details>
@@ -193,64 +193,64 @@ Build all `list-range` tokens.
 
 ```js
 // buildLists (main)
-var root = Parser.parse(';*#;a:b:c');
+var root = Parser.parse(";*#;a:b:c");
 root.buildLists();
 assert.deepStrictEqual(root.json(), {
 	range: [0, 9],
-	type: 'root',
+	type: "root",
 	childNodes: [
 		{
 			range: [0, 3],
-			type: 'list',
+			type: "list",
 			childNodes: [
 				{
 					range: [0, 3],
-					data: ';*#',
+					data: ";*#",
 				},
 			],
 		},
 		{
 			range: [3, 7],
-			type: 'list-range',
+			type: "list-range",
 			childNodes: [
 				{
 					range: [3, 4],
-					type: 'list',
+					type: "list",
 					childNodes: [
 						{
 							range: [3, 4],
-							data: ';',
+							data: ";",
 						},
 					],
 				},
 				{
 					range: [4, 5],
-					type: 'list-range',
+					type: "list-range",
 					childNodes: [
 						{
 							range: [4, 5],
-							data: 'a',
+							data: "a",
 						},
 					],
 				},
 				{
 					range: [5, 6],
-					type: 'dd',
+					type: "dd",
 					indent: 1,
 					childNodes: [
 						{
 							range: [5, 6],
-							data: ':',
+							data: ":",
 						},
 					],
 				},
 				{
 					range: [6, 7],
-					type: 'list-range',
+					type: "list-range",
 					childNodes: [
 						{
 							range: [6, 7],
-							data: 'b',
+							data: "b",
 						},
 					],
 				},
@@ -258,22 +258,22 @@ assert.deepStrictEqual(root.json(), {
 		},
 		{
 			range: [7, 8],
-			type: 'dd',
+			type: "dd",
 			indent: 1,
 			childNodes: [
 				{
 					range: [7, 8],
-					data: ':',
+					data: ":",
 				},
 			],
 		},
 		{
 			range: [8, 9],
-			type: 'list-range',
+			type: "list-range",
 			childNodes: [
 				{
 					range: [8, 9],
-					data: 'c',
+					data: "c",
 				},
 			],
 		},
@@ -293,9 +293,9 @@ Deep clone the node. Different types of nodes use different algorithms.
 
 ```js
 // cloneNode (main)
-var token = Parser.parse('<ref>a[[b]]</ref>').querySelector('ext-inner'),
+var token = Parser.parse("<ref>a[[b]]</ref>").querySelector("ext-inner"),
 	cloned;
-token.pageName = 'A';
+token.pageName = "A";
 cloned = token.cloneNode();
 assert.strictEqual(cloned.type, token.type);
 assert.strictEqual(cloned.name, token.name);
@@ -316,9 +316,9 @@ Create an HTML comment.
 
 ```js
 // createComment (main)
-var root = Parser.parse('');
-assert.equal(root.createComment('a-->'), '<!--a--&gt;-->');
-assert.equal(root.createComment(), '<!---->');
+var root = Parser.parse("");
+assert.equal(root.createComment("a-->"), "<!--a--&gt;-->");
+assert.equal(root.createComment(), "<!---->");
 ```
 
 </details>
@@ -335,34 +335,34 @@ Create an [HTML tag](./HtmlToken-%28EN%29) or [extension tag](./ExtToken-%28EN%2
 
 ```js
 // createElement (main)
-var root = Parser.parse('');
+var root = Parser.parse("");
 assert.equal(
-	root.createElement('includeonly'),
-	'<includeonly></includeonly>',
+	root.createElement("includeonly"),
+	"<includeonly></includeonly>",
 );
 assert.equal(
-	root.createElement('includeonly', {selfClosing: true}),
-	'<includeonly/>',
+	root.createElement("includeonly", {selfClosing: true}),
+	"<includeonly/>",
 );
 assert.equal(
-	root.createElement('REF'),
-	'<ref></ref>',
+	root.createElement("REF"),
+	"<ref></ref>",
 );
 assert.equal(
-	root.createElement('ref', {selfClosing: true}),
-	'<ref/>',
+	root.createElement("ref", {selfClosing: true}),
+	"<ref/>",
 );
 assert.equal(
-	root.createElement('li'),
-	'<li>',
+	root.createElement("li"),
+	"<li>",
 );
 assert.equal(
-	root.createElement('li', {closing: true}),
-	'</li>',
+	root.createElement("li", {closing: true}),
+	"</li>",
 );
 assert.equal(
-	root.createElement('li', {selfClosing: true}),
-	'<li/>',
+	root.createElement("li", {selfClosing: true}),
+	"<li/>",
 );
 ```
 
@@ -378,12 +378,12 @@ Create an `AstRange` object.
 
 ```js
 // createRange (main)
-var root = Parser.parse('text'),
+var root = Parser.parse("text"),
 	{firstChild} = root,
 	range = root.createRange();
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 3);
-assert.equal(range, 'ex');
+assert.equal(range, "ex");
 ```
 
 </details>
@@ -399,13 +399,13 @@ Create a text node.
 
 ```js
 // createTextNode (main)
-var root = Parser.parse(''),
-	text = root.createTextNode('a');
-assert.strictEqual(text.type, 'text');
-assert.strictEqual(text.data, 'a');
+var root = Parser.parse(""),
+	text = root.createTextNode("a");
+assert.strictEqual(text.type, "text");
+assert.strictEqual(text.data, "a");
 text = root.createTextNode();
-assert.strictEqual(text.type, 'text');
-assert.strictEqual(text.data, '');
+assert.strictEqual(text.type, "text");
+assert.strictEqual(text.data, "");
 ```
 
 </details>
@@ -424,14 +424,14 @@ Expand templates and some magic words.
 // expand (main)
 var root, copy;
 Parser.templates.set(
-	'Template:Link_start',
+	"Template:Link_start",
 	`[[{{{1|<noinclude>Template:Link start]]</noinclude>}}}<noinclude>
 {{doc}}</noinclude>`,
 );
-root = Parser.parse('{{link start|a}}b|c]]');
+root = Parser.parse("{{link start|a}}b|c]]");
 copy = root.expand();
-assert.deepStrictEqual(copy.childNodes.map(({type}) => type), ['link']);
-assert.equal(copy, '[[ab|c]]');
+assert.deepStrictEqual(copy.childNodes.map(({type}) => type), ["link"]);
+assert.equal(copy, "[[ab|c]]");
 ```
 
 </details>
@@ -447,27 +447,27 @@ Get the specified outer HTML tag. Note that [text nodes](./AstText-%28EN%29) can
 
 ```js
 // findEnclosingHtml (main)
-var root = Parser.parse('<p><b><li/><br><i>{{{|[[a]]}}}</b></p>'),
-	arg = root.querySelector('arg'),
-	link = arg.querySelector('link');
-assert.equal(arg, '{{{|[[a]]}}}');
-assert.equal(link, '[[a]]');
+var root = Parser.parse("<p><b><li/><br><i>{{{|[[a]]}}}</b></p>"),
+	arg = root.querySelector("arg"),
+	link = arg.querySelector("link");
+assert.equal(arg, "{{{|[[a]]}}}");
+assert.equal(link, "[[a]]");
 assert.strictEqual(root.findEnclosingHtml(), undefined);
 assert.equal(
 	arg.findEnclosingHtml(),
-	'<b><li/><br><i>{{{|[[a]]}}}</b>',
+	"<b><li/><br><i>{{{|[[a]]}}}</b>",
 );
 assert.equal(
-	arg.findEnclosingHtml('p'),
-	'<p><b><li/><br><i>{{{|[[a]]}}}</b></p>',
+	arg.findEnclosingHtml("p"),
+	"<p><b><li/><br><i>{{{|[[a]]}}}</b></p>",
 );
 assert.equal(
 	link.findEnclosingHtml(),
-	'<b><li/><br><i>{{{|[[a]]}}}</b>',
+	"<b><li/><br><i>{{{|[[a]]}}}</b>",
 );
 assert.equal(
-	link.findEnclosingHtml('p'),
-	'<p><b><li/><br><i>{{{|[[a]]}}}</b></p>',
+	link.findEnclosingHtml("p"),
+	"<p><b><li/><br><i>{{{|[[a]]}}}</b></p>",
 );
 ```
 
@@ -482,8 +482,8 @@ Merge the plain child nodes of the current plain node.
 
 ```js
 // flatten (main)
-var root = Parser.parse(''),
-	plain = Parser.parse('a'),
+var root = Parser.parse(""),
+	plain = Parser.parse("a"),
 	{firstChild} = plain;
 root.append(plain);
 root.flatten();
@@ -503,10 +503,10 @@ Get all categories and their sort keys.
 ```js
 // getCategories (main)
 assert.deepStrictEqual(
-	Parser.parse('[[category:a]][[category:b|c]]').getCategories(),
+	Parser.parse("[[category:a]][[category:b|c]]").getCategories(),
 	[
-		['Category:A', undefined],
-		['Category:B', 'c'],
+		["Category:A", undefined],
+		["Category:B", "c"],
 	],
 );
 ```
@@ -540,9 +540,9 @@ var root = Parser.parse(`<br id=a>
 |}`);
 assert.deepStrictEqual(root.lint(), [
 	{
-		rule: 'no-duplicate',
-		severity: 'warning',
-		message: 'duplicate HTML id',
+		rule: "no-duplicate",
+		severity: "warning",
+		message: "duplicate HTML id",
 		startLine: 0,
 		startCol: 4,
 		startIndex: 4,
@@ -551,9 +551,9 @@ assert.deepStrictEqual(root.lint(), [
 		endIndex: 8,
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'warning',
-		message: 'duplicate HTML id',
+		rule: "no-duplicate",
+		severity: "warning",
+		message: "duplicate HTML id",
 		startLine: 1,
 		startCol: 5,
 		startIndex: 15,
@@ -562,9 +562,9 @@ assert.deepStrictEqual(root.lint(), [
 		endIndex: 19,
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'warning',
-		message: 'duplicate HTML id',
+		rule: "no-duplicate",
+		severity: "warning",
+		message: "duplicate HTML id",
 		startLine: 2,
 		startCol: 2,
 		startIndex: 24,
@@ -573,12 +573,12 @@ assert.deepStrictEqual(root.lint(), [
 		endIndex: 28,
 	},
 ]);
-root = Parser.parse('[[category:a]][[category:a|b]]');
+root = Parser.parse("[[category:a]][[category:a|b]]");
 assert.deepStrictEqual(root.lint(), [
 	{
-		rule: 'no-duplicate',
-		severity: 'warning',
-		message: 'duplicate category',
+		rule: "no-duplicate",
+		severity: "warning",
+		message: "duplicate category",
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -588,15 +588,15 @@ assert.deepStrictEqual(root.lint(), [
 		suggestions: [
 			{
 				range: [0, 14],
-				text: '',
-				desc: 'remove',
+				text: "",
+				desc: "remove",
 			},
 		],
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'warning',
-		message: 'duplicate category',
+		rule: "no-duplicate",
+		severity: "warning",
+		message: "duplicate category",
 		startLine: 0,
 		startCol: 14,
 		startIndex: 14,
@@ -606,8 +606,8 @@ assert.deepStrictEqual(root.lint(), [
 		suggestions: [
 			{
 				range: [14, 30],
-				text: '',
-				desc: 'remove',
+				text: "",
+				desc: "remove",
 			},
 		],
 	},
@@ -620,12 +620,12 @@ root = Parser.parse(`<!-- lint-disable no-duplicate -->
 [[category:a]][[category:a]]<a>`);
 assert.deepStrictEqual(root.lint(), []);
 Parser.lintConfig = {computeEditInfo: false};
-root = Parser.parse('[[category:a]][[category:a]]');
+root = Parser.parse("[[category:a]][[category:a]]");
 assert.deepStrictEqual(root.lint(), [
 	{
-		rule: 'no-duplicate',
-		severity: 'warning',
-		message: 'duplicate category',
+		rule: "no-duplicate",
+		severity: "warning",
+		message: "duplicate category",
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -634,9 +634,9 @@ assert.deepStrictEqual(root.lint(), [
 		endIndex: 14,
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'warning',
-		message: 'duplicate category',
+		rule: "no-duplicate",
+		severity: "warning",
+		message: "duplicate category",
 		startLine: 0,
 		startCol: 14,
 		startIndex: 14,
@@ -646,8 +646,8 @@ assert.deepStrictEqual(root.lint(), [
 	},
 ]);
 Parser.lintConfig = {fix: true};
-root = Parser.parse('</br>');
-assert.strictEqual(root.lint().output, '<br>');
+root = Parser.parse("</br>");
+assert.strictEqual(root.lint().output, "<br>");
 ```
 
 </details>
@@ -664,11 +664,11 @@ Normalize the page title.
 
 ```js
 // normalizeTitle
-var root = Parser.parse(''),
+var root = Parser.parse(""),
 	title;
-root.pageName = 'Help:A/1';
-title = root.normalizeTitle('../2');
-assert.strictEqual(title.title, 'Help:A/2');
+root.pageName = "Help:A/1";
+title = root.normalizeTitle("../2");
+assert.strictEqual(title.title, "Help:A/2");
 ```
 
 </details>
@@ -686,7 +686,7 @@ Some nodes with special syntax can only be replaced by nodes of the same type. N
 var {firstChild, lastChild: {lastChild}} = Parser.parse('<p><p lang="zh">'),
 	attrs = lastChild.cloneNode(),
 	error;
-assert.equal(firstChild, '<p>');
+assert.equal(firstChild, "<p>");
 assert.equal(lastChild, ' lang="zh"');
 assert.equal(attrs, ' lang="zh"');
 try {
@@ -695,7 +695,7 @@ try {
 	error = e;
 }
 assert.ok(error instanceof Error);
-assert.equal(error.message, 'HtmlToken cannot insert child nodes!');
+assert.equal(error.message, "HtmlToken cannot insert child nodes!");
 firstChild.lastChild.safeReplaceWith(attrs);
 ```
 
@@ -712,14 +712,14 @@ Get the specified section. Only available for root nodes.
 
 ```js
 // section (main)
-var root = Parser.parse('a\n==1==\nb\n===2===\nc\n==3==\nd');
-assert.equal(root.section(0), 'a\n');
-assert.equal(root.section(1), '==1==\nb\n===2===\nc\n');
-assert.equal(root.section(2), '===2===\nc\n');
-assert.equal(root.section(3), '==3==\nd');
+var root = Parser.parse("a\n==1==\nb\n===2===\nc\n==3==\nd");
+assert.equal(root.section(0), "a\n");
+assert.equal(root.section(1), "==1==\nb\n===2===\nc\n");
+assert.equal(root.section(2), "===2===\nc\n");
+assert.equal(root.section(3), "==3==\nd");
 
-root = Parser.parse('a');
-assert.equal(root.section(0), 'a');
+root = Parser.parse("a");
+assert.equal(root.section(0), "a");
 ```
 
 </details>
@@ -734,16 +734,16 @@ Get all sections (including the prelude), each of which is an array. Only availa
 
 ```js
 // sections (main)
-var root = Parser.parse('a\n==1==\nb\n===2===\nc\n==3==\nd'),
+var root = Parser.parse("a\n==1==\nb\n===2===\nc\n==3==\nd"),
 	[s0, s1, s2, s3] = root.sections();
-assert.equal(s0, 'a\n');
-assert.equal(s1, '==1==\nb\n===2===\nc\n');
-assert.equal(s2, '===2===\nc\n');
-assert.equal(s3, '==3==\nd');
+assert.equal(s0, "a\n");
+assert.equal(s1, "==1==\nb\n===2===\nc\n");
+assert.equal(s2, "===2===\nc\n");
+assert.equal(s3, "==3==\nd");
 
-root = Parser.parse('a');
+root = Parser.parse("a");
 [s0] = root.sections();
-assert.equal(s0, 'a');
+assert.equal(s0, "a");
 ```
 
 </details>
@@ -764,11 +764,11 @@ var root = Parser.parse(
 	copy = root.solveConst();
 assert.deepStrictEqual(
 	copy.childNodes.map(({type}) => type),
-	['text', 'link', 'ext-link', 'template'],
+	["text", "link", "ext-link", "template"],
 );
 assert.deepStrictEqual(
 	copy.childNodes.map(String),
-	['{{{null}}}', '[[a]]', '[//b]', '{{c}}'],
+	["{{{null}}}", "[[a]]", "[//b]", "{{c}}"],
 );
 ```
 
@@ -797,16 +797,16 @@ b
 [[category:3]]
 
 c`);
-root.type = 'plain';
+root.type = "plain";
 assert.strictEqual(
 	root.toHtml(),
-	'a\n\nb\n\nc',
+	"a\n\nb\n\nc",
 );
-Parser.templates.set('Template:Dt', ';');
-root = Parser.parse('a\n\nb{{dt}}{{dt}}c:d');
+Parser.templates.set("Template:Dt", ";");
+root = Parser.parse("a\n\nb{{dt}}{{dt}}c:d");
 assert.strictEqual(
 	root.toHtml(),
-	'<p>a\n</p><p>b\n</p>\n<dl><dt></dt>\n<dt>c</dt>\n<dd>d</dd></dl>',
+	"<p>a\n</p><p>b\n</p>\n<dl><dt></dt>\n<dt>c</dt>\n<dd>d</dd></dl>",
 );
 ```
 

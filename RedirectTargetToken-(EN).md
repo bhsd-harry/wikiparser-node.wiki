@@ -40,9 +40,9 @@ Link text, read-only.
 
 ```js
 // innerText (main)
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[: a_b#a_b|b]]');
-assert.equal(lastChild, '[[: a_b#a_b|b]]');
-assert.strictEqual(lastChild.innerText, 'A b#a_b');
+var {firstChild: {lastChild}} = Parser.parse("#redirect [[: a_b#a_b|b]]");
+assert.equal(lastChild, "[[: a_b#a_b|b]]");
+assert.strictEqual(lastChild.innerText, "A b#a_b");
 ```
 
 </details>
@@ -56,9 +56,9 @@ assert.strictEqual(lastChild.innerText, 'A b#a_b');
 
 ```js
 // type
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
-assert.equal(lastChild, '[[a]]');
-assert.strictEqual(lastChild.type, 'redirect-target');
+var {firstChild: {lastChild}} = Parser.parse("#redirect [[a]]");
+assert.equal(lastChild, "[[a]]");
+assert.strictEqual(lastChild.type, "redirect-target");
 ```
 
 </details>
@@ -83,13 +83,13 @@ Report potential grammar errors.
 
 ```js
 // lint
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
-assert.equal(lastChild, '[[a|b]]');
+var {firstChild: {lastChild}} = Parser.parse("#redirect [[a|b]]");
+assert.equal(lastChild, "[[a|b]]");
 assert.deepStrictEqual(lastChild.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'warning',
-		message: 'useless link text',
+		rule: "no-ignored",
+		severity: "warning",
+		message: "useless link text",
 		startLine: 0,
 		startCol: 13,
 		startIndex: 13,
@@ -98,8 +98,8 @@ assert.deepStrictEqual(lastChild.lint(), [
 		endIndex: 15,
 		fix: {
 			range: [13, 15],
-			text: '',
-			desc: 'remove',
+			text: "",
+			desc: "remove",
 		},
 	},
 ]);
@@ -116,10 +116,10 @@ Remove the useless displayed link text.
 
 ```js
 // setLinkText (main)
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a|b]]');
-assert.equal(lastChild, '[[a|b]]');
+var {firstChild: {lastChild}} = Parser.parse("#redirect [[a|b]]");
+assert.equal(lastChild, "[[a|b]]");
 lastChild.setLinkText();
-assert.equal(lastChild, '[[a]]');
+assert.equal(lastChild, "[[a]]");
 ```
 
 </details>
@@ -134,12 +134,12 @@ Set the target page name.
 
 ```js
 // setTarget (main)
-var {firstChild: {lastChild}} = Parser.parse('#redirect [[a]]');
-assert.equal(lastChild, '[[a]]');
-lastChild.setTarget('b');
-assert.equal(lastChild, '[[b]]');
-lastChild.setTarget(': category : c');
-assert.equal(lastChild, '[[: category : c]]');
+var {firstChild: {lastChild}} = Parser.parse("#redirect [[a]]");
+assert.equal(lastChild, "[[a]]");
+lastChild.setTarget("b");
+assert.equal(lastChild, "[[b]]");
+lastChild.setTarget(": category : c");
+assert.equal(lastChild, "[[: category : c]]");
 ```
 
 </details>

@@ -2,7 +2,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // viewOnly (main)
-var {Shadow} = require('../util/debug');
+var {Shadow} = require("../util/debug");
 var {rev} = Shadow;
 assert.ok(!Parser.viewOnly);
 Parser.viewOnly = false;
@@ -21,35 +21,35 @@ var config = {
 	doubleUnderscore: [
 		[],
 		[],
-		{toc: 'toc'},
-		{INDEX: 'INDEX'},
+		{toc: "toc"},
+		{INDEX: "INDEX"},
 	],
-	ext: ['translate'],
+	ext: ["translate"],
 	parserFunction: [{}, {}],
 	variable: [],
 };
-Parser.config = 'default';
+Parser.config = "default";
 assert.deepStrictEqual(
 	Parser.getConfig(config),
 	{
 		doubleUnderscore: [
-			['toc'],
-			['INDEX'],
-			{toc: 'toc'},
-			{INDEX: 'INDEX'},
+			["toc"],
+			["INDEX"],
+			{toc: "toc"},
+			{INDEX: "INDEX"},
 		],
-		ext: ['translate'],
-		variable: ['translationlanguage'],
+		ext: ["translate"],
+		variable: ["translationlanguage"],
 		parserFunction: [
 			{},
 			{
-				TRANSLATIONLANGUAGE: 'translationlanguage',
+				TRANSLATIONLANGUAGE: "translationlanguage",
 			},
 		],
 		excludes: [],
 	},
 );
-assert.strictEqual(Parser.config, 'default');
+assert.strictEqual(Parser.config, "default");
 ```
 
 ```js
@@ -57,10 +57,10 @@ assert.strictEqual(Parser.config, 'default');
 var config = {
 	ext: [],
 	doubleUnderscore: [],
-	conversionTable: [['a', 'b']],
+	conversionTable: [["a", "b"]],
 };
 Parser.getConfig(config);
-assert.deepStrictEqual(Parser.conversionTable, new Map([['a', 'b']]));
+assert.deepStrictEqual(Parser.conversionTable, new Map([["a", "b"]]));
 ```
 
 ```js
@@ -68,15 +68,15 @@ assert.deepStrictEqual(Parser.conversionTable, new Map([['a', 'b']]));
 var config = {
 	ext: [],
 	doubleUnderscore: [],
-	redirects: [['a', 'b']],
+	redirects: [["a", "b"]],
 };
 Parser.getConfig(config);
-assert.deepStrictEqual([...Parser.redirects], [['A', 'B']]);
+assert.deepStrictEqual([...Parser.redirects], [["A", "B"]]);
 ```
 
 ```js
 // msg
-assert.strictEqual(Parser.msg('$1', 'a'), 'a');
+assert.strictEqual(Parser.msg("$1", "a"), "a");
 ```
 
 ```js
@@ -84,35 +84,35 @@ assert.strictEqual(Parser.msg('$1', 'a'), 'a');
 var title = Parser.normalizeTitle(
 	`<noinclude>a</noinclude><includeonly>b</includeonly>#{{{c||c}}}<!--d-->[[e]]`,
 );
-assert.strictEqual(title.title, 'A');
-assert.strictEqual(title.fragment, '{{{c|}}}[[e]]');
+assert.strictEqual(title.title, "A");
+assert.strictEqual(title.fragment, "{{{c|}}}[[e]]");
 assert.strictEqual(
-	Parser.normalizeTitle('%25', 0, false, undefined, {decode: true}).title,
-	'%',
+	Parser.normalizeTitle("%25", 0, false, undefined, {decode: true}).title,
+	"%",
 );
-title = Parser.normalizeTitle('&#x25;25', 0, false, undefined, {decode: true});
+title = Parser.normalizeTitle("&#x25;25", 0, false, undefined, {decode: true});
 assert.ok(!title.valid);
-assert.strictEqual(title.title, '%25');
-title = Parser.normalizeTitle('%26amp;', 0, false, undefined, {decode: true});
+assert.strictEqual(title.title, "%25");
+title = Parser.normalizeTitle("%26amp;", 0, false, undefined, {decode: true});
 assert.ok(title.valid);
-assert.strictEqual(title.title, '&');
-title = Parser.normalizeTitle('{{{{foo|bar}}|baz}}');
-assert.strictEqual(title.title, '{{{{foo|bar}}|baz}}');
+assert.strictEqual(title.title, "&");
+title = Parser.normalizeTitle("{{{{foo|bar}}|baz}}");
+assert.strictEqual(title.title, "{{{{foo|bar}}|baz}}");
 ```
 
 ```js
 // normalizeTitle (main)
 var title;
-Parser.redirects.set('A', 'B b#<');
-title = Parser.normalizeTitle('a');
-assert.strictEqual(title.toString(), 'B_b#<');
-assert.strictEqual(title.toString(true), 'B b#<');
+Parser.redirects.set("A", "B b#<");
+title = Parser.normalizeTitle("a");
+assert.strictEqual(title.toString(), "B_b#<");
+assert.strictEqual(title.toString(true), "B b#<");
 ```
 
 ```js
 // require (main)
-var {Token} = require('../src/index');
-Parser.parse('');
-assert.strictEqual(Parser.require('Token'), Token);
-assert.strictEqual(Parser.require('./src/index').Token, Token);
+var {Token} = require("../src/index");
+Parser.parse("");
+assert.strictEqual(Parser.require("Token"), Token);
+assert.strictEqual(Parser.require("./src/index").Token, Token);
 ```

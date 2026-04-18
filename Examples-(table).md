@@ -12,7 +12,7 @@
 ```ts
 // Making a table sortable (main)
 // 包含表格的页面内容
-import type {TableToken} from 'wikiparser-node';
+import type {TableToken} from "wikiparser-node";
 const content = `{| class="wikitable"
 ! Word
 |-
@@ -21,9 +21,9 @@ const content = `{| class="wikitable"
 | Bar
 |}`,
 	root = Parser.parse(content),
-	table = root.querySelector<TableToken>('table');
+	table = root.querySelector<TableToken>("table");
 if (table) {
-	table.classList.add('sortable');
+	table.classList.add("sortable");
 }
 assert.equal(
 	root,
@@ -49,7 +49,7 @@ assert.equal(
 ```ts
 // Adding a row to a table (main)
 // 包含表格的页面内容
-import type {TableToken} from 'wikiparser-node';
+import type {TableToken} from "wikiparser-node";
 const content = `{|
 ! Rank !! Word
 |-
@@ -58,13 +58,13 @@ const content = `{|
 | 2 | Bar
 |}`,
 	root = Parser.parse(content),
-	table = root.querySelector<TableToken>('table'),
+	table = root.querySelector<TableToken>("table"),
 	rowCount = table?.getRowCount();
 if (table) {
 	// 在表格末尾插入一行空行
-	table.insertTableRow(rowCount, undefined, '');
-	table.getNthCell({row: rowCount, column: 0}).innerText = '3';
-	table.getNthCell({row: rowCount, column: 1}).innerText = 'Baz';
+	table.insertTableRow(rowCount, undefined, "");
+	table.getNthCell({row: rowCount, column: 0}).innerText = "3";
+	table.getNthCell({row: rowCount, column: 1}).innerText = "Baz";
 }
 assert.equal(
 	root,

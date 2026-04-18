@@ -4,46 +4,46 @@ This is an internal document. For visitors, you can now go back to the [home pag
 // validateConfigValue
 var {lintConfig: {rules}} = Parser;
 rules.h1 = 0;
-assert.strictEqual(rules.getSeverity('h1'), false);
-rules.h1 = 'off';
-assert.strictEqual(rules.getSeverity('h1'), false);
+assert.strictEqual(rules.getSeverity("h1"), false);
+rules.h1 = "off";
+assert.strictEqual(rules.getSeverity("h1"), false);
 rules.h1 = false;
-assert.strictEqual(rules.getSeverity('h1'), false);
+assert.strictEqual(rules.getSeverity("h1"), false);
 rules.h1 = 1;
-assert.strictEqual(rules.getSeverity('h1'), 'warning');
-rules.h1 = 'warning';
-assert.strictEqual(rules.getSeverity('h1'), 'warning');
+assert.strictEqual(rules.getSeverity("h1"), "warning");
+rules.h1 = "warning";
+assert.strictEqual(rules.getSeverity("h1"), "warning");
 rules.h1 = 2;
-assert.strictEqual(rules.getSeverity('h1'), 'error');
-rules.h1 = 'error';
-assert.strictEqual(rules.getSeverity('h1'), 'error');
+assert.strictEqual(rules.getSeverity("h1"), "error");
+rules.h1 = "error";
+assert.strictEqual(rules.getSeverity("h1"), "error");
 rules.h1 = [1];
-assert.strictEqual(rules.getSeverity('h1'), 'warning');
-rules.h1 = ['warning'];
-assert.strictEqual(rules.getSeverity('h1'), 'warning');
+assert.strictEqual(rules.getSeverity("h1"), "warning");
+rules.h1 = ["warning"];
+assert.strictEqual(rules.getSeverity("h1"), "warning");
 rules.h1 = [2, {}];
-assert.strictEqual(rules.getSeverity('h1'), 'error');
-rules.h1 = ['error', {test: 'off'}];
-assert.strictEqual(rules.getSeverity('h1'), 'error');
-assert.strictEqual(rules.getSeverity('h1', 'test'), false);
+assert.strictEqual(rules.getSeverity("h1"), "error");
+rules.h1 = ["error", {test: "off"}];
+assert.strictEqual(rules.getSeverity("h1"), "error");
+assert.strictEqual(rules.getSeverity("h1", "test"), false);
 ```
 
 ```js
 // legacy config
 Parser.lintConfig = {h1: 2};
-assert.strictEqual(Parser.lintConfig.rules.getSeverity('h1'), 'error');
+assert.strictEqual(Parser.lintConfig.rules.getSeverity("h1"), "error");
 assert.ok(Parser.lintConfig.computeEditInfo);
 assert.ok(Parser.lintConfig.fix);
 assert.ok(!Parser.lintConfig.ignoreDisables);
-assert.strictEqual(Parser.lintConfig.configurationComment, 'lint');
+assert.strictEqual(Parser.lintConfig.configurationComment, "lint");
 ```
 
 ```js
 // computeEditInfo
 var error1 = {
-		rule: 'no-ignored',
-		severity: 'error',
-		message: 'invalid conversion flag',
+		rule: "no-ignored",
+		severity: "error",
+		message: "invalid conversion flag",
 		startLine: 0,
 		startCol: 2,
 		startIndex: 2,
@@ -52,9 +52,9 @@ var error1 = {
 		endIndex: 3,
 	},
 	error2 = {
-		rule: 'illegal-attr',
-		severity: 'error',
-		message: 'invalid attribute name',
+		rule: "illegal-attr",
+		severity: "error",
+		message: "invalid attribute name",
 		startLine: 0,
 		startCol: 4,
 		startIndex: 4,
@@ -63,31 +63,31 @@ var error1 = {
 		endIndex: 8,
 	};
 assert.deepStrictEqual(
-	Parser.parse('-{a|}-').lint(),
+	Parser.parse("-{a|}-").lint(),
 	Object.assign(
 		[
 			{
 				...error1,
 				fix: {
-					desc: 'uppercase',
+					desc: "uppercase",
 					range: [2, 3],
-					text: 'A',
+					text: "A",
 				},
 			},
 		],
-		{output: '-{A|}-'},
+		{output: "-{A|}-"},
 	),
 );
 assert.deepStrictEqual(
-	Parser.parse('<br attr>').lint(),
+	Parser.parse("<br attr>").lint(),
 	[
 		{
 			...error2,
 			suggestions: [
 				{
-					desc: 'remove',
+					desc: "remove",
 					range: [4, 8],
-					text: '',
+					text: "",
 				},
 			],
 		},
@@ -95,11 +95,11 @@ assert.deepStrictEqual(
 );
 Parser.lintConfig.computeEditInfo = false;
 assert.deepStrictEqual(
-	Parser.parse('-{a|}-').lint(),
-	Object.assign([error1], {output: '-{A|}-'}),
+	Parser.parse("-{a|}-").lint(),
+	Object.assign([error1], {output: "-{A|}-"}),
 );
 assert.deepStrictEqual(
-	Parser.parse('<br attr>').lint(),
+	Parser.parse("<br attr>").lint(),
 	[error2],
 );
 ```
@@ -107,9 +107,9 @@ assert.deepStrictEqual(
 ```js
 // fix
 var error = {
-	rule: 'unmatched-tag',
-	severity: 'error',
-	message: 'tag that is both closing and self-closing',
+	rule: "unmatched-tag",
+	severity: "error",
+	message: "tag that is both closing and self-closing",
 	startLine: 0,
 	startCol: 0,
 	startIndex: 0,
@@ -117,18 +117,18 @@ var error = {
 	endCol: 5,
 	endIndex: 5,
 	fix: {
-		desc: 'open',
+		desc: "open",
 		range: [1, 2],
-		text: '',
+		text: "",
 	},
 };
 assert.deepStrictEqual(
-	Parser.parse('</br>').lint(),
-	Object.assign([error], {output: '<br>'}),
+	Parser.parse("</br>").lint(),
+	Object.assign([error], {output: "<br>"}),
 );
 Parser.lintConfig.fix = false;
 assert.deepStrictEqual(
-	Parser.parse('</br>').lint(),
+	Parser.parse("</br>").lint(),
 	[error],
 );
 ```
@@ -136,8 +136,8 @@ assert.deepStrictEqual(
 ```js
 // ignoreDisables
 var error = {
-	rule: 'tag-like',
-	severity: 'error',
+	rule: "tag-like",
+	severity: "error",
 	message: 'lonely "<"',
 	startLine: 0,
 	startCol: 1,
@@ -147,19 +147,19 @@ var error = {
 	endIndex: 3,
 	suggestions: [
 		{
-			desc: 'escape',
+			desc: "escape",
 			range: [1, 2],
-			text: '&lt;',
+			text: "&lt;",
 		},
 	],
 };
 assert.deepStrictEqual(
-	Parser.parse('a<b <!-- lint-disable-line -->').lint(),
+	Parser.parse("a<b <!-- lint-disable-line -->").lint(),
 	[],
 );
 Parser.lintConfig.ignoreDisables = true;
 assert.deepStrictEqual(
-	Parser.parse('a<b <!-- lint-disable-line -->').lint(),
+	Parser.parse("a<b <!-- lint-disable-line -->").lint(),
 	[error],
 );
 ```
@@ -167,8 +167,8 @@ assert.deepStrictEqual(
 ```js
 // configurationComment
 var error = {
-	rule: 'lonely-http',
-	severity: 'warning',
+	rule: "lonely-http",
+	severity: "warning",
 	message: 'lonely "http://"',
 	startLine: 0,
 	startCol: 0,
@@ -178,12 +178,12 @@ var error = {
 	endIndex: 7,
 };
 assert.deepStrictEqual(
-	Parser.parse('http:// <!-- wikilint-disable-line -->').lint(),
+	Parser.parse("http:// <!-- wikilint-disable-line -->").lint(),
 	[error],
 );
-Parser.lintConfig.configurationComment = 'wikilint';
+Parser.lintConfig.configurationComment = "wikilint";
 assert.deepStrictEqual(
-	Parser.parse('http:// <!-- wikilint-disable-line -->').lint(),
+	Parser.parse("http:// <!-- wikilint-disable-line -->").lint(),
 	[],
 );
 ```

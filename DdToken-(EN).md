@@ -24,16 +24,16 @@ Indentation. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) vers
 
 ```js
 // indent (print)
-var {lastChild} = Parser.parse(';;a::');
-assert.equal(lastChild, '::');
+var {lastChild} = Parser.parse(";;a::");
+assert.equal(lastChild, "::");
 assert.strictEqual(lastChild.indent, 2);
 ```
 
 ```js
 // indent (main)
-var {lastChild} = Parser.parse(';;a::');
+var {lastChild} = Parser.parse(";;a::");
 lastChild.indent = 1;
-assert.equal(lastChild, ':');
+assert.equal(lastChild, ":");
 ```
 
 </details>

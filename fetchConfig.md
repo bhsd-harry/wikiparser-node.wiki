@@ -2,19 +2,19 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // fetchConfig (Node.js)
-var fetchConfig = require('../bin/config').default;
+var fetchConfig = require("../bin/config").default;
 (async () => {
 	await fetchConfig(
-		'enwiki',
-		'https://en.wikipedia.org/w',
-		'git',
+		"enwiki",
+		"https://en.wikipedia.org/w",
+		"git",
 		false,
 		true,
 	);
 	await fetchConfig(
-		'llwiki',
-		'https://llwiki.org/mediawiki',
-		'git',
+		"llwiki",
+		"https://llwiki.org/mediawiki",
+		"git",
 		false,
 		true,
 	);

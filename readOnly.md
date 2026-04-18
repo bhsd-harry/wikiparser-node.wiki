@@ -2,7 +2,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // readOnly (main)
-var {readOnly} = require('../mixin/readOnly');
+var {readOnly} = require("../mixin/readOnly");
 var obj = {
 	f() {
 		return Parser.viewOnly;

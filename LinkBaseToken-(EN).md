@@ -45,18 +45,18 @@ Fragment (anchor) of the target page. Read-only in the [Browser](./Home-%28EN%29
 var {
 	firstChild,
 	lastChild,
-} = Parser.parse('[[a#%7B%7D]][[b]]');
-assert.strictEqual(firstChild.fragment, '{}');
+} = Parser.parse("[[a#%7B%7D]][[b]]");
+assert.strictEqual(firstChild.fragment, "{}");
 assert.strictEqual(lastChild.fragment, undefined);
 ```
 
 ```js
 // fragment (main)
-var {firstChild} = Parser.parse('[[a#]]');
+var {firstChild} = Parser.parse("[[a#]]");
 firstChild.fragment = undefined;
-assert.equal(firstChild, '[[A]]'); // auto normalize the target page name
-firstChild.fragment = 'b';
-assert.equal(firstChild, '[[A#b]]');
+assert.equal(firstChild, "[[A]]"); // auto normalize the target page name
+firstChild.fragment = "b";
+assert.equal(firstChild, "[[A#b]]");
 ```
 
 </details>
@@ -73,11 +73,11 @@ Interwiki prefix.
 // interwiki (main)
 var firstChild;
 Parser.getConfig();
-Parser.config.interwiki = ['zhwp', 'enwp'];
-({firstChild} = Parser.parse('[[zhwp:a#b]]'));
-assert.strictEqual(firstChild.interwiki, 'zhwp');
-firstChild.interwiki = 'enwp';
-assert.equal(firstChild, '[[enwp:A#b]]');
+Parser.config.interwiki = ["zhwp", "enwp"];
+({firstChild} = Parser.parse("[[zhwp:a#b]]"));
+assert.strictEqual(firstChild.interwiki, "zhwp");
+firstChild.interwiki = "enwp";
+assert.equal(firstChild, "[[enwp:A#b]]");
 ```
 
 </details>
@@ -92,22 +92,22 @@ Full link target. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./
 
 ```js
 // link
-var {firstChild: {link}} = Parser.parse('[[a]]');
+var {firstChild: {link}} = Parser.parse("[[a]]");
 assert.deepStrictEqual(
 	link,
-	Parser.normalizeTitle('A'),
+	Parser.normalizeTitle("A"),
 );
 ```
 
 ```js
 // link (main)
-var {firstChild} = Parser.parse('[[a]]');
-firstChild.link = 'file:b';
-assert.equal(firstChild, '[[:file:b]]'); // auto add ':' at the beginning
+var {firstChild} = Parser.parse("[[a]]");
+firstChild.link = "file:b";
+assert.equal(firstChild, "[[:file:b]]"); // auto add ':' at the beginning
 
-({firstChild} = Parser.parse('[[category:c]]'));
-firstChild.link = 'category:d';
-assert.equal(firstChild, '[[category:d]]');
+({firstChild} = Parser.parse("[[category:c]]"));
+firstChild.link = "category:d";
+assert.equal(firstChild, "[[category:d]]");
 ```
 
 </details>
@@ -122,8 +122,8 @@ Normalized target page name, read-only.
 
 ```js
 // name
-var {firstChild} = Parser.parse('[[category:a b]]');
-assert.strictEqual(firstChild.name, 'Category:A_b');
+var {firstChild} = Parser.parse("[[category:a b]]");
+assert.strictEqual(firstChild.name, "Category:A_b");
 ```
 
 </details>
@@ -140,17 +140,17 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var link = Parser.parse('[[a|b]]').firstChild;
+var link = Parser.parse("[[a|b]]").firstChild;
 assert.deepStrictEqual(link.cloneNode(), link);
 
-link = Parser.parse('[[category:a|b]]').firstChild;
+link = Parser.parse("[[category:a|b]]").firstChild;
 assert.deepStrictEqual(link.cloneNode(), link);
 
-link = Parser.parse('#redirect [[a#b]]').querySelector('redirect-target');
-assert.equal(link, '[[a#b]]');
+link = Parser.parse("#redirect [[a#b]]").querySelector("redirect-target");
+assert.equal(link, "[[a#b]]");
 assert.deepStrictEqual(link.cloneNode(), link);
 
-link = Parser.parse('[[file:a|thumb|b|link=c]]').firstChild;
+link = Parser.parse("[[file:a|thumb|b|link=c]]").firstChild;
 assert.deepStrictEqual(link.cloneNode(), link);
 ```
 
@@ -165,22 +165,22 @@ Save the syntax tree as JSON.
 
 ```js
 // json (print)
-var root = Parser.parse('#redirect [[c#d]]'),
-	target = root.querySelector('redirect-target');
-assert.equal(target, '[[c#d]]');
+var root = Parser.parse("#redirect [[c#d]]"),
+	target = root.querySelector("redirect-target");
+assert.equal(target, "[[c#d]]");
 assert.deepStrictEqual(target.json(), {
 	range: [10, 17],
-	type: 'redirect-target',
-	name: 'C',
-	fragment: 'd',
+	type: "redirect-target",
+	name: "C",
+	fragment: "d",
 	childNodes: [
 		{
 			range: [12, 15],
-			type: 'link-target',
+			type: "link-target",
 			childNodes: [
 				{
 					range: [12, 15],
-					data: 'c#d',
+					data: "c#d",
 				},
 			],
 		},
@@ -200,11 +200,11 @@ Report potential grammar errors.
 
 ```js
 // lint
-assert.deepStrictEqual(Parser.parse('[[{{x}}]]').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse("[[{{x}}]]").firstChild.lint(), [
 	{
-		rule: 'unknown-page',
-		severity: 'warning',
-		message: 'template in an internal link target',
+		rule: "unknown-page",
+		severity: "warning",
+		message: "template in an internal link target",
 		startLine: 0,
 		startCol: 2,
 		startIndex: 2,
@@ -213,11 +213,11 @@ assert.deepStrictEqual(Parser.parse('[[{{x}}]]').firstChild.lint(), [
 		endIndex: 7,
 	},
 ]);
-assert.deepStrictEqual(Parser.parse('[[%3F]]').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse("[[%3F]]").firstChild.lint(), [
 	{
-		rule: 'url-encoding',
-		severity: 'warning',
-		message: 'unnecessary percent-encoding in an internal link',
+		rule: "url-encoding",
+		severity: "warning",
+		message: "unnecessary percent-encoding in an internal link",
 		startLine: 0,
 		startCol: 2,
 		startIndex: 2,
@@ -225,16 +225,16 @@ assert.deepStrictEqual(Parser.parse('[[%3F]]').firstChild.lint(), [
 		endCol: 5,
 		endIndex: 5,
 		fix: {
-			desc: 'decode',
+			desc: "decode",
 			range: [2, 5],
-			text: '?',
+			text: "?",
 		},
 	},
 ]);
-assert.deepStrictEqual(Parser.parse('[[a|A|]]').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse("[[a|A|]]").firstChild.lint(), [
 	{
-		rule: 'pipe-like',
-		severity: 'warning',
+		rule: "pipe-like",
+		severity: "warning",
 		message: 'additional "|" in the link text',
 		startLine: 0,
 		startCol: 4,
@@ -244,18 +244,18 @@ assert.deepStrictEqual(Parser.parse('[[a|A|]]').firstChild.lint(), [
 		endIndex: 6,
 		suggestions: [
 			{
-				desc: 'escape',
+				desc: "escape",
 				range: [4, 6],
-				text: 'A&#124;',
+				text: "A&#124;",
 			},
 		],
 	},
 ]);
-assert.deepStrictEqual(Parser.parse('[[category:a#b]]').firstChild.lint(), [
+assert.deepStrictEqual(Parser.parse("[[category:a#b]]").firstChild.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'warning',
-		message: 'useless fragment',
+		rule: "no-ignored",
+		severity: "warning",
+		message: "useless fragment",
 		startLine: 0,
 		startCol: 2,
 		startIndex: 2,
@@ -264,8 +264,8 @@ assert.deepStrictEqual(Parser.parse('[[category:a#b]]').firstChild.lint(), [
 		endIndex: 14,
 		fix: {
 			range: [12, 14],
-			text: '',
-			desc: 'remove',
+			text: "",
+			desc: "remove",
 		},
 	},
 ]);
@@ -283,7 +283,7 @@ Output in HTML format.
 
 ```js
 // print (print)
-var {firstChild} = Parser.parse('[[a#b|b]]');
+var {firstChild} = Parser.parse("[[a#b|b]]");
 assert.equal(
 	firstChild.print(),
 	`<span class="wpb-link">[[<span class="wpb-link-target">a#b</span>|<span class="wpb-link-text">b</span>]]</span>`,
@@ -302,12 +302,12 @@ Set fragment.
 
 ```js
 // setFragment (main)
-var {firstChild} = Parser.parse('[[a#a]]');
+var {firstChild} = Parser.parse("[[a#a]]");
 firstChild.setFragment();
 // this method will normalize the target page name
-assert.equal(firstChild, '[[A]]');
-firstChild.setFragment(']');
-assert.equal(firstChild, '[[A#%5D]]');
+assert.equal(firstChild, "[[A]]");
+firstChild.setFragment("]");
+assert.equal(firstChild, "[[A#%5D]]");
 ```
 
 </details>
@@ -322,15 +322,15 @@ Set the displayed link text.
 
 ```js
 // setLinkText (main)
-var {firstChild} = Parser.parse('[[a|a]]');
+var {firstChild} = Parser.parse("[[a|a]]");
 firstChild.setLinkText();
-assert.equal(firstChild, '[[a]]');
+assert.equal(firstChild, "[[a]]");
 firstChild.setLinkText("''b''");
 assert.equal(firstChild, "[[a|''b'']]");
-assert.ok(firstChild.querySelector('quote'));
-firstChild.setLinkText('-{c}-');
-assert.equal(firstChild, '[[a|-{c}-]]');
-assert.ok(firstChild.querySelector('converter'));
+assert.ok(firstChild.querySelector("quote"));
+firstChild.setLinkText("-{c}-");
+assert.equal(firstChild, "[[a|-{c}-]]");
+assert.ok(firstChild.querySelector("converter"));
 ```
 
 </details>
@@ -345,12 +345,12 @@ Set the target page name.
 
 ```js
 // setTarget (main)
-var {firstChild} = Parser.parse('[[a]]');
-firstChild.setTarget('b');
-assert.equal(firstChild, '[[b]]');
-firstChild.setTarget('<!---->category:c');
+var {firstChild} = Parser.parse("[[a]]");
+firstChild.setTarget("b");
+assert.equal(firstChild, "[[b]]");
+firstChild.setTarget("<!---->category:c");
 // auto add ':' at the beginning
-assert.equal(firstChild, '[[:<!---->category:c]]');
+assert.equal(firstChild, "[[:<!---->category:c]]");
 ```
 
 </details>
@@ -368,22 +368,22 @@ Convert to HTML.
 ```js
 // toHtml (main)
 Parser.getConfig();
-Parser.config.interwiki = ['mw'];
+Parser.config.interwiki = ["mw"];
 assert.strictEqual(
 	Parser.parse('[[mw:"| c ]]').firstChild.toHtml(),
 	'<a class="extiw" href="/wiki/mw%3A%22" title="mw:&quot;"> c </a>',
 );
 assert.strictEqual(
-	Parser.parse('[[ #< ]]').firstChild.toHtml(),
+	Parser.parse("[[ #< ]]").firstChild.toHtml(),
 	'<a href="#%3C">#&lt; </a>',
 );
 assert.strictEqual(
-	Parser.parse('[[ media : a ]]').firstChild.toHtml(),
+	Parser.parse("[[ media : a ]]").firstChild.toHtml(),
 	'<a href="/wiki/Media%3AA" title="A">media : a </a>',
 );
 assert.strictEqual(
-	Parser.parse('[[category:a]]').firstChild.toHtml(),
-	'',
+	Parser.parse("[[category:a]]").firstChild.toHtml(),
+	"",
 );
 ```
 

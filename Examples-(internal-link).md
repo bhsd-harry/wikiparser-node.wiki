@@ -12,14 +12,14 @@
 ```ts
 // Setting the sort key of a category (main)
 // 包含 `Category:Foo` 的页面内容
-import type {CategoryToken} from 'wikiparser-node';
+import type {CategoryToken} from "wikiparser-node";
 const content = `Foo
 
 [[Category:Foo]]`,
 	root = Parser.parse(content),
-	category = root.querySelector<CategoryToken>('category#Category:Foo');
+	category = root.querySelector<CategoryToken>("category#Category:Foo");
 if (category) {
-	category.setSortkey('*');
+	category.setSortkey("*");
 }
 assert.equal(
 	root,
@@ -41,7 +41,7 @@ assert.equal(
 ```ts
 // Removing blank alt attributes from images (main)
 // 包含图片的页面内容
-import type {ImageParameterToken} from 'wikiparser-node';
+import type {ImageParameterToken} from "wikiparser-node";
 const content = `[[File:Foo.jpg|alt=]]
 
 <gallery>
@@ -49,10 +49,10 @@ Bar.jpg|alt=
 </gallery>`,
 	root = Parser.parse(content),
 	parameters = root.querySelectorAll<ImageParameterToken>(
-		'image-parameter#alt',
+		"image-parameter#alt",
 	);
 for (const parameter of parameters) {
-	if (parameter.value === '') {
+	if (parameter.value === "") {
 		parameter.remove();
 	}
 }

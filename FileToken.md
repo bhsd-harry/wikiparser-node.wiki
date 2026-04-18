@@ -53,8 +53,8 @@
 
 ```js
 // extension (print)
-var {firstChild} = Parser.parse('[[file:a.jpg]]');
-assert.strictEqual(firstChild.extension, 'jpg');
+var {firstChild} = Parser.parse("[[file:a.jpg]]");
+assert.strictEqual(firstChild.extension, "jpg");
 ```
 
 </details>
@@ -69,15 +69,15 @@ assert.strictEqual(firstChild.extension, 'jpg');
 
 ```js
 // name
-var {firstChild} = Parser.parse('[[file:a]]');
-assert.strictEqual(firstChild.name, 'File:A');
+var {firstChild} = Parser.parse("[[file:a]]");
+assert.strictEqual(firstChild.name, "File:A");
 ```
 
 ```js
 // name (main)
-var {firstChild} = Parser.parse('[[file:a]]');
-firstChild.firstChild.setText('file:b', 0);
-assert.strictEqual(firstChild.name, 'File:B');
+var {firstChild} = Parser.parse("[[file:a]]");
+firstChild.firstChild.setText("file:b", 0);
+assert.strictEqual(firstChild.name, "File:B");
 ```
 
 </details>
@@ -92,16 +92,16 @@ assert.strictEqual(firstChild.name, 'File:B');
 
 ```js
 // link (main)
-var {firstChild, lastChild} = Parser.parse('[[file:a]][[file:b|link=c]]');
-assert.equal(firstChild, '[[file:a]]');
-assert.equal(lastChild, '[[file:b|link=c]]');
-assert.deepStrictEqual(firstChild.link, firstChild.normalizeTitle('file:a'));
+var {firstChild, lastChild} = Parser.parse("[[file:a]][[file:b|link=c]]");
+assert.equal(firstChild, "[[file:a]]");
+assert.equal(lastChild, "[[file:b|link=c]]");
+assert.deepStrictEqual(firstChild.link, firstChild.normalizeTitle("file:a"));
 assert.deepStrictEqual(
 	lastChild.link,
-	lastChild.normalizeTitle('c', 0, {page: ''}),
+	lastChild.normalizeTitle("c", 0, {page: ""}),
 );
-firstChild.link = '//c';
-assert.equal(firstChild, '[[file:a|link=//c]]');
+firstChild.link = "//c";
+assert.equal(firstChild, "[[file:a|link=//c]]");
 ```
 
 </details>
@@ -116,10 +116,10 @@ assert.equal(firstChild, '[[file:a|link=//c]]');
 
 ```js
 // size (main)
-var {firstChild} = Parser.parse('[[file:a|x1px]]');
-assert.deepStrictEqual(firstChild.size, {width: '', height: '1'});
-firstChild.size = {width: '1', height: '1'};
-assert.equal(firstChild, '[[file:a|1x1px]]');
+var {firstChild} = Parser.parse("[[file:a|x1px]]");
+assert.deepStrictEqual(firstChild.size, {width: "", height: "1"});
+firstChild.size = {width: "1", height: "1"};
+assert.equal(firstChild, "[[file:a|1x1px]]");
 ```
 
 </details>
@@ -134,10 +134,10 @@ assert.equal(firstChild, '[[file:a|1x1px]]');
 
 ```js
 // width (main)
-var {firstChild} = Parser.parse('[[file:a|1x1px]]');
-assert.strictEqual(firstChild.width, '1');
+var {firstChild} = Parser.parse("[[file:a|1x1px]]");
+assert.strictEqual(firstChild.width, "1");
 firstChild.width = undefined;
-assert.equal(firstChild, '[[file:a|x1px]]');
+assert.equal(firstChild, "[[file:a|x1px]]");
 ```
 
 </details>
@@ -152,10 +152,10 @@ assert.equal(firstChild, '[[file:a|x1px]]');
 
 ```js
 // height (main)
-var {firstChild} = Parser.parse('[[file:a|1x1px]]');
-assert.strictEqual(firstChild.height, '1');
+var {firstChild} = Parser.parse("[[file:a|1x1px]]");
+assert.strictEqual(firstChild.height, "1");
 firstChild.height = undefined;
-assert.equal(firstChild, '[[file:a|1px]]');
+assert.equal(firstChild, "[[file:a|1px]]");
 ```
 
 </details>
@@ -173,12 +173,12 @@ assert.equal(firstChild, '[[file:a|1px]]');
 ```js
 // lint
 var {firstChild} = Parser
-	.parse('[[file:a|frameless|framed|left|none|sub|top|b|c|alt=]]');
+	.parse("[[file:a|frameless|framed|left|none|sub|top|b|c|alt=]]");
 assert.deepStrictEqual(firstChild.lint(), [
 	{
-		rule: 'invalid-gallery',
-		severity: 'error',
-		message: 'missing file extension',
+		rule: "invalid-gallery",
+		severity: "error",
+		message: "missing file extension",
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -187,9 +187,9 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 54,
 	},
 	{
-		rule: 'blank-alt',
-		severity: 'warning',
-		message: 'blank alt attribute',
+		rule: "blank-alt",
+		severity: "warning",
+		message: "blank alt attribute",
 		startLine: 0,
 		startCol: 48,
 		startIndex: 48,
@@ -197,15 +197,15 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endCol: 52,
 		endIndex: 52,
 		fix: {
-			desc: 'remove',
+			desc: "remove",
 			range: [47, 52],
-			text: '',
+			text: "",
 		},
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'duplicate image caption parameter',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "duplicate image caption parameter",
 		startLine: 0,
 		startCol: 44,
 		startIndex: 44,
@@ -214,16 +214,16 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 45,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [43, 45],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'duplicate image caption parameter',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "duplicate image caption parameter",
 		startLine: 0,
 		startCol: 46,
 		startIndex: 46,
@@ -232,16 +232,16 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 47,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [45, 47],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'conflicting image frame parameter',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "conflicting image frame parameter",
 		startLine: 0,
 		startCol: 9,
 		startIndex: 9,
@@ -250,16 +250,16 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 18,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [8, 18],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'conflicting image frame parameter',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "conflicting image frame parameter",
 		startLine: 0,
 		startCol: 19,
 		startIndex: 19,
@@ -268,16 +268,16 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 25,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [18, 25],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'conflicting image horizontal-alignment parameter',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "conflicting image horizontal-alignment parameter",
 		startLine: 0,
 		startCol: 26,
 		startIndex: 26,
@@ -286,16 +286,16 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 30,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [25, 30],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'conflicting image horizontal-alignment parameter',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "conflicting image horizontal-alignment parameter",
 		startLine: 0,
 		startCol: 31,
 		startIndex: 31,
@@ -304,16 +304,16 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 35,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [30, 35],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'conflicting image vertical-alignment parameter',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "conflicting image vertical-alignment parameter",
 		startLine: 0,
 		startCol: 36,
 		startIndex: 36,
@@ -322,16 +322,16 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 39,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [35, 39],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'no-duplicate',
-		severity: 'error',
-		message: 'conflicting image vertical-alignment parameter',
+		rule: "no-duplicate",
+		severity: "error",
+		message: "conflicting image vertical-alignment parameter",
 		startLine: 0,
 		startCol: 40,
 		startIndex: 40,
@@ -340,9 +340,9 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 43,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [39, 43],
-				text: '',
+				text: "",
 			},
 		],
 	},
@@ -361,7 +361,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 
 ```js
 // getAllArgs
-var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
+var {firstChild} = Parser.parse("[[file:a|thumb|1px|link=b|alt=c|d]]");
 assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.childNodes.slice(1));
 ```
 
@@ -378,9 +378,9 @@ assert.deepStrictEqual(firstChild.getAllArgs(), firstChild.childNodes.slice(1));
 
 ```js
 // getArgs
-var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
+var {firstChild} = Parser.parse("[[file:a|link=b|链接=c]]");
 assert.deepStrictEqual(
-	firstChild.getArgs('link'),
+	firstChild.getArgs("link"),
 	firstChild.childNodes.slice(1),
 );
 ```
@@ -398,8 +398,8 @@ assert.deepStrictEqual(
 
 ```js
 // getArg
-var {firstChild} = Parser.parse('[[file:a|link=b|链接=c]]');
-assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
+var {firstChild} = Parser.parse("[[file:a|link=b|链接=c]]");
+assert.strictEqual(firstChild.getArg("link"), firstChild.lastChild);
 ```
 
 </details>
@@ -415,8 +415,8 @@ assert.strictEqual(firstChild.getArg('link'), firstChild.lastChild);
 
 ```js
 // getValue
-var {firstChild} = Parser.parse('[[file:a|b|c]]');
-assert.strictEqual(firstChild.getValue('caption'), 'c');
+var {firstChild} = Parser.parse("[[file:a|b|c]]");
+assert.strictEqual(firstChild.getValue("caption"), "c");
 ```
 
 </details>
@@ -430,31 +430,31 @@ assert.strictEqual(firstChild.getValue('caption'), 'c');
 
 ```js
 // json (print)
-var {lastChild} = Parser.parse(' [[file:a.jpg|1px]]');
+var {lastChild} = Parser.parse(" [[file:a.jpg|1px]]");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 19],
-	type: 'file',
-	name: 'File:A.jpg',
-	extension: 'jpg',
+	type: "file",
+	name: "File:A.jpg",
+	extension: "jpg",
 	childNodes: [
 		{
 			range: [3, 13],
-			type: 'link-target',
+			type: "link-target",
 			childNodes: [
 				{
 					range: [3, 13],
-					data: 'file:a.jpg',
+					data: "file:a.jpg",
 				},
 			],
 		},
 		{
 			range: [14, 17],
-			type: 'image-parameter',
-			name: 'width',
+			type: "image-parameter",
+			name: "width",
 			childNodes: [
 				{
 					range: [14, 15],
-					data: '1',
+					data: "1",
 				},
 			],
 		},
@@ -474,7 +474,7 @@ assert.deepStrictEqual(lastChild.json(), {
 
 ```js
 // getFrameArgs (main)
-var {firstChild} = Parser.parse('[[file:a|thumb]]');
+var {firstChild} = Parser.parse("[[file:a|thumb]]");
 assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
 ```
 
@@ -490,7 +490,7 @@ assert.deepStrictEqual(firstChild.getFrameArgs(), [firstChild.lastChild]);
 
 ```js
 // getHorizAlignArgs (main)
-var {firstChild} = Parser.parse('[[file:a|none]]');
+var {firstChild} = Parser.parse("[[file:a|none]]");
 assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
 ```
 
@@ -506,7 +506,7 @@ assert.deepStrictEqual(firstChild.getHorizAlignArgs(), [firstChild.lastChild]);
 
 ```js
 // getVertAlignArgs (main)
-var {firstChild} = Parser.parse('[[file:a|top]]');
+var {firstChild} = Parser.parse("[[file:a|top]]");
 assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 ```
 
@@ -522,9 +522,9 @@ assert.deepStrictEqual(firstChild.getVertAlignArgs(), [firstChild.lastChild]);
 
 ```js
 // setTarget (main)
-var {firstChild} = Parser.parse('[[file:a]]');
-firstChild.setTarget('file:b');
-assert.equal(firstChild, '[[file:b]]');
+var {firstChild} = Parser.parse("[[file:a]]");
+firstChild.setTarget("file:b");
+assert.equal(firstChild, "[[file:b]]");
 ```
 
 </details>
@@ -540,8 +540,8 @@ assert.equal(firstChild, '[[file:b]]');
 
 ```js
 // hasArg (main)
-var {firstChild} = Parser.parse('[[file:a|b]]');
-assert.ok(firstChild.hasArg('caption'));
+var {firstChild} = Parser.parse("[[file:a|b]]");
+assert.ok(firstChild.hasArg("caption"));
 ```
 
 </details>
@@ -556,9 +556,9 @@ assert.ok(firstChild.hasArg('caption'));
 
 ```js
 // removeArg (main)
-var {firstChild} = Parser.parse('[[file:a|link=b]]');
-firstChild.removeArg('link');
-assert.equal(firstChild, '[[file:a]]');
+var {firstChild} = Parser.parse("[[file:a|link=b]]");
+firstChild.removeArg("link");
+assert.equal(firstChild, "[[file:a]]");
 ```
 
 </details>
@@ -573,10 +573,10 @@ assert.equal(firstChild, '[[file:a]]');
 
 ```js
 // getKeys (main)
-var {firstChild} = Parser.parse('[[file:a|thumb|1px|link=b|alt=c|d]]');
+var {firstChild} = Parser.parse("[[file:a|thumb|1px|link=b|alt=c|d]]");
 assert.deepStrictEqual(
 	firstChild.getKeys(),
-	new Set(['thumbnail', 'width', 'link', 'alt', 'caption']),
+	new Set(["thumbnail", "width", "link", "alt", "caption"]),
 );
 ```
 
@@ -593,8 +593,8 @@ assert.deepStrictEqual(
 
 ```js
 // getValues (main)
-var {firstChild} = Parser.parse('[[file:a|b|c]]');
-assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
+var {firstChild} = Parser.parse("[[file:a|b|c]]");
+assert.deepStrictEqual(firstChild.getValues("caption"), ["b", "c"]);
 ```
 
 </details>
@@ -610,11 +610,11 @@ assert.deepStrictEqual(firstChild.getValues('caption'), ['b', 'c']);
 
 ```js
 // setValue (main)
-var {firstChild} = Parser.parse('[[file:a|thumb]]');
-firstChild.setValue('thumbnail', false);
-firstChild.setValue('width', '100');
-firstChild.setValue('framed', true);
-assert.equal(firstChild, '[[file:a|100px|framed]]');
+var {firstChild} = Parser.parse("[[file:a|thumb]]");
+firstChild.setValue("thumbnail", false);
+firstChild.setValue("width", "100");
+firstChild.setValue("framed", true);
+assert.equal(firstChild, "[[file:a|100px|framed]]");
 ```
 
 </details>

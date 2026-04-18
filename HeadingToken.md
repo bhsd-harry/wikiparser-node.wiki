@@ -39,8 +39,8 @@
 
 ```js
 // level
-var {firstChild} = Parser.parse('==a==');
-assert.equal(firstChild, '==a==');
+var {firstChild} = Parser.parse("==a==");
+assert.equal(firstChild, "==a==");
 assert.strictEqual(firstChild.level, 2);
 ```
 
@@ -56,11 +56,11 @@ assert.strictEqual(firstChild.level, 2);
 
 ```js
 // innerText (main)
-var {firstChild} = Parser.parse('==a==');
-assert.equal(firstChild, '==a==');
-assert.strictEqual(firstChild.innerText, 'a');
-firstChild.innerText = 'b';
-assert.equal(firstChild, '==b==');
+var {firstChild} = Parser.parse("==a==");
+assert.equal(firstChild, "==a==");
+assert.strictEqual(firstChild.innerText, "a");
+firstChild.innerText = "b";
+assert.equal(firstChild, "==b==");
 ```
 
 </details>
@@ -77,9 +77,9 @@ assert.equal(firstChild, '==b==');
 
 ```js
 // id (main)
-var {firstChild} = Parser.parse('==a==');
-assert.equal(firstChild, '==a==');
-assert.strictEqual(firstChild.id, 'a');
+var {firstChild} = Parser.parse("==a==");
+assert.equal(firstChild, "==a==");
+assert.strictEqual(firstChild.id, "a");
 ```
 
 </details>
@@ -100,15 +100,15 @@ var [h2, h1, h3] = Parser.parse(`<p
 =a''==
 >
 = b =
-===== c'' ===`).querySelectorAll('heading');
+===== c'' ===`).querySelectorAll("heading");
 assert.equal(h2, "=a''==");
-assert.equal(h1, '= b =');
+assert.equal(h1, "= b =");
 assert.equal(h3, "===== c'' ===");
 assert.deepStrictEqual(h2.lint(), [
 	{
-		rule: 'h1',
-		severity: 'warning',
-		message: '<h1>',
+		rule: "h1",
+		severity: "warning",
+		message: "<h1>",
 		startLine: 1,
 		startCol: 1,
 		startIndex: 4,
@@ -117,8 +117,8 @@ assert.deepStrictEqual(h2.lint(), [
 		endIndex: 8,
 	},
 	{
-		rule: 'unbalanced-header',
-		severity: 'error',
+		rule: "unbalanced-header",
+		severity: "error",
 		message: 'unbalanced "=" in a section header',
 		startLine: 1,
 		startCol: 1,
@@ -128,21 +128,21 @@ assert.deepStrictEqual(h2.lint(), [
 		endIndex: 8,
 		suggestions: [
 			{
-				desc: 'h1',
+				desc: "h1",
 				range: [7, 8],
-				text: '',
+				text: "",
 			},
 			{
-				desc: 'h2',
+				desc: "h2",
 				range: [4, 4],
-				text: '=',
+				text: "=",
 			},
 		],
 	},
 	{
-		rule: 'parsing-order',
-		severity: 'error',
-		message: 'section header in HTML tag attributes',
+		rule: "parsing-order",
+		severity: "error",
+		message: "section header in HTML tag attributes",
 		startLine: 1,
 		startCol: 0,
 		startIndex: 3,
@@ -151,9 +151,9 @@ assert.deepStrictEqual(h2.lint(), [
 		endIndex: 9,
 	},
 	{
-		rule: 'format-leakage',
-		severity: 'warning',
-		message: 'unbalanced italic apostrophes in a section header',
+		rule: "format-leakage",
+		severity: "warning",
+		message: "unbalanced italic apostrophes in a section header",
 		startLine: 1,
 		startCol: 2,
 		startIndex: 5,
@@ -162,7 +162,7 @@ assert.deepStrictEqual(h2.lint(), [
 		endIndex: 7,
 		suggestions: [
 			{
-				desc: 'close',
+				desc: "close",
 				range: [8, 8],
 				text: "''",
 			},
@@ -171,9 +171,9 @@ assert.deepStrictEqual(h2.lint(), [
 ]);
 assert.deepStrictEqual(h1.lint(), [
 	{
-		rule: 'h1',
-		severity: 'warning',
-		message: '<h1>',
+		rule: "h1",
+		severity: "warning",
+		message: "<h1>",
 		startLine: 3,
 		startCol: 1,
 		startIndex: 13,
@@ -182,17 +182,17 @@ assert.deepStrictEqual(h1.lint(), [
 		endIndex: 16,
 		suggestions: [
 			{
-				desc: 'h2',
+				desc: "h2",
 				range: [13, 16],
-				text: '= b =',
+				text: "= b =",
 			},
 		],
 	},
 ]);
 assert.deepStrictEqual(h3.lint(), [
 	{
-		rule: 'unbalanced-header',
-		severity: 'error',
+		rule: "unbalanced-header",
+		severity: "error",
 		message: 'unbalanced "=" in a section header',
 		startLine: 4,
 		startCol: 3,
@@ -202,21 +202,21 @@ assert.deepStrictEqual(h3.lint(), [
 		endIndex: 28,
 		suggestions: [
 			{
-				desc: 'h3',
+				desc: "h3",
 				range: [21, 23],
-				text: '',
+				text: "",
 			},
 			{
-				desc: 'h5',
+				desc: "h5",
 				range: [28, 28],
-				text: '==',
+				text: "==",
 			},
 		],
 	},
 	{
-		rule: 'format-leakage',
-		severity: 'warning',
-		message: 'unbalanced italic apostrophes in a section header',
+		rule: "format-leakage",
+		severity: "warning",
+		message: "unbalanced italic apostrophes in a section header",
 		startLine: 4,
 		startCol: 7,
 		startIndex: 25,
@@ -224,9 +224,9 @@ assert.deepStrictEqual(h3.lint(), [
 		endCol: 9,
 		endIndex: 27,
 		fix: {
-			desc: 'remove',
+			desc: "remove",
 			range: [25, 27],
-			text: '',
+			text: "",
 		},
 	},
 ]);
@@ -243,29 +243,29 @@ assert.deepStrictEqual(h3.lint(), [
 
 ```js
 // json (print)
-var {lastChild} = Parser.parse('\n=a=');
+var {lastChild} = Parser.parse("\n=a=");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 4],
-	type: 'heading',
+	type: "heading",
 	level: 1,
 	childNodes: [
 		{
 			range: [2, 3],
-			type: 'heading-title',
+			type: "heading-title",
 			childNodes: [
 				{
 					range: [2, 3],
-					data: 'a',
+					data: "a",
 				},
 			],
 		},
 		{
 			range: [4, 4],
-			type: 'heading-trail',
+			type: "heading-trail",
 			childNodes: [
 				{
 					range: [4, 4],
-					data: '',
+					data: "",
 				},
 			],
 		},
@@ -285,8 +285,8 @@ assert.deepStrictEqual(lastChild.json(), {
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('==a==');
-assert.equal(firstChild, '==a==');
+var {firstChild} = Parser.parse("==a==");
+assert.equal(firstChild, "==a==");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -304,11 +304,11 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 ```js
 // section (main)
-var {firstChild, lastElementChild} = Parser.parse('==a==\nA\n==b==\nB');
-assert.equal(firstChild, '==a==');
-assert.equal(lastElementChild, '==b==');
-assert.equal(firstChild.section(), '==a==\nA\n');
-assert.equal(lastElementChild.section(), '==b==\nB');
+var {firstChild, lastElementChild} = Parser.parse("==a==\nA\n==b==\nB");
+assert.equal(firstChild, "==a==");
+assert.equal(lastElementChild, "==b==");
+assert.equal(firstChild.section(), "==a==\nA\n");
+assert.equal(lastElementChild.section(), "==b==\nB");
 ```
 
 </details>
@@ -323,10 +323,10 @@ assert.equal(lastElementChild.section(), '==b==\nB');
 
 ```js
 // setLevel (main)
-var {firstChild} = Parser.parse('==a==');
-assert.equal(firstChild, '==a==');
+var {firstChild} = Parser.parse("==a==");
+assert.equal(firstChild, "==a==");
 firstChild.setLevel(3);
-assert.equal(firstChild, '===a===');
+assert.equal(firstChild, "===a===");
 ```
 
 </details>

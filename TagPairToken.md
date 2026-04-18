@@ -31,13 +31,13 @@
 
 ```js
 // closed
-var {firstChild} = Parser.parse('<includeonly> a');
-assert.equal(firstChild, '<includeonly> a');
+var {firstChild} = Parser.parse("<includeonly> a");
+assert.equal(firstChild, "<includeonly> a");
 assert.ok(!firstChild.closed);
 firstChild.closed = true;
-assert.equal(firstChild, '<includeonly> a</includeonly>');
-({firstChild} = Parser.parse('<pre/>'));
-assert.equal(firstChild, '<pre/>');
+assert.equal(firstChild, "<includeonly> a</includeonly>");
+({firstChild} = Parser.parse("<pre/>"));
+assert.equal(firstChild, "<pre/>");
 assert.ok(firstChild.closed);
 ```
 
@@ -53,14 +53,14 @@ assert.ok(firstChild.closed);
 
 ```js
 // innerText
-var {firstChild} = Parser.parse('<translate> a </translate>');
-assert.equal(firstChild, '<translate> a </translate>');
-assert.strictEqual(firstChild.innerText, ' a ');
-({firstChild} = Parser.parse('<includeonly> b'));
-assert.equal(firstChild, '<includeonly> b');
-assert.strictEqual(firstChild.innerText, ' b');
-({firstChild} = Parser.parse('<pre/>'));
-assert.equal(firstChild, '<pre/>');
+var {firstChild} = Parser.parse("<translate> a </translate>");
+assert.equal(firstChild, "<translate> a </translate>");
+assert.strictEqual(firstChild.innerText, " a ");
+({firstChild} = Parser.parse("<includeonly> b"));
+assert.equal(firstChild, "<includeonly> b");
+assert.strictEqual(firstChild.innerText, " b");
+({firstChild} = Parser.parse("<pre/>"));
+assert.equal(firstChild, "<pre/>");
 assert.strictEqual(firstChild.innerText, undefined);
 ```
 
@@ -76,15 +76,15 @@ assert.strictEqual(firstChild.innerText, undefined);
 
 ```js
 // name
-var {firstChild} = Parser.parse('<PRE/>');
-assert.equal(firstChild, '<PRE/>');
-assert.strictEqual(firstChild.name, 'pre');
-({firstChild} = Parser.parse('<translate></translate>'));
-assert.equal(firstChild, '<translate></translate>');
-assert.strictEqual(firstChild.name, 'translate');
-({firstChild} = Parser.parse('<includeonly>'));
-assert.equal(firstChild, '<includeonly>');
-assert.strictEqual(firstChild.name, 'includeonly');
+var {firstChild} = Parser.parse("<PRE/>");
+assert.equal(firstChild, "<PRE/>");
+assert.strictEqual(firstChild.name, "pre");
+({firstChild} = Parser.parse("<translate></translate>"));
+assert.equal(firstChild, "<translate></translate>");
+assert.strictEqual(firstChild.name, "translate");
+({firstChild} = Parser.parse("<includeonly>"));
+assert.equal(firstChild, "<includeonly>");
+assert.strictEqual(firstChild.name, "includeonly");
 ```
 
 </details>
@@ -99,8 +99,8 @@ assert.strictEqual(firstChild.name, 'includeonly');
 
 ```js
 // selfClosing
-var {firstChild} = Parser.parse('<translate>a</translate>');
-assert.equal(firstChild, '<translate>a</translate>');
+var {firstChild} = Parser.parse("<translate>a</translate>");
+assert.equal(firstChild, "<translate>a</translate>");
 assert.ok(!firstChild.selfClosing);
 ```
 
@@ -108,12 +108,12 @@ assert.ok(!firstChild.selfClosing);
 // selfClosing (main)
 var {firstChild, lastChild} = Parser.parse(`<nowiki>a</nowiki>
 <categorytree>b</categorytree>`);
-assert.equal(firstChild, '<nowiki>a</nowiki>');
-assert.equal(lastChild, '<categorytree>b</categorytree>');
+assert.equal(firstChild, "<nowiki>a</nowiki>");
+assert.equal(lastChild, "<categorytree>b</categorytree>");
 firstChild.selfClosing = true;
-assert.equal(firstChild, '<nowiki/>');
+assert.equal(firstChild, "<nowiki/>");
 lastChild.selfClosing = true;
-assert.equal(lastChild, '<categorytree/>');
+assert.equal(lastChild, "<categorytree/>");
 ```
 
 </details>
@@ -129,25 +129,25 @@ assert.equal(lastChild, '<categorytree/>');
 
 ```js
 // json (print)
-var {firstChild} = Parser.parse('<translate>a</translate>');
+var {firstChild} = Parser.parse("<translate>a</translate>");
 assert.deepStrictEqual(firstChild.json(), {
 	range: [0, 24],
-	type: 'translate',
-	name: 'translate',
+	type: "translate",
+	name: "translate",
 	selfClosing: false,
 	childNodes: [
 		{
 			range: [10, 10],
-			type: 'translate-attr',
+			type: "translate-attr",
 			childNodes: [],
 		},
 		{
 			range: [11, 12],
-			type: 'translate-inner',
+			type: "translate-inner",
 			childNodes: [
 				{
 					range: [11, 12],
-					data: 'a',
+					data: "a",
 				},
 			],
 		},
@@ -167,17 +167,17 @@ assert.deepStrictEqual(firstChild.json(), {
 
 ```js
 // print (print)
-var {firstChild} = Parser.parse('<pre/>');
+var {firstChild} = Parser.parse("<pre/>");
 assert.equal(
 	firstChild.print(),
 	'<span class="wpb-ext">&lt;pre/&gt;</span>',
 );
-({firstChild} = Parser.parse('<translate>a</translate>'));
+({firstChild} = Parser.parse("<translate>a</translate>"));
 assert.equal(
 	firstChild.print(),
 	`<span class="wpb-ext">&lt;translate&gt;<span class="wpb-ext-inner">a</span>&lt;/translate&gt;</span>`,
 );
-({firstChild} = Parser.parse('<includeonly>b'));
+({firstChild} = Parser.parse("<includeonly>b"));
 assert.equal(
 	firstChild.print(),
 	'<span class="wpb-include">&lt;includeonly&gt;b</span>',

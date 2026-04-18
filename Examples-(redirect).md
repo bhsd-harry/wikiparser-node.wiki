@@ -11,17 +11,17 @@
 
 ```ts
 // Fixing double redirects (main)
-import type {RedirectTargetToken} from 'wikiparser-node';
-Parser.redirects.set('Bar', 'Baz');
+import type {RedirectTargetToken} from "wikiparser-node";
+Parser.redirects.set("Bar", "Baz");
 
 // 页面 `Foo` 的内容，可能包含额外的维基文本
 const content = `#REDIRECT [[Bar]]
 
 {{Redirect category shell}}`,
-	root = Parser.parse(content, 'Foo'),
-	target = root.querySelector<RedirectTargetToken>('redirect-target#Baz');
-if (target?.innerText !== 'Baz') {
-	target.setTarget('Baz');
+	root = Parser.parse(content, "Foo"),
+	target = root.querySelector<RedirectTargetToken>("redirect-target#Baz");
+if (target?.innerText !== "Baz") {
+	target.setTarget("Baz");
 }
 assert.equal(
 	root,
@@ -42,22 +42,22 @@ assert.equal(
 
 ```ts
 // Replacing links to redirects (main)
-import type {LinkToken} from 'wikiparser-node';
-Parser.redirects.set('Foo', 'Bar');
+import type {LinkToken} from "wikiparser-node";
+Parser.redirects.set("Foo", "Bar");
 
 // 包含指向 `Foo` 链接的页面内容
-const content = '[[Foo]] is a redirect to [[Foo|Bar]].',
+const content = "[[Foo]] is a redirect to [[Foo|Bar]].",
 	root = Parser.parse(content);
-for (const link of root.querySelectorAll<LinkToken>('link#Bar')) {
+for (const link of root.querySelectorAll<LinkToken>("link#Bar")) {
 	if (link.link.isRedirect()) {
 		// 保持链接文本不变，但将目标改为 `Bar`
 		link.setLinkText(link.innerText);
-		link.setTarget('Bar');
+		link.setTarget("Bar");
 	}
 }
 assert.equal(
 	root,
-	'[[Bar|Foo]] is a redirect to [[Bar|Bar]].',
+	"[[Bar|Foo]] is a redirect to [[Bar|Bar]].",
 );
 ```
 
@@ -72,19 +72,19 @@ assert.equal(
 
 ```ts
 // Fixing category redirects (main)
-import type {CategoryToken} from 'wikiparser-node';
-Parser.redirects.set('Category:Foo', 'Category:Bar');
+import type {CategoryToken} from "wikiparser-node";
+Parser.redirects.set("Category:Foo", "Category:Bar");
 
 // 包含指向 `Category:Foo` 分类链接的页面内容
 const content = `Foo is Bar.
 
 [[Category:Foo]]`,
 	root = Parser.parse(content),
-	categories = root.querySelectorAll<CategoryToken>('category#Category:Bar');
+	categories = root.querySelectorAll<CategoryToken>("category#Category:Bar");
 for (const category of categories) {
 	if (category.link.isRedirect()) {
 		// 将目标改为 `Category:Bar`
-		category.setTarget('Category:Bar');
+		category.setTarget("Category:Bar");
 	}
 }
 assert.equal(

@@ -26,12 +26,6 @@ export default extend(
 		},
 		rules: {
 			'class-methods-use-this': 0,
-			'no-unused-vars': [
-				2,
-				{
-					varsIgnorePattern: '^Parser$',
-				},
-			],
 			'no-var': 0,
 			'vars-on-top': 0,
 			'n/no-missing-require': 0,
@@ -44,7 +38,7 @@ export default extend(
 			],
 			'@stylistic/quotes': [
 				2,
-				'single',
+				'double',
 				{
 					allowTemplateLiterals: 'always',
 					avoidEscape: true,

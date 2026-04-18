@@ -40,8 +40,8 @@
 
 ```js
 // innerText (main)
-var {firstChild} = Parser.parse('[[category:a_b|c]]');
-assert.strictEqual(firstChild.innerText, 'A b');
+var {firstChild} = Parser.parse("[[category:a_b|c]]");
+assert.strictEqual(firstChild.innerText, "A b");
 ```
 
 </details>
@@ -59,18 +59,18 @@ assert.strictEqual(firstChild.innerText, 'A b');
 var {
 	firstChild,
 	lastChild,
-} = Parser.parse('[[category:a|&lt;&#124;&#x5d;]][[category:b]]');
-assert.strictEqual(firstChild.sortkey, '<|]');
+} = Parser.parse("[[category:a|&lt;&#124;&#x5d;]][[category:b]]");
+assert.strictEqual(firstChild.sortkey, "<|]");
 assert.strictEqual(lastChild.sortkey, undefined);
 ```
 
 ```js
 // sortkey (main)
-var {firstChild} = Parser.parse('[[category:a]]');
-firstChild.sortkey = 'b';
-assert.equal(firstChild, '[[category:a|b]]');
+var {firstChild} = Parser.parse("[[category:a]]");
+firstChild.sortkey = "b";
+assert.equal(firstChild, "[[category:a|b]]");
 firstChild.sortkey = undefined;
-assert.equal(firstChild, '[[category:a]]');
+assert.equal(firstChild, "[[category:a]]");
 ```
 
 </details>
@@ -84,8 +84,8 @@ assert.equal(firstChild, '[[category:a]]');
 
 ```js
 // type
-var {firstChild} = Parser.parse('[[category:a]]');
-assert.strictEqual(firstChild.type, 'category');
+var {firstChild} = Parser.parse("[[category:a]]");
+assert.strictEqual(firstChild.type, "category");
 ```
 
 </details>
@@ -110,30 +110,30 @@ assert.strictEqual(firstChild.type, 'category');
 
 ```js
 // json (print)
-var {lastChild} = Parser.parse(' [[category:a| ]]');
+var {lastChild} = Parser.parse(" [[category:a| ]]");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 17],
-	type: 'category',
-	name: 'Category:A',
-	sortkey: ' ',
+	type: "category",
+	name: "Category:A",
+	sortkey: " ",
 	childNodes: [
 		{
 			range: [3, 13],
-			type: 'link-target',
+			type: "link-target",
 			childNodes: [
 				{
 					range: [3, 13],
-					data: 'category:a',
+					data: "category:a",
 				},
 			],
 		},
 		{
 			range: [14, 15],
-			type: 'link-text',
+			type: "link-text",
 			childNodes: [
 				{
 					range: [14, 15],
-					data: ' ',
+					data: " ",
 				},
 			],
 		},

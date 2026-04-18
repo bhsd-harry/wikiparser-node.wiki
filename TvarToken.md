@@ -35,13 +35,13 @@
 
 ```js
 // legacy (main)
-var tvar = Parser.parse('<translate><tvar|1></></translate>')
-	.querySelector('tvar');
-assert.equal(tvar, '<tvar|1>');
+var tvar = Parser.parse("<translate><tvar|1></></translate>")
+	.querySelector("tvar");
+assert.equal(tvar, "<tvar|1>");
 assert.ok(tvar.legacy);
-tvar = Parser.parse('<translate><tvar name=2></tvar></translate>')
-	.querySelector('tvar');
-assert.equal(tvar, '<tvar name=2>');
+tvar = Parser.parse("<translate><tvar name=2></tvar></translate>")
+	.querySelector("tvar");
+assert.equal(tvar, "<tvar name=2>");
 assert.ok(!tvar.legacy);
 ```
 
@@ -57,14 +57,14 @@ assert.ok(!tvar.legacy);
 
 ```js
 // name (main)
-var tvar = Parser.parse('<translate><tvar|1></></translate>')
-	.querySelector('tvar');
-assert.equal(tvar, '<tvar|1>');
-assert.strictEqual(tvar.name, '1');
+var tvar = Parser.parse("<translate><tvar|1></></translate>")
+	.querySelector("tvar");
+assert.equal(tvar, "<tvar|1>");
+assert.strictEqual(tvar.name, "1");
 tvar = Parser.parse('<translate><tvar name="2"></tvar></translate>')
-	.querySelector('tvar');
+	.querySelector("tvar");
 assert.equal(tvar, '<tvar name="2">');
-assert.strictEqual(tvar.name, '2');
+assert.strictEqual(tvar.name, "2");
 ```
 
 </details>
@@ -78,10 +78,10 @@ assert.strictEqual(tvar.name, '2');
 
 ```js
 // type
-var tvar = Parser.parse('<translate><tvar|1></></translate>')
-	.querySelector('tvar');
-assert.equal(tvar, '<tvar|1>');
-assert.strictEqual(tvar.type, 'tvar');
+var tvar = Parser.parse("<translate><tvar|1></></translate>")
+	.querySelector("tvar");
+assert.equal(tvar, "<tvar|1>");
+assert.strictEqual(tvar.type, "tvar");
 ```
 
 </details>
@@ -110,12 +110,12 @@ var [
 	closing,
 	legacyOpening,
 	legacyClosing,
-] = Parser.parse('<translate><tvar name=a></tvar><tvar|b></></translate>')
-	.querySelectorAll('tvar');
-assert.equal(opening, '<tvar name=a>');
-assert.equal(closing, '</tvar>');
-assert.equal(legacyOpening, '<tvar|b>');
-assert.equal(legacyClosing, '</>');
+] = Parser.parse("<translate><tvar name=a></tvar><tvar|b></></translate>")
+	.querySelectorAll("tvar");
+assert.equal(opening, "<tvar name=a>");
+assert.equal(closing, "</tvar>");
+assert.equal(legacyOpening, "<tvar|b>");
+assert.equal(legacyClosing, "</>");
 assert.deepStrictEqual(opening.cloneNode(), opening);
 assert.deepStrictEqual(closing.cloneNode(), closing);
 assert.deepStrictEqual(legacyOpening.cloneNode(), legacyOpening);
@@ -133,13 +133,13 @@ assert.deepStrictEqual(legacyClosing.cloneNode(), legacyClosing);
 
 ```js
 // setName (main)
-var tvar = Parser.parse('<translate><tvar|1></></translate>')
-	.querySelector('tvar');
-assert.equal(tvar, '<tvar|1>');
-tvar.setName('a');
-assert.equal(tvar, '<tvar|a>');
+var tvar = Parser.parse("<translate><tvar|1></></translate>")
+	.querySelector("tvar");
+assert.equal(tvar, "<tvar|1>");
+tvar.setName("a");
+assert.equal(tvar, "<tvar|a>");
 tvar = Parser.parse(`<translate><tvar name="'"></tvar></translate>`)
-	.querySelector('tvar');
+	.querySelector("tvar");
 assert.equal(tvar, `<tvar name="'">`);
 tvar.setName('"');
 assert.equal(tvar, `<tvar name='"'>`);

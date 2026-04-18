@@ -12,7 +12,7 @@
 ```ts
 // Removing bolding from section headers (main)
 // 页面内容
-import type {HtmlToken} from 'wikiparser-node';
+import type {HtmlToken} from "wikiparser-node";
 const content = `Foo
 
 == <b>Bar</b> ==
@@ -20,7 +20,7 @@ const content = `Foo
 === <strong>Baz</strong> ===`,
 	root = Parser.parse(content),
 	boldings = root.querySelectorAll<HtmlToken>(
-		'heading-title > html:is(#b, #strong)',
+		"heading-title > html:is(#b, #strong)",
 	);
 for (const html of boldings) {
 	html.remove();
@@ -47,14 +47,14 @@ assert.equal(
 ```ts
 // Replacing the syntaxhighlight language (main)
 // 包含 `<syntaxhighlight>` 标签的页面内容
-import type {ExtToken} from 'wikiparser-node';
+import type {ExtToken} from "wikiparser-node";
 const content = `<syntaxhighlight lang="moin">
 Foo
 </syntaxhighlight>`,
 	root = Parser.parse(content),
-	exts = root.querySelectorAll<ExtToken>('ext#syntaxhighlight[lang=moin]');
+	exts = root.querySelectorAll<ExtToken>("ext#syntaxhighlight[lang=moin]");
 for (const ext of exts) {
-	ext.setAttr('lang', 'wikitext');
+	ext.setAttr("lang", "wikitext");
 }
 assert.equal(
 	root,
@@ -76,10 +76,10 @@ Foo
 ```ts
 // Replacing the syntaxhighlight language (main)
 // 包含无效自封闭标签的页面内容
-import type {HtmlToken} from 'wikiparser-node';
-const content = '<div>Foo<div/>',
+import type {HtmlToken} from "wikiparser-node";
+const content = "<div>Foo<div/>",
 	root = Parser.parse(content);
-for (const html of root.querySelectorAll<HtmlToken>('html[selfClosing]')) {
+for (const html of root.querySelectorAll<HtmlToken>("html[selfClosing]")) {
 	try {
 		// 如果无法自动修复可能会抛出错误
 		html.fix();
@@ -87,7 +87,7 @@ for (const html of root.querySelectorAll<HtmlToken>('html[selfClosing]')) {
 }
 assert.equal(
 	root,
-	'<div>Foo</div>',
+	"<div>Foo</div>",
 );
 ```
 

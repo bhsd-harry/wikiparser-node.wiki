@@ -37,11 +37,11 @@
 
 ```js
 // innerText (main)
-var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
-firstChild.innerText = 'b';
-assert.equal(firstChild, '<includeonly>b</includeonly>');
+var {firstChild} = Parser.parse("<includeonly>a</includeonly>");
+firstChild.innerText = "b";
+assert.equal(firstChild, "<includeonly>b</includeonly>");
 firstChild.innerText = undefined;
-assert.equal(firstChild, '<includeonly/>');
+assert.equal(firstChild, "<includeonly/>");
 ```
 
 </details>
@@ -64,10 +64,10 @@ assert.equal(firstChild, '<includeonly/>');
 // cloneNode (main)
 var {
 	childNodes: [closed, selfClosing, open],
-} = Parser.parse('<includeonly>a</includeonly><includeonly/><includeonly>b');
-assert.equal(closed, '<includeonly>a</includeonly>');
-assert.equal(selfClosing, '<includeonly/>');
-assert.equal(open, '<includeonly>b');
+} = Parser.parse("<includeonly>a</includeonly><includeonly/><includeonly>b");
+assert.equal(closed, "<includeonly>a</includeonly>");
+assert.equal(selfClosing, "<includeonly/>");
+assert.equal(open, "<includeonly>b");
 assert.deepStrictEqual(closed.cloneNode(), closed);
 assert.deepStrictEqual(selfClosing.cloneNode(), selfClosing);
 assert.deepStrictEqual(open.cloneNode(), open);
@@ -85,13 +85,13 @@ assert.deepStrictEqual(open.cloneNode(), open);
 
 ```js
 // lint
-var {firstChild} = Parser.parse('<includeonly name=a></includeonly>');
-assert.equal(firstChild, '<includeonly name=a></includeonly>');
+var {firstChild} = Parser.parse("<includeonly name=a></includeonly>");
+assert.equal(firstChild, "<includeonly name=a></includeonly>");
 assert.deepStrictEqual(firstChild.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'warning',
-		message: 'useless attribute',
+		rule: "no-ignored",
+		severity: "warning",
+		message: "useless attribute",
 		startLine: 0,
 		startCol: 12,
 		startIndex: 12,
@@ -100,20 +100,20 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 19,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [12, 19],
-				text: '',
+				text: "",
 			},
 		],
 	},
 ]);
-({firstChild} = Parser.parse('<includeonly>a'));
-assert.equal(firstChild, '<includeonly>a');
+({firstChild} = Parser.parse("<includeonly>a"));
+assert.equal(firstChild, "<includeonly>a");
 assert.deepStrictEqual(firstChild.lint(), [
 	{
-		rule: 'unclosed-comment',
-		severity: 'warning',
-		message: 'unclosed <includeonly>',
+		rule: "unclosed-comment",
+		severity: "warning",
+		message: "unclosed <includeonly>",
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -122,9 +122,9 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 14,
 		suggestions: [
 			{
-				desc: 'close',
+				desc: "close",
 				range: [14, 14],
-				text: '</includeonly>',
+				text: "</includeonly>",
 			},
 		],
 	},
@@ -145,7 +145,7 @@ assert.deepStrictEqual(firstChild.lint(), [
 var {firstChild} = Parser.parse('<includeonly name="a">a</includeonly>');
 assert.equal(firstChild, '<includeonly name="a">a</includeonly>');
 firstChild.removeAttr();
-assert.equal(firstChild, '<includeonly>a</includeonly>');
+assert.equal(firstChild, "<includeonly>a</includeonly>");
 ```
 
 </details>
@@ -160,10 +160,10 @@ assert.equal(firstChild, '<includeonly>a</includeonly>');
 
 ```js
 // setText (main)
-var {firstChild} = Parser.parse('<includeonly>a</includeonly>');
-assert.equal(firstChild, '<includeonly>a</includeonly>');
-firstChild.setText('b');
-assert.equal(firstChild, '<includeonly>b</includeonly>');
+var {firstChild} = Parser.parse("<includeonly>a</includeonly>");
+assert.equal(firstChild, "<includeonly>a</includeonly>");
+firstChild.setText("b");
+assert.equal(firstChild, "<includeonly>b</includeonly>");
 ```
 
 </details>

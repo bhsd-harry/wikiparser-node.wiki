@@ -39,20 +39,20 @@ Subtype of the cell. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser]
 
 ```js
 // subtype
-var [caption, th, td] = Parser.parse('{|\n|+\n!\n|\n|}').querySelectorAll('td');
-assert.equal(caption, '\n|+');
-assert.equal(th, '\n!');
-assert.equal(td, '\n|');
-assert.strictEqual(caption.subtype, 'caption');
-assert.strictEqual(th.subtype, 'th');
-assert.strictEqual(td.subtype, 'td');
+var [caption, th, td] = Parser.parse("{|\n|+\n!\n|\n|}").querySelectorAll("td");
+assert.equal(caption, "\n|+");
+assert.equal(th, "\n!");
+assert.equal(td, "\n|");
+assert.strictEqual(caption.subtype, "caption");
+assert.strictEqual(th.subtype, "th");
+assert.strictEqual(td.subtype, "td");
 ```
 
 ```js
 // subtype (main)
-var [, th] = Parser.parse('{|\n|+\n!\n|\n|}').querySelectorAll('td');
-th.subtype = 'td';
-assert.equal(th, '\n|');
+var [, th] = Parser.parse("{|\n|+\n!\n|\n|}").querySelectorAll("td");
+th.subtype = "td";
+assert.equal(th, "\n|");
 ```
 
 </details>
@@ -67,14 +67,14 @@ Row span of the cell. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser
 
 ```js
 // rowspan
-var td = Parser.parse('{|\n|\n|}').querySelector('td');
-assert.equal(td, '\n|');
+var td = Parser.parse("{|\n|\n|}").querySelector("td");
+assert.equal(td, "\n|");
 assert.strictEqual(td.rowspan, 1);
 ```
 
 ```js
 // rowspan (main)
-var td = Parser.parse('{|\n|\n|}').querySelector('td');
+var td = Parser.parse("{|\n|\n|}").querySelector("td");
 td.rowspan = 2;
 assert.equal(td, '\n|rowspan="2"|');
 ```
@@ -91,14 +91,14 @@ Column span of the cell. Read-only in the [Mini](./Home-%28EN%29#mini) and [Brow
 
 ```js
 // colspan
-var td = Parser.parse('{|\n|\n|}').querySelector('td');
-assert.equal(td, '\n|');
+var td = Parser.parse("{|\n|\n|}").querySelector("td");
+assert.equal(td, "\n|");
 assert.strictEqual(td.colspan, 1);
 ```
 
 ```js
 // colspan (main)
-var td = Parser.parse('{|\n|\n|}').querySelector('td');
+var td = Parser.parse("{|\n|\n|}").querySelector("td");
 td.colspan = 2;
 assert.equal(td, '\n|colspan="2"|');
 ```
@@ -115,11 +115,11 @@ Text content of the cell.
 
 ```js
 // innerText (main)
-var td = Parser.parse('{|\n|\n|}').querySelector('td');
-assert.equal(td, '\n|');
-assert.strictEqual(td.innerText, '');
-td.innerText = 'a';
-assert.equal(td, '\n|a');
+var td = Parser.parse("{|\n|\n|}").querySelector("td");
+assert.equal(td, "\n|");
+assert.strictEqual(td.innerText, "");
+td.innerText = "a";
+assert.equal(td, "\n|a");
 ```
 
 </details>
@@ -136,12 +136,12 @@ Report potential grammar errors.
 
 ```js
 // lint
-var td = Parser.parse('{|\n|\na||b\n|}').querySelector('td');
-assert.equal(td, '\n|\na||b');
+var td = Parser.parse("{|\n|\na||b\n|}").querySelector("td");
+assert.equal(td, "\n|\na||b");
 assert.deepStrictEqual(td.lint(), [
 	{
-		rule: 'pipe-like',
-		severity: 'error',
+		rule: "pipe-like",
+		severity: "error",
 		message: 'additional "|" in a table cell',
 		startLine: 1,
 		startCol: 1,
@@ -151,8 +151,8 @@ assert.deepStrictEqual(td.lint(), [
 		endIndex: 9,
 		fix: {
 			range: [4, 9],
-			text: '\na\n|b',
-			desc: 'newline',
+			text: "\na\n|b",
+			desc: "newline",
 		},
 	},
 ]);
@@ -169,51 +169,51 @@ Save the syntax tree as JSON.
 
 ```js
 // json (print)
-var th = Parser.parse('{|\n!rowspan=2|').querySelector('td');
+var th = Parser.parse("{|\n!rowspan=2|").querySelector("td");
 assert.deepStrictEqual(th.json(), {
 	range: [2, 14],
-	type: 'td',
-	subtype: 'th',
+	type: "td",
+	subtype: "th",
 	rowspan: 2,
 	childNodes: [
 		{
 			range: [2, 4],
-			type: 'table-syntax',
+			type: "table-syntax",
 			childNodes: [
 				{
 					range: [2, 4],
-					data: '\n!',
+					data: "\n!",
 				},
 			],
 		},
 		{
 			range: [4, 13],
-			type: 'table-attrs',
-			name: 'th',
+			type: "table-attrs",
+			name: "th",
 			childNodes: [
 				{
 					range: [4, 13],
-					type: 'table-attr',
-					name: 'rowspan',
-					tag: 'th',
+					type: "table-attr",
+					name: "rowspan",
+					tag: "th",
 					childNodes: [
 						{
 							range: [4, 11],
-							type: 'attr-key',
+							type: "attr-key",
 							childNodes: [
 								{
 									range: [4, 11],
-									data: 'rowspan',
+									data: "rowspan",
 								},
 							],
 						},
 						{
 							range: [12, 13],
-							type: 'attr-value',
+							type: "attr-value",
 							childNodes: [
 								{
 									range: [12, 13],
-									data: '2',
+									data: "2",
 								},
 							],
 						},
@@ -223,11 +223,11 @@ assert.deepStrictEqual(th.json(), {
 		},
 		{
 			range: [14, 14],
-			type: 'td-inner',
+			type: "td-inner",
 			childNodes: [
 				{
 					range: [14, 14],
-					data: '',
+					data: "",
 				},
 			],
 		},
@@ -247,9 +247,9 @@ Whether the cell is at the start of a line.
 
 ```js
 // isIndependent (main)
-var [a, b] = Parser.parse('{|\n!a||b\n|}').querySelectorAll('td');
-assert.equal(a, '\n!a');
-assert.equal(b, '||b');
+var [a, b] = Parser.parse("{|\n!a||b\n|}").querySelectorAll("td");
+assert.equal(a, "\n!a");
+assert.equal(b, "||b");
 assert.ok(a.isIndependent());
 assert.ok(!b.isIndependent());
 ```
@@ -266,8 +266,8 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var th = Parser.parse('{|\n!a\n|}').querySelector('td');
-assert.equal(th, '\n!a');
+var th = Parser.parse("{|\n!a\n|}").querySelector("td");
+assert.equal(th, "\n!a");
 assert.deepStrictEqual(th.cloneNode(), th);
 ```
 
@@ -285,11 +285,11 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var [caption, th, td] = Parser.parse('{|\n|+id=a|a\nb\n!id=c|c\n|id=d|d\n|}')
-	.querySelectorAll('td');
-assert.equal(caption, '\n|+id=a|a\nb');
-assert.equal(th, '\n!id=c|c');
-assert.equal(td, '\n|id=d|d');
+var [caption, th, td] = Parser.parse("{|\n|+id=a|a\nb\n!id=c|c\n|id=d|d\n|}")
+	.querySelectorAll("td");
+assert.equal(caption, "\n|+id=a|a\nb");
+assert.equal(th, "\n!id=c|c");
+assert.equal(td, "\n|id=d|d");
 assert.strictEqual(caption.toHtml(), '\n<caption id="a">a&#10;b</caption>');
 assert.strictEqual(th.toHtml(), '\n<th id="c">c\n</th>');
 assert.strictEqual(td.toHtml(), '\n<td id="d">d\n</td>');

@@ -18,6 +18,6 @@ Examples of **correct** code for transclusion:
 
 ```js
 // no-arg
-var wikitext = '{{{Foo}}}';
+var wikitext = "{{{Foo}}}";
 assert.deepStrictEqual(Parser.parse(wikitext, true).lint(), []);
 ```

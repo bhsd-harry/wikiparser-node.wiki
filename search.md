@@ -2,7 +2,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // default (Node.js)
-var findIndex = require('../util/search').default;
+var findIndex = require("../util/search").default;
 assert.strictEqual(
 	findIndex([1, 2, 2, 2, 3], 2, (item, needle) => item - needle),
 	2,

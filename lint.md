@@ -2,26 +2,26 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // isFostered (Node.js)
-var {isFostered} = require('../util/lint');
+var {isFostered} = require("../util/lint");
 var check = text => isFostered(Parser.parse(text));
-assert.strictEqual(check(' <!-- --> '), false);
-assert.strictEqual(check('<!-- --> !'), false);
-assert.strictEqual(check('<!-- --> {{!}}'), false);
-assert.strictEqual(check('<!-- --> <td>'), false);
-assert.strictEqual(check('<!-- --> {{{|!}}}'), false);
-assert.strictEqual(check('<!-- --> {{{|x}}}'), 2);
-assert.strictEqual(check('<!-- --> {{{|{{x}}}}}'), 1);
-assert.strictEqual(check('{{#if:||!}}'), false);
-assert.strictEqual(check('{{#if:|{{x}}|x}}'), 2);
-assert.strictEqual(check('{{#if:|{{x}}|!}}'), 1);
-assert.strictEqual(check('{{x}}'), 1);
-assert.strictEqual(check('{{#invoke:x|y}}'), 1);
-assert.strictEqual(check('x'), 2);
+assert.strictEqual(check(" <!-- --> "), false);
+assert.strictEqual(check("<!-- --> !"), false);
+assert.strictEqual(check("<!-- --> {{!}}"), false);
+assert.strictEqual(check("<!-- --> <td>"), false);
+assert.strictEqual(check("<!-- --> {{{|!}}}"), false);
+assert.strictEqual(check("<!-- --> {{{|x}}}"), 2);
+assert.strictEqual(check("<!-- --> {{{|{{x}}}}}"), 1);
+assert.strictEqual(check("{{#if:||!}}"), false);
+assert.strictEqual(check("{{#if:|{{x}}|x}}"), 2);
+assert.strictEqual(check("{{#if:|{{x}}|!}}"), 1);
+assert.strictEqual(check("{{x}}"), 1);
+assert.strictEqual(check("{{#invoke:x|y}}"), 1);
+assert.strictEqual(check("x"), 2);
 ```
 
 ```js
 // getEndPos (Node.js)
-var {getEndPos} = require('../util/lint');
+var {getEndPos} = require("../util/lint");
 assert.deepStrictEqual(
 	getEndPos(1, 1, 1, 1),
 	{line: 1, character: 2},
@@ -34,17 +34,17 @@ assert.deepStrictEqual(
 
 ```js
 // generateForChild (Node.js)
-var {generateForChild} = require('../util/lint'),
-	{Token} = require('../src/index');
+var {generateForChild} = require("../util/lint"),
+	{Token} = require("../src/index");
 var root = new Token(),
-	child = new Token('a\nb');
+	child = new Token("a\nb");
 root.append(child);
 assert.deepStrictEqual(
-	generateForChild(child, {start: 0}, 'rule', 'msg'),
+	generateForChild(child, {start: 0}, "rule", "msg"),
 	{
-		rule: 'rule',
-		message: 'msg',
-		severity: 'error',
+		rule: "rule",
+		message: "msg",
+		severity: "error",
 		startIndex: 0,
 		endIndex: 3,
 		startLine: 0,
@@ -57,15 +57,15 @@ assert.deepStrictEqual(
 
 ```js
 // generateForSelf (Node.js)
-var {generateForSelf} = require('../util/lint'),
-	{Token} = require('../src/index');
-var root = new Token('a\nb');
+var {generateForSelf} = require("../util/lint"),
+	{Token} = require("../src/index");
+var root = new Token("a\nb");
 assert.deepStrictEqual(
-	generateForSelf(root, {start: 0}, 'rule', 'msg'),
+	generateForSelf(root, {start: 0}, "rule", "msg"),
 	{
-		rule: 'rule',
-		message: 'msg',
-		severity: 'error',
+		rule: "rule",
+		message: "msg",
+		severity: "error",
 		startIndex: 0,
 		endIndex: 3,
 		startLine: 0,
@@ -78,179 +78,179 @@ assert.deepStrictEqual(
 
 ```js
 // fixBy (Node.js)
-var {fixBy} = require('../util/lint');
+var {fixBy} = require("../util/lint");
 var e = {
 	startIndex: 0,
 	endIndex: 1,
 };
 assert.deepStrictEqual(
-	fixBy(e, 'left-bracket', '[', 1),
+	fixBy(e, "left-bracket", "[", 1),
 	{
-		desc: 'opening bracket',
+		desc: "opening bracket",
 		range: [1, 1],
-		text: '[',
+		text: "[",
 	},
 );
 ```
 
 ```js
 // fixByInsert (Node.js)
-var {fixByInsert} = require('../util/lint');
+var {fixByInsert} = require("../util/lint");
 assert.deepStrictEqual(
-	fixByInsert(1, 'left-bracket', '['),
+	fixByInsert(1, "left-bracket", "["),
 	{
-		desc: 'opening bracket',
+		desc: "opening bracket",
 		range: [1, 1],
-		text: '[',
+		text: "[",
 	},
 );
 ```
 
 ```js
 // fixByRemove (Node.js)
-var {fixByRemove} = require('../util/lint');
+var {fixByRemove} = require("../util/lint");
 var e = {
 	startIndex: 0,
 	endIndex: 1,
 };
 assert.deepStrictEqual(
-	fixByRemove(e, 1, '['),
+	fixByRemove(e, 1, "["),
 	{
-		desc: 'remove',
+		desc: "remove",
 		range: [1, 1],
-		text: '[',
+		text: "[",
 	},
 );
 assert.deepStrictEqual(
-	fixByRemove(1, 1, '['),
+	fixByRemove(1, 1, "["),
 	{
-		desc: 'remove',
+		desc: "remove",
 		range: [1, 2],
-		text: '[',
+		text: "[",
 	},
 );
 ```
 
 ```js
 // fixByDecode (Node.js)
-var {fixByDecode} = require('../util/lint');
+var {fixByDecode} = require("../util/lint");
 var e = {
 		startIndex: 0,
 		endIndex: 3,
 	},
-	link = Parser.parse('%25');
+	link = Parser.parse("%25");
 assert.deepStrictEqual(
 	fixByDecode(e, link),
 	{
-		desc: 'decode',
+		desc: "decode",
 		range: [0, 3],
-		text: '%',
+		text: "%",
 	},
 );
 ```
 
 ```js
 // fixByClose (Node.js)
-var {fixByClose} = require('../util/lint');
+var {fixByClose} = require("../util/lint");
 assert.deepStrictEqual(
-	fixByClose(1, '[', -1),
+	fixByClose(1, "[", -1),
 	{
-		desc: 'close',
+		desc: "close",
 		range: [0, 1],
-		text: '[',
+		text: "[",
 	},
 );
 ```
 
 ```js
 // fixByOpen (Node.js)
-var {fixByOpen} = require('../util/lint');
+var {fixByOpen} = require("../util/lint");
 assert.deepStrictEqual(
 	fixByOpen(1),
 	{
-		desc: 'open',
+		desc: "open",
 		range: [2, 3],
-		text: '',
+		text: "",
 	},
 );
 ```
 
 ```js
 // fixByComment (Node.js)
-var {fixByComment} = require('../util/lint');
+var {fixByComment} = require("../util/lint");
 var e = {
 	startIndex: 0,
 	endIndex: 1,
 };
 assert.deepStrictEqual(
-	fixByComment(e, '['),
+	fixByComment(e, "["),
 	{
-		desc: 'comment',
+		desc: "comment",
 		range: [0, 1],
-		text: '<!--[-->',
+		text: "<!--[-->",
 	},
 );
 ```
 
 ```js
 // fixByUpper (Node.js)
-var {fixByUpper} = require('../util/lint');
+var {fixByUpper} = require("../util/lint");
 var e = {
 	startIndex: 0,
 	endIndex: 1,
 };
 assert.deepStrictEqual(
-	fixByUpper(e, 'a'),
+	fixByUpper(e, "a"),
 	{
-		desc: 'uppercase',
+		desc: "uppercase",
 		range: [0, 1],
-		text: 'A',
+		text: "A",
 	},
 );
 ```
 
 ```js
 // fixBySpace (Node.js)
-var {fixBySpace} = require('../util/lint');
+var {fixBySpace} = require("../util/lint");
 assert.deepStrictEqual(
 	fixBySpace(1, 1),
 	{
-		desc: 'whitespace',
+		desc: "whitespace",
 		range: [1, 2],
-		text: ' ',
+		text: " ",
 	},
 );
 ```
 
 ```js
 // fixByEscape (Node.js)
-var {fixByEscape} = require('../util/lint');
+var {fixByEscape} = require("../util/lint");
 assert.deepStrictEqual(
-	fixByEscape(1, '[', 2),
+	fixByEscape(1, "[", 2),
 	{
-		desc: 'escape',
+		desc: "escape",
 		range: [1, 3],
-		text: '[[',
+		text: "[[",
 	},
 );
 ```
 
 ```js
 // fixByPipe (Node.js)
-var {fixByPipe} = require('../util/lint');
+var {fixByPipe} = require("../util/lint");
 assert.deepStrictEqual(
-	fixByPipe(1, '|'),
+	fixByPipe(1, "|"),
 	{
-		desc: 'escape',
+		desc: "escape",
 		range: [1, 2],
-		text: '&#124;',
+		text: "&#124;",
 	},
 );
 ```
 
 ```js
 // cache (main)
-var {cache} = require('../util/lint');
+var {cache} = require("../util/lint");
 var store1,
 	store2,
 	counter = 0,
@@ -272,25 +272,25 @@ assert.strictEqual(g(), 2);
 
 ```js
 // provideValues (Node.js)
-var {provideValues} = require('../util/lint');
+var {provideValues} = require("../util/lint");
 assert.deepStrictEqual(
-	provideValues('ol', 'type'),
-	['1', 'a', 'A', 'i', 'I'],
+	provideValues("ol", "type"),
+	["1", "a", "A", "i", "I"],
 );
 assert.deepStrictEqual(
-	provideValues('th', 'scope'),
-	['row', 'col', 'rowgroup', 'colgroup'],
+	provideValues("th", "scope"),
+	["row", "col", "rowgroup", "colgroup"],
 );
 assert.deepStrictEqual(
-	provideValues('p', 'dir'),
-	['ltr', 'rtl', 'auto'],
+	provideValues("p", "dir"),
+	["ltr", "rtl", "auto"],
 );
 assert.deepStrictEqual(
-	provideValues('p', 'aria-hidden'),
-	['true', 'false'],
+	provideValues("p", "aria-hidden"),
+	["true", "false"],
 );
 assert.deepStrictEqual(
-	provideValues('p', 'id'),
+	provideValues("p", "id"),
 	[],
 );
 ```

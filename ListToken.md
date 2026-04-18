@@ -40,16 +40,16 @@
 
 ```js
 // indent (print)
-var {firstChild} = Parser.parse('::a');
-assert.equal(firstChild, '::');
+var {firstChild} = Parser.parse("::a");
+assert.equal(firstChild, "::");
 assert.strictEqual(firstChild.indent, 2);
 ```
 
 ```js
 // indent (main)
-var {firstChild} = Parser.parse('::a');
+var {firstChild} = Parser.parse("::a");
 firstChild.indent = 1;
-assert.equal(firstChild, ':');
+assert.equal(firstChild, ":");
 ```
 
 </details>
@@ -64,7 +64,7 @@ assert.equal(firstChild, ':');
 
 ```js
 // dd (main)
-var {firstChild} = Parser.parse(':');
+var {firstChild} = Parser.parse(":");
 assert.ok(firstChild.dd);
 ```
 
@@ -80,7 +80,7 @@ assert.ok(firstChild.dd);
 
 ```js
 // dt (main)
-var {firstChild} = Parser.parse(';');
+var {firstChild} = Parser.parse(";");
 assert.ok(firstChild.dt);
 ```
 
@@ -96,7 +96,7 @@ assert.ok(firstChild.dt);
 
 ```js
 // ul (main)
-var {firstChild} = Parser.parse('*');
+var {firstChild} = Parser.parse("*");
 assert.ok(firstChild.ul);
 ```
 
@@ -112,7 +112,7 @@ assert.ok(firstChild.ul);
 
 ```js
 // ol (main)
-var {firstChild} = Parser.parse('#');
+var {firstChild} = Parser.parse("#");
 assert.ok(firstChild.ol);
 ```
 
@@ -131,15 +131,15 @@ assert.ok(firstChild.ol);
 ```js
 // lint
 var list = Parser.parse(`Foo
-#redirect [[Bar]]`).querySelector('list');
-assert.equal(list, '#');
+#redirect [[Bar]]`).querySelector("list");
+assert.equal(list, "#");
 assert.deepStrictEqual(
 	list.lint(),
 	[
 		{
-			rule: 'syntax-like',
-			severity: 'error',
-			message: 'redirect-like syntax in a list item',
+			rule: "syntax-like",
+			severity: "error",
+			message: "redirect-like syntax in a list item",
 			startLine: 1,
 			startCol: 0,
 			startIndex: 4,
@@ -162,15 +162,15 @@ assert.deepStrictEqual(
 
 ```js
 // json (print)
-var {lastChild} = Parser.parse('\n:');
+var {lastChild} = Parser.parse("\n:");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 2],
-	type: 'list',
+	type: "list",
 	indent: 1,
 	childNodes: [
 		{
 			range: [1, 2],
-			data: ':',
+			data: ":",
 		},
 	],
 });
@@ -188,10 +188,10 @@ assert.deepStrictEqual(lastChild.json(), {
 
 ```js
 // getRange (main)
-var {firstChild} = Parser.parse(';a');
-assert.equal(firstChild.getRange(), 'a');
-({firstChild} = Parser.parse(';a:b'));
-assert.equal(firstChild.getRange(), 'a');
+var {firstChild} = Parser.parse(";a");
+assert.equal(firstChild.getRange(), "a");
+({firstChild} = Parser.parse(";a:b"));
+assert.equal(firstChild.getRange(), "a");
 ```
 
 </details>

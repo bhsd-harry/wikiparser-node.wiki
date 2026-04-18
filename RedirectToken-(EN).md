@@ -28,9 +28,9 @@ Redirect, which is always at the very beginning of a page. This class inherits a
 
 ```js
 // type
-var {firstChild} = Parser.parse('#redirect [[a]]');
-assert.equal(firstChild, '#redirect [[a]]');
-assert.strictEqual(firstChild.type, 'redirect');
+var {firstChild} = Parser.parse("#redirect [[a]]");
+assert.equal(firstChild, "#redirect [[a]]");
+assert.strictEqual(firstChild.type, "redirect");
 ```
 
 </details>
@@ -47,7 +47,7 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('#redirect [[a|b]]');
+var {firstChild} = Parser.parse("#redirect [[a|b]]");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -63,8 +63,8 @@ Output in HTML format.
 
 ```js
 // print (print)
-var {firstChild} = Parser.parse('\n#redirect [[a]]\n');
-assert.equal(firstChild, '\n#redirect [[a]]\n');
+var {firstChild} = Parser.parse("\n#redirect [[a]]\n");
+assert.equal(firstChild, "\n#redirect [[a]]\n");
 assert.equal(
 	firstChild.print(),
 	`<span class="wpb-redirect">
@@ -87,7 +87,7 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var {firstChild} = Parser.parse('#redirect [[a#b|c]]');
+var {firstChild} = Parser.parse("#redirect [[a#b|c]]");
 assert.strictEqual(
 	firstChild.toHtml(),
 	`<ul class="redirectText"><li><a href="/wiki/A#b" title="A">A#b</a></li></ul>`,

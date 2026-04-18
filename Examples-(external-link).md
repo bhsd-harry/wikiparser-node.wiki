@@ -12,20 +12,20 @@
 ```ts
 // Replacing non-secure URLs with secure ones (main)
 // 包含非安全 URL 的页面内容
-import type {MagicLinkToken} from 'wikiparser-node';
+import type {MagicLinkToken} from "wikiparser-node";
 const content = `http://www.mediawiki.org/wiki/Foo
 
 [http://www.mediawiki.org/wiki/Bar Baz]`,
 	root = Parser.parse(content),
 	links = root.querySelectorAll<MagicLinkToken>(
-		'free-ext-link, ext-link-url',
+		"free-ext-link, ext-link-url",
 	);
 for (const link of links) {
 	try {
 		// 如果 URL 无效可能会抛出错误
 		const url = link.getUrl();
-		if (url.host === 'www.mediawiki.org' && url.protocol === 'http:') {
-			link.protocol = 'https://';
+		if (url.host === "www.mediawiki.org" && url.protocol === "http:") {
+			link.protocol = "https://";
 		}
 	} catch {}
 }
@@ -49,16 +49,16 @@ assert.equal(
 ```ts
 // Replacing bare URLs with citation templates (main)
 // 包含裸链接的页面内容
-import type {ExtLinkToken, MagicLinkToken} from 'wikiparser-node';
+import type {ExtLinkToken, MagicLinkToken} from "wikiparser-node";
 const content = `<ref>https://www.mediawiki.org/wiki/Foo</ref>
 
 <ref>[https://www.mediawiki.org/wiki/Bar Baz]</ref>`,
 	root = Parser.parse(content),
 	links = root.querySelectorAll<ExtLinkToken | MagicLinkToken>(
-		'ext-inner#ref > ext-link, ext-inner#ref > free-ext-link',
+		"ext-inner#ref > ext-link, ext-inner#ref > free-ext-link",
 	);
 for (const link of links) {
-	if (link.is<ExtLinkToken>('ext-link') && link.length === 2) {
+	if (link.is<ExtLinkToken>("ext-link") && link.length === 2) {
 		link.replaceWith(`{{Cite web|url=${link.link}|title=${link.innerText}}}`);
 	} else {
 		link.replaceWith(`{{Cite web|url=${link.link}}}`);
@@ -84,16 +84,16 @@ assert.equal(
 ```ts
 // Replacing ISBN magic links with templates (main)
 // 包含 ISBN 魔术链接的页面内容
-import type {MagicLinkToken} from 'wikiparser-node';
-const content = 'ISBN 1234567890',
+import type {MagicLinkToken} from "wikiparser-node";
+const content = "ISBN 1234567890",
 	root = Parser.parse(content),
-	isbns = root.querySelectorAll<MagicLinkToken>('magic-link[protocol=ISBN]');
+	isbns = root.querySelectorAll<MagicLinkToken>("magic-link[protocol=ISBN]");
 for (const isbn of isbns) {
 	isbn.replaceWith(`{{ISBN|${isbn.link.slice(5)}}}`);
 }
 assert.equal(
 	root,
-	'{{ISBN|1234567890}}',
+	"{{ISBN|1234567890}}",
 );
 ```
 

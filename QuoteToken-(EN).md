@@ -98,8 +98,8 @@ var {firstChild: {firstChild: {lastChild}}} = Parser.parse("==''''==");
 assert.equal(lastChild, "'''");
 assert.deepStrictEqual(lastChild.lint(), [
 	{
-		rule: 'lonely-apos',
-		severity: 'warning',
+		rule: "lonely-apos",
+		severity: "warning",
 		message: `lonely "'"`,
 		startLine: 0,
 		startCol: 2,
@@ -109,21 +109,21 @@ assert.deepStrictEqual(lastChild.lint(), [
 		endIndex: 3,
 		suggestions: [
 			{
-				desc: 'escape',
+				desc: "escape",
 				range: [2, 3],
-				text: '&apos;',
+				text: "&apos;",
 			},
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [2, 3],
-				text: '',
+				text: "",
 			},
 		],
 	},
 	{
-		rule: 'bold-header',
-		severity: 'warning',
-		message: 'bold text in a section header',
+		rule: "bold-header",
+		severity: "warning",
+		message: "bold text in a section header",
 		startLine: 0,
 		startCol: 3,
 		startIndex: 3,
@@ -132,9 +132,9 @@ assert.deepStrictEqual(lastChild.lint(), [
 		endIndex: 6,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [3, 6],
-				text: '',
+				text: "",
 			},
 		],
 	},
@@ -155,7 +155,7 @@ Save the syntax tree as JSON.
 var {lastChild} = Parser.parse(" ''");
 assert.deepStrictEqual(lastChild.json(), {
 	range: [1, 3],
-	type: 'quote',
+	type: "quote",
 	bold: false,
 	italic: true,
 	childNodes: [
@@ -201,8 +201,8 @@ Find the matching apostrophes for the given type.
 var {firstChild, lastChild} = Parser.parse("'''''a'''");
 assert.equal(firstChild, "'''''");
 assert.equal(lastChild, "'''");
-assert.strictEqual(firstChild.findMatchingQuote('bold'), lastChild);
-assert.strictEqual(firstChild.findMatchingQuote('italic'), undefined);
+assert.strictEqual(firstChild.findMatchingQuote("bold"), lastChild);
+assert.strictEqual(firstChild.findMatchingQuote("italic"), undefined);
 assert.strictEqual(lastChild.findMatchingQuote(), firstChild);
 ```
 
@@ -224,9 +224,9 @@ Try to get the range of bold/italic text.
 var {firstChild, lastChild} = Parser.parse("'''''a'''");
 assert.equal(firstChild, "'''''");
 assert.equal(lastChild, "'''");
-assert.equal(firstChild.getRange('bold'), 'a');
-assert.strictEqual(firstChild.getRange('italic'), undefined);
-assert.equal(lastChild.getRange(), 'a');
+assert.equal(firstChild.getRange("bold"), "a");
+assert.strictEqual(firstChild.getRange("italic"), undefined);
+assert.equal(lastChild.getRange(), "a");
 ```
 
 </details>

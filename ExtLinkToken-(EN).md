@@ -28,13 +28,13 @@ Display text of the external link.
 
 ```js
 // innerText (main)
-var {firstChild, lastChild} = Parser.parse('[//a][//b bb]');
-assert.equal(firstChild, '[//a]');
-assert.equal(lastChild, '[//b bb]');
-assert.strictEqual(firstChild.innerText, '[1]');
-assert.strictEqual(lastChild.innerText, 'bb');
-firstChild.innerText = 'a';
-assert.equal(firstChild, '[//a a]');
+var {firstChild, lastChild} = Parser.parse("[//a][//b bb]");
+assert.equal(firstChild, "[//a]");
+assert.equal(lastChild, "[//b bb]");
+assert.strictEqual(firstChild.innerText, "[1]");
+assert.strictEqual(lastChild.innerText, "bb");
+firstChild.innerText = "a";
+assert.equal(firstChild, "[//a a]");
 ```
 
 </details>
@@ -51,7 +51,7 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('[//a b]');
+var {firstChild} = Parser.parse("[//a b]");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -67,9 +67,9 @@ Set the display text of the external link.
 
 ```js
 // setLinkText (main)
-var {firstChild} = Parser.parse('[//a]');
-firstChild.setLinkText('a');
-assert.equal(firstChild, '[//a a]');
+var {firstChild} = Parser.parse("[//a]");
+firstChild.setLinkText("a");
+assert.equal(firstChild, "[//a a]");
 ```
 
 </details>
@@ -86,14 +86,14 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var root = Parser.parse('[//a][news:b b ]');
-root.type = 'plain';
+var root = Parser.parse("[//a][news:b b ]");
+root.type = "plain";
 assert.strictEqual(
 	root.toHtml(),
 	`<a rel="nofollow" class="external" href="https://a/">[1]</a><a rel="nofollow" class="external" href="news:b">b </a>`,
 );
-root = Parser.parse('[//a [[b]]c]');
-root.type = 'plain';
+root = Parser.parse("[//a [[b]]c]");
+root.type = "plain";
 assert.strictEqual(
 	root.toHtml(),
 	`<a rel="nofollow" class="external" href="https://a/"></a><a href="/wiki/B" title="B">b</a>c`,

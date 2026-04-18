@@ -45,20 +45,20 @@
 
 ```js
 // innerText
-var {firstChild, lastChild} = Parser.parse('[[ : %3f ]][[b| c ]]');
-assert.equal(firstChild, '[[ : %3f ]]');
-assert.equal(lastChild, '[[b| c ]]');
-assert.strictEqual(firstChild.innerText, ' ? ');
-assert.strictEqual(lastChild.innerText, ' c ');
+var {firstChild, lastChild} = Parser.parse("[[ : %3f ]][[b| c ]]");
+assert.equal(firstChild, "[[ : %3f ]]");
+assert.equal(lastChild, "[[b| c ]]");
+assert.strictEqual(firstChild.innerText, " ? ");
+assert.strictEqual(lastChild.innerText, " c ");
 ```
 
 ```js
 // innerText (main)
-var {firstChild} = Parser.parse('[[ a ]]');
-firstChild.innerText = 'b';
-assert.equal(firstChild, '[[ a |b]]');
+var {firstChild} = Parser.parse("[[ a ]]");
+firstChild.innerText = "b";
+assert.equal(firstChild, "[[ a |b]]");
 firstChild.innerText = undefined;
-assert.equal(firstChild, '[[ a ]]');
+assert.equal(firstChild, "[[ a ]]");
 ```
 
 </details>
@@ -73,11 +73,11 @@ assert.equal(firstChild, '[[ a ]]');
 
 ```js
 // selfLink (main)
-var {firstChild} = Parser.parse('[[a#a]]');
+var {firstChild} = Parser.parse("[[a#a]]");
 assert.ok(!firstChild.selfLink);
 firstChild.selfLink = true;
-assert.equal(firstChild, '[[#a]]');
-assert.ok(!Parser.parse('[[#]]').firstChild.selfLink);
+assert.equal(firstChild, "[[#a]]");
+assert.ok(!Parser.parse("[[#]]").firstChild.selfLink);
 ```
 
 </details>
@@ -91,8 +91,8 @@ assert.ok(!Parser.parse('[[#]]').firstChild.selfLink);
 
 ```js
 // type
-var {firstChild} = Parser.parse('[[:category:a]]');
-assert.strictEqual(firstChild.type, 'link');
+var {firstChild} = Parser.parse("[[:category:a]]");
+assert.strictEqual(firstChild.type, "link");
 ```
 
 </details>
@@ -119,11 +119,11 @@ assert.strictEqual(firstChild.type, 'link');
 
 ```js
 // asSelfLink (main)
-var {firstChild} = Parser.parse('[[a#b]]');
+var {firstChild} = Parser.parse("[[a#b]]");
 firstChild.asSelfLink();
-assert.equal(firstChild, '[[#b]]');
-firstChild.asSelfLink('[');
-assert.equal(firstChild, '[[#%5B]]');
+assert.equal(firstChild, "[[#b]]");
+firstChild.asSelfLink("[");
+assert.equal(firstChild, "[[#%5B]]");
 ```
 
 </details>
@@ -138,13 +138,13 @@ assert.equal(firstChild, '[[#%5B]]');
 
 ```js
 // lint
-var link = Parser.parse('[//a [[b]]]').querySelector('link');
-assert.equal(link, '[[b]]');
+var link = Parser.parse("[//a [[b]]]").querySelector("link");
+assert.equal(link, "[[b]]");
 assert.deepStrictEqual(link.lint(), [
 	{
-		rule: 'nested-link',
-		severity: 'error',
-		message: 'internal link in an external link',
+		rule: "nested-link",
+		severity: "error",
+		message: "internal link in an external link",
 		startLine: 0,
 		startCol: 5,
 		startIndex: 5,
@@ -152,9 +152,9 @@ assert.deepStrictEqual(link.lint(), [
 		endCol: 10,
 		endIndex: 10,
 		fix: {
-			desc: 'delink',
+			desc: "delink",
 			range: [5, 10],
-			text: 'b',
+			text: "b",
 		},
 	},
 ]);
@@ -171,21 +171,21 @@ assert.deepStrictEqual(link.lint(), [
 
 ```js
 // pipeTrick (main)
-var {firstChild} = Parser.parse('[[:file: a  (a)]]');
+var {firstChild} = Parser.parse("[[:file: a  (a)]]");
 firstChild.pipeTrick();
-assert.equal(firstChild, '[[:file: a  (a)| a ]]');
-({firstChild} = Parser.parse('[[:user: b  （b）]]'));
+assert.equal(firstChild, "[[:file: a  (a)| a ]]");
+({firstChild} = Parser.parse("[[:user: b  （b）]]"));
 firstChild.pipeTrick();
-assert.equal(firstChild, '[[:user: b  （b）| b ]]');
-({firstChild} = Parser.parse('[[:talk: c (c), c]]'));
+assert.equal(firstChild, "[[:user: b  （b）| b ]]");
+({firstChild} = Parser.parse("[[:talk: c (c), c]]"));
 firstChild.pipeTrick();
-assert.equal(firstChild, '[[:talk: c (c), c| c]]');
-({firstChild} = Parser.parse('[[:help: d  (d) ]]'));
+assert.equal(firstChild, "[[:talk: c (c), c| c]]");
+({firstChild} = Parser.parse("[[:help: d  (d) ]]"));
 firstChild.pipeTrick();
-assert.equal(firstChild, '[[:help: d  (d) | d  (d) ]]');
-({firstChild} = Parser.parse('[[ project: e  （e） ]]'));
+assert.equal(firstChild, "[[:help: d  (d) | d  (d) ]]");
+({firstChild} = Parser.parse("[[ project: e  （e） ]]"));
 firstChild.pipeTrick();
-assert.equal(firstChild, '[[ project: e  （e） | e  （e） ]]');
+assert.equal(firstChild, "[[ project: e  （e） | e  （e） ]]");
 ```
 
 </details>
@@ -203,12 +203,12 @@ assert.equal(firstChild, '[[ project: e  （e） | e  （e） ]]');
 // setLangLink (main)
 var firstChild;
 Parser.getConfig();
-Parser.config.interwiki = ['en'];
-({firstChild} = Parser.parse('[[a]]'));
-firstChild.setLangLink('en', 'b#c');
-assert.equal(firstChild, '[[en:b#c]]');
-firstChild.setLangLink('en', ':file:d');
-assert.equal(firstChild, '[[en:file:d]]');
+Parser.config.interwiki = ["en"];
+({firstChild} = Parser.parse("[[a]]"));
+firstChild.setLangLink("en", "b#c");
+assert.equal(firstChild, "[[en:b#c]]");
+firstChild.setLangLink("en", ":file:d");
+assert.equal(firstChild, "[[en:file:d]]");
 ```
 
 </details>

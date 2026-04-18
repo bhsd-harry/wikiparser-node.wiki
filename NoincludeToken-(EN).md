@@ -25,8 +25,8 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('</noinclude>');
-assert.equal(firstChild, '</noinclude>');
+var {firstChild} = Parser.parse("</noinclude>");
+assert.equal(firstChild, "</noinclude>");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -42,13 +42,13 @@ Report potential grammar errors.
 
 ```js
 // lint
-var {firstChild} = Parser.parse('<noinclude foo/>');
-assert.equal(firstChild, '<noinclude foo/>');
+var {firstChild} = Parser.parse("<noinclude foo/>");
+assert.equal(firstChild, "<noinclude foo/>");
 assert.deepStrictEqual(firstChild.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'warning',
-		message: 'useless attribute',
+		rule: "no-ignored",
+		severity: "warning",
+		message: "useless attribute",
 		startLine: 0,
 		startCol: 10,
 		startIndex: 10,
@@ -57,9 +57,9 @@ assert.deepStrictEqual(firstChild.lint(), [
 		endIndex: 14,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [10, 14],
-				text: '',
+				text: "",
 			},
 		],
 	},

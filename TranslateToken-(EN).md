@@ -44,9 +44,9 @@
 
 ```js
 // type
-var {firstChild} = Parser.parse('<translate></translate>');
-assert.equal(firstChild, '<translate></translate>');
-assert.strictEqual(firstChild.type, 'translate');
+var {firstChild} = Parser.parse("<translate></translate>");
+assert.equal(firstChild, "<translate></translate>");
+assert.strictEqual(firstChild.type, "translate");
 ```
 
 </details>
@@ -63,11 +63,11 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild} = Parser.parse('<translate>a</translate>');
-assert.equal(firstChild, '<translate>a</translate>');
+var {firstChild} = Parser.parse("<translate>a</translate>");
+assert.equal(firstChild, "<translate>a</translate>");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
-({firstChild} = Parser.parse('<translate nowrap>a</translate>'));
-assert.equal(firstChild, '<translate nowrap>a</translate>');
+({firstChild} = Parser.parse("<translate nowrap>a</translate>"));
+assert.equal(firstChild, "<translate nowrap>a</translate>");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 ```
 
@@ -84,10 +84,10 @@ Get the value of the `nowrap` attribute.
 
 ```js
 // getAttr (main)
-var {firstChild} = Parser.parse('<translate nowrap></translate>');
-assert.equal(firstChild, '<translate nowrap></translate>');
-assert.strictEqual(firstChild.getAttr('nowrap'), true);
-assert.strictEqual(firstChild.getAttr('x'), undefined);
+var {firstChild} = Parser.parse("<translate nowrap></translate>");
+assert.equal(firstChild, "<translate nowrap></translate>");
+assert.strictEqual(firstChild.getAttr("nowrap"), true);
+assert.strictEqual(firstChild.getAttr("x"), undefined);
 ```
 
 </details>
@@ -103,10 +103,10 @@ Whether the `nowrap` attribute exists.
 
 ```js
 // hasAttr (main)
-var {firstChild} = Parser.parse('<translate nowrap></translate>');
-assert.equal(firstChild, '<translate nowrap></translate>');
-assert.ok(firstChild.hasAttr('nowrap'));
-assert.ok(!firstChild.hasAttr('x'));
+var {firstChild} = Parser.parse("<translate nowrap></translate>");
+assert.equal(firstChild, "<translate nowrap></translate>");
+assert.ok(firstChild.hasAttr("nowrap"));
+assert.ok(!firstChild.hasAttr("x"));
 ```
 
 </details>
@@ -121,8 +121,8 @@ Output in HTML format.
 
 ```js
 // print (print)
-var {firstChild} = Parser.parse('<translate nowrap>\n</translate>');
-assert.equal(firstChild, '<translate nowrap>\n</translate>');
+var {firstChild} = Parser.parse("<translate nowrap>\n</translate>");
+assert.equal(firstChild, "<translate nowrap>\n</translate>");
 assert.strictEqual(
 	firstChild.print(),
 	`<span class="wpb-ext">&lt;translate<span class="wpb-ext-attrs"> <span class="wpb-ext-attr"><span class="wpb-attr-key">nowrap</span></span></span>&gt;<span class="wpb-ext-inner">
@@ -142,10 +142,10 @@ Remove the `nowrap` attribute.
 
 ```js
 // removeAttr (main)
-var {firstChild} = Parser.parse('<translate nowrap></translate>');
-assert.equal(firstChild, '<translate nowrap></translate>');
-firstChild.removeAttr('nowrap');
-assert.equal(firstChild, '<translate></translate>');
+var {firstChild} = Parser.parse("<translate nowrap></translate>");
+assert.equal(firstChild, "<translate nowrap></translate>");
+firstChild.removeAttr("nowrap");
+assert.equal(firstChild, "<translate></translate>");
 ```
 
 </details>
@@ -161,12 +161,12 @@ Set the `nowrap` attribute.
 
 ```js
 // setAttr (main)
-var {firstChild} = Parser.parse('<translate></translate>');
-assert.equal(firstChild, '<translate></translate>');
-firstChild.setAttr('nowrap', true);
-assert.equal(firstChild, '<translate nowrap></translate>');
+var {firstChild} = Parser.parse("<translate></translate>");
+assert.equal(firstChild, "<translate></translate>");
+firstChild.setAttr("nowrap", true);
+assert.equal(firstChild, "<translate nowrap></translate>");
 firstChild.setAttr({nowrap: false});
-assert.equal(firstChild, '<translate></translate>');
+assert.equal(firstChild, "<translate></translate>");
 ```
 
 </details>
@@ -181,10 +181,10 @@ Toggle the `nowrap` attribute.
 
 ```js
 // toggleAttr (main)
-var {firstChild} = Parser.parse('<translate nowrap></translate>');
-assert.equal(firstChild, '<translate nowrap></translate>');
-firstChild.toggleAttr('nowrap');
-assert.equal(firstChild, '<translate></translate>');
+var {firstChild} = Parser.parse("<translate nowrap></translate>");
+assert.equal(firstChild, "<translate nowrap></translate>");
+firstChild.toggleAttr("nowrap");
+assert.equal(firstChild, "<translate></translate>");
 ```
 
 </details>
@@ -199,9 +199,9 @@ Convert to HTML.
 
 ```js
 // toHtml (main)
-var {firstChild} = Parser.parse('<translate><!--T:1--> a</translate>');
-assert.equal(firstChild, '<translate><!--T:1--> a</translate>');
-assert.strictEqual(firstChild.toHtml(), 'a');
+var {firstChild} = Parser.parse("<translate><!--T:1--> a</translate>");
+assert.equal(firstChild, "<translate><!--T:1--> a</translate>");
+assert.strictEqual(firstChild.toHtml(), "a");
 ({firstChild} = Parser.parse(`<translate>
 == b == <!--T:1-->
 </translate>`));

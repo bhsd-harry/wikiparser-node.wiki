@@ -2,7 +2,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // cached (Node.js)
-var {cached} = require('../mixin/cached');
+var {cached} = require("../mixin/cached");
 var obj = {
 	x: 0,
 	f() {

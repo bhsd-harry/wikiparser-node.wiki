@@ -30,11 +30,11 @@ Whether the comment is closed.
 
 ```js
 // closed
-var {firstChild} = Parser.parse('<!-- a');
-assert.equal(firstChild, '<!-- a');
+var {firstChild} = Parser.parse("<!-- a");
+assert.equal(firstChild, "<!-- a");
 assert.ok(!firstChild.closed);
 firstChild.closed = true;
-assert.equal(firstChild, '<!-- a-->');
+assert.equal(firstChild, "<!-- a-->");
 ```
 
 </details>
@@ -49,16 +49,16 @@ The text content of the comment. Read-only in the [Mini](./Home-%28EN%29#mini) a
 
 ```js
 // innerText
-var {firstChild} = Parser.parse('<!-- a -->');
-assert.equal(firstChild, '<!-- a -->');
-assert.strictEqual(firstChild.innerText, ' a ');
+var {firstChild} = Parser.parse("<!-- a -->");
+assert.equal(firstChild, "<!-- a -->");
+assert.strictEqual(firstChild.innerText, " a ");
 ```
 
 ```js
 // innerText (main)
-var {firstChild} = Parser.parse('<!--a-->');
-firstChild.innerText = 'b';
-assert.equal(firstChild, '<!--b-->');
+var {firstChild} = Parser.parse("<!--a-->");
+firstChild.innerText = "b";
+assert.equal(firstChild, "<!--b-->");
 ```
 
 </details>
@@ -75,9 +75,9 @@ Deep clone the node.
 
 ```js
 // cloneNode (main)
-var {firstChild, lastChild} = Parser.parse('<!--a--><!--b');
-assert.equal(firstChild, '<!--a-->');
-assert.equal(lastChild, '<!--b');
+var {firstChild, lastChild} = Parser.parse("<!--a--><!--b");
+assert.equal(firstChild, "<!--a-->");
+assert.equal(lastChild, "<!--b");
 assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 ```
@@ -94,13 +94,13 @@ Report potential grammar errors.
 
 ```js
 // lint
-var {firstChild} = Parser.parse('<!--');
-assert.equal(firstChild, '<!--');
+var {firstChild} = Parser.parse("<!--");
+assert.equal(firstChild, "<!--");
 assert.deepStrictEqual(firstChild.lint(), [
 	{
-		rule: 'unclosed-comment',
-		severity: 'warning',
-		message: 'unclosed HTML comment',
+		rule: "unclosed-comment",
+		severity: "warning",
+		message: "unclosed HTML comment",
 		startLine: 0,
 		startCol: 0,
 		startIndex: 0,
@@ -110,8 +110,8 @@ assert.deepStrictEqual(firstChild.lint(), [
 		suggestions: [
 			{
 				range: [4, 4],
-				text: '-->',
-				desc: 'close',
+				text: "-->",
+				desc: "close",
 			},
 		],
 	},
@@ -130,9 +130,9 @@ Output in HTML format.
 
 ```js
 // print (print)
-var {firstChild, lastChild} = Parser.parse('<!-- a --><!-- b');
-assert.equal(firstChild, '<!-- a -->');
-assert.equal(lastChild, '<!-- b');
+var {firstChild, lastChild} = Parser.parse("<!-- a --><!-- b");
+assert.equal(firstChild, "<!-- a -->");
+assert.equal(lastChild, "<!-- b");
 assert.strictEqual(
 	firstChild.print(),
 	'<span class="wpb-comment">&lt;!-- a --&gt;</span>',

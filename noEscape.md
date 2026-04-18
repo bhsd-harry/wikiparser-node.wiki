@@ -2,7 +2,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // escape (Node.js)
-var {noEscape} = require('../mixin/noEscape');
+var {noEscape} = require("../mixin/noEscape");
 var NoEscapeToken, token;
 class S {
 	escape() {

@@ -2,7 +2,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // expandedMagicWords (main)
-var {expandedMagicWords} = require('../render/magicWords');
+var {expandedMagicWords} = require("../render/magicWords");
 var parserFunction = new Set(
 	Parser.getConfig().parserFunction.slice(0, 2).flatMap(Object.values),
 );

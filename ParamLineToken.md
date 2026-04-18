@@ -28,10 +28,10 @@
 
 ```js
 // name
-var line = Parser.parse('<inputbox>type=create</inputbox>')
-	.querySelector('param-line');
-assert.equal(line, 'type=create');
-assert.strictEqual(line.name, 'inputbox');
+var line = Parser.parse("<inputbox>type=create</inputbox>")
+	.querySelector("param-line");
+assert.equal(line, "type=create");
+assert.strictEqual(line.name, "inputbox");
 ```
 
 </details>
@@ -45,10 +45,10 @@ assert.strictEqual(line.name, 'inputbox');
 
 ```js
 // type
-var line = Parser.parse('<inputbox>type=create</inputbox>')
-	.querySelector('param-line');
-assert.equal(line, 'type=create');
-assert.strictEqual(line.type, 'param-line');
+var line = Parser.parse("<inputbox>type=create</inputbox>")
+	.querySelector("param-line");
+assert.equal(line, "type=create");
+assert.strictEqual(line.type, "param-line");
 ```
 
 </details>
@@ -65,9 +65,9 @@ assert.strictEqual(line.type, 'param-line');
 
 ```js
 // cloneNode (main)
-var line = Parser.parse('<inputbox>type=create</inputbox>')
-	.querySelector('param-line');
-assert.equal(line, 'type=create');
+var line = Parser.parse("<inputbox>type=create</inputbox>")
+	.querySelector("param-line");
+assert.equal(line, "type=create");
 assert.deepStrictEqual(line.cloneNode(), line);
 ```
 
@@ -84,13 +84,13 @@ assert.deepStrictEqual(line.cloneNode(), line);
 ```js
 // lint
 var line = Parser.parse(`<dynamicpagelist>category=<nowiki>a</nowiki>
-</dynamicpagelist>`).querySelector('param-line');
-assert.equal(line, 'category=<nowiki>a</nowiki>');
+</dynamicpagelist>`).querySelector("param-line");
+assert.equal(line, "category=<nowiki>a</nowiki>");
 assert.deepStrictEqual(line.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'error',
-		message: 'invalid parameter of <dynamicpagelist>',
+		rule: "no-ignored",
+		severity: "error",
+		message: "invalid parameter of <dynamicpagelist>",
 		startLine: 0,
 		startCol: 17,
 		startIndex: 17,
@@ -100,14 +100,14 @@ assert.deepStrictEqual(line.lint(), [
 	},
 ]);
 
-line = Parser.parse('<dynamicpagelist>category</dynamicpagelist>')
-	.querySelector('param-line');
-assert.equal(line, 'category');
+line = Parser.parse("<dynamicpagelist>category</dynamicpagelist>")
+	.querySelector("param-line");
+assert.equal(line, "category");
 assert.deepStrictEqual(line.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'error',
-		message: 'invalid parameter of <dynamicpagelist>',
+		rule: "no-ignored",
+		severity: "error",
+		message: "invalid parameter of <dynamicpagelist>",
 		startLine: 0,
 		startCol: 17,
 		startIndex: 17,
@@ -116,22 +116,22 @@ assert.deepStrictEqual(line.lint(), [
 		endIndex: 25,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [17, 25],
-				text: '',
+				text: "",
 			},
 		],
 	},
 ]);
 
-line = Parser.parse('<inputbox># {{template}}</inputbox>')
-	.querySelector('param-line');
-assert.equal(line, '# {{template}}');
+line = Parser.parse("<inputbox># {{template}}</inputbox>")
+	.querySelector("param-line");
+assert.equal(line, "# {{template}}");
 assert.deepStrictEqual(line.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'error',
-		message: 'invalid parameter of <inputbox>',
+		rule: "no-ignored",
+		severity: "error",
+		message: "invalid parameter of <inputbox>",
 		startLine: 0,
 		startCol: 10,
 		startIndex: 10,
@@ -140,22 +140,22 @@ assert.deepStrictEqual(line.lint(), [
 		endIndex: 24,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [10, 24],
-				text: '',
+				text: "",
 			},
 		],
 	},
 ]);
 
-line = Parser.parse('<dynamicpagelist>CATEGORY=A</dynamicpagelist>')
-	.querySelector('param-line');
-assert.equal(line, 'CATEGORY=A');
+line = Parser.parse("<dynamicpagelist>CATEGORY=A</dynamicpagelist>")
+	.querySelector("param-line");
+assert.equal(line, "CATEGORY=A");
 assert.deepStrictEqual(line.lint(), [
 	{
-		rule: 'no-ignored',
-		severity: 'error',
-		message: 'invalid parameter of <dynamicpagelist>',
+		rule: "no-ignored",
+		severity: "error",
+		message: "invalid parameter of <dynamicpagelist>",
 		startLine: 0,
 		startCol: 17,
 		startIndex: 17,
@@ -164,22 +164,22 @@ assert.deepStrictEqual(line.lint(), [
 		endIndex: 27,
 		suggestions: [
 			{
-				desc: 'remove',
+				desc: "remove",
 				range: [17, 27],
-				text: '',
+				text: "",
 			},
 		],
 	},
 ]);
 
-line = Parser.parse('<inputbox>{{{1}}}</inputbox>', true)
-	.querySelector('param-line');
-assert.equal(line, '{{{1}}}');
+line = Parser.parse("<inputbox>{{{1}}}</inputbox>", true)
+	.querySelector("param-line");
+assert.equal(line, "{{{1}}}");
 assert.deepStrictEqual(line.lint(), [
 	{
-		rule: 'arg-in-ext',
-		severity: 'warning',
-		message: 'template argument inside an extension tag',
+		rule: "arg-in-ext",
+		severity: "warning",
+		message: "template argument inside an extension tag",
 		startLine: 0,
 		startCol: 10,
 		startIndex: 10,

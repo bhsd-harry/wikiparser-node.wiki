@@ -26,9 +26,9 @@
 
 ```js
 // innerText
-var {firstChild} = Parser.parse('<!-- a -->');
-assert.equal(firstChild, '<!-- a -->');
-assert.strictEqual(firstChild.innerText, ' a ');
+var {firstChild} = Parser.parse("<!-- a -->");
+assert.equal(firstChild, "<!-- a -->");
+assert.strictEqual(firstChild.innerText, " a ");
 ```
 
 </details>
@@ -45,15 +45,15 @@ assert.strictEqual(firstChild.innerText, ' a ');
 
 ```js
 // cloneNode (main)
-var nowiki = Parser.parse('<nowiki>a</nowiki>').firstChild.lastChild;
-assert.equal(nowiki, 'a');
+var nowiki = Parser.parse("<nowiki>a</nowiki>").firstChild.lastChild;
+assert.equal(nowiki, "a");
 assert.deepStrictEqual(nowiki.cloneNode(), nowiki);
 
-nowiki = Parser.parse('----').firstChild;
+nowiki = Parser.parse("----").firstChild;
 assert.deepStrictEqual(nowiki.cloneNode(), nowiki);
 
-nowiki = Parser.parse('* a').firstChild;
-assert.equal(nowiki, '* ');
+nowiki = Parser.parse("* a").firstChild;
+assert.equal(nowiki, "* ");
 assert.deepStrictEqual(nowiki.cloneNode(), nowiki);
 ```
 

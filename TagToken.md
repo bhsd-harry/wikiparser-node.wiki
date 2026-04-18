@@ -30,7 +30,7 @@
 
 ```js
 // closing
-var {firstChild} = Parser.parse('</p>');
+var {firstChild} = Parser.parse("</p>");
 assert.ok(firstChild.closing);
 ```
 
@@ -48,23 +48,23 @@ assert.ok(firstChild.closing);
 
 ```js
 // findMatchingTag
-var {firstChild} = Parser.parse('<li/>'),
+var {firstChild} = Parser.parse("<li/>"),
 	lastChild;
 Parser.viewOnly = true;
 assert.strictEqual(firstChild.findMatchingTag(), firstChild);
 ({
 	firstChild,
 	lastChild,
-} = Parser.parse('<li><br><li/></li>'));
+} = Parser.parse("<li><br><li/></li>"));
 assert.strictEqual(firstChild.findMatchingTag(), lastChild);
 assert.strictEqual(lastChild.findMatchingTag(), firstChild);
 ({
 	firstChild,
 	lastChild,
-} = Parser.parse('<div><div></div></div>'));
+} = Parser.parse("<div><div></div></div>"));
 assert.strictEqual(firstChild.findMatchingTag(), lastChild);
 assert.strictEqual(lastChild.findMatchingTag(), firstChild);
-({firstChild} = Parser.parse('<p>'));
+({firstChild} = Parser.parse("<p>"));
 assert.strictEqual(firstChild.findMatchingTag(), undefined);
 ```
 
@@ -73,10 +73,10 @@ assert.strictEqual(firstChild.findMatchingTag(), undefined);
 var {
 	firstChild,
 	lastChild,
-} = Parser.parse('<translate><tvar name=1><tvar|2></></tvar></translate>')
-	.querySelector('translate-inner');
-assert.equal(firstChild, '<tvar name=1>');
-assert.equal(lastChild, '</tvar>');
+} = Parser.parse("<translate><tvar name=1><tvar|2></></tvar></translate>")
+	.querySelector("translate-inner");
+assert.equal(firstChild, "<tvar name=1>");
+assert.equal(lastChild, "</tvar>");
 assert.strictEqual(firstChild.findMatchingTag(), lastChild);
 assert.strictEqual(lastChild.findMatchingTag(), firstChild);
 ```
@@ -93,13 +93,13 @@ assert.strictEqual(lastChild.findMatchingTag(), firstChild);
 
 ```js
 // getRange (main)
-var {firstChild} = Parser.parse('<p>'),
+var {firstChild} = Parser.parse("<p>"),
 	lastChild;
 assert.strictEqual(firstChild.getRange(), undefined);
-({firstChild} = Parser.parse('<br>'));
+({firstChild} = Parser.parse("<br>"));
 assert.strictEqual(firstChild.getRange(), undefined);
-({firstChild, lastChild} = Parser.parse('<p>a</p>'));
-assert.equal(firstChild.getRange(), 'a');
+({firstChild, lastChild} = Parser.parse("<p>a</p>"));
+assert.equal(firstChild.getRange(), "a");
 assert.deepStrictEqual(firstChild.getRange(), lastChild.getRange());
 ```
 
@@ -114,21 +114,21 @@ assert.deepStrictEqual(firstChild.getRange(), lastChild.getRange());
 
 ```js
 // json (print)
-var [, tvar] = Parser.parse('<translate><tvar|1></></translate>')
-	.querySelectorAll('tvar');
-assert.equal(tvar, '</>');
+var [, tvar] = Parser.parse("<translate><tvar|1></></translate>")
+	.querySelectorAll("tvar");
+assert.equal(tvar, "</>");
 assert.deepStrictEqual(tvar.json(), {
 	range: [19, 22],
-	type: 'tvar',
+	type: "tvar",
 	closing: true,
 	childNodes: [
 		{
 			range: [21, 21],
-			type: 'tvar-name',
+			type: "tvar-name",
 			childNodes: [
 				{
 					range: [21, 21],
-					data: '',
+					data: "",
 				},
 			],
 		},
@@ -148,17 +148,17 @@ assert.deepStrictEqual(tvar.json(), {
 
 ```js
 // print (print)
-var {firstChild} = Parser.parse('<p>');
+var {firstChild} = Parser.parse("<p>");
 assert.strictEqual(
 	firstChild.print(),
 	'<span class="wpb-html">&lt;p&gt;</span>',
 );
-({firstChild} = Parser.parse('</p>'));
+({firstChild} = Parser.parse("</p>"));
 assert.strictEqual(
 	firstChild.print(),
 	'<span class="wpb-html">&lt;/p&gt;</span>',
 );
-({firstChild} = Parser.parse('<br>'));
+({firstChild} = Parser.parse("<br>"));
 assert.strictEqual(
 	firstChild.print(),
 	'<span class="wpb-html">&lt;br&gt;</span>',

@@ -2,7 +2,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // getGaps (Node.js)
-var {gapped} = require('../mixin/gapped');
+var {gapped} = require("../mixin/gapped");
 var GappedToken, token;
 class S {}
 GappedToken = gapped()(S);
