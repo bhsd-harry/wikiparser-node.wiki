@@ -21,7 +21,7 @@ const content = `#REDIRECT [[Bar]]
 	root = Parser.parse(content, "Foo"),
 	target = root.querySelector<RedirectTargetToken>("redirect-target#Baz");
 if (target?.innerText !== "Baz") {
-	target.setTarget("Baz");
+	target?.setTarget("Baz");
 }
 assert.equal(
 	root,

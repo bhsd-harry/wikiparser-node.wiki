@@ -53,7 +53,7 @@ Bar
 == Notes ==
 Baz`,
 	root = Parser.parse(content),
-	sections = root.sections(),
+	sections = root.sections()!,
 	references = sections.find(
 		section => section.querySelector<HeadingToken>("heading[level=2]")
 			?.innerText === "References",

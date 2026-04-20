@@ -23,7 +23,7 @@ const content = `http://www.mediawiki.org/wiki/Foo
 for (const link of links) {
 	try {
 		// May throw if the URL is invalid
-		const url = link.getUrl();
+		const url = link.getUrl() as URL;
 		if (url.host === "www.mediawiki.org" && url.protocol === "http:") {
 			link.protocol = "https://";
 		}

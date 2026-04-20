@@ -479,9 +479,9 @@ assert.strictEqual(firstChild.closest("root, link#B"), root);
 
 ```typescript
 import type {LinkToken} from "wikiparser-node";
-const {firstChild: link} = Parser.parse("[[a]]"),
-	{firstChild} = link;
-firstChild.closest<LinkToken>("link") satisfies LinkToken | undefined;
+const {firstElementChild: link} = Parser.parse("[[a]]"),
+	{firstElementChild} = link!;
+firstElementChild!.closest<LinkToken>("link") satisfies LinkToken | undefined;
 ```
 
 </details>
@@ -814,9 +814,9 @@ assert.ok(firstChild.matches("root > :is(#br[selfClosing])"));
 
 ```typescript
 import type {HtmlToken} from "wikiparser-node";
-const {firstChild} = Parser.parse("<br/>");
-if (firstChild.matches<HtmlToken>("html")) {
-	firstChild satisfies HtmlToken;
+const {firstElementChild} = Parser.parse("<br/>");
+if (firstElementChild!.matches<HtmlToken>("html")) {
+	firstElementChild satisfies HtmlToken;
 }
 ```
 

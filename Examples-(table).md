@@ -58,13 +58,13 @@ const content = `{|
 | 2 | Bar
 |}`,
 	root = Parser.parse(content),
-	table = root.querySelector<TableToken>("table"),
-	rowCount = table?.getRowCount();
+	table = root.querySelector<TableToken>("table");
 if (table) {
 	// 在表格末尾插入一行空行
+	const rowCount = table.getRowCount();
 	table.insertTableRow(rowCount, undefined, "");
-	table.getNthCell({row: rowCount, column: 0}).innerText = "3";
-	table.getNthCell({row: rowCount, column: 1}).innerText = "Baz";
+	table.getNthCell({row: rowCount, column: 0})!.innerText = "3";
+	table.getNthCell({row: rowCount, column: 1})!.innerText = "Baz";
 }
 assert.equal(
 	root,

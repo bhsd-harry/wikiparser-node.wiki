@@ -46,11 +46,11 @@ const content = `== Foo ==
 Baz`,
 	root = Parser.parse(content);
 root.buildLists();
-const sections = root.sections();
+const sections = root.sections()!;
 for (const dt of root.querySelectorAll<ListToken>("root > list")) {
 	const {nextSibling} = dt;
 	if (
-		dt.ul || dt.ol || dt.dl
+		dt.ul || dt.ol || dt.dd
 		|| nextSibling?.type !== "list-range"
 		|| !nextSibling.text().trim()
 		// Not a lonely definition term

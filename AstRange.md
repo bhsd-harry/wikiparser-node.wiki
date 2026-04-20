@@ -50,6 +50,14 @@
 	- [extractContents](#extractcontents)
 	- [cloneContents](#clonecontents)
 	- [getRootNode](#getrootnode)
+	- [closest](#closest)
+	- [querySelector](#queryselector)
+	- [getElementByTypes](#getelementbytypes)
+	- [getElementById](#getelementbyid)
+	- [querySelectorAll](#queryselectorall)
+	- [getElementsByClassName](#getelementsbyclassname)
+	- [getElementsByTagName](#getelementsbytagname)
+	- [escape](#escape)
 
 </details>
 
@@ -1148,10 +1156,10 @@ assert.strictEqual(range.closest("root"), root);
 
 ```typescript
 import type {LinkToken} from "wikiparser-node";
-const {firstChild: link} = Parser.parse("[[a]]"),
-	{firstChild} = link,
-	range = link.createRange();
-range.selectNodeContents(firstChild);
+const {firstElementChild: link} = Parser.parse("[[a]]"),
+	{firstChild} = link!,
+	range = link!.createRange();
+range.selectNodeContents(firstChild!);
 range.closest<LinkToken>("link") satisfies LinkToken | undefined;
 ```
 

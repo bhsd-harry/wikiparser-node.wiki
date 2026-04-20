@@ -905,7 +905,7 @@ assert.ok(!root.firstChild.is("link"));
 ```typescript
 import type {LinkToken} from "wikiparser-node";
 const {firstChild} = Parser.parse("[[a]]");
-if (firstChild.is<LinkToken>("link")) {
+if (firstChild!.is<LinkToken>("link")) {
 	firstChild satisfies LinkToken;
 }
 ```
