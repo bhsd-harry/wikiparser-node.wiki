@@ -893,13 +893,21 @@ assert.strictEqual(root.indexFromPos(0, 2), undefined);
 
 **param**: `string` Node type  
 **returns**: `boolean`  
-Check if the node is of a certain type.
+Check if the node is of a certain type. This is a TypeScript [type predicate](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates).
 
 ```js
 // is
 var root = Parser.parse("a");
 assert.ok(root.is("root"));
 assert.ok(!root.firstChild.is("link"));
+```
+
+```typescript
+import type {LinkToken} from "wikiparser-node";
+const {firstChild} = Parser.parse("[[a]]");
+if (firstChild.is<LinkToken>("link")) {
+	firstChild satisfies LinkToken;
+}
 ```
 
 </details>

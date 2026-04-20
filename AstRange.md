@@ -1134,7 +1134,7 @@ assert.strictEqual(range.getRootNode(), root);
 
 **param**: `string` 选择器  
 **returns**: [`Token | undefined`](./Token)  
-获取与 Range 最近的符合选择器的祖先节点。
+获取与 Range 最近的符合选择器的祖先节点。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
 ```js
 // closest (main)
@@ -1144,6 +1144,15 @@ var root = Parser.parse("abc"),
 range.setStart(firstChild, 1);
 range.setEnd(firstChild, 2);
 assert.strictEqual(range.closest("root"), root);
+```
+
+```typescript
+import type {LinkToken} from "wikiparser-node";
+const {firstChild: link} = Parser.parse("[[a]]"),
+	{firstChild} = link,
+	range = link.createRange();
+range.selectNodeContents(firstChild);
+range.closest<LinkToken>("link") satisfies LinkToken | undefined;
 ```
 
 </details>
@@ -1157,7 +1166,7 @@ assert.strictEqual(range.closest("root"), root);
 
 **param**: `string` 选择器  
 **returns**: [`Token | undefined`](./Token)  
-获取 Range 内第一个符合选择器的节点。
+获取 Range 内第一个符合选择器的节点。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
 ```js
 // querySelector (main)
@@ -1167,6 +1176,14 @@ var root = Parser.parse("[[a]]{{b}}"),
 assert.equal(lastChild, "{{b}}");
 range.selectNodeContents(root);
 assert.strictEqual(range.querySelector("template"), lastChild);
+```
+
+```typescript
+import type {LinkToken} from "wikiparser-node";
+const root = Parser.parse("[[a]]"),
+	range = root.createRange();
+range.selectNodeContents(root);
+range.querySelector<LinkToken>("link") satisfies LinkToken | undefined;
 ```
 
 </details>
@@ -1180,7 +1197,7 @@ assert.strictEqual(range.querySelector("template"), lastChild);
 
 **param**: `string` 使用`,`分隔的节点类型列表  
 **returns**: [`Token | undefined`](./Token)  
-获取 Range 内第一个符合指定类型的节点。
+获取 Range 内第一个符合指定类型的节点。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
 ```js
 // getElementByTypes (main)
@@ -1190,6 +1207,16 @@ var root = Parser.parse("[[a]]{{b}}"),
 assert.equal(lastChild, "{{b}}");
 range.selectNodeContents(root);
 assert.strictEqual(range.getElementByTypes("template"), lastChild);
+```
+
+```typescript
+import type {LinkToken, TranscludeToken} from "wikiparser-node";
+const root = Parser.parse("[[a]]{{b}}"),
+	range = root.createRange();
+range.selectNodeContents(root);
+range.getElementByTypes<LinkToken | TranscludeToken>(
+	"link, template",
+) satisfies LinkToken | TranscludeToken | undefined;
 ```
 
 </details>
@@ -1226,7 +1253,7 @@ assert.strictEqual(range.getElementById("c"), lastChild);
 
 **param**: `string` 选择器  
 **returns**: [`Token[]`](./Token)  
-获取 Range 内所有符合选择器的节点。
+获取 Range 内所有符合选择器的节点。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
 ```js
 // querySelectorAll (main)
@@ -1240,6 +1267,14 @@ assert.deepStrictEqual(
 	range.querySelectorAll("link"),
 	[firstChild, lastChild],
 );
+```
+
+```typescript
+import type {LinkToken} from "wikiparser-node";
+const root = Parser.parse("[[a]][[b]]"),
+	range = root.createRange();
+range.selectNodeContents(root);
+range.querySelectorAll<LinkToken>("link") satisfies LinkToken[];
 ```
 
 </details>
@@ -1280,7 +1315,7 @@ assert.deepStrictEqual(
 
 **param**: `string` 标签名  
 **returns**: [`Token[]`](./Token)  
-获取 Range 内所有符合标签名的节点。
+获取 Range 内所有符合标签名的节点。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
 ```js
 // getElementsByTagName (main)
@@ -1294,6 +1329,14 @@ assert.deepStrictEqual(
 	range.getElementsByTagName("b"),
 	[firstChild, lastChild],
 );
+```
+
+```typescript
+import type {HtmlToken} from "wikiparser-node";
+const root = Parser.parse("<b></b>"),
+	range = root.createRange();
+range.selectNodeContents(root);
+range.getElementsByTagName<HtmlToken>("b") satisfies HtmlToken[];
 ```
 
 </details>

@@ -455,7 +455,7 @@ assert.deepStrictEqual(root.caretPositionFromPoint(0, 2), undefined);
 	<summary>✅ Expand</summary>
 
 **param**: `string` [Selector](./Selector-%28EN%29)  
-Closest ancestor node.
+Closest ancestor node. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
 ```js
 // closest
@@ -475,6 +475,13 @@ var root = Parser.parse("[[a]]"),
 assert.equal(link, "[[a]]");
 assert.strictEqual(firstChild.closest("link#A"), link);
 assert.strictEqual(firstChild.closest("root, link#B"), root);
+```
+
+```typescript
+import type {LinkToken} from "wikiparser-node";
+const {firstChild: link} = Parser.parse("[[a]]"),
+	{firstChild} = link;
+firstChild.closest<LinkToken>("link") satisfies LinkToken | undefined;
 ```
 
 </details>
@@ -598,7 +605,7 @@ assert.strictEqual(root.getElementById("a"), firstChild);
 
 **param**: `string` [Token types](./Tokens-%28EN%29) delimited by `,`  
 **returns**: [`Token`](./Token-%28EN%29)  
-Select by token type.
+Select by token type. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
 ```js
 // getElementByTypes (main)
@@ -606,6 +613,14 @@ var root = Parser.parse("[[a]]<i>"),
 	{firstChild} = root;
 assert.equal(firstChild, "[[a]]");
 assert.strictEqual(root.getElementByTypes("html, link"), firstChild);
+```
+
+```typescript
+import type {LinkToken, HtmlToken} from "wikiparser-node";
+const root = Parser.parse("[[a]]<i>");
+root.getElementByTypes<LinkToken | HtmlToken>(
+	"html, link",
+) satisfies LinkToken | HtmlToken | undefined;
 ```
 
 </details>
@@ -649,7 +664,7 @@ assert.deepStrictEqual(root.getElementsByClassName("a"), [
 
 **param**: `string` Tag name  
 **returns**: [`Token[]`](./Token-%28EN%29)  
-Select by tag name.
+Select by tag name. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
 ```js
 // getElementsByTagName (main)
@@ -661,6 +676,12 @@ assert.deepStrictEqual(root.getElementsByTagName("pre"), [
 	firstChild,
 	lastChild,
 ]);
+```
+
+```typescript
+import type {ExtToken} from "wikiparser-node";
+const root = Parser.parse("<pre></pre>");
+root.getElementsByTagName<ExtToken>("pre") satisfies ExtToken[];
 ```
 
 </details>
@@ -783,12 +804,20 @@ Report potential grammar errors. See the documentation for each type of [nodes](
 
 **param**: `string` Selector  
 **returns**: `boolean`  
-Check if it matches the [selector](./Selector-%28EN%29).
+Check if it matches the [selector](./Selector-%28EN%29). This is a TypeScript [type predicate](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates).
 
 ```js
 // matches (main)
 var {firstChild} = Parser.parse("<br/>");
 assert.ok(firstChild.matches("root > :is(#br[selfClosing])"));
+```
+
+```typescript
+import type {HtmlToken} from "wikiparser-node";
+const {firstChild} = Parser.parse("<br/>");
+if (firstChild.matches<HtmlToken>("html")) {
+	firstChild satisfies HtmlToken;
+}
 ```
 
 </details>
@@ -861,7 +890,7 @@ assert.strictEqual(
 
 **param**: `string` [Selector](./Selector-%28EN%29)  
 **returns**: [`Token`](./Token-%28EN%29)  
-First descendant node that matches the selector.
+First descendant node that matches the selector. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
 ```js
 // querySelector
@@ -869,6 +898,12 @@ var root = Parser.parse("a<p><i>"),
 	[, p] = root.childNodes;
 assert.equal(p, "<p>");
 assert.strictEqual(root.querySelector("html"), p);
+```
+
+```typescript
+import type {HtmlToken} from "wikiparser-node";
+const root = Parser.parse("<p>");
+root.querySelector<HtmlToken>("html") satisfies HtmlToken | undefined;
 ```
 
 </details>
@@ -880,7 +915,7 @@ assert.strictEqual(root.querySelector("html"), p);
 
 **param**: `string` [Selector](./Selector-%28EN%29)  
 **returns**: [`Token[]`](./Token-%28EN%29)  
-All descendant nodes that match the selector.
+All descendant nodes that match the selector. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
 ```js
 // querySelectorAll
@@ -892,6 +927,12 @@ assert.deepStrictEqual(root.querySelectorAll("html"), [
 	firstChild,
 	lastChild,
 ]);
+```
+
+```typescript
+import type {HtmlToken} from "wikiparser-node";
+const root = Parser.parse("<p><i>");
+root.querySelectorAll<HtmlToken>("html") satisfies HtmlToken[];
 ```
 
 </details>
