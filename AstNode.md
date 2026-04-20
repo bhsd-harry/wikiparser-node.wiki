@@ -894,12 +894,7 @@ assert.strictEqual(root.indexFromPos(0, 2), undefined);
 **returns**: `boolean`  
 判断是否是指定类型的节点。这是一个 TypeScript [类型谓词](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates)。
 
-```js
-// is
-var root = Parser.parse("a");
-assert.ok(root.is("root"));
-assert.ok(!root.firstChild.is("link"));
-```
+TypeScript 示例：
 
 ```typescript
 import type {LinkToken} from "wikiparser-node";
@@ -907,6 +902,15 @@ const {firstChild} = Parser.parse("[[a]]");
 if (firstChild!.is<LinkToken>("link")) {
 	firstChild satisfies LinkToken;
 }
+```
+
+JavaScript 示例：
+
+```js
+// is
+var root = Parser.parse("a");
+assert.ok(root.is("root"));
+assert.ok(!root.firstChild.is("link"));
 ```
 
 </details>

@@ -457,6 +457,17 @@ assert.deepStrictEqual(root.caretPositionFromPoint(0, 2), undefined);
 **param**: `string` [选择器](./Selector)  
 最近的祖先节点。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
+TypeScript 示例：
+
+```typescript
+import type {LinkToken} from "wikiparser-node";
+const {firstElementChild: link} = Parser.parse("[[a]]"),
+	{firstElementChild} = link!;
+firstElementChild!.closest<LinkToken>("link") satisfies LinkToken | undefined;
+```
+
+JavaScript 示例：
+
 ```js
 // closest
 var root = Parser.parse("[[a]]"),
@@ -475,13 +486,6 @@ var root = Parser.parse("[[a]]"),
 assert.equal(link, "[[a]]");
 assert.strictEqual(firstChild.closest("link#A"), link);
 assert.strictEqual(firstChild.closest("root, link#B"), root);
-```
-
-```typescript
-import type {LinkToken} from "wikiparser-node";
-const {firstElementChild: link} = Parser.parse("[[a]]"),
-	{firstElementChild} = link!;
-firstElementChild!.closest<LinkToken>("link") satisfies LinkToken | undefined;
 ```
 
 </details>
@@ -607,13 +611,7 @@ assert.strictEqual(root.getElementById("a"), firstChild);
 **returns**: [`Token`](./Token)  
 类型选择器。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
-```js
-// getElementByTypes (main)
-var root = Parser.parse("[[a]]<i>"),
-	{firstChild} = root;
-assert.equal(firstChild, "[[a]]");
-assert.strictEqual(root.getElementByTypes("html, link"), firstChild);
-```
+TypeScript 示例：
 
 ```typescript
 import type {LinkToken, HtmlToken} from "wikiparser-node";
@@ -621,6 +619,16 @@ const root = Parser.parse("[[a]]<i>");
 root.getElementByTypes<LinkToken | HtmlToken>(
 	"html, link",
 ) satisfies LinkToken | HtmlToken | undefined;
+```
+
+JavaScript 示例：
+
+```js
+// getElementByTypes (main)
+var root = Parser.parse("[[a]]<i>"),
+	{firstChild} = root;
+assert.equal(firstChild, "[[a]]");
+assert.strictEqual(root.getElementByTypes("html, link"), firstChild);
 ```
 
 </details>
@@ -666,6 +674,16 @@ assert.deepStrictEqual(root.getElementsByClassName("a"), [
 **returns**: [`Token[]`](./Token)  
 标签名选择器。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
+TypeScript 示例：
+
+```typescript
+import type {ExtToken} from "wikiparser-node";
+const root = Parser.parse("<pre></pre>");
+root.getElementsByTagName<ExtToken>("pre") satisfies ExtToken[];
+```
+
+JavaScript 示例：
+
 ```js
 // getElementsByTagName (main)
 var root = Parser.parse("<pre></pre></pre>"),
@@ -676,12 +694,6 @@ assert.deepStrictEqual(root.getElementsByTagName("pre"), [
 	firstChild,
 	lastChild,
 ]);
-```
-
-```typescript
-import type {ExtToken} from "wikiparser-node";
-const root = Parser.parse("<pre></pre>");
-root.getElementsByTagName<ExtToken>("pre") satisfies ExtToken[];
 ```
 
 </details>
@@ -806,11 +818,7 @@ assert.deepStrictEqual(root.json(undefined, 0), {
 **returns**: `boolean`  
 检查是否符合[选择器](./Selector)。这是一个 TypeScript [类型谓词](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates)。
 
-```js
-// matches (main)
-var {firstChild} = Parser.parse("<br/>");
-assert.ok(firstChild.matches("root > :is(#br[selfClosing])"));
-```
+TypeScript 示例：
 
 ```typescript
 import type {HtmlToken} from "wikiparser-node";
@@ -818,6 +826,14 @@ const {firstElementChild} = Parser.parse("<br/>");
 if (firstElementChild!.matches<HtmlToken>("html")) {
 	firstElementChild satisfies HtmlToken;
 }
+```
+
+JavaScript 示例：
+
+```js
+// matches (main)
+var {firstChild} = Parser.parse("<br/>");
+assert.ok(firstChild.matches("root > :is(#br[selfClosing])"));
 ```
 
 </details>
@@ -892,18 +908,22 @@ assert.strictEqual(
 **returns**: [`Token`](./Token)  
 符合选择器的第一个后代节点。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
+TypeScript 示例：
+
+```typescript
+import type {HtmlToken} from "wikiparser-node";
+const root = Parser.parse("<p>");
+root.querySelector<HtmlToken>("html") satisfies HtmlToken | undefined;
+```
+
+JavaScript 示例：
+
 ```js
 // querySelector
 var root = Parser.parse("a<p><i>"),
 	[, p] = root.childNodes;
 assert.equal(p, "<p>");
 assert.strictEqual(root.querySelector("html"), p);
-```
-
-```typescript
-import type {HtmlToken} from "wikiparser-node";
-const root = Parser.parse("<p>");
-root.querySelector<HtmlToken>("html") satisfies HtmlToken | undefined;
 ```
 
 </details>
@@ -917,6 +937,16 @@ root.querySelector<HtmlToken>("html") satisfies HtmlToken | undefined;
 **returns**: [`Token[]`](./Token)  
 符合选择器的所有后代节点。这是一个 TypeScript [泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html)。
 
+TypeScript 示例：
+
+```typescript
+import type {HtmlToken} from "wikiparser-node";
+const root = Parser.parse("<p><i>");
+root.querySelectorAll<HtmlToken>("html") satisfies HtmlToken[];
+```
+
+JavaScript 示例：
+
 ```js
 // querySelectorAll
 var root = Parser.parse("{{{|<p>}}}a<i>"),
@@ -927,12 +957,6 @@ assert.deepStrictEqual(root.querySelectorAll("html"), [
 	firstChild,
 	lastChild,
 ]);
-```
-
-```typescript
-import type {HtmlToken} from "wikiparser-node";
-const root = Parser.parse("<p><i>");
-root.querySelectorAll<HtmlToken>("html") satisfies HtmlToken[];
 ```
 
 </details>

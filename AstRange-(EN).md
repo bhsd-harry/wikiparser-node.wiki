@@ -1144,15 +1144,7 @@ assert.strictEqual(range.getRootNode(), root);
 **returns**: [`Token | undefined`](./Token-%28EN%29)  
 Get the closest ancestor token of the Range that matches the selector. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
-```js
-// closest (main)
-var root = Parser.parse("abc"),
-	{firstChild} = root,
-	range = root.createRange();
-range.setStart(firstChild, 1);
-range.setEnd(firstChild, 2);
-assert.strictEqual(range.closest("root"), root);
-```
+TypeScript example:
 
 ```typescript
 import type {LinkToken} from "wikiparser-node";
@@ -1161,6 +1153,18 @@ const {firstElementChild: link} = Parser.parse("[[a]]"),
 	range = link!.createRange();
 range.selectNodeContents(firstChild!);
 range.closest<LinkToken>("link") satisfies LinkToken | undefined;
+```
+
+JavaScript example:
+
+```js
+// closest (main)
+var root = Parser.parse("abc"),
+	{firstChild} = root,
+	range = root.createRange();
+range.setStart(firstChild, 1);
+range.setEnd(firstChild, 2);
+assert.strictEqual(range.closest("root"), root);
 ```
 
 </details>
@@ -1176,6 +1180,18 @@ range.closest<LinkToken>("link") satisfies LinkToken | undefined;
 **returns**: [`Token | undefined`](./Token-%28EN%29)  
 Get the first token in the Range that matches the selector. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
+TypeScript example:
+
+```typescript
+import type {LinkToken} from "wikiparser-node";
+const root = Parser.parse("[[a]]"),
+	range = root.createRange();
+range.selectNodeContents(root);
+range.querySelector<LinkToken>("link") satisfies LinkToken | undefined;
+```
+
+JavaScript example:
+
 ```js
 // querySelector (main)
 var root = Parser.parse("[[a]]{{b}}"),
@@ -1184,14 +1200,6 @@ var root = Parser.parse("[[a]]{{b}}"),
 assert.equal(lastChild, "{{b}}");
 range.selectNodeContents(root);
 assert.strictEqual(range.querySelector("template"), lastChild);
-```
-
-```typescript
-import type {LinkToken} from "wikiparser-node";
-const root = Parser.parse("[[a]]"),
-	range = root.createRange();
-range.selectNodeContents(root);
-range.querySelector<LinkToken>("link") satisfies LinkToken | undefined;
 ```
 
 </details>
@@ -1207,15 +1215,7 @@ range.querySelector<LinkToken>("link") satisfies LinkToken | undefined;
 **returns**: [`Token | undefined`](./Token-%28EN%29)  
 Get the first token in the Range that matches one of the specified element types. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
-```js
-// getElementByTypes (main)
-var root = Parser.parse("[[a]]{{b}}"),
-	{lastChild} = root,
-	range = root.createRange();
-assert.equal(lastChild, "{{b}}");
-range.selectNodeContents(root);
-assert.strictEqual(range.getElementByTypes("template"), lastChild);
-```
+TypeScript example:
 
 ```typescript
 import type {LinkToken, TranscludeToken} from "wikiparser-node";
@@ -1225,6 +1225,18 @@ range.selectNodeContents(root);
 range.getElementByTypes<LinkToken | TranscludeToken>(
 	"link, template",
 ) satisfies LinkToken | TranscludeToken | undefined;
+```
+
+JavaScript example:
+
+```js
+// getElementByTypes (main)
+var root = Parser.parse("[[a]]{{b}}"),
+	{lastChild} = root,
+	range = root.createRange();
+assert.equal(lastChild, "{{b}}");
+range.selectNodeContents(root);
+assert.strictEqual(range.getElementByTypes("template"), lastChild);
 ```
 
 </details>
@@ -1263,6 +1275,18 @@ assert.strictEqual(range.getElementById("c"), lastChild);
 **returns**: [`Token[]`](./Token-%28EN%29)  
 Get all tokens in the Range that match the selector. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
+TypeScript example:
+
+```typescript
+import type {LinkToken} from "wikiparser-node";
+const root = Parser.parse("[[a]][[b]]"),
+	range = root.createRange();
+range.selectNodeContents(root);
+range.querySelectorAll<LinkToken>("link") satisfies LinkToken[];
+```
+
+JavaScript example:
+
 ```js
 // querySelectorAll (main)
 var root = Parser.parse("[[a]][[b]]"),
@@ -1275,14 +1299,6 @@ assert.deepStrictEqual(
 	range.querySelectorAll("link"),
 	[firstChild, lastChild],
 );
-```
-
-```typescript
-import type {LinkToken} from "wikiparser-node";
-const root = Parser.parse("[[a]][[b]]"),
-	range = root.createRange();
-range.selectNodeContents(root);
-range.querySelectorAll<LinkToken>("link") satisfies LinkToken[];
 ```
 
 </details>
@@ -1325,6 +1341,18 @@ assert.deepStrictEqual(
 **returns**: [`Token[]`](./Token-%28EN%29)  
 Get all tokens in the Range that match the tag name. This is a TypeScript [generic function](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
+TypeScript example:
+
+```typescript
+import type {HtmlToken} from "wikiparser-node";
+const root = Parser.parse("<b></b>"),
+	range = root.createRange();
+range.selectNodeContents(root);
+range.getElementsByTagName<HtmlToken>("b") satisfies HtmlToken[];
+```
+
+JavaScript example:
+
 ```js
 // getElementsByTagName (main)
 var root = Parser.parse("<b>[[a]]<b>"),
@@ -1337,14 +1365,6 @@ assert.deepStrictEqual(
 	range.getElementsByTagName("b"),
 	[firstChild, lastChild],
 );
-```
-
-```typescript
-import type {HtmlToken} from "wikiparser-node";
-const root = Parser.parse("<b></b>"),
-	range = root.createRange();
-range.selectNodeContents(root);
-range.getElementsByTagName<HtmlToken>("b") satisfies HtmlToken[];
 ```
 
 </details>
