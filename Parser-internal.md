@@ -56,7 +56,7 @@ assert.strictEqual(Parser.config, "default");
 // conversionTable (main)
 var config = {
 	ext: [],
-	doubleUnderscore: [],
+	doubleUnderscore: [[], [], {}, {}],
 	conversionTable: [["a", "b"]],
 };
 Parser.getConfig(config);
@@ -67,7 +67,7 @@ assert.deepStrictEqual(Parser.conversionTable, new Map([["a", "b"]]));
 // redirects (main)
 var config = {
 	ext: [],
-	doubleUnderscore: [],
+	doubleUnderscore: [[], [], {}, {}],
 	redirects: [["a", "b"]],
 };
 Parser.getConfig(config);
