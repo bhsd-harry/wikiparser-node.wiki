@@ -502,6 +502,22 @@ assert.deepStrictEqual(attrs.lint(), [
 		},
 	},
 ]);
+
+attrs = Parser.parse("<indicator/>").querySelector("ext-attrs");
+assert.equal(attrs, "");
+assert.deepStrictEqual(attrs.lint(), [
+	{
+		rule: "required-attr",
+		severity: "error",
+		message: "required name attribute is missing",
+		startLine: 0,
+		startCol: 10,
+		startIndex: 10,
+		endLine: 0,
+		endCol: 10,
+		endIndex: 10,
+	},
+]);
 ```
 
 </details>

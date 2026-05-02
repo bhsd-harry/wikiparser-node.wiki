@@ -1687,6 +1687,9 @@ Compute a change for a document-wide rename of a symbol.
 			},
 		},
 	);
+
+	// Following content requires Extension:Cite enabled by the wiki
+	assert.ok(Parser.getConfig().ext.includes("ref"));
 	assert.deepStrictEqual(
 		await lsp.provideRenameEdits(
 			`<ref group = f name = f > </ref>
@@ -1866,7 +1869,7 @@ var {execSync} = require("child_process");
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics(`<mapframe>[
+		await lsp.provideDiagnostics(`<mapframe width=300 height=300>[
 0, // comment
 ]</mapframe>`),
 		[
@@ -1892,7 +1895,7 @@ var {execSync} = require("child_process");
 		],
 	);
 	assert.deepStrictEqual(
-		await lsp.provideDiagnostics(`<maplink>{
+		await lsp.provideDiagnostics(`<maplink width=300 height=300>{
 "type":"Point",
 "type":"Feature"
 }</maplink>`),
@@ -1919,8 +1922,8 @@ var {execSync} = require("child_process");
 			},
 			{
 				range: {
-					start: {line: 0, character: 9},
-					end: {line: 0, character: 10},
+					start: {line: 0, character: 30},
+					end: {line: 0, character: 31},
 				},
 				severity: 2,
 				source: "json",

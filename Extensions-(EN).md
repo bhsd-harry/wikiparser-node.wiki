@@ -23,41 +23,41 @@ WikiParser-Node always parses the content of extension tags into `ext-inner` nod
 # Support
 
 The following table summarizes the support status of various extension tags.
-
-|Extension Tag|Parse|Lint|Convert to HTML|
-|:-:|:-:|:-:|:-:|
-|`<categorytree>`|✓|✓|✕|
-|`<ce>`|✕|✓|？|
-|`<chem>`|✕|✓|？|
-|`<choose>`|✓|✓|？|
-|`<combobox>`|✓|✓|✕|
-|`<combooption>`|✓||✕|
-|`<dynamicpagelist>`|✓|✓|✕|
-|`<gallery>`|✓|✓|✓|
-|`<hiero>`|✓|？|✕|
-|`<imagemap>`|✓|✓|？|
-|`<indicator>`|✓||✕|
-|`<inputbox>`|✓|✓|？|
-|`<langconvert>`|？|？|？|
-|`<languages>`||✓||
-|`<mapframe>`|✕|✓|✕|
-|`<maplink>`|✕|✓|✕|
-|`<math>`|✕|✓|？|
-|`<nowiki>`|||✓|
-|`<phonos>`|？|？|？|
-|`<poem>`|✓|？|✓|
-|`<poll>`|？|？|？|
-|`<pre>`|✓||✓|
-|`<ref>`|✓||？|
-|`<references>`|✓|✓|？|
-|`<score>`|✕|✓|✕|
-|`<section>`||✓|？|
-|`<seo>`|？|？|✕|
-|`<source>`|✕||✓|
-|`<syntaxhighlight>`|✕||✓|
-|`<tab>`|✓||？|
-|`<tabs>`|？|？|？|
-|`<templatedata>`|✕|✓|？|
-|`<templatestyles>`||✓|？|
-|`<translate>`|✓||✓|
-|`<tvar>`|✓||✓|
+<!-- markdownlint-disable table-column-style -->
+|Extension Tag		|Parse	|Lint	|Convert to HTML|
+|:-:				|:-:	|:-:	|:-:			|
+|`<categorytree>`	|✓		|✓		|✕				|
+|`<ce>`				|✕		|✓		|？				|
+|`<chem>`			|✕		|✓		|？				|
+|`<choose>`			|✓		|✓		|？				|
+|`<combobox>`		|✓		|✓		|✕				|
+|`<combooption>`	|✓		|		|✕				|
+|`<dynamicpagelist>`|✓		|✓		|✕				|
+|`<gallery>`		|✓		|✓		|✓				|
+|`<hiero>`			|✓		|？		|✕				|
+|`<imagemap>`		|✓		|✓		|？				|
+|`<indicator>`		|✓		|		|✕				|
+|`<inputbox>`		|✓		|✓		|？				|
+|`<langconvert>`	|✓		|		|✓				|
+|`<languages>`		|		|✓		|				|
+|`<mapframe>`		|✕		|✓		|✕				|
+|`<maplink>`		|✕		|✓		|✕				|
+|`<math>`			|✕		|✓		|？				|
+|`<nowiki>`			|		|		|✓				|
+|`<phonos>`			|？		|？		|？				|
+|`<poem>`			|✓		|？		|✓				|
+|`<poll>`			|？		|？		|？				|
+|`<pre>`			|✓		|		|✓				|
+|`<ref>`			|✓		|		|？				|
+|`<references>`		|✓		|✓		|？				|
+|`<score>`			|✕		|✓		|✕				|
+|`<section>`		|		|✓		|？				|
+|`<seo>`			|？		|？		|✕				|
+|`<source>`			|✕		|		|✓				|
+|`<syntaxhighlight>`|✕		|		|✓				|
+|`<tab>`			|✓		|		|？				|
+|`<tabs>`			|？		|？		|？				|
+|`<templatedata>`	|✕		|✓		|？				|
+|`<templatestyles>`	|		|✓		|？				|
+|`<translate>`		|✓		|		|✓				|
+|`<tvar>`			|✓		|		|✓				|

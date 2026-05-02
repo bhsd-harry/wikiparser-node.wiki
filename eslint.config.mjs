@@ -54,7 +54,7 @@ export default extend(
 		files: ['**/*.ts'],
 		languageOptions: {
 			parserOptions: {
-				project: null,
+				projectService: false,
 			},
 		},
 		rules: tseslint.configs['disable-type-checked'].rules,

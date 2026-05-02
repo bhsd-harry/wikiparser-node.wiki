@@ -36,6 +36,7 @@
 |[obsolete-tag](./obsolete-tag)|Obsolete HTML tags in HTML5.|
 |[parsing-order](./parsing-order)|Unexpected behaviors due to the parsing order of Wikitext.|
 |[pipe-like](./pipe-like)|Plain-text `\|` characters that look like Wikitext syntax.|
+|[required-attr](./required-attr)|Missing required attributes in extension tags.|
 |[syntax-like](./syntax-like)|Plain-text characters that look like Wikitext syntax.|
 |[table-layout](./table-layout)|Inconsistent table layout in terms of row spans and column spans.|
 |[tag-like](./tag-like)|Plain-text `<` that looks like HTML or extension tags.|

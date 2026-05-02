@@ -130,6 +130,7 @@ Save the syntax tree as JSON.
 ```js
 // json (print)
 var {firstChild} = Parser.parse("<translate>a</translate>");
+assert.strictEqual(firstChild.type, "translate");
 assert.deepStrictEqual(firstChild.json(), {
 	range: [0, 24],
 	type: "translate",

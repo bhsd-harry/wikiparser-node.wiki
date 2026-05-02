@@ -23,41 +23,41 @@ WikiParser-Node 将扩展标签的内容统一解析为 `ext-inner` 节点，但
 # 支持情况
 
 下表整理了各扩展标签的支持情况。
-
-|扩展标签|解析|语法检查|生成 HTML|
-|:-:|:-:|:-:|:-:|
-|`<categorytree>`|✓|✓|✕|
-|`<ce>`|✕|✓|？|
-|`<chem>`|✕|✓|？|
-|`<choose>`|✓|✓|？|
-|`<combobox>`|✓|✓|✕|
-|`<combooption>`|✓||✕|
-|`<dynamicpagelist>`|✓|✓|✕|
-|`<gallery>`|✓|✓|✓|
-|`<hiero>`|✓|？|✕|
-|`<imagemap>`|✓|✓|？|
-|`<indicator>`|✓||✕|
-|`<inputbox>`|✓|✓|？|
-|`<langconvert>`|？|？|？|
-|`<languages>`||✓||
-|`<mapframe>`|✕|✓|✕|
-|`<maplink>`|✕|✓|✕|
-|`<math>`|✕|✓|？|
-|`<nowiki>`|||✓|
-|`<phonos>`|？|？|？|
-|`<poem>`|✓|？|✓|
-|`<poll>`|？|？|？|
-|`<pre>`|✓||✓|
-|`<ref>`|✓||？|
-|`<references>`|✓|✓|？|
-|`<score>`|✕|✓|✕|
-|`<section>`||✓|？|
-|`<seo>`|？|？|✕|
-|`<source>`|✕||✓|
-|`<syntaxhighlight>`|✕||✓|
-|`<tab>`|✓||？|
-|`<tabs>`|？|？|？|
-|`<templatedata>`|✕|✓|？|
-|`<templatestyles>`||✓|？|
-|`<translate>`|✓||✓|
-|`<tvar>`|✓||✓|
+<!-- markdownlint-disable table-column-style -->
+|扩展标签			|解析	|语法检查	|生成 HTML		|
+|:-:				|:-:	|:-:	|:-:			|
+|`<categorytree>`	|✓		|✓		|✕				|
+|`<ce>`				|✕		|✓		|？				|
+|`<chem>`			|✕		|✓		|？				|
+|`<choose>`			|✓		|✓		|？				|
+|`<combobox>`		|✓		|✓		|✕				|
+|`<combooption>`	|✓		|		|✕				|
+|`<dynamicpagelist>`|✓		|✓		|✕				|
+|`<gallery>`		|✓		|✓		|✓				|
+|`<hiero>`			|✓		|？		|✕				|
+|`<imagemap>`		|✓		|✓		|？				|
+|`<indicator>`		|✓		|		|✕				|
+|`<inputbox>`		|✓		|✓		|？				|
+|`<langconvert>`	|✓		|		|✓				|
+|`<languages>`		|		|✓		|				|
+|`<mapframe>`		|✕		|✓		|✕				|
+|`<maplink>`		|✕		|✓		|✕				|
+|`<math>`			|✕		|✓		|？				|
+|`<nowiki>`			|		|		|✓				|
+|`<phonos>`			|？		|？		|？				|
+|`<poem>`			|✓		|？		|✓				|
+|`<poll>`			|？		|？		|？				|
+|`<pre>`			|✓		|		|✓				|
+|`<ref>`			|✓		|		|？				|
+|`<references>`		|✓		|✓		|？				|
+|`<score>`			|✕		|✓		|✕				|
+|`<section>`		|		|✓		|？				|
+|`<seo>`			|？		|？		|✕				|
+|`<source>`			|✕		|		|✓				|
+|`<syntaxhighlight>`|✕		|		|✓				|
+|`<tab>`			|✓		|		|？				|
+|`<tabs>`			|？		|？		|？				|
+|`<templatedata>`	|✕		|✓		|？				|
+|`<templatestyles>`	|		|✓		|？				|
+|`<translate>`		|✓		|		|✓				|
+|`<tvar>`			|✓		|		|✓				|
