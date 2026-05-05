@@ -4,6 +4,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 // expandedMagicWords (main)
 var {expandedMagicWords} = require("../render/magicWords");
 var parserFunction = new Set(
+	// eslint-disable-next-line unicorn/no-array-callback-reference
 	Parser.getConfig().parserFunction.slice(0, 2).flatMap(Object.values),
 );
 for (const word of expandedMagicWords) {

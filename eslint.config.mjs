@@ -44,6 +44,7 @@ export default extend(
 					avoidEscape: true,
 				},
 			],
+			'unicorn/no-array-reverse': 0,
 		},
 	},
 	{
