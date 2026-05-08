@@ -60,7 +60,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-如果模板不太复杂，你可以在页面中将模板直接替换为其展开后的内容。此示例演示了 [`Token.prototype.expand`](./Token#expand) 的用法。
+如果模板不太复杂，你可以在页面中将模板直接替换为其展开后的内容。此示例演示了 [`Token#expand`](./Token#expand) 的用法。
 
 ```ts
 // Substituting templates (main)

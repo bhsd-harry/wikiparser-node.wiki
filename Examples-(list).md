@@ -35,7 +35,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-你可以在页面中将定义项转换为章节标题。此示例演示了 [`Token.prototype.buildLists`](./Token#buildlists) 和 [ListToken](./ListToken) 的用法。
+你可以在页面中将定义项转换为章节标题。此示例演示了 [`Token#buildLists`](./Token#buildlists) 和 [ListToken](./ListToken) 的用法。
 
 ```ts
 // Converting definition terms to section headers (main)

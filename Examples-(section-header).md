@@ -39,7 +39,7 @@ Bar`,
 <details>
 	<summary>展开</summary>
 
-你可以将页面中名为 `Notes` 的章节放在 `References` 章节之前。此示例演示了 [`Token.prototype.sections`](./Token#sections) 和 [AstRange](./AstRange) 的用法。
+你可以将页面中名为 `Notes` 的章节放在 `References` 章节之前。此示例演示了 [`Token#sections`](./Token#sections) 和 [AstRange](./AstRange) 的用法。
 
 ```ts
 // Ordering sections (main)
@@ -88,7 +88,7 @@ Bar
 <details>
 	<summary>展开</summary>
 
-你可以在第一个章节前插入 [魔术字](https://www.mediawiki.org/wiki/Help:Magic_words#Behavior_switches) `__TOC__`。此示例演示了 [`AstNode.prototype.before`](./AstNode#before) 的用法。
+你可以在第一个章节前插入 [魔术字](https://www.mediawiki.org/wiki/Help:Magic_words#Behavior_switches) `__TOC__`。此示例演示了 [`AstNode#before`](./AstNode#before) 的用法。
 
 ```ts
 // Inserting TOC before the first section (main)

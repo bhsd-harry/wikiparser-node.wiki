@@ -7,7 +7,7 @@
 <details>
 	<summary>Expand</summary>
 
-You can remove bolding from section headers in the content of a page. This example demonstrates the use of [`AstNode.prototype.remove`](./AstNode-(EN)#remove).
+You can remove bolding from section headers in the content of a page. This example demonstrates the use of [`AstNode#remove`](./AstNode-(EN)#remove).
 
 ```ts
 // Removing bolding from section headers (main)
@@ -71,7 +71,7 @@ Foo
 <details>
 	<summary>Expand</summary>
 
-You can easily fix invalid self-closing tags in the content of a page using [`HtmlToken.prototype.fix`](./HtmlToken-(EN)#fix).
+You can easily fix invalid self-closing tags in the content of a page using [`HtmlToken#fix`](./HtmlToken-(EN)#fix).
 
 ```ts
 // Replacing the syntaxhighlight language (main)

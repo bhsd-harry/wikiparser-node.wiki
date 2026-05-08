@@ -149,6 +149,6 @@ assert.deepStrictEqual(lastChild.json(), {
 	<summary>展开</summary>
 
 **param**: `string` 排序关键字  
-设置排序关键字。[`LinkBaseToken.prototype.setLinkText`](./LinkBaseToken#setlinktext) 方法的别名。
+设置排序关键字。[`LinkBaseToken#setLinkText`](./LinkBaseToken#setlinktext) 方法的别名。
 
 </details>

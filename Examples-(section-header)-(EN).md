@@ -39,7 +39,7 @@ Bar`,
 <details>
 	<summary>Expand</summary>
 
-You can put the section named `Notes` before the section named `References` in the content of a page. This example demonstrates the use of [`Token.prototype.sections`](./Token-(EN)#sections) and [AstRange](./AstRange-(EN)).
+You can put the section named `Notes` before the section named `References` in the content of a page. This example demonstrates the use of [`Token#sections`](./Token-(EN)#sections) and [AstRange](./AstRange-(EN)).
 
 ```ts
 // Ordering sections (main)
@@ -88,7 +88,7 @@ Bar
 <details>
 	<summary>Expand</summary>
 
-You can insert the [magic word](https://www.mediawiki.org/wiki/Help:Magic_words#Behavior_switches) `__TOC__` before the first section. This example demonstrates the use of [`AstNode.prototype.before`](./AstNode-(EN)#before).
+You can insert the [magic word](https://www.mediawiki.org/wiki/Help:Magic_words#Behavior_switches) `__TOC__` before the first section. This example demonstrates the use of [`AstNode#before`](./AstNode-(EN)#before).
 
 ```ts
 // Inserting TOC before the first section (main)

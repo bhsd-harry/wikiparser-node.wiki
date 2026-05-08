@@ -38,7 +38,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-Given a redirect from `Foo` to `Bar`, you can replace all links to `Foo` with links to `Bar` in the content of a page. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects), [LinkToken](./LinkToken) and [`Title.prototype.isRedirect`](./Title-(EN)#isredirect).
+Given a redirect from `Foo` to `Bar`, you can replace all links to `Foo` with links to `Bar` in the content of a page. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects), [LinkToken](./LinkToken) and [`Title#isRedirect`](./Title-(EN)#isredirect).
 
 ```ts
 // Replacing links to redirects (main)
@@ -68,7 +68,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-Given a redirect from `Category:Foo` to `Category:Bar`, you can fix category redirects in the content of a page by replacing category links to `Category:Foo` with category links to `Category:Bar`. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects), [CategoryToken](./CategoryToken) and [`Title.prototype.isRedirect`](./Title-(EN)#isredirect).
+Given a redirect from `Category:Foo` to `Category:Bar`, you can fix category redirects in the content of a page by replacing category links to `Category:Foo` with category links to `Category:Bar`. This example demonstrates the use of [`Parser.redirects`](./Parser-(EN)#redirects), [CategoryToken](./CategoryToken) and [`Title#isRedirect`](./Title-(EN)#isredirect).
 
 ```ts
 // Fixing category redirects (main)

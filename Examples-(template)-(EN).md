@@ -60,7 +60,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-You can substitute a template in the content of a page if the template is not too complex. This example demonstrates the use of [`Token.prototype.expand`](./Token-(EN)#expand).
+You can substitute a template in the content of a page if the template is not too complex. This example demonstrates the use of [`Token#expand`](./Token-(EN)#expand).
 
 ```ts
 // Substituting templates (main)

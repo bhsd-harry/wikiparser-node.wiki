@@ -35,7 +35,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-You can convert definition terms to section headers in the content of a page. This example demonstrates the use of [`Token.prototype.buildLists`](./Token-(EN)#buildlists) and [ListToken](./ListToken-(EN)).
+You can convert definition terms to section headers in the content of a page. This example demonstrates the use of [`Token#buildLists`](./Token-(EN)#buildlists) and [ListToken](./ListToken-(EN)).
 
 ```ts
 // Converting definition terms to section headers (main)

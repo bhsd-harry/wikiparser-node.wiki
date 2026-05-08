@@ -679,7 +679,7 @@ assert.strictEqual(title.title, "Help:A/2");
 	<summary>Expand</summary>
 
 **param**: `this` New node  
-Some nodes with special syntax can only be replaced by nodes of the same type. Note that the use of this method generally requires the use of the [`AstNode.prototype.destroy`](./AstNode-%28EN%29#destroy) method.
+Some nodes with special syntax can only be replaced by nodes of the same type. Note that the use of this method generally requires the use of the [`AstNode#destroy`](./AstNode-%28EN%29#destroy) method.
 
 ```js
 // safeReplaceWith (main)

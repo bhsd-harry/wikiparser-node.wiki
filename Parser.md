@@ -253,7 +253,7 @@ assert.deepStrictEqual(
 *加入的版本：1.10.0*
 
 **type**: `string`  
-指定模板文件夹的绝对路径或相对于 WikiParser-Node 的路径，用于 [`Token.prototype.expand`](./Token#expand)。在 Windows 文件系统中，页面标题中的冒号（`:`）需要被替换为 [Unicode 冒号](https://en.wikipedia.org/wiki/Colon_%28letter%29)（`꞉`）。
+指定模板文件夹的绝对路径或相对于 WikiParser-Node 的路径，用于 [`Token#expand`](./Token#expand)。在 Windows 文件系统中，页面标题中的冒号（`:`）需要被替换为 [Unicode 冒号](https://en.wikipedia.org/wiki/Colon_%28letter%29)（`꞉`）。
 
 </details>
 
@@ -473,7 +473,7 @@ assert.equal(title, "zhwp:Template:Lang#參考資料");
 **param**: `boolean` 是否嵌入  
 **param**: `number | string | string[]` 解析阶段  
 **returns**: [`Token`](./Token)  
-解析维基文本。注意列表元素（`<ul>`、`<ol>`、`<dl>`）不会被完全解析，而是额外需要调用 [`Token.prototype.buildLists`](./Token#buildlists) 方法。
+解析维基文本。注意列表元素（`<ul>`、`<ol>`、`<dl>`）不会被完全解析，而是额外需要调用 [`Token#buildLists`](./Token#buildlists) 方法。
 
 ```js
 // parse

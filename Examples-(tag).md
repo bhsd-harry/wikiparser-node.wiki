@@ -7,7 +7,7 @@
 <details>
 	<summary>展开</summary>
 
-你可以移除页面中章节标题的加粗标签。此示例演示了 [`AstNode.prototype.remove`](./AstNode#remove) 的用法。
+你可以移除页面中章节标题的加粗标签。此示例演示了 [`AstNode#remove`](./AstNode#remove) 的用法。
 
 ```ts
 // Removing bolding from section headers (main)
@@ -71,7 +71,7 @@ Foo
 <details>
 	<summary>展开</summary>
 
-你可以使用 [`HtmlToken.prototype.fix`](./HtmlToken#fix) 轻松修复页面中的无效自封闭标签。
+你可以使用 [`HtmlToken#fix`](./HtmlToken#fix) 轻松修复页面中的无效自封闭标签。
 
 ```ts
 // Replacing the syntaxhighlight language (main)

@@ -255,7 +255,7 @@ assert.deepStrictEqual(
 *version added: 1.10.0*
 
 **type**: `string`  
-The absolute path or relative path to the directory of templates used by [`Token.prototype.expand`](./Token-%28EN%29#expand). In a Windows file system, the colon (`:`) in the page title needs to be replaced with a [modifier letter colon](https://en.wikipedia.org/wiki/Colon_%28letter%29) (`꞉`).
+The absolute path or relative path to the directory of templates used by [`Token#expand`](./Token-%28EN%29#expand). In a Windows file system, the colon (`:`) in the page title needs to be replaced with a [modifier letter colon](https://en.wikipedia.org/wiki/Colon_%28letter%29) (`꞉`).
 
 </details>
 
@@ -476,7 +476,7 @@ assert.equal(title, "zhwp:Template:Lang#參考資料");
 **param**: `boolean` Whether to be transcluded  
 **param**: `number | string | string[]` Maximum stage of parsing  
 **returns**: [`Token`](./Token-%28EN%29)  
-Parse Wikitext. Note that the list elements (`ul`, `ol`, `dl`) will not be fully parsed, which needs [`Token.prototype.buildLists`](./Token-%28EN%29#buildlists) to be called.
+Parse Wikitext. Note that the list elements (`ul`, `ol`, `dl`) will not be fully parsed, which needs [`Token#buildLists`](./Token-%28EN%29#buildlists) to be called.
 
 ```js
 // parse

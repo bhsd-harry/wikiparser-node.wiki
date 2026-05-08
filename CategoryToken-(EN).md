@@ -149,6 +149,6 @@ assert.deepStrictEqual(lastChild.json(), {
 	<summary>Expand</summary>
 
 **param**: `string` sort key  
-Set the sort key. Alias of [`LinkBaseToken.prototype.setLinkText`](./LinkBaseToken-%28EN%29#setlinktext).
+Set the sort key. Alias of [`LinkBaseToken#setLinkText`](./LinkBaseToken-%28EN%29#setlinktext).
 
 </details>
