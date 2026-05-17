@@ -1,4 +1,4 @@
-⚠️ By default, this rule reports blank alt attribute in images as warnings.
+⚠️ By default, this rule reports blank alt attribute in images as warnings. However, blank alt attributes may be appropriate for decorative images, and you can disable this rule in such cases.
 
 # Examples
 
