@@ -1,4 +1,14 @@
 {
 	"extends": "@bhsd/code-standard/markdownlint",
+	"no-inline-html": {
+		"allowed_elements": [
+			"a",
+			"br",
+			"details",
+			"div",
+			"img",
+			"summary"
+		]
+	},
 	"single-h1": false
 }
