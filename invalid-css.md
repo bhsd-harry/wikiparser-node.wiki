@@ -20,7 +20,7 @@ Examples of **incorrect** code for `{ "invalid-css": [ 0, { "warn": 2 } ] }`:
 <br style="-moz-border-radius: 0">
 ```
 
-Examples of **correct** code for `{ "invalid-css": [ 2, { "warn": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-css": { "warn": 0 } }`:
 
 ```wikitext
 <br style="-moz-border-radius: 0">

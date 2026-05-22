@@ -3,6 +3,7 @@
 - [Other Versions](#other-versions)
 	- [Mini](#mini)
 	- [Browser-compatible](#browser-compatible)
+	- [WikiParser-Template](#wikiparser-template)
 - [Installation](#installation)
 	- [Node.js](#nodejs)
 	- [Browser](#browser-compatible)
@@ -42,6 +43,10 @@ A list of available linting rules can be found [here](./Rules).
 
 A browser-compatible version, which can be used for code highlighting or as a [LSP](https://microsoft.github.io/language-server-protocol/) plugin in conjunction with editors such as [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) and [Monaco](https://www.npmjs.com/package/monaco-wiki) ([Usage example](https://bhsd-harry.github.io/wikiparser-node)). It has been integrated into the MediaWiki official [CodeMirror extension](https://www.mediawiki.org/wiki/Extension:CodeMirror) since Release 1.45.
 
+### [WikiParser-Template](https://www.npmjs.com/package/wikiparser-template)
+
+A lightweight version that only supports parsing and manipulation of templates. This version is designed for use cases where only template processing is needed, such as certain types of bots or web tools (e.g., [GANReviewTool](https://en.wikipedia.org/wiki/User:Novem_Linguae/Scripts/GANReviewTool)) that focus on template manipulation.
+
 # Installation
 
 ## Node.js
@@ -63,7 +68,7 @@ npm i wikilint
 You can download the code via CDN, for example:
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node/bundle/bundle-lsp.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node"></script>
 ```
 
 or
@@ -95,4 +100,4 @@ A full list of linting rules can be found [here](./Rules).
 
 # Tests
 
-A complete test list based on the [MediaWiki PHP parser](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/refs/heads/master/tests/parser/) is available [here](http://bhsd-harry.github.io/wikiparser-node/tests.html).
+WikiParser-Node has been extensively tested against the official [MediaWiki PHP parser tests](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/refs/heads/master/tests/parser/) with ~3,000 test cases, covering various edge cases and peculiarities of Wikitext. These tests are available [here](https://bhsd-harry.github.io/wikiparser-node/tests.html).

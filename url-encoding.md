@@ -34,7 +34,7 @@ Examples of **incorrect** code for `{ "url-encoding": [ 0, { "file": 2 } ] }`:
 [[File:Example.jpg|link=Foo#%3B]]
 ```
 
-Examples of **correct** code for `{ "url-encoding": [ 2, { "file": 0 } ] }`:
+Examples of **correct** code for `{ "url-encoding": { "file": 0 } }`:
 
 ```wikitext
 [[File:Example.jpg|link=Foo%20Bar]]

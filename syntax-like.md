@@ -56,7 +56,7 @@ Foo
 </poem>
 ```
 
-Examples of **correct** code for `{ "syntax-like": [ 2, { "heading": 0 } ] }`:
+Examples of **correct** code for `{ "syntax-like": { "heading": 0 } }`:
 
 ```wikitext
 
@@ -102,7 +102,7 @@ Foo
  [[File:Bar]]
 ```
 
-Examples of **correct** code for `{ "syntax-like": [ 2, { "redirect": 0 } ] }`:
+Examples of **correct** code for `{ "syntax-like": { "redirect": 0 } }`:
 
 ```wikitext
 Foo

@@ -40,7 +40,7 @@ Examples of **incorrect** code for `{ "invalid-gallery": [ 0, { "image": 2 } ] }
 <gallery>Help:Foo</gallery>
 ```
 
-Examples of **correct** code for `{ "invalid-gallery": [ 2, { "image": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-gallery": { "image": 0 } }`:
 
 ```wikitext
 <gallery>Help:Foo</gallery>
@@ -60,7 +60,7 @@ Examples of **incorrect** code for `{ "invalid-gallery": [ 0, { "link": 2 } ] }`
 <gallery>Foo.jpg|link={</gallery>
 ```
 
-Examples of **correct** code for `{ "invalid-gallery": [ 2, { "link": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-gallery": { "link": 0 } }`:
 
 ```wikitext
 <gallery>Foo.jpg|link=http://foo bar</gallery>
@@ -90,7 +90,7 @@ Foo.jpg|100px
 [[File:Foo.jpg|100pxpx]]
 ```
 
-Examples of **correct** code for `{ "invalid-gallery": [ 2, { "parameter": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-gallery": { "parameter": 0 } }`:
 
 ```wikitext
 <gallery>
@@ -120,7 +120,7 @@ Examples of **incorrect** code for `{ "invalid-gallery": [ 0, { "thumb": 2 } ] }
 [[File:Foo.jpg|thumb=Bar]]
 ```
 
-Examples of **correct** code for `{ "invalid-gallery": [ 2, { "thumb": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-gallery": { "thumb": 0 } }`:
 
 ```wikitext
 [[File:Foo.jpg|thumb=<invalid>]]

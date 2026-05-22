@@ -25,7 +25,7 @@ Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "attribute": 2 } ] 
 <br id=foo id=bar>
 ```
 
-Examples of **correct** code for `{ "no-duplicate": [ 2, { "attribute": 0 } ] }`:
+Examples of **correct** code for `{ "no-duplicate": { "attribute": 0 } }`:
 
 ```wikitext
 <br id=foo id=bar>
@@ -42,7 +42,7 @@ Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "category": 2 } ] }
 [[Category:Foo]]
 ```
 
-Examples of **correct** code for `{ "no-duplicate": [ 2, { "category": 0 } ] }`:
+Examples of **correct** code for `{ "no-duplicate": { "category": 0 } }`:
 
 ```wikitext
 [[Category:Foo]]
@@ -59,7 +59,7 @@ Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "id": 2 } ] }`:
 <br id="foo"><br id="foo">
 ```
 
-Examples of **correct** code for `{ "no-duplicate": [ 2, { "id": 0 } ] }`:
+Examples of **correct** code for `{ "no-duplicate": { "id": 0 } }`:
 
 ```wikitext
 <br id="foo"><br id="foo">
@@ -91,7 +91,7 @@ Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "imageParameter": 2
 [[File:Foo.jpg|top|middle]]
 ```
 
-Examples of **correct** code for `{ "no-duplicate": [ 2, { "imageParameter": 0 } ] }`:
+Examples of **correct** code for `{ "no-duplicate": { "imageParameter": 0 } }`:
 
 ```wikitext
 [[File:Foo.jpg|alt=1|alt=2]]
@@ -123,7 +123,7 @@ Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "parameter": 2 } ] 
 {{Foo|bar=1|bar=2}}
 ```
 
-Examples of **correct** code for `{ "no-duplicate": [ 2, { "parameter": 0 } ] }`:
+Examples of **correct** code for `{ "no-duplicate": { "parameter": 0 } }`:
 
 ```wikitext
 {{Foo|bar=1|bar=2}}
@@ -147,7 +147,7 @@ Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "unknownImageParame
 [[File:Foo.jpg|link=//{{Bar}}|Baz]]
 ```
 
-Examples of **correct** code for `{ "no-duplicate": [ 2, { "unknownImageParameter": 0 } ] }`:
+Examples of **correct** code for `{ "no-duplicate": { "unknownImageParameter": 0 } }`:
 
 ```wikitext
 [[File:Foo.ogg|muted|loop]]

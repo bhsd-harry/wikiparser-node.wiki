@@ -12,7 +12,7 @@ Examples of **incorrect** code for `{ "parsing-order": [ 0, { "ext": 2 } ] }`:
 <br id="<ref>foo</ref>">
 ```
 
-Examples of **correct** code for `{ "parsing-order": [ 2, { "ext": 0 } ] }`:
+Examples of **correct** code for `{ "parsing-order": { "ext": 0 } }`:
 
 ```wikitext
 <br id="<ref>foo</ref>">
@@ -30,7 +30,7 @@ Examples of **incorrect** code for `{ "parsing-order": [ 0, { "heading": 2 } ] }
 >
 ```
 
-Examples of **correct** code for `{ "parsing-order": [ 2, { "heading": 0 } ] }`:
+Examples of **correct** code for `{ "parsing-order": { "heading": 0 } }`:
 
 ```wikitext
 <br
@@ -49,7 +49,7 @@ Examples of **incorrect** code for `{ "parsing-order": [ 0, { "html": 2 } ] }`:
 |}
 ```
 
-Examples of **correct** code for `{ "parsing-order": [ 2, { "html": 0 } ] }`:
+Examples of **correct** code for `{ "parsing-order": { "html": 0 } }`:
 
 ```wikitext
 {|<br>
@@ -81,7 +81,7 @@ Examples of **incorrect** code for `{ "parsing-order": [ 0, { "templateInTable":
 |}
 ```
 
-Examples of **correct** code for `{ "parsing-order": [ 2, { "templateInTable": 0 } ] }`:
+Examples of **correct** code for `{ "parsing-order": { "templateInTable": 0 } }`:
 
 ```wikitext
 {|{{Foo|1=

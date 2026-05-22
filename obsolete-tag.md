@@ -12,7 +12,7 @@ Examples of **incorrect** code for `{ "obsolete-tag": [ 0, { "tt": 2 } ] }`:
 <tt>Foo</tt>
 ```
 
-Examples of **correct** code for `{ "obsolete-tag": [ 2, { "tt": 0 } ] }`:
+Examples of **correct** code for `{ "obsolete-tag": { "tt": 0 } }`:
 
 ```wikitext
 <tt>Foo</tt>

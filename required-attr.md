@@ -74,7 +74,7 @@ Examples of **incorrect** code for `{ "required-attr": [ 0, { "indicator": 2 } ]
 <indicator>Foo</indicator>
 ```
 
-Examples of **correct** code for `{ "required-attr": [ 2, { "indicator": 0 } ] }`:
+Examples of **correct** code for `{ "required-attr": { "indicator": 0 } }`:
 
 ```wikitext
 <indicator>Foo</indicator>

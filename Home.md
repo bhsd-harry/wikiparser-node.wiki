@@ -3,6 +3,7 @@
 - [其他版本](#其他版本)
 	- [Mini](#mini)
 	- [Browser-compatible](#browser-compatible)
+	- [WikiParser-Template](#wikiparser-template)
 - [安装方法](#安装方法)
 	- [Node.js](#nodejs)
 	- [浏览器](#浏览器)
@@ -42,6 +43,10 @@ WikiParser-Node 是一款由 [Bhsd](https://github.com/bhsd-harry) 开发的基�
 
 兼容浏览器的版本，可用于代码高亮或是搭配 [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) 和 [Monaco](https://www.npmjs.com/package/monaco-wiki) 等编辑器作为[语言服务器协议（LSP）](https://microsoft.github.io/language-server-protocol/)插件（[使用实例展示](https://bhsd-harry.github.io/wikiparser-node)）。自 1.45 版本起已集成到 MediaWiki 官方 [CodeMirror 扩展](https://www.mediawiki.org/wiki/Extension:CodeMirror)中。
 
+### [WikiParser-Template](https://www.npmjs.com/package/wikiparser-template)
+
+一个轻量级版本，仅支持模板的解析和操作。这个版本适用于仅需要处理模板的使用场景，例如某些专注于模板操作的的机器人或网络工具（例如 [GANReviewTool](https://en.wikipedia.org/wiki/User:Novem_Linguae/Scripts/GANReviewTool)）。
+
 # 安装方法
 
 ## Node.js
@@ -63,7 +68,7 @@ npm i wikilint
 可以通过 CDN 下载代码，如：
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/wikiparser-node/bundle/bundle-lsp.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/wikiparser-node"></script>
 ```
 
 或
@@ -95,4 +100,4 @@ npm i wikilint
 
 # 测试
 
-一份基于 [MediaWiki PHP 解析器](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/refs/heads/master/tests/parser/)的完整测试列表请见[这里](http://bhsd-harry.github.io/wikiparser-node/tests.html)。
+WikiParser-Node 已使用包含约 3,000 个测试用例的官方 [MediaWiki PHP 解析器测试集](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/refs/heads/master/tests/parser/)进行了广泛的测试，这些测试用例涵盖了维基文本的各种边缘情况和特殊情况。测试结果可在[这里](https://bhsd-harry.github.io/wikiparser-node/tests.html)查看。

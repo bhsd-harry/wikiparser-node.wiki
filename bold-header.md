@@ -34,7 +34,7 @@ Examples of **incorrect** code for `{ "bold-header": [ 0, { "b": 2 } ] }`:
 ==<b>Foo</b>==
 ```
 
-Examples of **correct** code for `{ "bold-header": [ 2, { "b": 0 } ] }`:
+Examples of **correct** code for `{ "bold-header": { "b": 0 } }`:
 
 ```wikitext
 ==<b>Foo</b>==

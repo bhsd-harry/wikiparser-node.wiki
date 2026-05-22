@@ -30,7 +30,7 @@ Examples of **incorrect** code for `{ "nested-link": [ 0, { "file": 2 } ] }`:
 [//example.com [[File:Example.jpg|link=Foo]]Bar]
 ```
 
-Examples of **correct** code for `{ "nested-link": [ 2, { "file": 0 } ] }`:
+Examples of **correct** code for `{ "nested-link": { "file": 0 } }`:
 
 ```wikitext
 [//example.com [[File:Example.jpg|link=Foo]]Bar]
@@ -50,7 +50,7 @@ Examples of **incorrect** code for `{ "nested-link": [ 0, { "ref": 2 } ] }`:
 [//example.com <ref>Foo</ref>]
 ```
 
-Examples of **correct** code for `{ "nested-link": [ 2, { "ref": 0 } ] }`:
+Examples of **correct** code for `{ "nested-link": { "ref": 0 } }`:
 
 ```wikitext
 [[Foo|<ref name=Bar/>]]

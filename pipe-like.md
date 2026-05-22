@@ -15,7 +15,7 @@ Foo || Bar
 |}
 ```
 
-Examples of **correct** code for `{ "pipe-like": [ 2, { "double": 0 } ] }`:
+Examples of **correct** code for `{ "pipe-like": { "double": 0 } }`:
 
 ```wikitext
 {|
@@ -38,7 +38,7 @@ Examples of **incorrect** code for `{ "pipe-like": [ 0, { "link": 2 } ] }`:
 [[Category:Foo|Bar|Baz]]
 ```
 
-Examples of **correct** code for `{ "pipe-like": [ 2, { "link": 0 } ] }`:
+Examples of **correct** code for `{ "pipe-like": { "link": 0 } }`:
 
 ```wikitext
 [[Foo|Bar|Baz]]
@@ -60,7 +60,7 @@ Examples of **incorrect** code for `{ "pipe-like": [ 0, { "td": 2 } ] }`:
 |}
 ```
 
-Examples of **correct** code for `{ "pipe-like": [ 2, { "td": 0 } ] }`:
+Examples of **correct** code for `{ "pipe-like": { "td": 0 } }`:
 
 ```wikitext
 {|

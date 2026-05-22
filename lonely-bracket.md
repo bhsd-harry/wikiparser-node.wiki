@@ -32,7 +32,7 @@ Examples of **incorrect** code for `{ "lonely-bracket": [ 0, { "converter": 2 } 
 }-
 ```
 
-Examples of **correct** code for `{ "lonely-bracket": [ 2, { "converter": 0 } ] }`:
+Examples of **correct** code for `{ "lonely-bracket": { "converter": 0 } }`:
 
 ```wikitext
 -{
@@ -72,7 +72,7 @@ Examples of **incorrect** code for `{ "lonely-bracket": [ 0, { "double": 2 } ] }
 {{Foo}}}
 ```
 
-Examples of **correct** code for `{ "lonely-bracket": [ 2, { "double": 0 } ] }`:
+Examples of **correct** code for `{ "lonely-bracket": { "double": 0 } }`:
 
 ```wikitext
 [[
@@ -116,7 +116,7 @@ http://example.com Foo]
 [Foo https://example.com]
 ```
 
-Examples of **correct** code for `{ "lonely-bracket": [ 2, { "extLink": 0 } ] }`:
+Examples of **correct** code for `{ "lonely-bracket": { "extLink": 0 } }`:
 
 ```wikitext
 [http://example.com Foo
@@ -152,7 +152,7 @@ Examples of **incorrect** code for `{ "lonely-bracket": [ 0, { "single": 2 } ] }
 }
 ```
 
-Examples of **correct** code for `{ "lonely-bracket": [ 2, { "single": 0 } ] }`:
+Examples of **correct** code for `{ "lonely-bracket": { "single": 0 } }`:
 
 ```wikitext
 [

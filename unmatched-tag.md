@@ -16,7 +16,7 @@ Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "both": 2 } ] }`:
 </li/>
 ```
 
-Examples of **correct** code for `{ "unmatched-tag": [ 2, { "both": 0 } ] }`:
+Examples of **correct** code for `{ "unmatched-tag": { "both": 0 } }`:
 
 ```wikitext
 </br>
@@ -36,7 +36,7 @@ Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "closing": 2 } ] }
 </p>
 ```
 
-Examples of **correct** code for `{ "unmatched-tag": [ 2, { "closing": 0 } ] }`:
+Examples of **correct** code for `{ "unmatched-tag": { "closing": 0 } }`:
 
 ```wikitext
 </p>
@@ -56,7 +56,7 @@ Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "conditional": 2 }
 {{#if:|</p>}}
 ```
 
-Examples of **correct** code for `{ "unmatched-tag": [ 2, { "conditional": 0 } ] }`:
+Examples of **correct** code for `{ "unmatched-tag": { "conditional": 0 } }`:
 
 ```wikitext
 {{#if:|<p>}}
@@ -76,7 +76,7 @@ Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "opening": 2 } ] }
 <p>
 ```
 
-Examples of **correct** code for `{ "unmatched-tag": [ 2, { "opening": 0 } ] }`:
+Examples of **correct** code for `{ "unmatched-tag": { "opening": 0 } }`:
 
 ```wikitext
 <p>
@@ -92,7 +92,7 @@ Examples of **incorrect** code for `{ "unmatched-tag": [ 0, { "selfClosing": 2 }
 <p/>
 ```
 
-Examples of **correct** code for `{ "unmatched-tag": [ 2, { "selfClosing": 0 } ] }`:
+Examples of **correct** code for `{ "unmatched-tag": { "selfClosing": 0 } }`:
 
 ```wikitext
 <p/>

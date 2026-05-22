@@ -20,7 +20,7 @@ Examples of **incorrect** code for `{ "unclosed-comment": [ 0, { "include": 2 } 
 <includeonly>Foo
 ```
 
-Examples of **correct** code for `{ "unclosed-comment": [ 2, { "include": 0 } ] }`:
+Examples of **correct** code for `{ "unclosed-comment": { "include": 0 } }`:
 
 ```wikitext
 <includeonly>Foo

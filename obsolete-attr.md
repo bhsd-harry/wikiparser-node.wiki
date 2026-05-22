@@ -12,7 +12,7 @@ Examples of **incorrect** code for `{ "obsolete-attr": [ 0, { "clear": 2 } ] }`:
 <br clear=left>
 ```
 
-Examples of **correct** code for `{ "obsolete-attr": [ 2, { "clear": 0 } ] }`:
+Examples of **correct** code for `{ "obsolete-attr": { "clear": 0 } }`:
 
 ```wikitext
 <br clear=left>

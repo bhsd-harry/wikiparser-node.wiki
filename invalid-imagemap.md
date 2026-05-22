@@ -22,7 +22,7 @@ default [[Foo]]
 </imagemap>
 ```
 
-Examples of **correct** code for `{ "invalid-imagemap": [ 2, { "image": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-imagemap": { "image": 0 } }`:
 
 ```wikitext
 <imagemap>
@@ -43,7 +43,7 @@ default Bar
 </imagemap>
 ```
 
-Examples of **correct** code for `{ "invalid-imagemap": [ 2, { "link": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-imagemap": { "link": 0 } }`:
 
 ```wikitext
 <imagemap>

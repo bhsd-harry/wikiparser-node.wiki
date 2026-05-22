@@ -26,7 +26,7 @@ Examples of **incorrect** code for `{ "lonely-http": [ 0, { "ISBN": 2 } ] }`:
 ISBN:1234567890
 ```
 
-Examples of **correct** code for `{ "lonely-http": [ 2, { "ISBN": 0 } ] }`:
+Examples of **correct** code for `{ "lonely-http": { "ISBN": 0 } }`:
 
 ```wikitext
 ISBN:1234567890
@@ -42,7 +42,7 @@ Examples of **incorrect** code for `{ "lonely-http": [ 0, { "PMID": 2 } ] }`:
 PMID:1234567890
 ```
 
-Examples of **correct** code for `{ "lonely-http": [ 2, { "PMID": 0 } ] }`:
+Examples of **correct** code for `{ "lonely-http": { "PMID": 0 } }`:
 
 ```wikitext
 PMID:1234567890
@@ -58,7 +58,7 @@ Examples of **incorrect** code for `{ "lonely-http": [ 0, { "RFC": 2 } ] }`:
 RFC:1234567890
 ```
 
-Examples of **correct** code for `{ "lonely-http": [ 2, { "RFC": 0 } ] }`:
+Examples of **correct** code for `{ "lonely-http": { "RFC": 0 } }`:
 
 ```wikitext
 RFC:1234567890

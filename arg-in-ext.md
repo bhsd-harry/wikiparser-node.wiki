@@ -30,7 +30,7 @@ Examples of **incorrect** code for `{ "arg-in-ext": [ 0, { "ref": 2 } ] }`:
 <ref>{{{1}}}</ref>
 ```
 
-Examples of **correct** code for `{ "arg-in-ext": [ 2, { "ref": 0 } ] }`:
+Examples of **correct** code for `{ "arg-in-ext": { "ref": 0 } }`:
 
 ```wikitext
 <ref>{{{1}}}</ref>

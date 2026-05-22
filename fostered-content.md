@@ -24,7 +24,7 @@ Examples of **incorrect** code for `{ "fostered-content": [ 0, { "transclusion":
 |}
 ```
 
-Examples of **correct** code for `{ "fostered-content": [ 2, { "transclusion": 0 } ] }`:
+Examples of **correct** code for `{ "fostered-content": { "transclusion": 0 } }`:
 
 ```wikitext
 {|

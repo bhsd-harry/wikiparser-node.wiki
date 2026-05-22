@@ -12,7 +12,7 @@ Examples of **incorrect** code for `{ "invalid-invoke": [ 0, { "function": 2 } ]
 {{#invoke:Foo}}
 ```
 
-Examples of **correct** code for `{ "invalid-invoke": [ 2, { "function": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-invoke": { "function": 0 } }`:
 
 ```wikitext
 {{#invoke:Foo}}
@@ -28,7 +28,7 @@ Examples of **incorrect** code for `{ "invalid-invoke": [ 0, { "name": 2 } ] }`:
 {{#invoke:<foo>|bar}}
 ```
 
-Examples of **correct** code for `{ "invalid-invoke": [ 2, { "name": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-invoke": { "name": 0 } }`:
 
 ```wikitext
 {{#invoke:<foo>|bar}}

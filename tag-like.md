@@ -34,7 +34,7 @@ Examples of **incorrect** code for `{ "tag-like": [ 0, { "disallowed": 2 } ] }`:
 <a>
 ```
 
-Examples of **correct** code for `{ "tag-like": [ 2, { "disallowed": 0 } ] }`:
+Examples of **correct** code for `{ "tag-like": { "disallowed": 0 } }`:
 
 ```wikitext
 <a>
@@ -54,7 +54,7 @@ Examples of **incorrect** code for `{ "tag-like": [ 0, { "invalid": 2 } ] }`:
 <br|>
 ```
 
-Examples of **correct** code for `{ "tag-like": [ 2, { "invalid": 0 } ] }`:
+Examples of **correct** code for `{ "tag-like": { "invalid": 0 } }`:
 
 ```wikitext
 </ br>
@@ -74,7 +74,7 @@ Examples of **incorrect** code for `{ "tag-like": [ 0, { "mytag": 2 } ] }`:
 <mytag>
 ```
 
-Examples of **correct** code for `{ "tag-like": [ 2, { "mytag": 0 } ] }`:
+Examples of **correct** code for `{ "tag-like": { "mytag": 0 } }`:
 
 ```wikitext
 <mytag>

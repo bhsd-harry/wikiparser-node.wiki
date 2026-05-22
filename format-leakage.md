@@ -24,7 +24,7 @@ Examples of **incorrect** code for `{ "format-leakage": [ 0, { "apostrophe": 2 }
 ==''Foo==
 ```
 
-Examples of **correct** code for `{ "format-leakage": [ 2, { "apostrophe": 0 } ] }`:
+Examples of **correct** code for `{ "format-leakage": { "apostrophe": 0 } }`:
 
 ```wikitext
 ==''Foo==
@@ -40,7 +40,7 @@ Examples of **incorrect** code for `{ "format-leakage": [ 0, { "i": 2 } ] }`:
 ==<i>Foo==
 ```
 
-Examples of **correct** code for `{ "format-leakage": [ 2, { "i": 0 } ] }`:
+Examples of **correct** code for `{ "format-leakage": { "i": 0 } }`:
 
 ```wikitext
 ==<i>Foo==

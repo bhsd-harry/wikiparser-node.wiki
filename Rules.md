@@ -74,6 +74,8 @@ For each rule, you can configure its severity using `0 | false | 'off'`, `1 | 'w
 
 You can also add an additional object for fine-tuning the rule, such as `[2, {"key": "value"}]`. Read the documentation of each rule for more details.
 
+You can also use a plain object for fine-tuning, such as `{"key": "value"}`, which will be merged with the default options of the rule. This is equivalent to `[defaultSeverity, {...defaultOptions, "key": "value"}]`, where `defaultSeverity` is the default severity level of the rule and `defaultOptions` are the default options of the rule.
+
 ## computeEditInfo
 
 When this option is enabled, the linter will compute quick fixes or suggestions for individual issues. This may slow down the linting process. It is enabled by default, but you can disable it in your linter configuration:

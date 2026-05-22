@@ -40,7 +40,7 @@ Examples of **incorrect** code for `{ "illegal-attr": [ 0, { "tabindex": 2 } ] }
 <br tabindex="1">
 ```
 
-Examples of **correct** code for `{ "illegal-attr": [ 2, { "tabindex": 0 } ] }`:
+Examples of **correct** code for `{ "illegal-attr": { "tabindex": 0 } }`:
 
 ```wikitext
 <br tabindex="1">
@@ -76,7 +76,7 @@ Examples of **incorrect** code for `{ "illegal-attr": [ 0, { "unknown": 2 } ] }`
 <div itemtype="https://schema.org/Product"></div>
 ```
 
-Examples of **correct** code for `{ "illegal-attr": [ 2, { "unknown": 0 } ] }`:
+Examples of **correct** code for `{ "illegal-attr": { "unknown": 0 } }`:
 
 ```wikitext
 <ref id="foo">Bar</ref>
@@ -120,7 +120,7 @@ Examples of **incorrect** code for `{ "illegal-attr": [ 0, { "value": 2 } ] }`:
 <link itemprop="url" href="foo">
 ```
 
-Examples of **correct** code for `{ "illegal-attr": [ 2, { "value": 0 } ] }`:
+Examples of **correct** code for `{ "illegal-attr": { "value": 0 } }`:
 
 ```wikitext
 <ol type="foo"></ol>

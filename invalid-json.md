@@ -41,7 +41,7 @@ Examples of **incorrect** code for `{ "invalid-json": [ 0, { "duplicate": 2 } ] 
 <mapframe>{"a": 1, /* comment */ "a": 2,}</mapframe>
 ```
 
-Examples of **correct** code for `{ "invalid-json": [ 2, { "duplicate": 0 } ] }`:
+Examples of **correct** code for `{ "invalid-json": { "duplicate": 0 } }`:
 
 ```wikitext
 <templatedata>{"a": 1, "a": 2}</templatedata>

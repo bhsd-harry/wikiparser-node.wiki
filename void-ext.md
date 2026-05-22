@@ -26,7 +26,7 @@ Examples of **incorrect** code for `{ "void-ext": [ 0, { "templatestyles": 2 } ]
 <templatestyles>Foo</templatestyles>
 ```
 
-Examples of **correct** code for `{ "void-ext": [ 2, { "templatestyles": 0 } ] }`:
+Examples of **correct** code for `{ "void-ext": { "templatestyles": 0 } }`:
 
 ```wikitext
 <templatestyles>Foo</templatestyles>

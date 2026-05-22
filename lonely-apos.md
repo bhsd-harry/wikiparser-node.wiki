@@ -20,7 +20,7 @@ Examples of **incorrect** code for `{ "lonely-apos": [ 0, { "word": 2 } ] }`:
 ''Foo'''
 ```
 
-Examples of **correct** code for `{ "lonely-apos": [ 2, { "word": 0 } ] }`:
+Examples of **correct** code for `{ "lonely-apos": { "word": 0 } }`:
 
 ```wikitext
 ''Foo'''

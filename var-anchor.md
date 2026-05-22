@@ -20,7 +20,7 @@ Examples of **incorrect** code for `{ "var-anchor": [ 0, { "extLink": 2 } ] }`:
 ==[//example.com]==
 ```
 
-Examples of **correct** code for `{ "var-anchor": [ 2, { "extLink": 0 } ] }`:
+Examples of **correct** code for `{ "var-anchor": { "extLink": 0 } }`:
 
 ```wikitext
 ==[//example.com]==
@@ -40,7 +40,7 @@ Examples of **incorrect** code for `{ "var-anchor": [ 0, { "ref": 2 } ] }`:
 ==<ref name=Foo/>==
 ```
 
-Examples of **correct** code for `{ "var-anchor": [ 2, { "ref": 0 } ] }`:
+Examples of **correct** code for `{ "var-anchor": { "ref": 0 } }`:
 
 ```wikitext
 ==<ref>Foo</ref>==

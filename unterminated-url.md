@@ -24,7 +24,7 @@ Examples of **incorrect** code for `{ "unterminated-url": [ 0, { "pipe": 2 } ] }
 [//example.com|Example]
 ```
 
-Examples of **correct** code for `{ "unterminated-url": [ 2, { "pipe": 0 } ] }`:
+Examples of **correct** code for `{ "unterminated-url": { "pipe": 0 } }`:
 
 ```wikitext
 [//example.com|Example]
@@ -40,7 +40,7 @@ Examples of **incorrect** code for `{ "unterminated-url": [ 0, { "punctuation": 
 https://example.com。
 ```
 
-Examples of **correct** code for `{ "unterminated-url": [ 2, { "punctuation": 0 } ] }`:
+Examples of **correct** code for `{ "unterminated-url": { "punctuation": 0 } }`:
 
 ```wikitext
 https://example.com。
