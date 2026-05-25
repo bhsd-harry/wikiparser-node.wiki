@@ -72,9 +72,9 @@ For each rule, you can configure its severity using `0 | false | 'off'`, `1 | 'w
 - `1 | 'warning'`: Warn when the rule is violated.
 - `2 | 'error'`: Error when the rule is violated.
 
-You can also add an additional object for fine-tuning the rule, such as `[2, {"key": "value"}]`. Read the documentation of each rule for more details.
+You can also add an additional object for fine-tuning the rule, such as `[2, {"key": "value"}]`. If the rule has default options, user-provided options will replace the default options entirely. Read the documentation of each rule for more details.
 
-You can also use a plain object for fine-tuning, such as `{"key": "value"}`, which will be merged with the default options of the rule. This is equivalent to `[defaultSeverity, {...defaultOptions, "key": "value"}]`, where `defaultSeverity` is the default severity level of the rule and `defaultOptions` are the default options of the rule.
+You can also use a single plain object for fine-tuning, such as `{"key": "value"}`, which will be merged with the default options of the rule. This is equivalent to `[defaultSeverity, {...defaultOptions, "key": "value"}]`, where `defaultSeverity` is the default severity level of the rule and `defaultOptions` are the default options of the rule.
 
 ## computeEditInfo
 
