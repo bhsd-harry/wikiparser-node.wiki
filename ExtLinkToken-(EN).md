@@ -90,13 +90,14 @@ var root = Parser.parse("[//a][news:b b ]");
 root.type = "plain";
 assert.strictEqual(
 	root.toHtml(),
-	`<a rel="nofollow" class="external" href="https://a/">[1]</a><a rel="nofollow" class="external" href="news:b">b </a>`,
+	'<a rel="nofollow" class="external autonumber" href="https://a/">[1]</a>'
+	+ '<a rel="nofollow" class="external text" href="news:b">b </a>',
 );
 root = Parser.parse("[//a [[b]]c]");
 root.type = "plain";
 assert.strictEqual(
 	root.toHtml(),
-	`<a rel="nofollow" class="external" href="https://a/"></a><a href="/wiki/B" title="B">b</a>c`,
+	`<a rel="nofollow" class="external text" href="https://a/"></a><a href="/wiki/B" title="B">b</a>c`,
 );
 ```
 

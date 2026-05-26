@@ -86,7 +86,7 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 // getAttr (main)
 var {firstChild} = Parser.parse("<translate nowrap></translate>");
 assert.equal(firstChild, "<translate nowrap></translate>");
-assert.strictEqual(firstChild.getAttr("nowrap"), true);
+assert.strictEqual(firstChild.getAttr("nowrap"), "");
 assert.strictEqual(firstChild.getAttr("x"), undefined);
 ```
 

@@ -284,7 +284,7 @@ assert.strictEqual(attr.getValue(), "a");
 
 attr = Parser.parse("<poem compact/>").querySelector("ext-attr");
 assert.equal(attr, "compact");
-assert.strictEqual(attr.getValue(), true);
+assert.strictEqual(attr.getValue(), "");
 
 attr = Parser.parse("<p id>").querySelector("html-attr");
 assert.equal(attr, "id");

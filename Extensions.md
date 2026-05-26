@@ -48,8 +48,8 @@ WikiParser-Node 将扩展标签的内容统一解析为 `ext-inner` 节点，但
 |`<poem>`			|✓		|？		|✓				|
 |`<poll>`			|？		|？		|？				|
 |`<pre>`			|✓		|		|✓				|
-|`<ref>`			|✓		|		|？				|
-|`<references>`		|✓		|✓		|？				|
+|`<ref>`			|✓		|		|✓				|
+|`<references>`		|✓		|✓		|✓				|
 |`<score>`			|✕		|✓		|✕				|
 |`<section>`		|		|✓		|？				|
 |`<seo>`			|？		|？		|✕				|

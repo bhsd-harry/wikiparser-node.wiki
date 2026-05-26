@@ -1066,7 +1066,7 @@ News:e
 					start: {line: 5, character: 0},
 					end: {line: 5, character: 6},
 				},
-				target: "https://pubmed.ncbi.nlm.nih.gov/1",
+				target: "https://www.ncbi.nlm.nih.gov/pubmed/1?dopt=Abstract",
 			},
 			{
 				range: {

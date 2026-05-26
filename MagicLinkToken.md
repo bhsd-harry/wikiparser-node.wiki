@@ -236,17 +236,17 @@ assert.strictEqual(
 ({firstChild} = Parser.parse("ISBN 1-2-3-4-5-6-7-8-9-0"));
 assert.strictEqual(
 	firstChild.toHtml(),
-	`<a href="/wiki/Special%3ABookSources%2F1234567890">ISBN 1-2-3-4-5-6-7-8-9-0</a>`,
+	`<a href="/wiki/Special%3ABookSources%2F1234567890" class="internal mw-magiclink-isbn">ISBN 1-2-3-4-5-6-7-8-9-0</a>`,
 );
 ({firstChild} = Parser.parse("PMID 1"));
 assert.strictEqual(
 	firstChild.toHtml(),
-	`<a class="external" rel="nofollow" href="https://pubmed.ncbi.nlm.nih.gov/1">PMID 1</a>`,
+	`<a class="external mw-magiclink-pmid" rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pubmed/1?dopt=Abstract">PMID 1</a>`,
 );
 ({firstChild} = Parser.parse("RFC 1"));
 assert.strictEqual(
 	firstChild.toHtml(),
-	`<a class="external" rel="nofollow" href="https://datatracker.ietf.org/doc/html/rfc1">RFC 1</a>`,
+	`<a class="external mw-magiclink-rfc" rel="nofollow" href="https://datatracker.ietf.org/doc/html/rfc1">RFC 1</a>`,
 );
 ```
 

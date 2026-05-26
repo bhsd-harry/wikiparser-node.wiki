@@ -109,10 +109,6 @@ Examples of **incorrect** code for `{ "lonely-bracket": [ 0, { "extLink": 2 } ] 
 ```
 
 ```wikitext
-http://example.com Foo]
-```
-
-```wikitext
 [Foo https://example.com]
 ```
 
@@ -120,10 +116,6 @@ Examples of **correct** code for `{ "lonely-bracket": { "extLink": 0 } }`:
 
 ```wikitext
 [http://example.com Foo
-```
-
-```wikitext
-http://example.com Foo]
 ```
 
 ```wikitext

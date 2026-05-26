@@ -377,7 +377,7 @@ assert.strictEqual(
 );
 assert.strictEqual(
 	Parser.parse("[[ media : a ]]").firstChild.toHtml(),
-	'<a href="/wiki/Media%3AA" title="A">media : a </a>',
+	'<a href="/wiki/Media%3AA" class="internal" title="A">media : a </a>',
 );
 assert.strictEqual(
 	Parser.parse("[[category:a]]").firstChild.toHtml(),

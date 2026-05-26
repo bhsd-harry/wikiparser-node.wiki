@@ -13,5 +13,4 @@ assert.strictEqual(getCommon("#*", "##"), 1);
 var {getId} = require("../util/html");
 var root = Parser.parse("_ -{}-<br> &lt;__");
 assert.strictEqual(getId(root), "-{}-_<");
-assert.strictEqual(getId(root.childNodes), "-{}-_<");
 ```

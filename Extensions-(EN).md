@@ -48,8 +48,8 @@ The following table summarizes the support status of various extension tags.
 |`<poem>`			|✓		|？		|✓				|
 |`<poll>`			|？		|？		|？				|
 |`<pre>`			|✓		|		|✓				|
-|`<ref>`			|✓		|		|？				|
-|`<references>`		|✓		|✓		|？				|
+|`<ref>`			|✓		|		|✓				|
+|`<references>`		|✓		|✓		|✓				|
 |`<score>`			|✕		|✓		|✕				|
 |`<section>`		|		|✓		|？				|
 |`<seo>`			|？		|？		|✕				|

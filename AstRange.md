@@ -1148,9 +1148,8 @@ TypeScript 示例：
 
 ```typescript
 import type {LinkToken} from "wikiparser-node";
-const {firstElementChild: link} = Parser.parse("[[a]]"),
-	{firstChild} = link!,
-	range = link!.createRange();
+const {firstChild} = Parser.parse("[[a]]"),
+	range = firstChild!.createRange();
 range.selectNodeContents(firstChild!);
 range.closest<LinkToken>("link") satisfies LinkToken | undefined;
 ```

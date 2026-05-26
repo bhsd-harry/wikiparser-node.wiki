@@ -53,7 +53,7 @@
 var attrs = Parser.parse('<poem COMPACT id="a/>').querySelector("ext-attrs");
 assert.equal(attrs, ' COMPACT id="a');
 assert.deepStrictEqual(attrs.attributes, {
-	compact: true,
+	compact: "",
 	id: "a",
 });
 attrs.attributes = {title: "b"};
@@ -100,7 +100,7 @@ assert.equal(attrs, " class");
 assert.strictEqual(attrs.className, "");
 attrs.className = "a  b";
 assert.equal(attrs, ' class="a  b"');
-assert.strictEqual(attrs.className, "a  b");
+assert.strictEqual(attrs.className, "a b");
 attrs.className = "";
 assert.equal(attrs, " ");
 assert.strictEqual(attrs.className, "");
@@ -278,7 +278,7 @@ var attrs = Parser.parse('<poem id="a" ID = b compact/>')
 	.querySelector("ext-attrs");
 assert.equal(attrs, ' id="a" ID = b compact');
 assert.strictEqual(attrs.getAttr("id"), "b");
-assert.strictEqual(attrs.getAttr("COMPACT"), true);
+assert.strictEqual(attrs.getAttr("COMPACT"), "");
 assert.strictEqual(attrs.getAttr("title"), undefined);
 ```
 
@@ -316,7 +316,7 @@ var attrs = Parser.parse("<poem id=a COMPACT/>").querySelector("ext-attrs");
 assert.equal(attrs, " id=a COMPACT");
 assert.deepStrictEqual(attrs.getAttrs(), {
 	id: "a",
-	compact: true,
+	compact: "",
 });
 ```
 
