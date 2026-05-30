@@ -2,6 +2,12 @@
 
 # Examples
 
+Examples of **incorrect** code for `{ "lonely-bracket": 2 }`:
+
+```wikitext
+http://example.com Foo]
+```
+
 Examples of **correct** code for `{ "lonely-bracket": 2 }`:
 
 ```wikitext

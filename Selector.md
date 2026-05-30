@@ -159,7 +159,10 @@ assert.ok(firstChild.matches('[pattern="^INDEX$"]'));
 var root = Parser.parse("<poem>{{a}}</poem>{{b}}"),
 	template = root.querySelector("template");
 assert.equal(template, "{{a}}");
-assert.deepStrictEqual(root.querySelectorAll("ext template"), [template]);
+assert.deepStrictEqual(
+	root.querySelectorAll("ext template#Template:A"),
+	[template],
+);
 ```
 
 </details>
