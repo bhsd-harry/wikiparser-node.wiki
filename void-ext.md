@@ -1,4 +1,4 @@
-❌ By default, this rule reports void extension tags (e.g., [`<templatestyles>`](https://www.mediawiki.org/wiki/Extension:TemplateStyles) and [`<section>`](https://www.mediawiki.org/wiki/Extension:Labeled_Section_Transclusion)) containing content as errors.
+❌ By default, this rule reports void extension tags (e.g., [`<templatestyles>`](https://www.mediawiki.org/wiki/Extension:TemplateStyles) and [`<section>`](https://www.mediawiki.org/wiki/Extension:Labeled_Section_Transclusion)) containing content or empty extension tags that should contain content (e.g., [`<dynamicpagelist>`](https://www.mediawiki.org/wiki/Extension:DynamicPageList) and [`<templatedata>`](https://www.mediawiki.org/wiki/Extension:TemplateData)) as errors.
 
 # Examples
 
@@ -6,6 +6,14 @@ Examples of **incorrect** code for `{ "void-ext": 2 }`:
 
 ```wikitext
 <languages>Foo</languages>
+```
+
+```wikitext
+<templatedata/>
+```
+
+```wikitext
+<dynamicpagelist></dynamicpagelist>
 ```
 
 Examples of **correct** code for `{ "void-ext": 2 }`:

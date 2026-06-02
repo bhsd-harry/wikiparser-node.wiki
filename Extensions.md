@@ -27,14 +27,14 @@ WikiParser-Node 将扩展标签的内容统一解析为 `ext-inner` 节点，但
 |扩展标签			|解析	|语法检查	|生成 HTML		|
 |:-:				|:-:	|:-:	|:-:			|
 |`<categorytree>`	|✓		|✓		|✕				|
-|`<ce>`				|✕		|✓		|？				|
-|`<chem>`			|✕		|✓		|？				|
+|`<ce>`				|✕		|✓		|✓				|
+|`<chem>`			|✕		|✓		|✓				|
 |`<choose>`			|✓		|✓		|？				|
 |`<combobox>`		|✓		|✓		|✕				|
 |`<combooption>`	|✓		|		|✕				|
 |`<dynamicpagelist>`|✓		|✓		|✕				|
 |`<gallery>`		|✓		|✓		|✓				|
-|`<hiero>`			|✓		|？		|✕				|
+|`<hiero>`			|✓		|✕		|✕				|
 |`<imagemap>`		|✓		|✓		|？				|
 |`<indicator>`		|✓		|		|✕				|
 |`<inputbox>`		|✓		|✓		|？				|
@@ -42,10 +42,10 @@ WikiParser-Node 将扩展标签的内容统一解析为 `ext-inner` 节点，但
 |`<languages>`		|		|✓		|				|
 |`<mapframe>`		|✕		|✓		|✕				|
 |`<maplink>`		|✕		|✓		|✕				|
-|`<math>`			|✕		|✓		|？				|
+|`<math>`			|✕		|✓		|✓				|
 |`<nowiki>`			|		|		|✓				|
 |`<phonos>`			|？		|？		|？				|
-|`<poem>`			|✓		|？		|✓				|
+|`<poem>`			|✓		|		|✓				|
 |`<poll>`			|？		|？		|？				|
 |`<pre>`			|✓		|		|✓				|
 |`<ref>`			|✓		|		|✓				|
@@ -58,6 +58,6 @@ WikiParser-Node 将扩展标签的内容统一解析为 `ext-inner` 节点，但
 |`<tab>`			|✓		|		|？				|
 |`<tabs>`			|？		|？		|？				|
 |`<templatedata>`	|✕		|✓		|？				|
-|`<templatestyles>`	|		|✓		|？				|
+|`<templatestyles>`	|		|✓		|✕				|
 |`<translate>`		|✓		|		|✓				|
 |`<tvar>`			|✓		|		|✓				|

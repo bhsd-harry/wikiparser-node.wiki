@@ -212,6 +212,7 @@ assert.deepStrictEqual(
 		"invalid-invoke",
 		"invalid-isbn",
 		"invalid-json",
+		"invalid-ref",
 		"invalid-url",
 		"lonely-apos",
 		"lonely-bracket",

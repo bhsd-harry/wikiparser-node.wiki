@@ -27,14 +27,14 @@ The following table summarizes the support status of various extension tags.
 |Extension Tag		|Parse	|Lint	|Convert to HTML|
 |:-:				|:-:	|:-:	|:-:			|
 |`<categorytree>`	|✓		|✓		|✕				|
-|`<ce>`				|✕		|✓		|？				|
-|`<chem>`			|✕		|✓		|？				|
+|`<ce>`				|✕		|✓		|✓				|
+|`<chem>`			|✕		|✓		|✓				|
 |`<choose>`			|✓		|✓		|？				|
 |`<combobox>`		|✓		|✓		|✕				|
 |`<combooption>`	|✓		|		|✕				|
 |`<dynamicpagelist>`|✓		|✓		|✕				|
 |`<gallery>`		|✓		|✓		|✓				|
-|`<hiero>`			|✓		|？		|✕				|
+|`<hiero>`			|✓		|✕		|✕				|
 |`<imagemap>`		|✓		|✓		|？				|
 |`<indicator>`		|✓		|		|✕				|
 |`<inputbox>`		|✓		|✓		|？				|
@@ -42,10 +42,10 @@ The following table summarizes the support status of various extension tags.
 |`<languages>`		|		|✓		|				|
 |`<mapframe>`		|✕		|✓		|✕				|
 |`<maplink>`		|✕		|✓		|✕				|
-|`<math>`			|✕		|✓		|？				|
+|`<math>`			|✕		|✓		|✓				|
 |`<nowiki>`			|		|		|✓				|
 |`<phonos>`			|？		|？		|？				|
-|`<poem>`			|✓		|？		|✓				|
+|`<poem>`			|✓		|		|✓				|
 |`<poll>`			|？		|？		|？				|
 |`<pre>`			|✓		|		|✓				|
 |`<ref>`			|✓		|		|✓				|
@@ -58,6 +58,6 @@ The following table summarizes the support status of various extension tags.
 |`<tab>`			|✓		|		|？				|
 |`<tabs>`			|？		|？		|？				|
 |`<templatedata>`	|✕		|✓		|？				|
-|`<templatestyles>`	|		|✓		|？				|
+|`<templatestyles>`	|		|✓		|✕				|
 |`<translate>`		|✓		|		|✓				|
 |`<tvar>`			|✓		|		|✓				|

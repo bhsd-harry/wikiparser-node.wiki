@@ -27,6 +27,7 @@ var config = {
 	ext: ["translate"],
 	parserFunction: [{}, {}],
 	variable: [],
+	variants: ["zh", "zh-hans", "zh-cn"],
 };
 Parser.config = "default";
 assert.deepStrictEqual(
@@ -46,6 +47,7 @@ assert.deepStrictEqual(
 				TRANSLATIONLANGUAGE: "translationlanguage",
 			},
 		],
+		variants: ["zh", "zh-hans", "zh-cn", "zh-Hans", "zh-Hans-CN"],
 		excludes: [],
 	},
 );
@@ -58,6 +60,7 @@ var config = {
 	ext: [],
 	doubleUnderscore: [[], [], {}, {}],
 	conversionTable: [["a", "b"]],
+	variants: [],
 };
 Parser.getConfig(config);
 assert.deepStrictEqual(Parser.conversionTable, new Map([["a", "b"]]));
@@ -69,6 +72,7 @@ var config = {
 	ext: [],
 	doubleUnderscore: [[], [], {}, {}],
 	redirects: [["a", "b"]],
+	variants: [],
 };
 Parser.getConfig(config);
 assert.deepStrictEqual([...Parser.redirects], [["A", "B"]]);

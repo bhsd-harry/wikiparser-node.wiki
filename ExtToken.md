@@ -66,7 +66,8 @@ assert.strictEqual(firstChild.innerText, "a");
 ```js
 // lint
 var root = Parser.parse('<b title="a<ref>aa</ref>">aaa</b>'),
-	ref = root.querySelector("ext");
+	ref = root.querySelector("ext"),
+	firstChild;
 assert.equal(ref, "<ref>aa</ref>");
 assert.deepStrictEqual(ref.lint(), [
 	{
@@ -79,6 +80,22 @@ assert.deepStrictEqual(ref.lint(), [
 		endLine: 0,
 		endCol: 24,
 		endIndex: 24,
+	},
+]);
+
+({firstChild} = Parser.parse("<dynamicpagelist/>"));
+assert.equal(firstChild, "<dynamicpagelist/>");
+assert.deepStrictEqual(firstChild.lint(), [
+	{
+		rule: "void-ext",
+		severity: "error",
+		message: "<dynamicpagelist> should not be empty",
+		startLine: 0,
+		startCol: 0,
+		startIndex: 0,
+		endLine: 0,
+		endCol: 18,
+		endIndex: 18,
 	},
 ]);
 ```
