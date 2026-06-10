@@ -127,7 +127,7 @@ LilyPond 路径。
 ```js
 // provideDocumentColors
 (async () => {
-	const rgba = (await import("color-rgba")).default;
+	const {rgba} = await import("@bhsd/common");
 	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
@@ -225,7 +225,7 @@ LilyPond 路径。
 ```js
 // provideDocumentColors (Node.js)
 (async () => {
-	const rgba = (await import("color-rgba")).default;
+	const {rgba} = await import("@bhsd/common");
 	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
