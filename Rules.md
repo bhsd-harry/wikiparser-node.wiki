@@ -12,6 +12,7 @@
 |name|Description|
 |:-:|-|
 |[arg-in-ext](./arg-in-ext)|`{{{}}}` inside extension tags.|
+|[blank-alt](./blank-alt)|Blank `alt` attributes in images.|
 |[bold-header](./bold-header)|Bold apostrophes or HTML tags in headers.|
 |[format-leakage](./format-leakage)|Format leakage can occur in the TOC when a formatting tag is not closed in the header.|
 |[fostered-content](./fostered-content)|Fostered table content that will be moved outside the table.|
@@ -24,6 +25,7 @@
 |[invalid-invoke](./invalid-invoke)|Invalid Scribunto module invocation.|
 |[invalid-isbn](./invalid-isbn)|Invalid ISBN.|
 |[invalid-math](./invalid-math)|Invalid syntax in `<math>`, `<chem>` and `<ce>` tags. Require [texvcjs](https://www.npmjs.com/package/mathoid-texvcjs) in the Node.js environment.|
+|[invalid-ref](./invalid-ref)|Invalid `<ref>` tags.|
 |[invalid-url](./invalid-url)|Invalid external URLs.|
 |[lonely-apos](./lonely-apos)|Lonely apostrophes.|
 |[lonely-bracket](./lonely-bracket)|Lonely square brackets or curly braces.|
