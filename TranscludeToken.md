@@ -362,8 +362,8 @@ assert.deepStrictEqual(
 <details>
 	<summary>✅ 展开</summary>
 
-**param**: `string | number`  
-**returns**: `Set<ParameterToken>`  
+**param**: `string | number` 参数名  
+**returns**: [`Set<ParameterToken>`](./ParameterToken)  
 获取指定参数。
 
 ```js
@@ -383,7 +383,7 @@ assert.deepStrictEqual(
 <details>
 	<summary>✅ 展开</summary>
 
-**returns**: `[string, ParameterToken[]][]`  
+**returns**: [`[string, ParameterToken[]][]`](./ParameterToken-%28EN%29)  
 获取重名参数。
 
 ```js

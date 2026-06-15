@@ -42,7 +42,7 @@ assert.strictEqual(firstChild.type, "redirect");
 <details>
 	<summary>展开</summary>
 
-**param**: `this`  
+**returns**: `this`  
 深拷贝节点。
 
 ```js

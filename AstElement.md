@@ -140,7 +140,7 @@ assert.strictEqual(root.clientWidth, undefined);
 <details>
 	<summary>展开</summary>
 
-**type**: `Token[]`  
+**type**: [`Token[]`](./Token)  
 所有嵌入的[模板和模块](./TranscludeToken)，只读。
 
 ```js
@@ -198,7 +198,7 @@ assert.ok(root.hidden);
 <details>
 	<summary>展开</summary>
 
-**type**: `Token[]`  
+**type**: [`Token[]`](./Token)  
 所有[图片节点](./FileToken)，只读。
 
 ```js
@@ -266,7 +266,7 @@ assert.equal(root, "[[a]]");
 <details>
 	<summary>展开</summary>
 
-**type**: `Token[]`  
+**type**: [`Token[]`](./Token)  
 所有[内链](./LinkToken)、[外链](./ExtLinkToken)、[自由外链](./MagicLinkToken)和[图片链接](./ImageParameterToken)，只读。
 
 ```js
@@ -496,7 +496,7 @@ assert.strictEqual(firstChild.closest("root, link#B"), root);
 	<summary>✅ 展开</summary>
 
 **param**: `number` 字符位置  
-**returns**: `Token`  
+**returns**: [`Token`](./Token)  
 找到给定位置所在的最外层节点。
 
 ```js
@@ -521,7 +521,7 @@ assert.strictEqual(root.elementFromIndex(6), root);
 
 **param**: `number` 字符所在列  
 **param**: `number` 字符所在行  
-**returns**: `Token`  
+**returns**: [`Token`](./Token)  
 找到给定位置所在的最外层节点。
 
 ```js
@@ -545,7 +545,7 @@ assert.strictEqual(root.elementFromPoint(0, 1), root);
 	<summary>展开</summary>
 
 **param**: `number` 字符位置  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token)  
 找到给定位置所在的所有节点。
 
 ```js
@@ -568,7 +568,7 @@ assert.deepStrictEqual(root.elementsFromIndex(8), []);
 
 **param**: `number` 字符行  
 **param**: `number` 字符列  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token)  
 找到给定位置所在的所有节点。
 
 ```js

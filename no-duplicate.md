@@ -15,6 +15,64 @@ Examples of **correct** code for `{ "no-duplicate": 2 }`:
 
 # Options
 
+## Extension tag name
+
+This rule can be configured for specific extension tags (e.g., [`<dynamicpagelist>`](https://www.mediawiki.org/wiki/Extension:DynamicPageList), [`<inputbox>`](https://www.mediawiki.org/wiki/Extension:InputBox) and [`<seo>`](https://www.mediawiki.org/wiki/Extension:WikiSEO)) by providing an object with the tag name as the key and the severity as the value.
+
+Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "dynamicpagelist": 2 } ] }`:
+
+```wikitext
+<dynamicpagelist>
+count = 5
+count = 10
+</dynamicpagelist>
+```
+
+Examples of **correct** code for `{ "no-duplicate": { "dynamicpagelist": 0 } }`:
+
+```wikitext
+<dynamicpagelist>
+count = 5
+count = 10
+</dynamicpagelist>
+```
+
+Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "inputbox": 2 } ] }`:
+
+```wikitext
+<inputbox>
+type = create
+TYPE = search
+</inputbox>
+```
+
+Examples of **correct** code for `{ "no-duplicate": { "inputbox": 0 } }`:
+
+```wikitext
+<inputbox>
+type = create
+TYPE = search
+</inputbox>
+```
+
+Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "seo": 2 } ] }`:
+
+```wikitext
+<seo>
+|title = Foo
+|title = Bar
+</seo>
+```
+
+Examples of **correct** code for `{ "no-duplicate": { "seo": 0 } }`:
+
+```wikitext
+<seo>
+|title = Foo
+|title = Bar
+</seo>
+```
+
 ## attribute
 
 This option can be configured to specify the severity of duplicate attributes.

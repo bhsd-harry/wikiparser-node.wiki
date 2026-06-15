@@ -310,6 +310,25 @@ assert.strictEqual(range.commonAncestorContainer, root);
 **type**: [`AstNode[]`](./AstNode)  
 Range 内包含的节点，只读。
 
+```js
+// childNodes (main)
+var root = Parser.parse("abc[[d]]"),
+	{firstChild, lastChild} = root,
+	range = root.createRange();
+assert.equal(firstChild, "abc");
+assert.equal(lastChild, "[[d]]");
+range.selectNodeContents(root);
+assert.equal(range, "abc[[d]]");
+assert.deepStrictEqual(range.childNodes, [firstChild, lastChild]);
+range.setStart(firstChild, 0);
+range.setEnd(firstChild, 2);
+assert.equal(range, "ab");
+assert.deepStrictEqual(
+	range.extractContents(),
+	[root.createTextNode("ab")],
+);
+```
+
 </details>
 
 ## firstChild

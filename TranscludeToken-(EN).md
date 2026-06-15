@@ -362,8 +362,8 @@ assert.deepStrictEqual(
 <details>
 	<summary>✅ Expand</summary>
 
-**param**: `string | number`  
-**returns**: `Set<ParameterToken>`  
+**param**: `string | number` Name of parameter  
+**returns**: [`Set<ParameterToken>`](./ParameterToken-%28EN%29)  
 Get specified parameters.
 
 ```js
@@ -383,7 +383,7 @@ assert.deepStrictEqual(
 <details>
 	<summary>✅ Expand</summary>
 
-**returns**: `[string, ParameterToken[]][]`  
+**returns**: [`[string, ParameterToken[]][]`](./ParameterToken-%28EN%29)  
 Get duplicate parameters.
 
 ```js

@@ -211,7 +211,7 @@ assert.equal(rule, "正體=>zh-hans:繁体");
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
+**param**: `string` source of conversion  
 Alias for [setFrom](#setfrom) method.
 
 </details>

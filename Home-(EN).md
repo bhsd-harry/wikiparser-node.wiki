@@ -28,9 +28,9 @@ Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled a
 <div align="center">
 <a href="https://www.mediawiki.org/"><img src="https://www.mediawiki.org/static/images/icons/mediawikiwiki.svg" width="50" height="50" alt="MediaWiki"></a>
 <a href="https://helix-editor.com/"><img src="https://helix-editor.com/logo.svg" width="50" height="50" alt="Helix"></a>
-<a href="https://lsp.sublimetext.io/"><img src="https://avatars.githubusercontent.com/u/48095564?s=100" width="50" height="50" alt="LSP for Sublime Text"></a>
+<a href="https://lsp.sublimetext.io/"><img src="https://raw.githubusercontent.com/sublimelsp/LSP/main/icons/lsp_logo.svg" width="50" height="50" alt="LSP for Sublime Text"></a>
 <a href="https://euporie.readthedocs.io/en/latest/"><img src="https://avatars.githubusercontent.com/u/12154190?s=100" width="50" height="50" alt="euporie"></a>
-<a href="http://www.qbittorrent.org/"><img src="https://avatars.githubusercontent.com/u/2131270?s=100" width="50" height="50" alt="qBittorrent"></a>
+<a href="http://www.qbittorrent.org/"><img src="https://raw.githubusercontent.com/qbittorrent/qBittorrent/master/src/icons/qbittorrent-tray.svg" width="50" height="50" alt="qBittorrent"></a>
 </div>
 
 # Other Versions
@@ -76,6 +76,7 @@ You can install any of the following optional packages to enable advanced featur
 | `vscode-css-languageservice` | CSS language support for `style` attributes |
 | `vscode-html-languageservice` | Language support for HTML tags |
 | `vscode-json-languageservice` | JSON language support for `<templatedata>`, `<mapframe>` and `<maplink>` tags |
+| `ajv` + `ajv-errors` | HTML conversion support for `<templatedata>` extension tags |
 | `katex` | HTML conversion support for `<math>` and `<chem>` extension tags |
 | `mediawiki-expr` | Evaluation of parser functions `#expr` and `#ifexpr` |
 | `prismjs` + `prism-wiki` | Syntax highlighting of `<syntaxhighlight>` extension tags |
@@ -85,7 +86,7 @@ You can install any of the following optional packages to enable advanced featur
 npm i mathoid-texvcjs stylelint vscode-css-languageservice vscode-html-languageservice vscode-json-languageservice
 
 # Full HTML conversion support for `Parser.toHtml()`
-npm i katex mathoid-texvcjs mediawiki-expr prismjs prism-wiki
+npm i ajv ajv-errors katex mathoid-texvcjs mediawiki-expr prismjs prism-wiki
 ```
 
 ## Browser

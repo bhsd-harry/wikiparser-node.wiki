@@ -64,7 +64,7 @@ Highlight text box.
 <details>
 	<summary>Expand</summary>
 
-**param**: `Record<string, string>`  
+**param**: `Record<string, string>` messages  
 Set the language. The default language is English, and other preset languages include [Simplified Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json) and [Traditional Chinese](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json).
 
 ```javascript

@@ -71,14 +71,23 @@ assert.strictEqual(firstChild.findMatchingTag(), undefined);
 ```js
 // findMatchingTag (main)
 var {
-	firstChild,
-	lastChild,
-} = Parser.parse("<translate><tvar name=1><tvar|2></></tvar></translate>")
-	.querySelector("translate-inner");
+		firstChild,
+		lastChild,
+	} = Parser.parse("<translate><tvar name=1><tvar|2></></tvar></translate>")
+		.querySelector("translate-inner"),
+	root, html;
 assert.equal(firstChild, "<tvar name=1>");
 assert.equal(lastChild, "</tvar>");
 assert.strictEqual(firstChild.findMatchingTag(), lastChild);
 assert.strictEqual(lastChild.findMatchingTag(), firstChild);
+root = Parser.parse("*<b>\n</b>");
+root.buildLists();
+({lastChild} = root);
+html = root.querySelector("html");
+assert.equal(lastChild, "</b>");
+assert.equal(html, "<b>");
+assert.strictEqual(html.findMatchingTag(), lastChild);
+assert.strictEqual(lastChild.findMatchingTag(), html);
 ```
 
 </details>

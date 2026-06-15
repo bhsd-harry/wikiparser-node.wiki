@@ -1,10 +1,17 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
+	- [key](#key)
 	- [name ✅](#name)
 	- [type ✅](#type)
+	- [value](#value)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
+	- [getKey](#getkey)
+	- [getValue](#getvalue)
 	- [lint ✅](#lint)
+	- [print 🌐](#print)
+	- [setKey](#setkey)
+	- [setValue](#setvalue)
 
 # Other Languages
 
@@ -15,8 +22,29 @@
 One-line parameter inside `<dynamicpagelist>` or `<inputbox>`. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
 ✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 # Properties
+
+## key
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string | undefined`  
+Reasonable name of the parameter. If failed to get a reasonable name, return `undefined`.
+
+```js
+// key (main)
+var line = Parser.parse("<inputbox> Type = create </inputbox>")
+	.querySelector("param-line");
+assert.equal(line, " Type = create ");
+assert.strictEqual(line.key, "type");
+line.key = "placeholder";
+assert.equal(line, "placeholder= create ");
+```
+
+</details>
 
 ## name
 
@@ -53,6 +81,26 @@ assert.strictEqual(line.type, "param-line");
 
 </details>
 
+## value
+
+<details>
+	<summary>Expand</summary>
+
+**type**: `string | undefined`  
+Parameter value.
+
+```js
+// value (main)
+var line = Parser.parse("<inputbox> Type = create </inputbox>")
+	.querySelector("param-line");
+assert.equal(line, " Type = create ");
+assert.strictEqual(line.value, "create");
+line.value = "search";
+assert.equal(line, " Type =search");
+```
+
+</details>
+
 # Methods
 
 ## cloneNode
@@ -73,6 +121,42 @@ assert.deepStrictEqual(line.cloneNode(), line);
 
 </details>
 
+## getKey
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `string | undefined`  
+Get a reasonable name of the parameter. If failed to get a reasonable name, return `undefined`.
+
+```js
+// getKey (main)
+var line = Parser.parse("<inputbox> Type = create </inputbox>")
+	.querySelector("param-line");
+assert.equal(line, " Type = create ");
+assert.strictEqual(line.getKey(), "type");
+```
+
+</details>
+
+## getValue
+
+<details>
+	<summary>Expand</summary>
+
+**returns**: `string | undefined`  
+Get the parameter value.
+
+```js
+// getValue (main)
+var line = Parser.parse("<inputbox> Type = create </inputbox>")
+	.querySelector("param-line");
+assert.equal(line, " Type = create ");
+assert.strictEqual(line.getValue(), "create");
+```
+
+</details>
+
 ## lint
 
 <details>
@@ -83,20 +167,28 @@ Report potential grammar errors.
 
 ```js
 // lint
-var line = Parser.parse(`<dynamicpagelist>category=<nowiki>a</nowiki>
-</dynamicpagelist>`).querySelector("param-line");
-assert.equal(line, "category=<nowiki>a</nowiki>");
+var [, line] = Parser.parse(`<inputbox>
+<nowiki>type</nowiki>=create
+</inputbox>`).querySelectorAll("param-line");
+assert.equal(line, "<nowiki>type</nowiki>=create");
 assert.deepStrictEqual(line.lint(), [
 	{
 		rule: "no-ignored",
 		severity: "error",
-		message: "invalid parameter of <dynamicpagelist>",
-		startLine: 0,
-		startCol: 17,
-		startIndex: 17,
-		endLine: 0,
-		endCol: 44,
-		endIndex: 44,
+		message: "invalid parameter of <inputbox>",
+		startLine: 1,
+		startCol: 0,
+		startIndex: 11,
+		endLine: 1,
+		endCol: 28,
+		endIndex: 39,
+		suggestions: [
+			{
+				desc: "remove",
+				range: [10, 39],
+				text: "",
+			},
+		],
 	},
 ]);
 
@@ -148,24 +240,24 @@ assert.deepStrictEqual(line.lint(), [
 	},
 ]);
 
-line = Parser.parse("<dynamicpagelist>CATEGORY=A</dynamicpagelist>")
-	.querySelector("param-line");
-assert.equal(line, "CATEGORY=A");
+[, line] = Parser.parse("<seo>|Title=A</seo>")
+	.querySelectorAll("param-line");
+assert.equal(line, "Title=A");
 assert.deepStrictEqual(line.lint(), [
 	{
 		rule: "no-ignored",
 		severity: "error",
-		message: "invalid parameter of <dynamicpagelist>",
+		message: "invalid parameter of <seo>",
 		startLine: 0,
-		startCol: 17,
-		startIndex: 17,
+		startCol: 6,
+		startIndex: 6,
 		endLine: 0,
-		endCol: 27,
-		endIndex: 27,
+		endCol: 13,
+		endIndex: 13,
 		suggestions: [
 			{
 				desc: "remove",
-				range: [17, 27],
+				range: [5, 13],
 				text: "",
 			},
 		],
@@ -188,6 +280,71 @@ assert.deepStrictEqual(line.lint(), [
 		endIndex: 17,
 	},
 ]);
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>🌐 Expand</summary>
+
+**returns**: `string`  
+Output in HTML format.
+
+```js
+// print (print)
+var line = Parser.parse("<inputbox>type=create</inputbox>")
+	.querySelector("param-line");
+assert.equal(line, "type=create");
+assert.strictEqual(
+	line.print(),
+	`<span class="wpb-param-line"><span class="wpb-param-line-key">type</span>=<span class="wpb-param-line-value">create</span></span>`,
+);
+```
+
+</details>
+
+## setKey
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Parameter name  
+Set the parameter name.
+
+```js
+// setKey (main)
+var [first, last] = Parser.parse(`<inputbox> Type = create 
+ Foo </inputbox>`).querySelectorAll("param-line");
+assert.equal(first, " Type = create ");
+assert.equal(last, " Foo ");
+first.setKey("placeholder");
+assert.equal(first, "placeholder= create ");
+last.setKey("preload");
+assert.equal(last, "preload= Foo ");
+```
+
+</details>
+
+## setValue
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` Parameter value  
+Set the parameter value.
+
+```js
+// setValue (main)
+var [first, last] = Parser.parse(`<inputbox> Type = create 
+ placeholder </inputbox>`).querySelectorAll("param-line");
+assert.equal(first, " Type = create ");
+assert.equal(last, " placeholder ");
+first.setValue("search");
+assert.equal(first, " Type =search");
+last.setValue("Foo");
+assert.equal(last, " placeholder =Foo");
 ```
 
 </details>

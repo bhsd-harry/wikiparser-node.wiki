@@ -114,7 +114,7 @@ assert.strictEqual(firstChild.type, "link");
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
+**param**: `string` new fragment (optional)  
 Convert the link to a self-link.
 
 ```js
@@ -195,8 +195,8 @@ assert.equal(firstChild, "[[ project: e  （e） | e  （e） ]]");
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
-**param**: `string`  
+**param**: `string` interlanguage prefix  
+**param**: `string` interlanguage link target  
 Set inter-language link.
 
 ```js

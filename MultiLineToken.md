@@ -52,8 +52,21 @@ assert.equal(token, "\ntype=create\nbreak=no");
 assert.strictEqual(
 	token.print(),
 	`<span class="wpb-ext-inner">
-<span class="wpb-param-line">type=create</span>
-<span class="wpb-param-line">break=no</span></span>`,
+<span class="wpb-param-line"><span class="wpb-param-line-key">type</span>=<span class="wpb-param-line-value">create</span></span>
+<span class="wpb-param-line"><span class="wpb-param-line-key">break</span>=<span class="wpb-param-line-value">no</span></span></span>`,
+);
+
+token = Parser.parse("<poll>\nQuestion\nChoice 1\nChoice 2\nChoice 3\n</poll>")
+	.firstChild.lastChild;
+assert.equal(token, "\nQuestion\nChoice 1\nChoice 2\nChoice 3\n");
+assert.strictEqual(
+	token.print(),
+	`<span class="wpb-ext-inner">
+<span class="wpb-plain">Question</span>
+<span class="wpb-plain">Choice 1</span>
+<span class="wpb-plain">Choice 2</span>
+<span class="wpb-plain">Choice 3</span>
+</span>`,
 );
 ```
 

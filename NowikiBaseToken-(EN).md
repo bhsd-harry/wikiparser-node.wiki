@@ -40,7 +40,7 @@ assert.strictEqual(firstChild.innerText, " a ");
 <details>
 	<summary>Expand</summary>
 
-**param**: `this`  
+**returns**: `this`  
 Deep clone the node.
 
 ```js

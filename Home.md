@@ -28,9 +28,9 @@ WikiParser-Node 是一款由 [Bhsd](https://github.com/bhsd-harry) 开发的基�
 <div align="center">
 <a href="https://www.mediawiki.org/"><img src="https://www.mediawiki.org/static/images/icons/mediawikiwiki.svg" width="50" height="50" alt="MediaWiki"></a>
 <a href="https://helix-editor.com/"><img src="https://helix-editor.com/logo.svg" width="50" height="50" alt="Helix"></a>
-<a href="https://lsp.sublimetext.io/"><img src="https://avatars.githubusercontent.com/u/48095564?s=100" width="50" height="50" alt="LSP for Sublime Text"></a>
+<a href="https://lsp.sublimetext.io/"><img src="https://raw.githubusercontent.com/sublimelsp/LSP/main/icons/lsp_logo.svg" width="50" height="50" alt="LSP for Sublime Text"></a>
 <a href="https://euporie.readthedocs.io/en/latest/"><img src="https://avatars.githubusercontent.com/u/12154190?s=100" width="50" height="50" alt="euporie"></a>
-<a href="http://www.qbittorrent.org/"><img src="https://avatars.githubusercontent.com/u/2131270?s=100" width="50" height="50" alt="qBittorrent"></a>
+<a href="http://www.qbittorrent.org/"><img src="https://raw.githubusercontent.com/qbittorrent/qBittorrent/master/src/icons/qbittorrent-tray.svg" width="50" height="50" alt="qBittorrent"></a>
 </div>
 
 # 其他版本
@@ -76,6 +76,7 @@ npm i wikilint
 | `vscode-css-languageservice` | `style` 属性的 CSS 语言服务 |
 | `vscode-html-languageservice` | HTML 标签的语言服务 |
 | `vscode-json-languageservice` | `<templatedata>`、`<mapframe>` 和 `<maplink>` 标签的 JSON 语言服务 |
+| `ajv` + `ajv-errors` | 渲染 `<templatedata>` 扩展标签时的 JSON Schema 验证 |
 | `katex` | 渲染 `<math>` 和 `<chem>` 扩展标签 |
 | `mediawiki-expr` | 计算解析器函数 `#expr` 和 `#ifexpr` |
 | `prismjs` + `prism-wiki` | 渲染 `<syntaxhighlight>` 扩展标签时的语法高亮 |
@@ -85,7 +86,7 @@ npm i wikilint
 npm i mathoid-texvcjs stylelint vscode-css-languageservice vscode-html-languageservice vscode-json-languageservice
 
 # 完整的 HTML 渲染特性（用于 `Parser.toHtml()`）
-npm i katex mathoid-texvcjs mediawiki-expr prismjs prism-wiki
+npm i ajv ajv-errors katex mathoid-texvcjs mediawiki-expr prismjs prism-wiki
 ```
 
 ## 浏览器

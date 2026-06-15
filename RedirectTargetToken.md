@@ -129,7 +129,7 @@ assert.equal(lastChild, "[[a]]");
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
+**param**: `string` 新的链接目标  
 设置链接目标。
 
 ```js

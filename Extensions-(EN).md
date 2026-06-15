@@ -8,11 +8,14 @@ WikiParser-Node always parses the content of extension tags into `ext-inner` nod
 
 |Node|Extension Tag|Child Type|
 |:-:|-|:-:|
-|[Token](./Token-%28EN%29)|`<combooption>`<br>`<indicator>`<br>`<langconvert>`<br>`<option>`<br>`<phonos>`<br>`<poem>`<br>`<poll>`<br>`<ref>`<br>`<seo>`<br>`<tab>`<br>`<tabs>`||
+|[Token](./Token-%28EN%29)|`<combooption>`<br>`<indicator>`<br>`<langconvert>`<br>`<option>`<br>`<phonos>`<br>`<poem>`<br>`<ref>`<br>`<tab>`<br>`<tabs>`||
 |[CategorytreeToken](./CategorytreeToken)|`<categorytree>`||
+|[CharinsertToken](./CharinsertToken-%28EN%29)|`<charinsert>`|[charinsert-line](./CharinsertLineToken-%28EN%29)|
 |[CommentedToken](./CommentedToken-%28EN%29)|`<hiero>`||
+|[FuncTagToken](./FuncTagToken-%28EN%29)|`<seo>`|[param-line](./ParamLineToken-%28EN%29)|
 |[GalleryToken](./GalleryToken-%28EN%29)|`<gallery>`|[gallery-image](./GalleryImageToken-%28EN%29)|
 |[ImagemapToken](./ImagemapToken-%28EN%29)|`<imagemap>`|[imagemap-image](./GalleryImageToken-%28EN%29)<br>[imagemap-link](./ImagemapLinkToken-%28EN%29)|
+|[MultiLineToken](./MultiLineToken-%28EN%29)|`<poll>`||
 |[NestedToken](./NestedToken-%28EN%29)|`<choose>`<br>`<combobox>`<br>`<references>`||
 |[NowikiToken](./NowikiToken-%28EN%29)|All unsupported extension tags||
 |[ParamTagToken](./ParamTagToken-%28EN%29)|`<dynamicpagelist>`<br>`<inputbox>`|[param-line](./ParamLineToken-%28EN%29)|
@@ -28,36 +31,40 @@ The following table summarizes the support status of various extension tags.
 |:-:				|:-:	|:-:	|:-:			|
 |`<categorytree>`	|✓		|✓		|✕				|
 |`<ce>`				|✕		|✓		|✓				|
+|`<charinsert>`		|✓		|✓		|✓				|
 |`<chem>`			|✕		|✓		|✓				|
-|`<choose>`			|✓		|✓		|？				|
+|`<choose>`			|✓		|✓		|✕				|
 |`<combobox>`		|✓		|✓		|✕				|
 |`<combooption>`	|✓		|		|✕				|
 |`<dynamicpagelist>`|✓		|✓		|✕				|
 |`<gallery>`		|✓		|✓		|✓				|
 |`<hiero>`			|✓		|✕		|✕				|
-|`<imagemap>`		|✓		|✓		|？				|
+|`<imagemap>`		|✓		|✓		|✕				|
 |`<indicator>`		|✓		|		|✕				|
-|`<inputbox>`		|✓		|✓		|？				|
+|`<inputbox>`		|✓		|✓		|✕				|
 |`<langconvert>`	|✓		|		|✓				|
 |`<languages>`		|		|✓		|				|
 |`<mapframe>`		|✕		|✓		|✕				|
 |`<maplink>`		|✕		|✓		|✕				|
 |`<math>`			|✕		|✓		|✓				|
 |`<nowiki>`			|		|		|✓				|
-|`<phonos>`			|？		|？		|？				|
+|`<phonos>`			|✓		|✓		|✕				|
 |`<poem>`			|✓		|		|✓				|
-|`<poll>`			|？		|？		|？				|
+|`<poll>`			|✓		|		|✕				|
 |`<pre>`			|✓		|		|✓				|
+|`<quiz>`			|✕		|✕		|✕				|
 |`<ref>`			|✓		|		|✓				|
 |`<references>`		|✓		|✓		|✓				|
+|`<rss>`			|		|✓		|✕				|
 |`<score>`			|✕		|✓		|✕				|
-|`<section>`		|		|✓		|？				|
-|`<seo>`			|？		|？		|✕				|
+|`<section>`		|		|✓		|				|
+|`<seo>`			|✓		|✓		|✕				|
 |`<source>`			|✕		|		|✓				|
 |`<syntaxhighlight>`|✕		|		|✓				|
-|`<tab>`			|✓		|		|？				|
-|`<tabs>`			|？		|？		|？				|
-|`<templatedata>`	|✕		|✓		|？				|
+|`<tab>`			|✓		|		|✕				|
+|`<tabs>`			|✓		|		|✕				|
+|`<templatedata>`	|✕		|✓		|✓				|
 |`<templatestyles>`	|		|✓		|✕				|
+|`<timeline>`		|✕		|✕		|✕				|
 |`<translate>`		|✓		|		|✓				|
 |`<tvar>`			|✓		|		|✓				|

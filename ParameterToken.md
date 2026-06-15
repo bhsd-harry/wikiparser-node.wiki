@@ -120,7 +120,19 @@ assert.equal(root, "{{a|b}}");
 	<summary>展开</summary>
 
 **type**: `string`  
-参见 [`getValue`](#getvalue) 和 [`setValue`](#setvalue) 方法。
+参数值。
+
+```js
+// value (main)
+var [anonymous, named] = Parser.parse("{{a| b | c = 1 }}")
+	.querySelectorAll("parameter");
+assert.equal(anonymous, " b ");
+assert.equal(named, " c = 1 ");
+assert.strictEqual(anonymous.value, " b "); // 模板的匿名参数保留首尾的空白字符
+assert.strictEqual(named.value, "1"); // 模板的命名参数不保留首尾的空白字符
+named.value = " 2 ";
+assert.equal(named, " c = 2 "); // setValue方法总是保留空白字符，哪怕会被忽略
+```
 
 </details>
 
@@ -258,7 +270,7 @@ assert.strictEqual(named.getValue(), "1"); // 模板的命名参数不保留首�
 var parameter = Parser.parse("{{a|b=1}}").querySelector("parameter");
 assert.equal(parameter, "b=1");
 parameter.setValue(" 2 ");
-assert.equal(parameter, "b= 2 "); // setValue方法总是保留空白字符，哪怕是无效的
+assert.equal(parameter, "b= 2 "); // setValue方法总是保留空白字符，哪怕会被忽略
 ```
 
 </details>

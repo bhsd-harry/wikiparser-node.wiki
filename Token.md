@@ -393,7 +393,7 @@ assert.equal(range, "ex");
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
+**param**: `string` 文本内容  
 **returns**: [`AstText`](./AstText)  
 生成一个纯文本节点。
 

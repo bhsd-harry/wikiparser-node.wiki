@@ -598,7 +598,7 @@ assert.equal(root, "bca");
 <details>
 	<summary>展开</summary>
 
-**param**: `AstNode`  
+**param**: `AstNode` 待比较的节点  
 **returns**: `number`  
 比较和另一个节点的相对位置。
 

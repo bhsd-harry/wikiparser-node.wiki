@@ -40,7 +40,7 @@ assert.strictEqual(firstChild.innerText, " a ");
 <details>
 	<summary>展开</summary>
 
-**param**: `this`  
+**returns**: `this`  
 深拷贝节点。
 
 ```js

@@ -13,13 +13,6 @@ class S {
 SingleLineToken = singleLine(S);
 token = new SingleLineToken();
 assert.strictEqual(token.toString(), "a b c");
-class T {
-	parentNode = {name: "inputbox"};
-	childNodes = [new S(), token];
-}
-SingleLineToken = singleLine(T);
-token = new SingleLineToken();
-assert.strictEqual(token.toString(), "a\nb\nca b c");
 ```
 
 ```js

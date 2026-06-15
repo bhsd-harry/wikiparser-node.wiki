@@ -114,7 +114,7 @@ assert.strictEqual(firstChild.type, "link");
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
+**param**: `string` 新的fragment（可选）  
 修改为到自身的链接。
 
 ```js
@@ -195,8 +195,8 @@ assert.equal(firstChild, "[[ project: e  （e） | e  （e） ]]");
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
-**param**: `string`  
+**param**: `string` 跨语言前缀  
+**param**: `string` 跨语言链接目标  
 设置跨语言链接。
 
 ```js

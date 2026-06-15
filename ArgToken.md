@@ -242,7 +242,7 @@ assert.equal(firstChild, "{{{b}}}");
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
+**param**: `string` 新预设值  
 设置预设值预设值。
 
 ```js

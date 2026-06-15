@@ -393,7 +393,7 @@ assert.equal(range, "ex");
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
+**param**: `string` text content  
 **returns**: [`AstText`](./AstText-%28EN%29)  
 Create a text node.
 

@@ -42,7 +42,7 @@ assert.strictEqual(firstChild.type, "redirect");
 <details>
 	<summary>Expand</summary>
 
-**param**: `this`  
+**returns**: `this`  
 Deep clone the node.
 
 ```js

@@ -120,7 +120,22 @@ assert.equal(root, "{{a|b}}");
 	<summary>Expand</summary>
 
 **type**: `string`  
-See [`getValue`](#getvalue) and [`setValue`](#setvalue) methods.
+Value of the parameter.
+
+```js
+// value (main)
+var [anonymous, named] = Parser.parse("{{a| b | c = 1 }}")
+	.querySelectorAll("parameter");
+assert.equal(anonymous, " b ");
+assert.equal(named, " c = 1 ");
+// anonymous parameters preserve whitespace at the beginning and end
+assert.strictEqual(anonymous.value, " b ");
+// named parameters do not preserve whitespace at the beginning and end
+assert.strictEqual(named.value, "1");
+named.value = " 2 ";
+// setValue always preserves whitespace, even if it is ignored
+assert.equal(named, " c = 2 ");
+```
 
 </details>
 
@@ -239,8 +254,10 @@ var [anonymous, named] = Parser.parse("{{a| b | c = 1 }}")
 	.querySelectorAll("parameter");
 assert.equal(anonymous, " b ");
 assert.equal(named, " c = 1 ");
-assert.strictEqual(anonymous.getValue(), " b "); // 模板的匿名参数保留首尾的空白字符
-assert.strictEqual(named.getValue(), "1"); // 模板的命名参数不保留首尾的空白字符
+// anonymous parameters preserve whitespace at the beginning and end
+assert.strictEqual(anonymous.getValue(), " b ");
+// named parameters do not preserve whitespace at the beginning and end
+assert.strictEqual(named.getValue(), "1");
 ```
 
 </details>
@@ -258,7 +275,8 @@ Set the value of the parameter.
 var parameter = Parser.parse("{{a|b=1}}").querySelector("parameter");
 assert.equal(parameter, "b=1");
 parameter.setValue(" 2 ");
-assert.equal(parameter, "b= 2 "); // setValue方法总是保留空白字符，哪怕是无效的
+// setValue always preserves whitespace, even if it is ignored
+assert.equal(parameter, "b= 2 ");
 ```
 
 </details>

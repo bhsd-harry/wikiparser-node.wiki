@@ -550,26 +550,6 @@ assert.deepStrictEqual(
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(
-			`[[ file : c | Thumbnail | 100x100px ]]
-[[ file : c | 100px ]]`,
-			{line: 1, character: 15},
-		))?.filter(({label}) => label.startsWith("1")),
-		[
-			{
-				label: "100x100px",
-				kind: "Unit",
-				textEdit: {
-					range: {
-						start: {line: 1, character: 14},
-						end: {line: 1, character: 15},
-					},
-					newText: "100x100px",
-				},
-			},
-		],
-	);
-	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems("<poem C", {line: 0, character: 7}))
 			?.filter(({label}) => label.startsWith("c")),
 		[

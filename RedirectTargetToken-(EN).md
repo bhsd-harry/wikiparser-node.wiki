@@ -129,7 +129,7 @@ assert.equal(lastChild, "[[a]]");
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
+**param**: `string` new target page name  
 Set the target page name.
 
 ```js

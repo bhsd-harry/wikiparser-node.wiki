@@ -135,7 +135,7 @@ assert.strictEqual(firstChild.name, "Category:A_b");
 <details>
 	<summary>展开</summary>
 
-**param**: `this`  
+**returns**: `this`  
 深拷贝节点。
 
 ```js
@@ -297,7 +297,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
+**param**: `string` 新的fragment  
 设置fragment。
 
 ```js
@@ -316,7 +316,7 @@ assert.equal(firstChild, "[[A#%5D]]");
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
+**param**: `string` 新的链接显示文字  
 设置链接显示文字。
 
 ```js
@@ -339,7 +339,7 @@ assert.ok(firstChild.querySelector("converter"));
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
+**param**: `string` 新的链接目标页面名  
 设置链接目标。
 
 ```js

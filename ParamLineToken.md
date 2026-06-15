@@ -1,10 +1,17 @@
 - [简介](#简介)
 - [Properties](#properties)
+	- [key](#key)
 	- [name ✅](#name)
 	- [type ✅](#type)
+	- [value](#value)
 - [Methods](#methods)
 	- [cloneNode](#clonenode)
+	- [getKey](#getkey)
+	- [getValue](#getvalue)
 	- [lint ✅](#lint)
+	- [print 🌐](#print)
+	- [setKey](#setkey)
+	- [setValue](#setvalue)
 
 # Other Languages
 
@@ -15,8 +22,29 @@
 `<dynamicpagelist>` 或 `<inputbox>` 标签内的一行参数。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
 ✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
+
+## key
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string | undefined`  
+合理的参数名。如果无法获取合理的参数名，则返回 `undefined`。
+
+```js
+// key (main)
+var line = Parser.parse("<inputbox> Type = create </inputbox>")
+	.querySelector("param-line");
+assert.equal(line, " Type = create ");
+assert.strictEqual(line.key, "type");
+line.key = "placeholder";
+assert.equal(line, "placeholder= create ");
+```
+
+</details>
 
 ## name
 
@@ -53,6 +81,26 @@ assert.strictEqual(line.type, "param-line");
 
 </details>
 
+## value
+
+<details>
+	<summary>展开</summary>
+
+**type**: `string | undefined`  
+参数值。
+
+```js
+// value (main)
+var line = Parser.parse("<inputbox> Type = create </inputbox>")
+	.querySelector("param-line");
+assert.equal(line, " Type = create ");
+assert.strictEqual(line.value, "create");
+line.value = "search";
+assert.equal(line, " Type =search");
+```
+
+</details>
+
 # Methods
 
 ## cloneNode
@@ -73,6 +121,42 @@ assert.deepStrictEqual(line.cloneNode(), line);
 
 </details>
 
+## getKey
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `string | undefined`  
+获取合理的参数名。如果无法获取合理的参数名，则返回 `undefined`。
+
+```js
+// getKey (main)
+var line = Parser.parse("<inputbox> Type = create </inputbox>")
+	.querySelector("param-line");
+assert.equal(line, " Type = create ");
+assert.strictEqual(line.getKey(), "type");
+```
+
+</details>
+
+## getValue
+
+<details>
+	<summary>展开</summary>
+
+**returns**: `string | undefined`  
+获取参数值。
+
+```js
+// getValue (main)
+var line = Parser.parse("<inputbox> Type = create </inputbox>")
+	.querySelector("param-line");
+assert.equal(line, " Type = create ");
+assert.strictEqual(line.getValue(), "create");
+```
+
+</details>
+
 ## lint
 
 <details>
@@ -83,20 +167,28 @@ assert.deepStrictEqual(line.cloneNode(), line);
 
 ```js
 // lint
-var line = Parser.parse(`<dynamicpagelist>category=<nowiki>a</nowiki>
-</dynamicpagelist>`).querySelector("param-line");
-assert.equal(line, "category=<nowiki>a</nowiki>");
+var [, line] = Parser.parse(`<inputbox>
+<nowiki>type</nowiki>=create
+</inputbox>`).querySelectorAll("param-line");
+assert.equal(line, "<nowiki>type</nowiki>=create");
 assert.deepStrictEqual(line.lint(), [
 	{
 		rule: "no-ignored",
 		severity: "error",
-		message: "invalid parameter of <dynamicpagelist>",
-		startLine: 0,
-		startCol: 17,
-		startIndex: 17,
-		endLine: 0,
-		endCol: 44,
-		endIndex: 44,
+		message: "invalid parameter of <inputbox>",
+		startLine: 1,
+		startCol: 0,
+		startIndex: 11,
+		endLine: 1,
+		endCol: 28,
+		endIndex: 39,
+		suggestions: [
+			{
+				desc: "remove",
+				range: [10, 39],
+				text: "",
+			},
+		],
 	},
 ]);
 
@@ -148,24 +240,24 @@ assert.deepStrictEqual(line.lint(), [
 	},
 ]);
 
-line = Parser.parse("<dynamicpagelist>CATEGORY=A</dynamicpagelist>")
-	.querySelector("param-line");
-assert.equal(line, "CATEGORY=A");
+[, line] = Parser.parse("<seo>|Title=A</seo>")
+	.querySelectorAll("param-line");
+assert.equal(line, "Title=A");
 assert.deepStrictEqual(line.lint(), [
 	{
 		rule: "no-ignored",
 		severity: "error",
-		message: "invalid parameter of <dynamicpagelist>",
+		message: "invalid parameter of <seo>",
 		startLine: 0,
-		startCol: 17,
-		startIndex: 17,
+		startCol: 6,
+		startIndex: 6,
 		endLine: 0,
-		endCol: 27,
-		endIndex: 27,
+		endCol: 13,
+		endIndex: 13,
 		suggestions: [
 			{
 				desc: "remove",
-				range: [17, 27],
+				range: [5, 13],
 				text: "",
 			},
 		],
@@ -188,6 +280,71 @@ assert.deepStrictEqual(line.lint(), [
 		endIndex: 17,
 	},
 ]);
+```
+
+</details>
+
+## print
+
+<details>
+	<summary>🌐 展开</summary>
+
+**returns**: `string`  
+以HTML格式输出。
+
+```js
+// print (print)
+var line = Parser.parse("<inputbox>type=create</inputbox>")
+	.querySelector("param-line");
+assert.equal(line, "type=create");
+assert.strictEqual(
+	line.print(),
+	`<span class="wpb-param-line"><span class="wpb-param-line-key">type</span>=<span class="wpb-param-line-value">create</span></span>`,
+);
+```
+
+</details>
+
+## setKey
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 参数名  
+设置参数名。
+
+```js
+// setKey (main)
+var [first, last] = Parser.parse(`<inputbox> Type = create 
+ Foo </inputbox>`).querySelectorAll("param-line");
+assert.equal(first, " Type = create ");
+assert.equal(last, " Foo ");
+first.setKey("placeholder");
+assert.equal(first, "placeholder= create ");
+last.setKey("preload");
+assert.equal(last, "preload= Foo ");
+```
+
+</details>
+
+## setValue
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 参数值  
+设置参数值。
+
+```js
+// setValue (main)
+var [first, last] = Parser.parse(`<inputbox> Type = create 
+ placeholder </inputbox>`).querySelectorAll("param-line");
+assert.equal(first, " Type = create ");
+assert.equal(last, " placeholder ");
+first.setValue("search");
+assert.equal(first, " Type =search");
+last.setValue("Foo");
+assert.equal(last, " placeholder =Foo");
 ```
 
 </details>

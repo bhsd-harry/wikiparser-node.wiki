@@ -211,7 +211,7 @@ assert.equal(rule, "正體=>zh-hans:繁体");
 <details>
 	<summary>展开</summary>
 
-**param**: `string`  
+**param**: `string` 转换原文  
 [setFrom](#setfrom) 方法的別名。
 
 </details>

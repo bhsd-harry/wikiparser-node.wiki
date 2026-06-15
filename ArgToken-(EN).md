@@ -242,7 +242,7 @@ assert.equal(firstChild, "{{{b}}}");
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
+**param**: `string` new default value  
 Set the default value.
 
 ```js

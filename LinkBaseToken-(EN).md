@@ -135,7 +135,7 @@ assert.strictEqual(firstChild.name, "Category:A_b");
 <details>
 	<summary>Expand</summary>
 
-**param**: `this`  
+**returns**: `this`  
 Deep clone the node.
 
 ```js
@@ -297,7 +297,7 @@ assert.equal(
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
+**param**: `string` new fragment  
 Set fragment.
 
 ```js
@@ -317,7 +317,7 @@ assert.equal(firstChild, "[[A#%5D]]");
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
+**param**: `string` new link text  
 Set the displayed link text.
 
 ```js
@@ -340,7 +340,7 @@ assert.ok(firstChild.querySelector("converter"));
 <details>
 	<summary>Expand</summary>
 
-**param**: `string`  
+**param**: `string` new target page name  
 Set the target page name.
 
 ```js

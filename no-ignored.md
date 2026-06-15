@@ -21,6 +21,12 @@ Examples of **correct** code for `{ "no-ignored": 2 }`:
 </references>
 ```
 
+```wikitext
+<seo>
+|title=Foo
+</seo>
+```
+
 # Options
 
 ## Extension tag name
@@ -57,6 +63,58 @@ Examples of **correct** code for `{ "no-ignored": { "inputbox": 0 } }`:
 
 ```wikitext
 <inputbox>[[Foo]]</inputbox>
+```
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "seo": 2 } ] }`:
+
+```wikitext
+<seo>
+|title
+</seo>
+```
+
+Examples of **correct** code for `{ "no-ignored": { "seo": 0 } }`:
+
+```wikitext
+<seo>
+|title
+</seo>
+```
+
+Examples of **incorrect** code for `{ "no-ignored": [ 0, { "charinsert": 2 } ] }`:
+
+```wikitext
+<charinsert>
+a 
+ 
+ b
+</charinsert>
+```
+
+```wikitext
+<charinsert>a+b+c</charinsert>
+```
+
+```wikitext
+<charinsert>+a</charinsert>
+```
+
+Examples of **correct** code for `{ "no-ignored": { "charinsert": 0 } }`:
+
+```wikitext
+<charinsert>
+a 
+ 
+ b
+</charinsert>
+```
+
+```wikitext
+<charinsert>a+b+c</charinsert>
+```
+
+```wikitext
+<charinsert>+a</charinsert>
 ```
 
 ## arg

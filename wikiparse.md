@@ -64,7 +64,7 @@ WikiParser-Node 的版本号。
 <details>
 	<summary>展开</summary>
 
-**param**: `Record<string, string>`  
+**param**: `Record<string, string>` 语言信息  
 设置语言。默认语言为英文，其他预设的语言包含[简体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hans.json)和[繁体中文](https://github.com/bhsd-harry/wikiparser-node/blob/main/i18n/zh-hant.json)。
 
 ```javascript

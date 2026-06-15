@@ -598,7 +598,7 @@ assert.equal(root, "bca");
 <details>
 	<summary>Expand</summary>
 
-**param**: `AstNode`  
+**param**: `AstNode` Node to compare  
 **returns**: `number`  
 Compare the position of the current node with another node.
 

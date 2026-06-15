@@ -140,7 +140,7 @@ assert.strictEqual(root.clientWidth, undefined);
 <details>
 	<summary>Expand</summary>
 
-**type**: `Token[]`  
+**type**: [`Token[]`](./Token-%28EN%29)  
 All embedded [templates and modules](./TranscludeToken-%28EN%29), read-only.
 
 ```js
@@ -198,7 +198,7 @@ assert.ok(root.hidden);
 <details>
 	<summary>Expand</summary>
 
-**type**: `Token[]`  
+**type**: [`Token[]`](./Token-%28EN%29)  
 All [image nodes](./FileToken-%28EN%29), read-only.
 
 ```js
@@ -266,7 +266,7 @@ assert.equal(root, "[[a]]");
 <details>
 	<summary>Expand</summary>
 
-**type**: `Token[]`  
+**type**: [`Token[]`](./Token-%28EN%29)  
 All [internal links](./LinkToken-%28EN%29), [external links](./ExtLinkToken-%28EN%29), [free external links](./MagicLinkToken-%28EN%29) and [image links](./ImageParameterToken-%28EN%29), read-only.
 
 ```js
@@ -496,7 +496,7 @@ assert.strictEqual(firstChild.closest("root, link#B"), root);
 	<summary>✅ Expand</summary>
 
 **param**: `number` Character position  
-**returns**: `Token`  
+**returns**: [`Token`](./Token-%28EN%29)  
 Find the outermost node at the given position.
 
 ```js
@@ -521,7 +521,7 @@ assert.strictEqual(root.elementFromIndex(6), root);
 
 **param**: `number` Character column  
 **param**: `number` Character row  
-**returns**: `Token`  
+**returns**: [`Token`](./Token-%28EN%29)  
 Find the outermost node at the given position.
 
 ```js
@@ -545,7 +545,7 @@ assert.strictEqual(root.elementFromPoint(0, 1), root);
 	<summary>Expand</summary>
 
 **param**: `number` Character position  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token-%28EN%29)  
 Find all nodes at the given position.
 
 ```js
@@ -568,7 +568,7 @@ assert.deepStrictEqual(root.elementsFromIndex(8), []);
 
 **param**: `number` Character column  
 **param**: `number` Character row  
-**returns**: `Token[]`  
+**returns**: [`Token[]`](./Token-%28EN%29)  
 Find all nodes at the given position.
 
 ```js
