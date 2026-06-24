@@ -2157,7 +2157,7 @@ Number of wiki pages.`,
 				kind: "markdown",
 				value: `- **{{ subst:** *xyz* **}}**
 
-In the wikitext, the tag is substituted by the content (single-level evaluation only), see [Help:Templates](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Templates#Usage).`,
+In the wikitext, the tag is substituted by the content (single-level evaluation only), see [Help:Templates](https://www.mediawiki.org/wiki/Help:Templates#Usage).`,
 			},
 			range: {
 				start: {line: 0, character: 2},
@@ -2172,7 +2172,7 @@ In the wikitext, the tag is substituted by the content (single-level evaluation 
 				kind: "markdown",
 				value: `Used to include an equal sign.
 
-See [help](https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:ParserFunctions#Raw_equal_signs) for further explanation.`,
+See [help](https://www.mediawiki.org/wiki/Help:Extension:ParserFunctions#Raw_equal_signs) for further explanation.`,
 			},
 			range: {
 				start: {line: 0, character: 0},
