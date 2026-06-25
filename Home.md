@@ -1,7 +1,7 @@
 - [简介](#简介)
 - [使用者](#使用者)
 - [其他版本](#其他版本)
-	- [Mini](#mini)
+	- [WikiLint](#wikilint)
 	- [Browser-compatible](#browser-compatible)
 	- [WikiParser-Template](#wikiparser-template)
 - [安装方法](#安装方法)

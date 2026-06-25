@@ -1,7 +1,7 @@
 - [Introduction](#introduction)
 - [Used by](#used-by)
 - [Other Versions](#other-versions)
-	- [Mini](#mini)
+	- [WikiLint](#wikilint)
 	- [Browser-compatible](#browser-compatible)
 	- [WikiParser-Template](#wikiparser-template)
 - [Installation](#installation)
