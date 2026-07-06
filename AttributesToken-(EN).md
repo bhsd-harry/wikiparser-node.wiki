@@ -477,13 +477,11 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 27,
 		endIndex: 27,
-		suggestions: [
-			{
-				desc: "remove",
-				range: [14, 27],
-				text: "",
-			},
-		],
+		fix: {
+			desc: "remove",
+			range: [14, 27],
+			text: "",
+		},
 	},
 	{
 		rule: "no-duplicate",
@@ -495,11 +493,13 @@ assert.deepStrictEqual(attrs.lint(), [
 		endLine: 0,
 		endCol: 41,
 		endIndex: 41,
-		fix: {
-			desc: "remove",
-			range: [28, 41],
-			text: "",
-		},
+		suggestions: [
+			{
+				desc: "remove",
+				range: [28, 41],
+				text: "",
+			},
+		],
 	},
 ]);
 
