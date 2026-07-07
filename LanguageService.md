@@ -12,6 +12,7 @@
 	- [provideCompletionItems 🌐](#providecompletionitems)
 	- [provideFoldingRanges 🌐](#providefoldingranges)
 	- [provideLinks 🌐](#providelinks)
+	- [provideDocumentHighlights 🌐](#providedocumenthighlights)
 	- [provideReferences 🌐](#providereferences)
 	- [provideDefinition 🌐](#providedefinition)
 	- [resolveRenameLocation 🌐](#resolverenamelocation)
@@ -36,7 +37,7 @@
 
 LanguageService 对象由 [Parser.createLanguageService](./Parser#createlanguageservice) 方法创建，用于语言服务。
 
-以下所有属性和方法在 [Mini](./Home#mini) 版本中均可用。
+以下所有属性和方法在 [Mini](./Home#wikilint) 版本中均可用。
 
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
@@ -1129,6 +1130,248 @@ News:e
 	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
 	Parser.config.articlePath = "//mediawiki.org/wiki/$1";
 	assert.deepStrictEqual(await lsp.provideLinks(wikitext), results);
+})();
+```
+
+</details>
+
+## provideDocumentHighlights
+
+<details>
+	<summary>🌐 展开</summary>
+
+**param**: `string` 维基文本内容。  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<DocumentHighlight[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentHighlight)  
+找出文档中给定位置对应的高亮。
+
+```js
+// provideDocumentHighlights
+(async () => {
+	const lsp = Parser.createLanguageService();
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			`{{{ a }}}
+{{{a|}}}`,
+			{line: 0, character: 4},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 3},
+					end: {line: 0, character: 6},
+				},
+			},
+			{
+				range: {
+					start: {line: 1, character: 3},
+					end: {line: 1, character: 4},
+				},
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			`{{ b }}
+{{ : template : b |b=}}`,
+			{line: 0, character: 4},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 2},
+					end: {line: 0, character: 5},
+				},
+			},
+			{
+				range: {
+					start: {line: 1, character: 2},
+					end: {line: 1, character: 18},
+				},
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			`{{ PAGENAME }}
+{{PAGENAME:c}}`,
+			{line: 0, character: 4},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 2},
+					end: {line: 0, character: 12},
+				},
+			},
+			{
+				range: {
+					start: {line: 1, character: 2},
+					end: {line: 1, character: 10},
+				},
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			`[[ file : d | thumb ]]
+[[ :file:d ]]`,
+			{line: 0, character: 4},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 2},
+					end: {line: 0, character: 12},
+				},
+			},
+			{
+				range: {
+					start: {line: 1, character: 2},
+					end: {line: 1, character: 11},
+				},
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			`{{ e | e = }}
+{{Template:E|e=}}`,
+			{line: 0, character: 8},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 6},
+					end: {line: 0, character: 9},
+				},
+			},
+			{
+				range: {
+					start: {line: 1, character: 13},
+					end: {line: 1, character: 14},
+				},
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			`<ref group = f name = f > </ref>
+<ref group = " f " follow = ' f ' />`,
+			{line: 0, character: 3},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 1},
+					end: {line: 0, character: 4},
+				},
+			},
+			{
+				range: {
+					start: {line: 1, character: 1},
+					end: {line: 1, character: 4},
+				},
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			"<b ></b>",
+			{line: 0, character: 1},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 1},
+					end: {line: 0, character: 2},
+				},
+			},
+			{
+				range: {
+					start: {line: 0, character: 6},
+					end: {line: 0, character: 7},
+				},
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			`<ref group = f name = f > </ref>
+<ref group = " f " follow = ' f ' />
+<references group = f />`,
+			{line: 0, character: 6},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 5},
+					end: {line: 0, character: 10},
+				},
+			},
+			{
+				range: {
+					start: {line: 1, character: 5},
+					end: {line: 1, character: 10},
+				},
+			},
+			{
+				range: {
+					start: {line: 2, character: 12},
+					end: {line: 2, character: 17},
+				},
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			`<ref group = f name = f > </ref>
+<ref group = " f " follow = ' f ' />`,
+			{line: 0, character: 23},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 22},
+					end: {line: 0, character: 23},
+				},
+			},
+			{
+				range: {
+					start: {line: 1, character: 29},
+					end: {line: 1, character: 32},
+				},
+			},
+		].reverse(),
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(
+			`<ref group = f name = f > </ref>
+<ref group = " f " follow = ' f ' />
+<references group = f />`,
+			{line: 0, character: 14},
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 13},
+					end: {line: 0, character: 14},
+				},
+			},
+			{
+				range: {
+					start: {line: 1, character: 14},
+					end: {line: 1, character: 17},
+				},
+			},
+			{
+				range: {
+					start: {line: 2, character: 20},
+					end: {line: 2, character: 21},
+				},
+			},
+		].reverse(),
+	);
 })();
 ```
 

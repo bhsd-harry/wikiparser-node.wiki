@@ -8,6 +8,7 @@
 	- [provideCompletionItems](#providecompletionitems)
 	- [provideFoldingRanges](#providefoldingranges)
 	- [provideLinks](#providelinks)
+	- [provideDocumentHighlights](#providedocumenthighlights)
 	- [provideReferences](#providereferences)
 	- [provideDefinition](#providedefinition)
 	- [resolveRenameLocation](#resolverenamelocation)
@@ -285,6 +286,46 @@ y }} z
 				target: "https://datatracker.ietf.org/doc/html/rfc1",
 			},
 		],
+	);
+})();
+```
+
+</details>
+
+## provideDocumentHighlights
+
+<details>
+	<summary>展开</summary>
+
+**param**: `string` 维基文本内容。  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<DocumentHighlight[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentHighlight)  
+找出文档中给定位置对应的高亮。
+
+```js
+// provideDocumentHighlights (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService(),
+		wikitext = `
+{{{ a }}}
+{{{a|}}}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(wikitext, {line: 1, character: 4}),
+		[
+			{
+				range: {
+					start: {line: 1, character: 3},
+					end: {line: 1, character: 6},
+				},
+			},
+			{
+				range: {
+					start: {line: 2, character: 3},
+					end: {line: 2, character: 4},
+				},
+			},
+		].reverse(),
 	);
 })();
 ```

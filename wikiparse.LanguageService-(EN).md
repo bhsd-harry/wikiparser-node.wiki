@@ -8,6 +8,7 @@
 	- [provideCompletionItems](#providecompletionitems)
 	- [provideFoldingRanges](#providefoldingranges)
 	- [provideLinks](#providelinks)
+	- [provideDocumentHighlights](#providedocumenthighlights)
 	- [provideReferences](#providereferences)
 	- [provideDefinition](#providedefinition)
 	- [resolveRenameLocation](#resolverenamelocation)
@@ -285,6 +286,46 @@ Request the location of links in a document.
 				target: "https://datatracker.ietf.org/doc/html/rfc1",
 			},
 		],
+	);
+})();
+```
+
+</details>
+
+## provideDocumentHighlights
+
+<details>
+	<summary>Expand</summary>
+
+**param**: `string` The wikitext content.  
+**param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
+**returns**: [`Promise<DocumentHighlight[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentHighlight)  
+Resolve document highlights for a given text document position.
+
+```js
+// provideDocumentHighlights (browser)
+(async () => {
+	const lsp = new wikiparse.LanguageService(),
+		wikitext = `
+{{{ a }}}
+{{{a|}}}
+`;
+	assert.deepStrictEqual(
+		await lsp.provideDocumentHighlights(wikitext, {line: 1, character: 4}),
+		[
+			{
+				range: {
+					start: {line: 1, character: 3},
+					end: {line: 1, character: 6},
+				},
+			},
+			{
+				range: {
+					start: {line: 2, character: 3},
+					end: {line: 2, character: 4},
+				},
+			},
+		].reverse(),
 	);
 })();
 ```

@@ -40,7 +40,7 @@
 
 The main entry point of the program is an object called `Parser`. Typically, the first step in all operations is to generate a complete syntax tree via the [Parser.parse](#parse) method, then query and modify the syntax tree to output the Wikitext.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+✅ Available in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 ```cjs

@@ -12,7 +12,7 @@
 
 The parent class of [CommentToken](./CommentToken-%28EN%29), [DoubleUnderscoreToken](./DoubleUnderscoreToken-%28EN%29), [HrToken](./HrToken-%28EN%29), [ListBaseToken](./LinkBaseToken-%28EN%29), [NoincludeToken](./NoincludeToken-%28EN%29), [QuoteToken](./QuoteToken-%28EN%29) and the rest. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+✅ Available in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 
 # Properties
 

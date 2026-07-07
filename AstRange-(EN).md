@@ -69,7 +69,7 @@
 
 Modeled after the [Range](https://developer.mozilla.org/en-US/docs/Web/API/Range) class, the properties and methods are also very similar to the Range class. The main difference is that the start and end points of AstRange must be consecutive child nodes of the same node.
 
-All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+All of the following properties and methods are not available in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 # Properties
 

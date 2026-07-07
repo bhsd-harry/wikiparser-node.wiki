@@ -13,7 +13,7 @@
 
 转换。这个类混合了 [ConverterFlagsToken](./ConverterFlagsToken) 的属性和方法，且继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
+以下所有属性和方法在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 
 # Properties
 

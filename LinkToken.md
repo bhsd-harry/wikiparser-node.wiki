@@ -24,7 +24,7 @@
 
 内链，包括跨维基链接。这个类继承了 [LinkBaseToken](./LinkBaseToken) 类的全部属性和方法。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
@@ -41,7 +41,7 @@
 	<summary>✅ 展开</summary>
 
 **type**: `string`  
-链接显示文字。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+链接显示文字。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // innerText

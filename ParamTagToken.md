@@ -24,7 +24,7 @@
 
 逐行指定参数的扩展标签内容，用于 `<dynamicpagelist>` 或 `<inputbox>` 标签。这个类继承了 [MultiLineToken](./MultiLineToken) 类的全部属性和方法。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 

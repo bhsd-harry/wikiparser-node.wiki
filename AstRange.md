@@ -69,7 +69,7 @@
 
 仿照 [Range](https://developer.mozilla.org/en-US/docs/Web/API/Range) 类设计，属性和方法也和 Range 类非常相似。主要的区别在于 AstRange 的起点和终点间必须为同一节点的连续子节点。
 
-以下所有属性和方法在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
+以下所有属性和方法在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
 
 # Properties
 

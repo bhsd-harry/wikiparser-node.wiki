@@ -24,7 +24,7 @@
 
 Internal link, including interwiki link. This class inherits all the properties and methods of the [LinkBaseToken](./LinkBaseToken-%28EN%29) class.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+✅ Available in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 
 # Properties
 
@@ -41,7 +41,7 @@ Internal link, including interwiki link. This class inherits all the properties 
 	<summary>✅ Expand</summary>
 
 **type**: `string`  
-Displayed link text. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+Displayed link text. Read-only in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // innerText

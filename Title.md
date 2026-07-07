@@ -34,7 +34,7 @@
 
 Title 对象由 [Parser.normalizeTitle](./Parser#normalizetitle) 方法生成，代表一个页面的标题。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
 
@@ -66,7 +66,7 @@ assert.strictEqual(
 *加入的版本：1.1.0*
 
 **type**: `string | undefined`  
-小写的扩展名。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+小写的扩展名。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // extension
@@ -93,7 +93,7 @@ assert.equal(title, "A.json");
 	<summary>✅ 展开</summary>
 
 **type**: `string | undefined`  
-[URI 片段](https://en.wikipedia.org/wiki/URI_fragment)。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+[URI 片段](https://en.wikipedia.org/wiki/URI_fragment)。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // fragment
@@ -159,7 +159,7 @@ assert.strictEqual(title.main, "Birth month");
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
-[命名空间](https://www.mediawiki.org/wiki/Help:Namespaces)编号。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+[命名空间](https://www.mediawiki.org/wiki/Help:Namespaces)编号。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // ns

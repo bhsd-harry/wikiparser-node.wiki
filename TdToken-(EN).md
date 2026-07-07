@@ -24,7 +24,7 @@
 
 Table cell. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+✅ Available in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
 
 # Properties
@@ -35,7 +35,7 @@ Table cell. This class inherits all the properties and methods of the [Token](./
 	<summary>✅ Expand</summary>
 
 **type**: `'td' | 'th' | 'caption'`  
-Subtype of the cell. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+Subtype of the cell. Read-only in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // subtype
@@ -63,7 +63,7 @@ assert.equal(th, "\n|");
 	<summary>✅ Expand</summary>
 
 **type**: `number`  
-Row span of the cell. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+Row span of the cell. Read-only in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // rowspan
@@ -87,7 +87,7 @@ assert.equal(td, '\n|rowspan="2"|');
 	<summary>✅ Expand</summary>
 
 **type**: `number`  
-Column span of the cell. Read-only in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.
+Column span of the cell. Read-only in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.
 
 ```js
 // colspan

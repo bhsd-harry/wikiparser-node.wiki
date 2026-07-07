@@ -55,7 +55,7 @@
 
 AstElement 是[非纯文本节点](./Token)的父类，仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计，属性和方法也和 HTMLElement 类非常相似。这个类继承了 [AstNode](./AstNode) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
 🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 # Properties
@@ -245,7 +245,7 @@ assert.strictEqual(root.lastElementChild, firstChild);
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
-子节点总数。在 [Mini](./Home#mini) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+子节点总数。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
 
 ```js
 // length

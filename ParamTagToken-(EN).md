@@ -24,7 +24,7 @@
 
 Content of extension tags that specify parameters line by line, used for the `<dynamicpagelist>` or `<inputbox>` tag. This class inherits all the properties and methods of the [MultiLineToken](./MultiLineToken-%28EN%29) class.
 
-✅ Available in the [Mini](./Home-%28EN%29#mini) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+✅ Available in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 
 # Properties
 
