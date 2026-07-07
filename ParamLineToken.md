@@ -31,6 +31,8 @@
 <details>
 	<summary>展开</summary>
 
+*加入的版本：1.45.0*
+
 **type**: `string | undefined`  
 合理的参数名。如果无法获取合理的参数名，则返回 `undefined`。
 
@@ -86,6 +88,8 @@ assert.strictEqual(line.type, "param-line");
 <details>
 	<summary>展开</summary>
 
+*加入的版本：1.45.0*
+
 **type**: `string | undefined`  
 参数值。
 
@@ -126,6 +130,8 @@ assert.deepStrictEqual(line.cloneNode(), line);
 <details>
 	<summary>展开</summary>
 
+*加入的版本：1.45.0*
+
 **returns**: `string | undefined`  
 获取合理的参数名。如果无法获取合理的参数名，则返回 `undefined`。
 
@@ -143,6 +149,8 @@ assert.strictEqual(line.getKey(), "type");
 
 <details>
 	<summary>展开</summary>
+
+*加入的版本：1.45.0*
 
 **returns**: `string | undefined`  
 获取参数值。
@@ -310,6 +318,8 @@ assert.strictEqual(
 <details>
 	<summary>展开</summary>
 
+*加入的版本：1.45.0*
+
 **param**: `string` 参数名  
 设置参数名。
 
@@ -331,6 +341,8 @@ assert.equal(last, "preload= Foo ");
 
 <details>
 	<summary>展开</summary>
+
+*加入的版本：1.45.0*
 
 **param**: `string` 参数值  
 设置参数值。

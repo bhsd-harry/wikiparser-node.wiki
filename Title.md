@@ -391,7 +391,7 @@ assert.strictEqual(title.getUrl(), "/wiki/D#C");
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.38.2*
+*加入的版本：1.39.1*
 
 **returns**: `boolean`  
 检测标题是否是一个重定向。

@@ -391,7 +391,7 @@ assert.strictEqual(title.getUrl(), "/wiki/D#C");
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.38.2*
+*version added: 1.39.1*
 
 **returns**: `boolean`  
 Check if the title is a redirection.

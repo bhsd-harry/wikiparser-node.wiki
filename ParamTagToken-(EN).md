@@ -81,6 +81,8 @@ assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 <details>
 	<summary>✅ Expand</summary>
 
+*version added: 1.45.0*
+
 **returns**: [`[string, ParamLineToken[]][]`](./ParamLineToken-%28EN%29)  
 Get duplicate parameters.
 
@@ -103,6 +105,8 @@ assert.deepStrictEqual(
 
 <details>
 	<summary>✅ Expand</summary>
+
+*version added: 1.45.0*
 
 **returns**: `Set<string>`  
 Get all parameter keys.
@@ -132,6 +136,8 @@ assert.deepStrictEqual(lastChild.getKeys(), new Set(["type", "buttonlabel"]));
 <details>
 	<summary>✅ Expand</summary>
 
+*version added: 1.45.0*
+
 **param**: `string` parameter key  
 **returns**: [`ParamLineToken[]`](./ParamLineToken-%28EN%29)  
 Get specified parameters.
@@ -155,6 +161,8 @@ assert.deepStrictEqual(inputbox.getParams("type"), [firstChild, lastChild]);
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.45.0*
+
 **param**: `string` parameter key  
 **returns**: `string[]`  
 Get specified parameter values.
@@ -176,6 +184,8 @@ assert.deepStrictEqual(lastChild.getValues("type"), ["create", "search"]);
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.45.0*
+
 **returns**: `number`  
 Get the number of duplicate parameters.
 
@@ -195,6 +205,8 @@ assert.strictEqual(lastChild.hasDuplicatedParams(), 1);
 
 <details>
 	<summary>Expand</summary>
+
+*version added: 1.45.0*
 
 **param**: `string` parameter key  
 **returns**: `boolean`  
@@ -273,6 +285,8 @@ assert.deepStrictEqual(lastChild.lint(), [
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.45.0*
+
 **param**: `string` parameter key  
 **param**: `string` parameter value  
 Insert a new parameter.
@@ -294,6 +308,8 @@ assert.equal(lastChild, "category = A\ncount=5");
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.45.0*
+
 **param**: `string` parameter key  
 Remove specified parameter.
 
@@ -314,6 +330,8 @@ assert.equal(lastChild, "");
 
 <details>
 	<summary>Expand</summary>
+
+*version added: 1.45.0*
 
 **param**: `string` parameter key  
 **param**: `string` parameter value  

@@ -81,6 +81,8 @@ assert.deepStrictEqual(lastChild.cloneNode(), lastChild);
 <details>
 	<summary>✅ 展开</summary>
 
+*加入的版本：1.45.0*
+
 **returns**: [`[string, ParamLineToken[]][]`](./ParamLineToken)  
 获取重复参数。
 
@@ -103,6 +105,8 @@ assert.deepStrictEqual(
 
 <details>
 	<summary>✅ 展开</summary>
+
+*加入的版本：1.45.0*
 
 **returns**: `Set<string>`  
 获取所有参数键。
@@ -132,6 +136,8 @@ assert.deepStrictEqual(lastChild.getKeys(), new Set(["type", "buttonlabel"]));
 <details>
 	<summary>✅ 展开</summary>
 
+*加入的版本：1.45.0*
+
 **param**: `string` 参数键  
 **returns**: [`ParamLineToken[]`](./ParamLineToken)  
 获取指定参数。
@@ -155,6 +161,8 @@ assert.deepStrictEqual(inputbox.getParams("type"), [firstChild, lastChild]);
 <details>
 	<summary>展开</summary>
 
+*加入的版本：1.45.0*
+
 **param**: `string` 参数键  
 **returns**: `string[]`  
 获取参数值。
@@ -175,6 +183,8 @@ assert.deepStrictEqual(lastChild.getValues("type"), ["create", "search"]);
 
 <details>
 	<summary>展开</summary>
+
+*加入的版本：1.45.0*
 
 **returns**: `number`  
 重复参数计数。
@@ -273,6 +283,8 @@ assert.deepStrictEqual(lastChild.lint(), [
 <details>
 	<summary>展开</summary>
 
+*加入的版本：1.45.0*
+
 **param**: `string` 参数键  
 **param**: `string` 参数值  
 插入新参数。
@@ -294,6 +306,8 @@ assert.equal(lastChild, "category = A\ncount=5");
 <details>
 	<summary>展开</summary>
 
+*加入的版本：1.45.0*
+
 **param**: `string` 参数键  
 移除指定参数。
 
@@ -314,6 +328,8 @@ assert.equal(lastChild, "");
 
 <details>
 	<summary>展开</summary>
+
+*加入的版本：1.45.0*
 
 **param**: `string` 参数键  
 **param**: `string` 参数值  

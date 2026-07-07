@@ -297,6 +297,8 @@ y }} z
 <details>
 	<summary>展开</summary>
 
+*加入的版本：1.46.0*
+
 **param**: `string` 维基文本内容。  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
 **returns**: [`Promise<DocumentHighlight[] | undefined>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#documentHighlight)  

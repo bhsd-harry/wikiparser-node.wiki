@@ -31,6 +31,8 @@ One-line parameter inside `<dynamicpagelist>` or `<inputbox>`. This class inheri
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.45.0*
+
 **type**: `string | undefined`  
 Reasonable name of the parameter. If failed to get a reasonable name, return `undefined`.
 
@@ -86,6 +88,8 @@ assert.strictEqual(line.type, "param-line");
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.45.0*
+
 **type**: `string | undefined`  
 Parameter value.
 
@@ -126,6 +130,8 @@ assert.deepStrictEqual(line.cloneNode(), line);
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.45.0*
+
 **returns**: `string | undefined`  
 Get a reasonable name of the parameter. If failed to get a reasonable name, return `undefined`.
 
@@ -143,6 +149,8 @@ assert.strictEqual(line.getKey(), "type");
 
 <details>
 	<summary>Expand</summary>
+
+*version added: 1.45.0*
 
 **returns**: `string | undefined`  
 Get the parameter value.
@@ -310,6 +318,8 @@ assert.strictEqual(
 <details>
 	<summary>Expand</summary>
 
+*version added: 1.45.0*
+
 **param**: `string` Parameter name  
 Set the parameter name.
 
@@ -331,6 +341,8 @@ assert.equal(last, "preload= Foo ");
 
 <details>
 	<summary>Expand</summary>
+
+*version added: 1.45.0*
 
 **param**: `string` Parameter value  
 Set the parameter value.
