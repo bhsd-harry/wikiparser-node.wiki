@@ -128,7 +128,7 @@ List all color references found in the document.
 ```js
 // provideDocumentColors
 (async () => {
-	const {rgba} = await import("@bhsd/common");
+	const {rgba} = await import("@bhsd/common/color");
 	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
@@ -226,7 +226,7 @@ List all color references found in the document.
 ```js
 // provideDocumentColors (Node.js)
 (async () => {
-	const {rgba} = await import("@bhsd/common");
+	const {rgba} = await import("@bhsd/common/color");
 	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
