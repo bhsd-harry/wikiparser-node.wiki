@@ -177,6 +177,7 @@ assert.strictEqual(newline("a\nb"), "a&#10;b");
 ```js
 // removeCommentLine (main)
 var {removeCommentLine} = require("../util/string");
+/* eslint-disable unicorn/no-useless-template-literals */
 assert.strictEqual(
 	removeCommentLine(`a\n${"\0"}0c\x7F `),
 	"a\n ",
@@ -197,6 +198,7 @@ assert.strictEqual(
 	removeCommentLine(`a\n \n${"\0"}0c\x7F ${"\0"}1c\x7F\nb`, true),
 	"a\n \nb",
 );
+/* eslint-enable unicorn/no-useless-template-literals */
 ```
 
 ```js

@@ -19,6 +19,8 @@ assert.strictEqual(token.pattern, "test");
 var {syntax} = require("../mixin/syntax");
 var SyntaxBase, token;
 class S {
+	events;
+
 	seal() {
 		//
 	}

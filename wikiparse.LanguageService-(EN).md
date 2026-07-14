@@ -297,7 +297,7 @@ Request the location of links in a document.
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.46.0*
+*version added: 1.46.1*
 
 **param**: `string` The wikitext content.  
 **param**: [`Position`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#position)  
