@@ -491,14 +491,14 @@ assert.deepStrictEqual(
 			.map(({label, kind, textEdit}) => ({label, kind, textEdit})),
 		[
 			{
-				label: "__toc__",
+				label: "__TOC__",
 				kind: "Constant",
 				textEdit: {
 					range: {
 						start: {line: 0, character: 0},
 						end: {line: 0, character: 3},
 					},
-					newText: "__toc__",
+					newText: "__TOC__",
 				},
 			},
 		],
@@ -802,14 +802,14 @@ assert.deepStrictEqual(
 			?.filter(({label}) => /^__t/iu.test(label)),
 		[
 			{
-				label: "__toc__",
+				label: "__TOC__",
 				kind: "Constant",
 				textEdit: {
 					range: {
 						start: {line: 0, character: 0},
 						end: {line: 0, character: 3},
 					},
-					newText: "__toc__",
+					newText: "__TOC__",
 				},
 				documentation: {
 					kind: "markdown",
