@@ -39,10 +39,9 @@
 
 **param**: `string` 维基文本内容。  
 **returns**: [`Promise<ColorInformation[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorInformation)  
-列出文档中找到的所有颜色。仅支持十六进制和 rgb(a) 颜色。
+列出文档中找到的所有颜色。
 
-```js
-// provideDocumentColors (browser)
+```javascript
 (async () => {
 	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(

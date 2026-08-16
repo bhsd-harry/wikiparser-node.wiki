@@ -39,10 +39,9 @@ This class inherits all the properties and methods of the [LanguageService](./La
 
 **param**: `string` The wikitext content.  
 **returns**: [`Promise<ColorInformation[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorInformation)  
-List all color references found in the document. Only hex and rgb(a) colors are supported.
+List all color references found in the document.
 
-```js
-// provideDocumentColors (browser)
+```javascript
 (async () => {
 	const lsp = new wikiparse.LanguageService();
 	assert.deepStrictEqual(

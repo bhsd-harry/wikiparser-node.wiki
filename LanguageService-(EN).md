@@ -120,19 +120,17 @@ Destroy the instance.
 <details>
 	<summary>🌐 Expand</summary>
 
-**param**: `(s: string) => [number, number, number, number] | []` The function to parse the color string.  
 **param**: `string` The wikitext content.  
+**param**: `(s: string) => [number, number, number, number] | []` The function to parse the color string, optional.  
 **returns**: [`Promise<ColorInformation[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorInformation)  
 List all color references found in the document.
 
 ```js
-// provideDocumentColors
+// provideDocumentColors (Node.js)
 (async () => {
-	const {rgba} = await import("@bhsd/common/color");
 	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			'<p style="color: rgba(255, 0, 0, .7)">',
 		),
 		[
@@ -147,7 +145,6 @@ List all color references found in the document.
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			'<poem style="color: #00ff00ff"/>',
 		),
 		[
@@ -162,7 +159,6 @@ List all color references found in the document.
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{{#tag:font|color=#f000}}",
 		),
 		[
@@ -177,7 +173,6 @@ List all color references found in the document.
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{{color|rgb(0 0 255 / 50%)}}",
 		),
 		[
@@ -192,7 +187,6 @@ List all color references found in the document.
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{{color|1=hsla(0, 100%, 50%, 0.5)}}",
 		),
 		[
@@ -207,7 +201,6 @@ List all color references found in the document.
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{{{|hsl(0deg 100 50)}}}",
 		),
 		[
@@ -220,17 +213,22 @@ List all color references found in the document.
 			},
 		],
 	);
-})();
-```
-
-```js
-// provideDocumentColors (Node.js)
-(async () => {
-	const {rgba} = await import("@bhsd/common/color");
-	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
+			"{{{|hwb(120 0% 0%)}}}",
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 4},
+					end: {line: 0, character: 18},
+				},
+				color: {red: 0, green: 1, blue: 0, alpha: 1},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
 			'<p style="color:<!---->blue">',
 		),
 		[
@@ -245,7 +243,6 @@ List all color references found in the document.
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{|style=color:red",
 		),
 		[

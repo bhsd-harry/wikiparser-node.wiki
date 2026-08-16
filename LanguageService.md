@@ -120,19 +120,17 @@ LilyPond 路径。
 <details>
 	<summary>🌐 展开</summary>
 
-**param**: `(s: string) => [number, number, number, number] | []` 解析颜色字符串的函数。  
 **param**: `string` 维基文本内容。  
+**param**: `(s: string) => [number, number, number, number] | []` 解析颜色字符串的函数，可选。  
 **returns**: [`Promise<ColorInformation[]>`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#colorInformation)  
 列出文档中找到的所有颜色。
 
 ```js
-// provideDocumentColors
+// provideDocumentColors (Node.js)
 (async () => {
-	const {rgba} = await import("@bhsd/common/color");
 	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			'<p style="color: rgba(255, 0, 0, .7)">',
 		),
 		[
@@ -147,7 +145,6 @@ LilyPond 路径。
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			'<poem style="color: #00ff00ff"/>',
 		),
 		[
@@ -162,7 +159,6 @@ LilyPond 路径。
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{{#tag:font|color=#f000}}",
 		),
 		[
@@ -177,7 +173,6 @@ LilyPond 路径。
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{{color|rgb(0 0 255 / 50%)}}",
 		),
 		[
@@ -192,7 +187,6 @@ LilyPond 路径。
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{{color|1=hsla(0, 100%, 50%, 0.5)}}",
 		),
 		[
@@ -207,7 +201,6 @@ LilyPond 路径。
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{{{|hsl(0deg 100 50)}}}",
 		),
 		[
@@ -220,17 +213,22 @@ LilyPond 路径。
 			},
 		],
 	);
-})();
-```
-
-```js
-// provideDocumentColors (Node.js)
-(async () => {
-	const {rgba} = await import("@bhsd/common/color");
-	const lsp = Parser.createLanguageService();
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
+			"{{{|hwb(120 0% 0%)}}}",
+		),
+		[
+			{
+				range: {
+					start: {line: 0, character: 4},
+					end: {line: 0, character: 18},
+				},
+				color: {red: 0, green: 1, blue: 0, alpha: 1},
+			},
+		],
+	);
+	assert.deepStrictEqual(
+		await lsp.provideDocumentColors(
 			'<p style="color:<!---->blue">',
 		),
 		[
@@ -245,7 +243,6 @@ LilyPond 路径。
 	);
 	assert.deepStrictEqual(
 		await lsp.provideDocumentColors(
-			rgba,
 			"{|style=color:red",
 		),
 		[
