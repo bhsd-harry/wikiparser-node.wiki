@@ -74,13 +74,14 @@ The `class` attribute as a Set, read-only.
 // classList (main)
 var attrs = Parser.parse('{|class="a  b"\n|}').querySelector("table-attrs");
 assert.equal(attrs, 'class="a  b"');
-assert.deepStrictEqual(attrs.classList, new Set(["a", "b"]));
+assert.ok(attrs.classList instanceof Set);
+assert.deepStrictEqual(new Set(attrs.classList), new Set(["a", "b"]));
 attrs.classList.add("c");
 assert.equal(attrs, 'class="a b c"');
 attrs.classList.delete("a");
 assert.equal(attrs, 'class="b c"');
 attrs.classList.clear();
-assert.equal(attrs, 'class=""');
+assert.equal(attrs, "");
 ```
 
 </details>

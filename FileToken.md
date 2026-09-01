@@ -9,6 +9,8 @@
 	- [size](#size)
 	- [width](#width)
 	- [height](#height)
+	- [classList](#classlist)
+	- [className](#classname)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [getAllArgs ✅](#getallargs)
@@ -156,6 +158,55 @@ var {firstChild} = Parser.parse("[[file:a|1x1px]]");
 assert.strictEqual(firstChild.height, "1");
 firstChild.height = undefined;
 assert.equal(firstChild, "[[file:a|1px]]");
+```
+
+</details>
+
+## classList
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.47.0*
+
+**type**: `Set<string>`  
+以 Set 表示的 `class` 属性，只读。
+
+```js
+// classList (main)
+var {firstChild} = Parser.parse("[[file:a|class=a  b]]");
+assert.ok(firstChild.classList instanceof Set);
+assert.deepStrictEqual(new Set(firstChild.classList), new Set(["a", "b"]));
+firstChild.classList.add("c");
+assert.equal(firstChild, "[[file:a|class=a b c]]");
+firstChild.classList.delete("a");
+assert.equal(firstChild, "[[file:a|class=b c]]");
+firstChild.classList.clear();
+assert.equal(firstChild, "[[file:a]]");
+```
+
+</details>
+
+## className
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：1.47.0*
+
+**type**: `string`  
+以字符串表示的 `class` 属性。
+
+```js
+// className (main)
+var {firstChild} = Parser.parse("[[file:a|class= a ]]");
+assert.strictEqual(firstChild.className, "a");
+firstChild.className = "a  b";
+assert.equal(firstChild, "[[file:a|class=a  b]]");
+assert.strictEqual(firstChild.className, "a  b");
+firstChild.className = "";
+assert.equal(firstChild, "[[file:a]]");
+assert.strictEqual(firstChild.className, "");
 ```
 
 </details>

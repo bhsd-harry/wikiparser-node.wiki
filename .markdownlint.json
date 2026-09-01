@@ -1,5 +1,6 @@
 {
 	"extends": "@bhsd/code-standard/markdownlint",
+	"line-length": false,
 	"no-inline-html": {
 		"allowed_elements": [
 			"a",
