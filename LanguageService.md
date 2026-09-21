@@ -10,6 +10,7 @@
 	- [provideDocumentColors 🌐](#providedocumentcolors)
 	- [provideColorPresentations 🌐](#providecolorpresentations)
 	- [provideCompletionItems 🌐](#providecompletionitems)
+	- [resolveCompletionItem 🌐](#resolvecompletionitem)
 	- [provideFoldingRanges 🌐](#providefoldingranges)
 	- [provideLinks 🌐](#providelinks)
 	- [provideDocumentHighlights 🌐](#providedocumenthighlights)
@@ -795,56 +796,6 @@ assert.deepStrictEqual(
 		],
 	);
 	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems("__T", {line: 0, character: 3}))
-			?.filter(({label}) => /^__t/iu.test(label)),
-		[
-			{
-				label: "__TOC__",
-				kind: "Constant",
-				textEdit: {
-					range: {
-						start: {line: 0, character: 0},
-						end: {line: 0, character: 3},
-					},
-					newText: "__TOC__",
-				},
-				documentation: {
-					kind: "markdown",
-					value: `Places a table of contents at the word's current position (overriding \`__NOTOC__\`). If this is used multiple times, the table of contents will appear at the first word's position.`,
-				},
-			},
-		],
-	);
-	assert.deepStrictEqual(
-		(await lsp.provideCompletionItems(
-			"{{ #Ifexp",
-			{line: 0, character: 9},
-		))?.filter(({label}) => /^#ifexp/iu.test(label)),
-		[
-			{
-				label: "#ifexpr",
-				kind: "Function",
-				textEdit: {
-					range: {
-						start: {line: 0, character: 3},
-						end: {line: 0, character: 9},
-					},
-					newText: "#ifexpr",
-				},
-				documentation: {
-					kind: "markdown",
-					value: `This function evaluates a mathematical expression and returns one of two strings depending on the boolean value of the result.
-
-The \`expression\` input is evaluated exactly as for \`#expr\`, with the same operators being available. The output is then evaluated as a boolean expression.
-
-An empty input expression evaluates to \`false\`.
-
-An empty or wrong input expression (an error message is treated as an empty string; it is not equal to zero, so we get \`value if true\`).`,
-				},
-			},
-		],
-	);
-	assert.deepStrictEqual(
 		(await lsp.provideCompletionItems(
 			String.raw`<score>\rel</score>`,
 			{line: 0, character: 11},
@@ -894,6 +845,52 @@ An empty or wrong input expression (an error message is treated as an empty stri
 		],
 	);
 })();
+```
+
+</details>
+
+## resolveCompletionItem
+
+<details>
+	<summary>🌐 展开</summary>
+
+*加入的版本：1.48.0*
+
+**param**: [`CompletionItem`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem) 自动补全项。  
+**returns**: [`CompletionItem`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem)  
+为自动补全项提供额外信息。
+
+```js
+// resolveCompletionItem (Node.js)
+const lsp = Parser.createLanguageService();
+assert.deepStrictEqual(
+	lsp.resolveCompletionItem({label: "__TOC__", kind: "Constant"}),
+	{
+		label: "__TOC__",
+		kind: "Constant",
+		documentation: {
+			kind: "markdown",
+			value: `Places a table of contents at the word's current position (overriding \`__NOTOC__\`). If this is used multiple times, the table of contents will appear at the first word's position.`,
+		},
+	},
+);
+assert.deepStrictEqual(
+	lsp.resolveCompletionItem({label: "#ifexpr", kind: "Function"}),
+	{
+		label: "#ifexpr",
+		kind: "Function",
+		documentation: {
+			kind: "markdown",
+			value: `This function evaluates a mathematical expression and returns one of two strings depending on the boolean value of the result.
+
+The \`expression\` input is evaluated exactly as for \`#expr\`, with the same operators being available. The output is then evaluated as a boolean expression.
+
+An empty input expression evaluates to \`false\`.
+
+An empty or wrong input expression (an error message is treated as an empty string; it is not equal to zero, so we get \`value if true\`).`,
+		},
+	},
+);
 ```
 
 </details>

@@ -63,12 +63,13 @@ for (const dt of root.querySelectorAll<ListToken>("root > list")) {
 	const level = sections.findLast(
 		({childNodes}) => childNodes.includes(dt),
 	)?.querySelector<HeadingToken>("heading")?.level;
-	if (level) {
-		const title = nextSibling.text().trim(),
-			equals = "=".repeat(level + 1);
-		nextSibling.remove();
-		dt.replaceWith(`${equals} ${title} ${equals}`);
+	if (!level) {
+		continue;
 	}
+	const title = nextSibling.text().trim(),
+		equals = "=".repeat(level + 1);
+	nextSibling.remove();
+	dt.replaceWith(`${equals} ${title} ${equals}`);
 }
 assert.equal(
 	root,

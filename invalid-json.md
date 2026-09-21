@@ -1,4 +1,4 @@
-❌ By default, this rule reports invalid JSON in `<templatedata>` tags. This rule is superseded by the more advanced [vscode-json-languageservice](https://www.npmjs.com/package/vscode-json-languageservice) in [`LanguageService#provideDiagnostics`](./LanguageService-%28EN%29#provideDiagnostics).
+❌ By default, this rule reports invalid JSON in `<templatedata>`, `<mapframe>` and `<maplink>` tags. This rule is superseded by the more advanced [vscode-json-languageservice](https://www.npmjs.com/package/vscode-json-languageservice) in [`LanguageService#provideDiagnostics`](./LanguageService-%28EN%29#provideDiagnostics).
 
 # Examples
 

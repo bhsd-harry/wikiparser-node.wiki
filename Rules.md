@@ -24,6 +24,7 @@
 |[invalid-imagemap](./invalid-imagemap)|Invalid images or links in `<imagemap>` tags.|
 |[invalid-invoke](./invalid-invoke)|Invalid Scribunto module invocation.|
 |[invalid-isbn](./invalid-isbn)|Invalid ISBN.|
+|[invalid-json](./invalid-json)|Invalid JSON in `<templatedata>`, `<mapframe>` and `<maplink>` tags.|
 |[invalid-math](./invalid-math)|Invalid syntax in `<math>`, `<chem>` and `<ce>` tags. Require [texvcjs](https://www.npmjs.com/package/mathoid-texvcjs) in the Node.js environment.|
 |[invalid-ref](./invalid-ref)|Invalid `<ref>` tags.|
 |[invalid-url](./invalid-url)|Invalid external URLs.|
