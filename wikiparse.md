@@ -15,6 +15,7 @@
 	- [lineNumbers](#linenumbers)
 	- [highlight](#highlight)
 	- [edit](#edit)
+	- [parse](#parse)
 - [Constructors](#constructors)
 	- [Linter](#linter)
 	- [LanguageService](#languageservice)
@@ -272,6 +273,41 @@ wikiparse.highlight(document.getElementsByTagName('pre')[0], false, true);
 
 ```mjs
 wikiparse.edit(document.getElementsByTagName('textarea')[0]);
+```
+
+</details>
+
+## parse
+
+<details>
+	<summary>Expand</summary>
+
+需要加载 [Parse](./Browser#parse) 插件。
+
+**param**: `string` 维基文本  
+**param**: `boolean` 是否嵌入，默认为 `false`  
+**returns**: [`Promise<ExtendedAST>`](./types#extendedast)  
+生成可遍历的 AST。
+
+```js
+// parse (browser)
+(async () => {
+	const root = await wikiparse.parse("[[a]]{{b}}"),
+		{firstChild, lastChild, childNodes, length} = root;
+	assert.strictEqual(firstChild.parentNode, root);
+	assert.strictEqual(lastChild.parentNode, root);
+	assert.strictEqual(firstChild.nextSibling, lastChild);
+	assert.strictEqual(lastChild.previousSibling, firstChild);
+	assert.deepStrictEqual(childNodes, [firstChild, lastChild]);
+	assert.strictEqual(length, 2);
+	assert.strictEqual(firstChild.getRootNode(), root);
+	assert.ok(root.is("root"));
+	assert.ok(firstChild.is("link"));
+	assert.ok(lastChild.is("template"));
+	assert.strictEqual(firstChild.closest("root"), root);
+	assert.strictEqual(root.querySelector("link"), firstChild);
+	assert.deepStrictEqual(root.querySelectorAll("template"), [lastChild]);
+})();
 ```
 
 </details>

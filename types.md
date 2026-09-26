@@ -1,5 +1,6 @@
 - [Interfaces](#interfaces)
 	- [AST](#ast)
+	- [ExtendedAST 🌐](#extendedast)
 	- [Config ✅](#config)
 	- [Frame](#frame)
 	- [LintConfig ✅](#lintconfig)
@@ -11,6 +12,9 @@
 - [English](./types-%28EN%29)
 
 # Interfaces
+
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
 
 ## AST
 
@@ -29,10 +33,56 @@ JSON 格式的 AST。
 **type**: `string | undefined`  
 
 **property**: `childNodes` 子节点数组，文本节点无此属性  
-**type**: `AST[] | undefined`  
+**type**: `this[] | undefined`  
 
 **property**: `data` 文本节点内容  
 **type**: `string | undefined`  
+
+</details>
+
+## ExtendedAST
+
+<details>
+	<summary>🌐 展开</summary>
+
+可遍历的 AST。继承了 [AST](#ast) 的全部属性。
+
+**property**: `parentNode` 父节点  
+**type**: `this | undefined`  
+
+**property**: `nextSibling` 后一个兄弟节点  
+**type**: `this | undefined`  
+
+**property**: `previousSibling` 前一个兄弟节点  
+**type**: `this | undefined`  
+
+**property**: `firstChild` 第一个子节点  
+**type**: `this | undefined`  
+
+**property**: `lastChild` 最后一个子节点  
+**type**: `this | undefined`  
+
+**property**: `length` 子节点数或文本节点的文本长度  
+**type**: `number`  
+
+**method**: `getRootNode` 获取根节点  
+**returns**: `this`  
+
+**method**: `is` 判断节点类型  
+**param**: `string` 节点类型  
+**returns**: `boolean`  
+
+**method**: `closest` 搜索最近的符合选择器的祖先节点  
+**param**: `string` 选择器  
+**returns**: `this | undefined`  
+
+**method**: `querySelector` 搜索第一个的符合选择器的后代节点  
+**param**: `string` 选择器  
+**returns**: `this | undefined`  
+
+**method**: `querySelectorAll` 搜索全部符合选择器的后代节点  
+**param**: `string` 选择器  
+**returns**: `this[]`  
 
 </details>
 

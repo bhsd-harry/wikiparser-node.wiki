@@ -15,6 +15,7 @@
 	- [lineNumbers](#linenumbers)
 	- [highlight](#highlight)
 	- [edit](#edit)
+	- [parse](#parse)
 - [Constructors](#constructors)
 	- [Linter](#linter)
 	- [LanguageService](#languageservice)
@@ -272,6 +273,41 @@ Highlight text box.
 
 ```mjs
 wikiparse.edit(document.getElementsByTagName('textarea')[0]);
+```
+
+</details>
+
+## parse
+
+<details>
+	<summary>Expand</summary>
+
+Requires [Parse](./Browser-%28EN%29#parse) extension.
+
+**param**: `string` Wikitext  
+**param**: `boolean` Whether to be transcluded, default to `false`  
+**returns**: [`Promise<ExtendedAST>`](./types-%28EN%29#extendedast)  
+Produce a navigable abstract syntax tree.
+
+```js
+// parse (browser)
+(async () => {
+	const root = await wikiparse.parse("[[a]]{{b}}"),
+		{firstChild, lastChild, childNodes, length} = root;
+	assert.strictEqual(firstChild.parentNode, root);
+	assert.strictEqual(lastChild.parentNode, root);
+	assert.strictEqual(firstChild.nextSibling, lastChild);
+	assert.strictEqual(lastChild.previousSibling, firstChild);
+	assert.deepStrictEqual(childNodes, [firstChild, lastChild]);
+	assert.strictEqual(length, 2);
+	assert.strictEqual(firstChild.getRootNode(), root);
+	assert.ok(root.is("root"));
+	assert.ok(firstChild.is("link"));
+	assert.ok(lastChild.is("template"));
+	assert.strictEqual(firstChild.closest("root"), root);
+	assert.strictEqual(root.querySelector("link"), firstChild);
+	assert.deepStrictEqual(root.querySelectorAll("template"), [lastChild]);
+})();
 ```
 
 </details>

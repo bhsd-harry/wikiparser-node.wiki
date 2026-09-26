@@ -2,11 +2,12 @@
 - [Direct use](#direct-use)
 - [Extensions](#extensions)
 	- [Base](#base)
-	- [Highlight](#highlight)
-	- [Editor](#editor)
-	- [Lint](#lint)
 	- [CodeJar](#codejar)
+	- [Editor](#editor)
+	- [Highlight](#highlight)
+	- [Lint](#lint)
 	- [LSP](#lsp)
+	- [Parse](#parse)
 
 # Other Languages
 
@@ -52,13 +53,13 @@ or
 
 This script will add a global variable `wikiparse`, and its methods are documented [here](./wikiparse-%28EN%29).
 
-## Highlight
+## CodeJar
 
-This extension adds a [`highlight`](./wikiparse-%28EN%29#highlight) method to the global variable `wikiparse`, which can be used to highlight static code. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#highlighter). You can download the code through CDN:
+This extension adds an [`codejar`](./wikiparse-%28EN%29#codejar) property to the global variable `wikiparse`, which can be used to highlight text boxes. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#editor). You can download the code through CDN:
 
 ```html
 <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/wikiparser-node/extensions/ui.css">
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/highlight.min.js"></script>
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/codejar.min.js"></script>
 ```
 
 ## Editor
@@ -70,6 +71,15 @@ This extension adds an [`edit`](./wikiparse-%28EN%29#edit) method to the global 
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/editor.min.js"></script>
 ```
 
+## Highlight
+
+This extension adds a [`highlight`](./wikiparse-%28EN%29#highlight) method to the global variable `wikiparse`, which can be used to highlight static code. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#highlighter). You can download the code through CDN:
+
+```html
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/wikiparser-node/extensions/ui.css">
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/highlight.min.js"></script>
+```
+
 ## Lint
 
 This extension adds a [`Linter`](./wikiparse.Linter-%28EN%29) constructor to the global variable `wikiparse`, which can be used to report grammar errors. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#linter). You can download the code through CDN:
@@ -78,19 +88,18 @@ This extension adds a [`Linter`](./wikiparse.Linter-%28EN%29) constructor to the
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/lint.min.js"></script>
 ```
 
-## CodeJar
-
-This extension adds an [`codejar`](./wikiparse-%28EN%29#codejar) property to the global variable `wikiparse`, which can be used to highlight text boxes. You can test the effect [here](https://bhsd-harry.github.io/wikiparser-node/#editor). You can download the code through CDN:
-
-```html
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/wikiparser-node/extensions/ui.css">
-<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/codejar.min.js"></script>
-```
-
 ## LSP
 
 This extension adds a [`LanguageService`](./wikiparse.LanguageService-%28EN%29) constructor to the global variable `wikiparse`, which can be used as a language server. You can download the code through CDN:
 
 ```html
 <script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/lsp.min.js"></script>
+```
+
+## Parse
+
+This extension adds a [`parse`](./wikiparse-%28EN%29#parse) method to the global variable `wikiparse`, which can be used to parse wikitext into a navigable tree. You can download the code through CDN:
+
+```html
+<script src="//cdn.jsdelivr.net/combine/npm/wikiparser-node/extensions/dist/base.min.js,npm/wikiparser-node/extensions/dist/parse.min.js"></script>
 ```
