@@ -26,14 +26,12 @@ Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled a
 # Used by
 
 <div align="center">
-<a href="https://www.mediawiki.org/"><img src="https://www.mediawiki.org/static/images/icons/mediawikiwiki.svg" width="50" height="50" alt="MediaWiki"></a>
-<a href="https://helix-editor.com/"><img src="https://helix-editor.com/logo.svg" width="50" height="50" alt="Helix"></a>
-<a href="https://flow-control.dev/"><img src="https://github.com/neurocyte/flow-website/blob/master/assets/img/flow-control.png?raw=true" width="50" height="50" alt="Flow Control"></a>
-<a href="https://lsp.sublimetext.io/"><img src="https://raw.githubusercontent.com/sublimelsp/LSP/main/icons/lsp_logo.svg" width="50" height="50" alt="LSP for Sublime Text"></a>
-<a href="https://euporie.readthedocs.io/en/latest/"><img src="https://raw.githubusercontent.com/joouha/euporie/dev/docs/_static/favicon.svg" width="50" height="50" alt="euporie"></a>
-<a href="http://www.qbittorrent.org/"><img src="https://raw.githubusercontent.com/qbittorrent/qBittorrent/master/src/icons/qbittorrent-tray.svg" width="50" height="50" alt="qBittorrent"></a>
-<a href="https://github.com/misterclayt0n/the-editor/tree/legacy"><img src="https://raw.githubusercontent.com/misterclayt0n/the-editor/main/assets/the-editor-icon.svg" width="50" height="50" alt="the-editor"></a>
-<a href="https://mitos.computer/"><img src="https://raw.githubusercontent.com/mitos-editor/mitos/main/book/theme/favicon.svg" width="50" height="50" alt="Mitos"></a>
+<a href="https://helix-editor.com/"><img src="https://helix-editor.com/logo.svg" width="50" height="50" alt="Helix"></a><!-- https://github.com/helix-editor/helix 46.6k stars -->
+<a href="http://www.qbittorrent.org/"><img src="https://raw.githubusercontent.com/qbittorrent/qBittorrent/master/src/icons/qbittorrent-tray.svg" width="50" height="50" alt="qBittorrent"></a><!-- https://github.com/qbittorrent/qBittorrent 40.9k stars -->
+<a href="https://www.mediawiki.org/"><img src="https://www.mediawiki.org/static/images/icons/mediawikiwiki.svg" width="50" height="50" alt="MediaWiki"></a><!-- https://github.com/wikimedia/mediawiki 5.2k stars -->
+<a href="https://euporie.readthedocs.io/en/latest/"><img src="https://raw.githubusercontent.com/joouha/euporie/dev/docs/_static/favicon.svg" width="50" height="50" alt="euporie"></a><!-- https://github.com/joouha/euporie 2.7k stars -->
+<a href="https://flow-control.dev/"><img src="https://github.com/neurocyte/flow-website/blob/master/assets/img/flow-control.png?raw=true" width="50" height="50" alt="Flow Control"></a><!-- https://github.com/neurocyte/flow 2.5k stars -->
+<a href="https://lsp.sublimetext.io/"><img src="https://raw.githubusercontent.com/sublimelsp/LSP/main/icons/lsp_logo.svg" width="50" height="50" alt="LSP for Sublime Text"></a><!-- https://github.com/sublimelsp/LSP 1.8k stars -->
 </div>
 
 # Other Versions
