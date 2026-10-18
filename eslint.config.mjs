@@ -45,6 +45,7 @@ export default extend(
 				},
 			],
 			'unicorn/no-array-reverse': 0,
+			'unicorn/prefer-ternary': 0,
 		},
 	},
 	{

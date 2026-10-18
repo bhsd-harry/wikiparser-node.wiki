@@ -103,8 +103,7 @@ assert.strictEqual(Parser.normalizeTitle("#&nbsp;  %3C ").fragment, "_<");
 
 ```js
 // fragment (main)
-var title;
-title = Parser.normalizeTitle("a#%3C");
+var title = Parser.normalizeTitle("a#%3C");
 title.fragment = "a%20 b&nbsp;";
 assert.equal(title, "A#a_b");
 title.fragment = undefined;
