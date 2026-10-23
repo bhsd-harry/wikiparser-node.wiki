@@ -26,8 +26,8 @@
 
 模板或魔术字的参数。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
+🌐 在 [Browser](./Home#浏览器版本) 版本中可用。  
 
 # Properties
 
@@ -64,7 +64,7 @@ assert.strictEqual(named.name, "c");
 	<summary>✅ 展开</summary>
 
 **type**: `boolean`  
-是否是匿名参数。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+是否是匿名参数。在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // anon
@@ -91,7 +91,7 @@ assert.equal(anonymous, "1=b");
 	<summary>🌐 展开</summary>
 
 **type**: `boolean`  
-是否是重复参数。在 [Browser](./Home#browser-compatible) 版本中为只读属性。
+是否是重复参数。在 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // duplicated (print)

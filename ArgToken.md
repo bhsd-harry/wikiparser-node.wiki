@@ -23,8 +23,8 @@
 
 被 `{{{}}}` 包裹的模板参数。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
+🌐 在 [Browser](./Home#浏览器版本) 版本中可用。  
 
 # Properties
 
@@ -34,7 +34,7 @@
 	<summary>🌐 展开</summary>
 
 **type**: `string | false`  
-预设值。在 [Browser](./Home#browser-compatible) 版本中为只读属性。
+预设值。在 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // default (print)

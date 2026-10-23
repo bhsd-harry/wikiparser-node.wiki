@@ -58,7 +58,6 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 *version added: 1.10.0*
 
-**param**: `boolean` Whether to disable line breaks  
 **returns**: `string`  
 Convert to HTML.
 

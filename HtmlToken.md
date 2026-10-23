@@ -26,8 +26,8 @@
 
 HTML标签，未进行匹配。这个类混合了 [AttributesToken](./AttributesToken) 类的属性和方法，且继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
+🌐 在 [Browser](./Home#浏览器版本) 版本中可用。  
 
 # Properties
 
@@ -54,7 +54,7 @@ assert.strictEqual(firstChild.name, "b");
 	<summary>✅ 展开</summary>
 
 **type**: `boolean`  
-是否是闭合标签。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+是否是闭合标签。在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // closing
@@ -78,7 +78,7 @@ assert.equal(firstChild, "</b>");
 	<summary>✅ 展开</summary>
 
 **type**: `boolean`  
-是否自封闭。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+是否自封闭。在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // selfClosing

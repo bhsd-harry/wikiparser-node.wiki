@@ -23,6 +23,7 @@
 	- [isInterwiki](#isinterwiki)
 	- [lint ✅](#lint)
 	- [normalizeTitle ✅](#normalizetitle)
+	- [plainText](#plaintext)
 	- [safeReplaceWith](#safereplacewith)
 	- [section](#section)
 	- [sections](#sections)
@@ -187,12 +188,12 @@ assert.strictEqual(root.type, "plain");
 <details>
 	<summary>Expand</summary>
 
-*version added: 1.17.1*
+*version removed: 2.0.0*
 
 Build all `list-range` tokens.
 
 ```js
-// buildLists (main)
+// buildLists (print)
 var root = Parser.parse(";*#;a:b:c");
 root.buildLists();
 assert.deepStrictEqual(root.json(), {
@@ -673,6 +674,37 @@ assert.strictEqual(title.title, "Help:A/2");
 
 </details>
 
+## plainText
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.0.0*
+
+**param**: `boolean` Whether to disable line breaks  
+**returns**: `string`  
+Extract the plain text content of the node. This method only has basic support for whitespace and line breaks, and supports fewer extension tags than [`toHtml`](#tohtml).
+
+```js
+// plainText (main)
+var root = Parser.parse(`<div id="foo">
+[[Bar|baz]]
+</div>`);
+root.type = "plain";
+assert.strictEqual(
+	root.plainText(),
+	"\nbaz\n",
+);
+Parser.templates.set("Template:Dt", ";");
+root = Parser.parse("a{{dt}}b:c");
+assert.strictEqual(
+	root.plainText(),
+	"a\nb\nc",
+);
+```
+
+</details>
+
 ## safeReplaceWith
 
 <details>
@@ -781,7 +813,7 @@ assert.deepStrictEqual(
 
 *version added: 1.10.0*
 
-**param**: `boolean` Whether to disable line breaks  
+**param**: `{redirect?: boolean, toc?: boolean, cats?: boolean, indicators?: boolean}` Options to include/exclude certain elements  
 **returns**: `string`  
 Convert to HTML.
 
@@ -793,14 +825,20 @@ var root = Parser.parse(`a
 
 b
 
-[[category:1]] [[category:2]]
-[[category:3]]
+[[category:1]]
 
 c`);
-root.type = "plain";
 assert.strictEqual(
 	root.toHtml(),
-	"a\n\nb\n\nc",
+	"<p>a\n</p><p><br>\nb\n</p><p>c\n</p>\n"
+	+ `<div id="catlinks" class="catlinks"><div>`
+	+ `<a href="/wiki/Special%3ACategories" title="Special:Categories">Categories</a>: `
+	+ `<ul><li><a href="/wiki/Category%3A1" title="Category:1">1</a></li></ul>`
+	+ "</div></div>",
+);
+assert.strictEqual(
+	root.toHtml({cats: false}),
+	"<p>a\n</p><p><br>\nb\n</p><p>c\n</p>",
 );
 Parser.templates.set("Template:Dt", ";");
 root = Parser.parse("a\n\nb{{dt}}{{dt}}c:d");

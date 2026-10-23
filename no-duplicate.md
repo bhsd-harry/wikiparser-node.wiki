@@ -17,7 +17,21 @@ Examples of **correct** code for `{ "no-duplicate": 2 }`:
 
 ## Extension tag name
 
-This rule can be configured for specific extension tags (e.g., [`<dynamicpagelist>`](https://www.mediawiki.org/wiki/Extension:DynamicPageList), [`<inputbox>`](https://www.mediawiki.org/wiki/Extension:InputBox) and [`<seo>`](https://www.mediawiki.org/wiki/Extension:WikiSEO)) by providing an object with the tag name as the key and the severity as the value.
+This rule can be configured for specific extension tags (e.g., [`<indicator>`](https://www.mediawiki.org/wiki/Help:Page_status_indicators), [`<dynamicpagelist>`](https://www.mediawiki.org/wiki/Extension:DynamicPageList), [`<inputbox>`](https://www.mediawiki.org/wiki/Extension:InputBox) and [`<seo>`](https://www.mediawiki.org/wiki/Extension:WikiSEO)) by providing an object with the tag name as the key and the severity as the value.
+
+Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "indicator": 2 } ] }`:
+
+```wikitext
+<indicator name=x/>
+<indicator name=x/>
+```
+
+Examples of **correct** code for `{ "no-duplicate": { "indicator": 0 } }`:
+
+```wikitext
+<indicator name=x/>
+<indicator name=x/>
+```
 
 Examples of **incorrect** code for `{ "no-duplicate": [ 0, { "dynamicpagelist": 2 } ] }`:
 

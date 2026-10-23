@@ -998,13 +998,13 @@ Remove the current node.
 ```js
 // remove (main)
 var root = Parser.parse("x\n[[a|b]]\n\ny"),
-	{firstElementChild} = root,
-	{lastChild} = firstElementChild;
-assert.equal(firstElementChild, "[[a|b]]");
+	link = root.querySelector("link"),
+	{lastChild} = link;
+assert.equal(link, "[[a|b]]");
 assert.equal(lastChild, "b");
 lastChild.remove();
-assert.equal(firstElementChild, "[[a]]");
-firstElementChild.remove(true);
+assert.equal(link, "[[a]]");
+link.remove(true);
 assert.equal(root, "x\n\ny");
 ```
 

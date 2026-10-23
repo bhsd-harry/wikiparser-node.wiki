@@ -490,22 +490,6 @@ assert.equal(Parser.parse(wikitext, false, "template").lastChild, " [[b]] ");
 assert.equal(Parser.parse(wikitext, false, ["ext", "unknown"]).lastChild, " ");
 ```
 
-By default, the content of a list item will not be [grouped into a single `list-range` token](./Token-%28EN%29#buildlists). However, this behavior can be changed by setting the maximum stage of parsing to `Infinity` or `'list-range'`.
-
-```js
-// parse (main)
-var wikitext = "*a";
-assert.strictEqual(Parser.parse(wikitext).lastChild.type, "text");
-assert.strictEqual(
-	Parser.parse(wikitext, false, Infinity).lastChild.type,
-	"list-range",
-);
-assert.strictEqual(
-	Parser.parse(wikitext, false, "list-range").lastChild.type,
-	"list-range",
-);
-```
-
 </details>
 
 ## print

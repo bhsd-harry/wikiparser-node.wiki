@@ -27,8 +27,8 @@
 
 [CategoryToken](./CategoryToken)、[FileToken](./FileToken)、[LinkToken](./LinkToken) 和 [RedirectTargetToken](./RedirectTargetToken) 的父类。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
+🌐 在 [Browser](./Home#浏览器版本) 版本中可用。  
 
 # Properties
 
@@ -38,7 +38,7 @@
 	<summary>🌐 展开</summary>
 
 **type**: `string`  
-目标页面的片段（锚点）。在 [Browser](./Home#browser-compatible) 版本中为只读属性。
+目标页面的片段（锚点）。在 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // fragment (print)
@@ -88,7 +88,7 @@ assert.equal(firstChild, "[[enwp:A#b]]");
 	<summary>✅ 展开</summary>
 
 **type**: [`Title`](./Title)  
-完整链接。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+完整链接。在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // link

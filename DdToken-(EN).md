@@ -1,6 +1,6 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [indent 🌐](#indent)
+	- [indent ✅](#indent)
 
 # Other Languages
 
@@ -10,30 +10,30 @@
 
 `:` which is at the same line with `;`. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
-🌐 Available in the [Browser](./Home-%28EN%29#browser-compatible) version.  
+✅ Available in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
 
 # Properties
 
 ## indent
 
 <details>
-	<summary>🌐 Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `number`  
 Indentation. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```js
-// indent (print)
-var {lastChild} = Parser.parse(";;a::");
-assert.equal(lastChild, "::");
-assert.strictEqual(lastChild.indent, 2);
+// indent
+var dd = Parser.parse(";;a::").querySelector("dd");
+assert.equal(dd, "::");
+assert.strictEqual(dd.indent, 2);
 ```
 
 ```js
 // indent (main)
-var {lastChild} = Parser.parse(";;a::");
-lastChild.indent = 1;
-assert.equal(lastChild, ":");
+var dd = Parser.parse(";;a::").querySelector("dd");
+dd.indent = 1;
+assert.equal(dd, ":");
 ```
 
 </details>

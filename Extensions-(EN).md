@@ -40,7 +40,7 @@ The following table summarizes the support status of various extension tags.
 |`<gallery>`		|✓		|✓		|✓				|
 |`<hiero>`			|✓		|✕		|✕				|
 |`<imagemap>`		|✓		|✓		|✕				|
-|`<indicator>`		|✓		|		|✕				|
+|`<indicator>`		|✓		|✓		|✓				|
 |`<inputbox>`		|✓		|✓		|✕				|
 |`<langconvert>`	|✓		|		|✓				|
 |`<languages>`		|		|✓		|				|

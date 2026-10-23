@@ -58,7 +58,7 @@
 
 AstNode 是所有[纯文本节点](./AstText)和[其他节点](./AstElement)的父类，仿照 [Node](https://developer.mozilla.org/en-US/docs/Web/API/Node) 类设计，属性和方法也和 Node 类非常相似。
 
-✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
 
 # Properties
 
@@ -996,13 +996,13 @@ assert.strictEqual(root.posFromIndex(4), undefined);
 ```js
 // remove (main)
 var root = Parser.parse("x\n[[a|b]]\n\ny"),
-	{firstElementChild} = root,
-	{lastChild} = firstElementChild;
-assert.equal(firstElementChild, "[[a|b]]");
+	link = root.querySelector("link"),
+	{lastChild} = link;
+assert.equal(link, "[[a|b]]");
 assert.equal(lastChild, "b");
 lastChild.remove();
-assert.equal(firstElementChild, "[[a]]");
-firstElementChild.remove(true);
+assert.equal(link, "[[a]]");
+link.remove(true);
 assert.equal(root, "x\n\ny");
 ```
 

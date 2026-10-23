@@ -40,8 +40,8 @@
 
 程序的主入口是个名为 `Parser` 的对象。通常情况下，所有操作的第一步都是通过 [Parser.parse](#parse) 方法生成一个完整的语法树，然后再对语法树进行查询和修改，最后输出维基文本。
 
-✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
+🌐 在 [Browser](./Home#浏览器版本) 版本中可用。  
 
 ```cjs
 const Parser = require('wikiparser-node'); // CommonJS
@@ -485,22 +485,6 @@ wikitext = "{{a}} [[b]] ";
 assert.equal(Parser.parse(wikitext, false, "template").lastChild, " [[b]] ");
 // 存在未知阶段时会解析到最后一个阶段
 assert.equal(Parser.parse(wikitext, false, ["ext", "unknown"]).lastChild, " ");
-```
-
-默认情况下，列表项的内容不会被[整合为一个单一的 `list-range` 节点](./Token#buildlists)。但这一行为可以通过将解析阶段参数设置为 `Infinity` 或 `'list-range'` 来改变。
-
-```js
-// parse (main)
-var wikitext = "*a";
-assert.strictEqual(Parser.parse(wikitext).lastChild.type, "text");
-assert.strictEqual(
-	Parser.parse(wikitext, false, Infinity).lastChild.type,
-	"list-range",
-);
-assert.strictEqual(
-	Parser.parse(wikitext, false, "list-range").lastChild.type,
-	"list-range",
-);
 ```
 
 </details>

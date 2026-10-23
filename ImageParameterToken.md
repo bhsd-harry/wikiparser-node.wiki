@@ -27,7 +27,7 @@
 
 图片参数。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
 
 # Properties
 
@@ -54,7 +54,7 @@ assert.strictEqual(param.name, "caption");
 	<summary>✅ 展开</summary>
 
 **type**: `string | Title`  
-图片链接。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+图片链接。在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // link
@@ -82,7 +82,7 @@ assert.equal(param, "link=c");
 *加入的版本：1.29.0*
 
 **type**: `Title`  
-缩略图文件名。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+缩略图文件名。在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // thumb

@@ -24,8 +24,8 @@
 
 表格单元格。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
-🌐 在 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
+🌐 在 [Browser](./Home#浏览器版本) 版本中可用。  
 
 # Properties
 
@@ -35,7 +35,7 @@
 	<summary>✅ 展开</summary>
 
 **type**: `'td' | 'th' | 'caption'`  
-单元格类型。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+单元格类型。在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // subtype
@@ -63,7 +63,7 @@ assert.equal(th, "\n|");
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
-单元格的跨行数。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+单元格的跨行数。在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // rowspan
@@ -87,7 +87,7 @@ assert.equal(td, '\n|rowspan="2"|');
 	<summary>✅ 展开</summary>
 
 **type**: `number`  
-单元格的跨列数。在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中为只读属性。
+单元格的跨列数。在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
 // colspan

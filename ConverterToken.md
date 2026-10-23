@@ -13,7 +13,7 @@
 
 转换。这个类混合了 [ConverterFlagsToken](./ConverterFlagsToken) 的属性和方法，且继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
-以下所有属性和方法在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中均不可用。
+以下所有属性和方法在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中均不可用。
 
 # Properties
 
@@ -58,7 +58,6 @@ assert.deepStrictEqual(firstChild.cloneNode(), firstChild);
 
 *加入的版本：1.10.0*
 
-**param**: `boolean` 是否禁用换行  
 **returns**: `string`  
 转换为 HTML。
 

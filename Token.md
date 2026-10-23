@@ -23,6 +23,7 @@
 	- [isInterwiki](#isinterwiki)
 	- [lint ✅](#lint)
 	- [normalizeTitle ✅](#normalizetitle)
+	- [plainText](#plaintext)
 	- [safeReplaceWith](#safereplacewith)
 	- [section](#section)
 	- [sections](#sections)
@@ -39,7 +40,7 @@
 
 这是所有特定维基语法对应[节点](./Tokens)的父类。Token 类的父类 [AstElement](./AstElement) 是仿照 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) 类设计的。本页面仅介绍 Token 类新增的属性和方法。
 
-✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#browser-compatible) 版本中可用。  
+✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
 
 # Properties
 
@@ -187,12 +188,12 @@ assert.strictEqual(root.type, "plain");
 <details>
 	<summary>展开</summary>
 
-*加入的版本：1.17.1*
+*移除的版本：2.0.0*
 
 构建所有 `list-range` 节点。
 
 ```js
-// buildLists (main)
+// buildLists (print)
 var root = Parser.parse(";*#;a:b:c");
 root.buildLists();
 assert.deepStrictEqual(root.json(), {
@@ -673,6 +674,37 @@ assert.strictEqual(title.title, "Help:A/2");
 
 </details>
 
+## plainText
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：2.0.0*
+
+**param**: `boolean` 是否禁用换行  
+**returns**: `string`  
+提取节点的纯文本内容。此方法仅对空白符和换行符提供基本支持，且支持的扩展标签比 [`toHtml`](#tohtml) 少。
+
+```js
+// plainText (main)
+var root = Parser.parse(`<div id="foo">
+[[Bar|baz]]
+</div>`);
+root.type = "plain";
+assert.strictEqual(
+	root.plainText(),
+	"\nbaz\n",
+);
+Parser.templates.set("Template:Dt", ";");
+root = Parser.parse("a{{dt}}b:c");
+assert.strictEqual(
+	root.plainText(),
+	"a\nb\nc",
+);
+```
+
+</details>
+
 ## safeReplaceWith
 
 <details>
@@ -781,7 +813,7 @@ assert.deepStrictEqual(
 
 *加入的版本：1.10.0*
 
-**param**: `boolean` 是否禁用换行  
+**param**: `{redirect?: boolean, toc?: boolean, cats?: boolean, indicators?: boolean}` 控制是否包含特定元素的选项  
 **returns**: `string`  
 转换为 HTML。
 
@@ -793,14 +825,20 @@ var root = Parser.parse(`a
 
 b
 
-[[category:1]] [[category:2]]
-[[category:3]]
+[[category:1]]
 
 c`);
-root.type = "plain";
 assert.strictEqual(
 	root.toHtml(),
-	"a\n\nb\n\nc",
+	"<p>a\n</p><p><br>\nb\n</p><p>c\n</p>\n"
+	+ `<div id="catlinks" class="catlinks"><div>`
+	+ `<a href="/wiki/Special%3ACategories" title="Special:Categories">Categories</a>: `
+	+ `<ul><li><a href="/wiki/Category%3A1" title="Category:1">1</a></li></ul>`
+	+ "</div></div>",
+);
+assert.strictEqual(
+	root.toHtml({cats: false}),
+	"<p>a\n</p><p><br>\nb\n</p><p>c\n</p>",
 );
 Parser.templates.set("Template:Dt", ";");
 root = Parser.parse("a\n\nb{{dt}}{{dt}}c:d");

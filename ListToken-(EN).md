@@ -3,15 +3,15 @@
 
 - [Introduction](#introduction)
 - [Properties](#properties)
-	- [indent 🌐](#indent)
+	- [indent ✅](#indent)
 	- [dd](#dd)
-	- [dt](#dt)
+	- [dt ✅](#dt)
 	- [ul](#ul)
 	- [ol](#ol)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
-	- [getRange](#getrange)
+	- [getRange ✅](#getrange)
 
 </details>
 
@@ -31,7 +31,7 @@ List at the start of the line. This class inherits all the properties and method
 ## indent
 
 <details>
-	<summary>🌐 Expand</summary>
+	<summary>✅ Expand</summary>
 
 *version added: 1.16.5*
 
@@ -39,7 +39,7 @@ List at the start of the line. This class inherits all the properties and method
 Indentation. Read-only in the [Browser](./Home-%28EN%29#browser-compatible) version.
 
 ```js
-// indent (print)
+// indent
 var {firstChild} = Parser.parse("::a");
 assert.equal(firstChild, "::");
 assert.strictEqual(firstChild.indent, 2);
@@ -73,13 +73,13 @@ assert.ok(firstChild.dd);
 ## dt
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **type**: `boolean`  
 Whether it contains `;`, read-only.
 
 ```js
-// dt (main)
+// dt
 var {firstChild} = Parser.parse(";");
 assert.ok(firstChild.dt);
 ```
@@ -162,8 +162,8 @@ Save the syntax tree as JSON.
 
 ```js
 // json (print)
-var {lastChild} = Parser.parse("\n:");
-assert.deepStrictEqual(lastChild.json(), {
+var list = Parser.parse("\n:").querySelector("list");
+assert.deepStrictEqual(list.json(), {
 	range: [1, 2],
 	type: "list",
 	indent: 1,
@@ -181,13 +181,13 @@ assert.deepStrictEqual(lastChild.json(), {
 ## getRange
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 **returns**: [`Token`](./Token-%28EN%29)  
 Get the range of the list.
 
 ```js
-// getRange (main)
+// getRange
 var {firstChild} = Parser.parse(";a");
 assert.equal(firstChild.getRange(), "a");
 ({firstChild} = Parser.parse(";a:b"));

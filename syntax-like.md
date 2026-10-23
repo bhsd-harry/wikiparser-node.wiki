@@ -18,7 +18,7 @@ Foo
 ```wikitext
 Foo
 #redirect
-:[[Bar]]
+[[Bar]]
 ```
 
 # Options
@@ -98,8 +98,7 @@ Foo
 
 ```wikitext
 Foo
-#REDIRECT
- [[File:Bar]]
+#REDIRECT [[File:Bar.jpg]]
 ```
 
 Examples of **correct** code for `{ "syntax-like": { "redirect": 0 } }`:
@@ -111,6 +110,5 @@ Foo
 
 ```wikitext
 Foo
-#REDIRECT
- [[File:Bar]]
+#REDIRECT [[File:Bar.jpg]]
 ```

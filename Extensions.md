@@ -40,7 +40,7 @@ WikiParser-Node 将扩展标签的内容统一解析为 `ext-inner` 节点，但
 |`<gallery>`		|✓		|✓		|✓				|
 |`<hiero>`			|✓		|✕		|✕				|
 |`<imagemap>`		|✓		|✓		|✕				|
-|`<indicator>`		|✓		|		|✕				|
+|`<indicator>`		|✓		|✓		|✓				|
 |`<inputbox>`		|✓		|✓		|✕				|
 |`<langconvert>`	|✓		|		|✓				|
 |`<languages>`		|		|✓		|				|
