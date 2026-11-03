@@ -148,6 +148,12 @@ var title = Parser.normalizeTitle("template:birth_ date:mm");
 assert.strictEqual(title.main, "Birth date:mm");
 title.main = "birth_month";
 assert.strictEqual(title.main, "Birth month");
+
+Parser.config.capitalLinks = false; // Wiktionary
+title = Parser.normalizeTitle("template:birth_ date:mm");
+assert.strictEqual(title.main, "birth date:mm");
+title.main = "birth_month";
+assert.strictEqual(title.main, "birth month");
 ```
 
 </details>

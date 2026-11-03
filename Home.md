@@ -38,7 +38,7 @@ WikiParser-Node 是一款由 [Bhsd](https://github.com/bhsd-harry) 开发的基�
 
 ## [WikiLint](https://www.npmjs.com/package/wikilint)
 
-这个轻量版本提供了 [CLI](https://en.wikipedia.org/wiki/Command-line_interface)，但仅保留了解析和语法错误分析功能。虽然牺牲了语法树的修改能力，但换来了 2.4 倍的执行速度提升。可以在 CI 流水线中集成 WikiLint 以自动检查维基内容（例如 [qBittorrent](https://github.com/qbittorrent/wiki/blob/master/.pre-commit-config.yaml)）。
+这个轻量版本提供了 [CLI](https://en.wikipedia.org/wiki/Command-line_interface)，但仅保留了解析和语法错误分析功能。虽然牺牲了语法树修改和 HTML 渲染的能力，但换来了 2.4 倍的执行速度提升。可以在 CI 流水线中集成 WikiLint 以自动检查维基内容（例如 [qBittorrent](https://github.com/qbittorrent/wiki/blob/master/.pre-commit-config.yaml)）。
 
 这个版本为 [Wikitext 语言服务器协议](https://www.npmjs.com/package/wikitext-lsp)提供支持，可为 [VS Code](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser)、[Sublime Text](https://lsp.sublimetext.io/language_servers/#mediawiki) 和 [Helix](https://github.com/helix-editor/helix/wiki/Language-Server-Configurations#wikitext) 等编辑器提供多种语言服务。
 
@@ -53,6 +53,8 @@ WikiParser-Node 是一款由 [Bhsd](https://github.com/bhsd-harry) 开发的基�
 ## [浏览器版本](./Browser)
 
 兼容浏览器的版本，可用于代码高亮或是搭配 [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) 和 [Monaco](https://www.npmjs.com/package/monaco-wiki) 等编辑器作为[语言服务器协议（LSP）](https://microsoft.github.io/language-server-protocol/)插件（[使用实例展示](https://bhsd-harry.github.io/wikiparser-node)）。自 MediaWiki 1.45 版本起已集成到 MediaWiki 官方 [CodeMirror 扩展](https://www.mediawiki.org/wiki/Extension:CodeMirror)中。
+
+为了确保在浏览器环境中获得最大的响应速度，解析器经过了速度和内存使用的优化，同时有意排除了语法树修改和 HTML 渲染功能，以防止阻塞主线程。
 
 # 安装方法
 
@@ -77,7 +79,7 @@ npm i wikilint
 | 库 | 功能 |
 | :-: | --- |
 | `mathoid-texvcjs` | 诊断和渲染 `<math>` 和 `<chem>` 扩展标签 |
-| `stylelint` | 诊断 `style` 属性 |
+| `stylelint-config-recommended` | 诊断 `style` 属性 |
 | `vscode-css-languageservice` | `style` 属性的 CSS 语言服务 |
 | `vscode-html-languageservice` | HTML 标签的语言服务 |
 | `vscode-json-languageservice` | `<templatedata>`、`<mapframe>` 和 `<maplink>` 标签的 JSON 语言服务 |
@@ -87,7 +89,7 @@ npm i wikilint
 
 ```sh
 # 完整的语言服务特性（用于 `Parser.createLanguageService()`）
-npm i mathoid-texvcjs stylelint vscode-css-languageservice vscode-html-languageservice vscode-json-languageservice
+npm i mathoid-texvcjs stylelint-config-recommended vscode-css-languageservice vscode-html-languageservice vscode-json-languageservice
 
 # 完整的 HTML 渲染特性（用于 `Parser.toHtml()`）
 npm i ajv ajv-errors katex mathoid-texvcjs prismjs prism-wiki

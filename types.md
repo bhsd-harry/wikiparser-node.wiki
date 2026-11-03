@@ -135,6 +135,9 @@ JSON 格式的 AST。
 **property**: `articlePath` [`$wgArticlePath`](https://www.mediawiki.org/wiki/Manual:$wgArticlePath)，可选  
 **type**: `string`  
 
+**property**: `capitalLinks` [`$wgCapitalLinks`](https://www.mediawiki.org/wiki/Manual:$wgCapitalLinks)，可选  
+**type**: `boolean`  
+
 **property**: `server` [`$wgServer`](https://www.mediawiki.org/wiki/Manual:$wgServer)，可选  
 **type**: `string`  
 

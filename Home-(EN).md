@@ -38,7 +38,7 @@ Each node of the AST corresponds to a class [Token](./Tokens-%28EN%29) modeled a
 
 ## [WikiLint](https://www.npmjs.com/package/wikilint)
 
-This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing and linting functionality. At the cost of losing AST modification capabilities, it executes 2.4x faster. Projects can use WikiLint in their CI pipelines to automatically lint wiki content (for example, [qBittorrent](https://github.com/qbittorrent/wiki/blob/master/.pre-commit-config.yaml)).
+This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface), but only retains the parsing and linting functionality. At the cost of losing AST modification and HTML rendering capabilities, it executes 2.4x faster. Projects can use WikiLint in their CI pipelines to automatically lint wiki content (e.g., [qBittorrent](https://github.com/qbittorrent/wiki/blob/master/.pre-commit-config.yaml)).
 
 It powers the [Wikitext LSP](https://www.npmjs.com/package/wikitext-lsp), which provides multiple language services for editors such as [VS Code](https://marketplace.visualstudio.com/items?itemName=Bhsd.vscode-extension-wikiparser), [Sublime Text](https://lsp.sublimetext.io/language_servers/#mediawiki), and [Helix](https://github.com/helix-editor/helix/wiki/Language-Server-Configurations#wikitext).
 
@@ -53,6 +53,8 @@ A lightweight version that only supports parsing and manipulation of templates. 
 ## [Browser-compatible](./Browser-%28EN%29)
 
 A browser-compatible version, which can be used for code highlighting or as a [LSP](https://microsoft.github.io/language-server-protocol/) plugin in conjunction with editors such as [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) and [Monaco](https://www.npmjs.com/package/monaco-wiki) ([Usage example](https://bhsd-harry.github.io/wikiparser-node)). It has been integrated into the MediaWiki official [CodeMirror extension](https://www.mediawiki.org/wiki/Extension:CodeMirror) since MediaWiki Release 1.45.
+
+To ensure maximum responsiveness within browser environments, the parser is optimized for speed and memory usage while AST manipulation and HTML rendering are intentionally excluded to prevent main-thread blocking.
 
 # Installation
 
@@ -77,7 +79,7 @@ You can install any of the following optional packages to enable advanced featur
 | Package | Purpose |
 | :-: | --- |
 | `mathoid-texvcjs` | Diagnostics and HTML conversion support for `<math>` and `<chem>` extension tags |
-| `stylelint` | Diagnostics for `style` attributes |
+| `stylelint-config-recommended` | Diagnostics for `style` attributes |
 | `vscode-css-languageservice` | CSS language support for `style` attributes |
 | `vscode-html-languageservice` | Language support for HTML tags |
 | `vscode-json-languageservice` | JSON language support for `<templatedata>`, `<mapframe>` and `<maplink>` tags |
@@ -87,7 +89,7 @@ You can install any of the following optional packages to enable advanced featur
 
 ```sh
 # Full LanguageService features for `Parser.createLanguageService()`
-npm i mathoid-texvcjs stylelint vscode-css-languageservice vscode-html-languageservice vscode-json-languageservice
+npm i mathoid-texvcjs stylelint-config-recommended vscode-css-languageservice vscode-html-languageservice vscode-json-languageservice
 
 # Full HTML conversion support for `Parser.toHtml()`
 npm i ajv ajv-errors katex mathoid-texvcjs prismjs prism-wiki
