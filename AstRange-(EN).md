@@ -23,6 +23,7 @@
 	- [offsetHeight](#offsetheight)
 	- [offsetWidth](#offsetwidth)
 - [Methods](#methods)
+	- [destroy](#destroy)
 	- [setStart](#setstart)
 	- [setEnd](#setend)
 	- [setStartAfter](#setstartafter)
@@ -492,6 +493,17 @@ assert.strictEqual(range.offsetWidth, 1);
 </details>
 
 # Methods
+
+## destroy
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.2.0*
+
+Destroy the instance.
+
+</details>
 
 ## setStart
 

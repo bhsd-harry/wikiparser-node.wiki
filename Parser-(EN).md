@@ -25,6 +25,7 @@
 	- [lint ✅](#lint)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
+	- [plainText](#plaintext)
 	- [print 🌐](#print)
 	- [setFunctionHook](#setfunctionhook)
 	- [setHook](#sethook)
@@ -488,6 +489,30 @@ wikitext = "{{a}} [[b]] ";
 assert.equal(Parser.parse(wikitext, false, "template").lastChild, " [[b]] ");
 // When there is an unknown stage, the text will be parsed to the last stage
 assert.equal(Parser.parse(wikitext, false, ["ext", "unknown"]).lastChild, " ");
+```
+
+</details>
+
+## plainText
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.2.0*
+
+**param**: `string` Wikitext  
+**param**: `string` Page title, optional  
+**param**: `boolean` Whether to be transcluded  
+**returns**: `string`  
+Extract plain text.
+
+```js
+// plainText (main)
+Parser.templates.set("Template:Dt", ";");
+assert.strictEqual(
+	Parser.plainText("{{dt}}{{dt}}a:b"),
+	"\n\na\nb",
+);
 ```
 
 </details>

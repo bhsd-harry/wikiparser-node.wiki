@@ -25,6 +25,7 @@
 	- [lint ✅](#lint)
 	- [normalizeTitle ✅](#normalizetitle)
 	- [parse ✅](#parse)
+	- [plainText](#plaintext)
 	- [print 🌐](#print)
 	- [setFunctionHook](#setfunctionhook)
 	- [setHook](#sethook)
@@ -485,6 +486,30 @@ wikitext = "{{a}} [[b]] ";
 assert.equal(Parser.parse(wikitext, false, "template").lastChild, " [[b]] ");
 // 存在未知阶段时会解析到最后一个阶段
 assert.equal(Parser.parse(wikitext, false, ["ext", "unknown"]).lastChild, " ");
+```
+
+</details>
+
+## plainText
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：2.2.0*
+
+**param**: `string` 维基文本  
+**param**: `string` 页面标题，可选  
+**param**: `boolean` 是否嵌入  
+**returns**: `string`  
+提取纯文本。
+
+```js
+// plainText (main)
+Parser.templates.set("Template:Dt", ";");
+assert.strictEqual(
+	Parser.plainText("{{dt}}{{dt}}a:b"),
+	"\n\na\nb",
+);
 ```
 
 </details>

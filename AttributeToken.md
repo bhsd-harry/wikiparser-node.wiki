@@ -510,7 +510,7 @@ assert.deepStrictEqual(attr.lint(), [
 		code: "vendorPrefix",
 		severity: "warning",
 		message:
-		"Also define the standard property 'border-radius' for compatibility",
+			`Also define the standard property 'border-radius' for compatibility`,
 		startLine: 0,
 		startCol: 11,
 		startIndex: 11,
