@@ -18,7 +18,7 @@
 - [Methods](#methods)
 	- [callParserFunction](#callparserfunction)
 	- [createLanguageService ✅](#createlanguageservice)
-	- [fetchConfig](#fetchconfig)
+	- [fetchConfig ✅](#fetchconfig)
 	- [getConfig ✅](#getconfig)
 	- [getWMFSite](#getwmfsite)
 	- [isInterwiki](#isinterwiki)
@@ -346,7 +346,7 @@ Create a language service task. Note that calling this method will automatically
 ## fetchConfig
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 *version added: 1.18.4*
 

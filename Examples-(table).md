@@ -7,7 +7,7 @@
 <details>
 	<summary>展开</summary>
 
-你可以让页面中的表格支持排序。此示例演示了 [TableToken](./TableToken) 的用法。
+您可以让页面中的表格支持排序。此示例演示了 [TableToken](./TableToken) 的用法。
 
 ```ts
 // Making a table sortable (main)
@@ -44,7 +44,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-你可以在页面中的表格添加一行。此示例演示了 [TableToken](./TableToken) 和 [`TdToken.innerText`](./TdToken#innerText) 的用法。
+您可以在页面中的表格添加一行。此示例演示了 [TableToken](./TableToken) 和 [`TdToken.innerText`](./TdToken#innerText) 的用法。
 
 ```ts
 // Adding a row to a table (main)

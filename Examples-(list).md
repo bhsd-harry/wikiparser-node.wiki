@@ -7,7 +7,7 @@
 <details>
 	<summary>展开</summary>
 
-你可以在页面中增加定义列表的缩进。此示例演示了 [ListToken](./ListToken) 的用法。
+您可以在页面中增加定义列表的缩进。此示例演示了 [ListToken](./ListToken) 的用法。
 
 ```ts
 // Increasing indentation of list items (main)
@@ -35,7 +35,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-你可以在页面中将定义项转换为章节标题。此示例演示了 [`Token#buildLists`](./Token#buildlists) 和 [ListToken](./ListToken) 的用法。
+您可以在页面中将定义项转换为章节标题。此示例演示了 [`Token#buildLists`](./Token#buildlists) 和 [ListToken](./ListToken) 的用法。
 
 ```ts
 // Converting definition terms to section headers (main)

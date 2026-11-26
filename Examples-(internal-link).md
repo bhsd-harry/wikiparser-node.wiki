@@ -7,7 +7,7 @@
 <details>
 	<summary>展开</summary>
 
-你可以在页面中设置分类的排序关键字。此示例演示了 [CategoryToken](./CategoryToken) 的用法。
+您可以在页面中设置分类的排序关键字。此示例演示了 [CategoryToken](./CategoryToken) 的用法。
 
 ```ts
 // Setting the sort key of a category (main)
@@ -36,7 +36,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-你可以在页面中移除图片空白的 alt 属性，以提升无障碍性。此示例演示了 [ImageParameterToken](./ImageParameterToken) 的用法。
+您可以在页面中移除图片空白的 alt 属性，以提升无障碍性。此示例演示了 [ImageParameterToken](./ImageParameterToken) 的用法。
 
 ```ts
 // Removing blank alt attributes from images (main)

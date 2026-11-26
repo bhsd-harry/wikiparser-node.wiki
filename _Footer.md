@@ -9,6 +9,10 @@
 
 轻量级的维基模板解析器
 
+[**WikiParser-HTML**](https://www.npmjs.com/package/wikiparser-html)
+
+浏览器环境下的维基文本渲染
+
 [**Wikitext-LSP**](https://www.npmjs.com/package/wikitext-lsp)
 
 维基文本语言服务器协议实现
@@ -26,6 +30,10 @@ A command-line tool that performs linting on Wikitext in bulk
 [**WikiParser-Template**](https://www.npmjs.com/package/wikiparser-template)
 
 A lightweight Wikitext template parser
+
+[**WikiParser-HTML**](https://www.npmjs.com/package/wikiparser-html)
+
+Wikitext rendering in the browser environment
 
 [**Wikitext-LSP**](https://www.npmjs.com/package/wikitext-lsp)
 

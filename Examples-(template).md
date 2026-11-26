@@ -7,7 +7,7 @@
 <details>
 	<summary>展开</summary>
 
-假设有一个模板 `Template:Foo`，其中匿名参数 `1` 已弃用，推荐使用命名参数 `bar`，你可以在页面中将已弃用的参数替换为新参数。此示例演示了 [TranscludeToken](./TranscludeToken) 的用法。
+假设有一个模板 `Template:Foo`，其中匿名参数 `1` 已弃用，推荐使用命名参数 `bar`，您可以在页面中将已弃用的参数替换为新参数。此示例演示了 [TranscludeToken](./TranscludeToken) 的用法。
 
 ```ts
 // Replacing deprecated template parameters (main)
@@ -35,7 +35,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-假设有一个模板 `Template:Foo` 已弃用，推荐使用参数相同的新模板 `Template:Bar`，你可以在页面中将已弃用的模板替换为新模板。此示例演示了 [TranscludeToken](./TranscludeToken) 的用法。
+假设有一个模板 `Template:Foo` 已弃用，推荐使用参数相同的新模板 `Template:Bar`，您可以在页面中将已弃用的模板替换为新模板。此示例演示了 [TranscludeToken](./TranscludeToken) 的用法。
 
 ```ts
 // Replacing deprecated templates (main)
@@ -60,7 +60,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-如果模板不太复杂，你可以在页面中将模板直接替换为其展开后的内容。此示例演示了 [`Token#expand`](./Token#expand) 的用法。
+如果模板不太复杂，您可以在页面中将模板直接替换为其展开后的内容。此示例演示了 [`Token#expand`](./Token#expand) 的用法。
 
 ```ts
 // Substituting templates (main)

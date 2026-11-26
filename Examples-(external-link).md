@@ -7,7 +7,7 @@
 <details>
 	<summary>展开</summary>
 
-你可以将页面中已知域名的 `http://` 链接替换为 `https://` 链接。此示例演示了 [MagicLinkToken](./MagicLinkToken) 的用法。
+您可以将页面中已知域名的 `http://` 链接替换为 `https://` 链接。此示例演示了 [MagicLinkToken](./MagicLinkToken) 的用法。
 
 ```ts
 // Replacing non-secure URLs with secure ones (main)
@@ -44,7 +44,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-你可以将页面中的裸链接替换为引用模板。此示例演示了 [MagicLinkToken](./MagicLinkToken) 和 [ExtLinkToken](./ExtLinkToken) 的用法。
+您可以将页面中的裸链接替换为引用模板。此示例演示了 [MagicLinkToken](./MagicLinkToken) 和 [ExtLinkToken](./ExtLinkToken) 的用法。
 
 ```ts
 // Replacing bare URLs with citation templates (main)
@@ -79,7 +79,7 @@ assert.equal(
 <details>
 	<summary>展开</summary>
 
-你可以将已弃用的 ISBN 魔术链接替换为模板。此示例演示了 [MagicLinkToken](./MagicLinkToken) 的用法。
+您可以将已弃用的 ISBN 魔术链接替换为模板。此示例演示了 [MagicLinkToken](./MagicLinkToken) 的用法。
 
 ```ts
 // Replacing ISBN magic links with templates (main)

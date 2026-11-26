@@ -18,7 +18,7 @@
 - [Methods](#methods)
 	- [callParserFunction](#callparserfunction)
 	- [createLanguageService ✅](#createlanguageservice)
-	- [fetchConfig](#fetchconfig)
+	- [fetchConfig ✅](#fetchconfig)
 	- [getConfig ✅](#getconfig)
 	- [getWMFSite](#getwmfsite)
 	- [isInterwiki](#isinterwiki)
@@ -343,7 +343,7 @@ assert.strictEqual(Parser.callParserFunction("invoke"), "LuaModule");
 ## fetchConfig
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 *加入的版本：1.18.4*
 

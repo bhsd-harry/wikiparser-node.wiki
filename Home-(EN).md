@@ -4,6 +4,7 @@
 	- [WikiLint](#wikilint)
 	- [WikiParser-Template](#wikiparser-template)
 	- [Browser-compatible](#browser-compatible)
+	- [WikiParser-HTML](#wikiparser-html)
 - [Installation](#installation)
 	- [Node.js](#nodejs)
 		- [Optional dependencies](#optional-dependencies)
@@ -55,6 +56,10 @@ A lightweight version that only supports parsing and manipulation of templates. 
 A browser-compatible version, which can be used for code highlighting or as a [LSP](https://microsoft.github.io/language-server-protocol/) plugin in conjunction with editors such as [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki) and [Monaco](https://www.npmjs.com/package/monaco-wiki) ([Usage example](https://bhsd-harry.github.io/wikiparser-node)). It has been integrated into the MediaWiki official [CodeMirror extension](https://www.mediawiki.org/wiki/Extension:CodeMirror) since MediaWiki Release 1.45.
 
 To ensure maximum responsiveness within browser environments, the parser is optimized for speed and memory usage while AST manipulation and HTML rendering are intentionally excluded to prevent main-thread blocking.
+
+### [WikiParser-HTML](https://www.npmjs.com/package/wikiparser-html)
+
+A version that only supports parsing and HTML rendering for the browser environment. Some extension tags are not supported compared to the Node.js version. You can try it out in the [browser demo](https://bhsd-harry.github.io/wikiparser-node/#renderer).
 
 # Installation
 
