@@ -51,13 +51,11 @@ var a = new AstText("a"),
 	c = new AstText("c"),
 	d = new AstText("d"),
 	e = new AstText("e"),
-	token = new Token(),
-	removed;
+	token = new Token();
 token.append(a, b, c);
 assert.equal(token, "abc");
-removed = setChildNodes(token, 1, 1, [d, e]);
+setChildNodes(token, 1, 1, [d, e]);
 assert.equal(token, "adec");
-assert.deepStrictEqual(removed, [b]);
 assert.deepStrictEqual(token.childNodes, [a, d, e, c]);
 assert.strictEqual(a.parentNode, token);
 assert.strictEqual(c.parentNode, token);
@@ -72,9 +70,8 @@ assert.strictEqual(c.nextSibling, undefined);
 assert.strictEqual(d.nextSibling, e);
 assert.strictEqual(e.nextSibling, c);
 
-removed = setChildNodes(token, 0, 4, [b]);
+setChildNodes(token, 0, 4, [b]);
 assert.equal(token, "b");
-assert.deepStrictEqual(removed, [a, d, e, c]);
 assert.deepStrictEqual(token.childNodes, [b]);
 assert.strictEqual(b.parentNode, token);
 assert.strictEqual(b.previousSibling, undefined);

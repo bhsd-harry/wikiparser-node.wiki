@@ -499,7 +499,7 @@ assert.strictEqual(range.offsetWidth, 1);
 <details>
 	<summary>展开</summary>
 
-*加入的版本：2.2.0*
+*加入的版本：2.2.1*
 
 销毁实例。
 

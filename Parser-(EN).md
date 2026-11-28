@@ -13,7 +13,7 @@
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
 	- [templates](#templates)
-	- [viewOnly](#viewonly)
+	- [viewOnly ✅](#viewonly)
 	- [warning](#warning)
 - [Methods](#methods)
 	- [callParserFunction](#callparserfunction)
@@ -282,7 +282,7 @@ assert.equal(Parser.parse("{{a}}").expand(), "1");
 ## viewOnly
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 *version added: 1.9.0*
 
@@ -498,7 +498,7 @@ assert.equal(Parser.parse(wikitext, false, ["ext", "unknown"]).lastChild, " ");
 <details>
 	<summary>Expand</summary>
 
-*version added: 2.2.0*
+*version added: 2.2.1*
 
 **param**: `string` Wikitext  
 **param**: `string` Page title, optional  

@@ -13,7 +13,7 @@
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
 	- [templates](#templates)
-	- [viewOnly](#viewonly)
+	- [viewOnly ✅](#viewonly)
 	- [warning](#warning)
 - [Methods](#methods)
 	- [callParserFunction](#callparserfunction)
@@ -280,7 +280,7 @@ assert.equal(Parser.parse("{{a}}").expand(), "1");
 ## viewOnly
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 *加入的版本：1.9.0*
 
@@ -495,7 +495,7 @@ assert.equal(Parser.parse(wikitext, false, ["ext", "unknown"]).lastChild, " ");
 <details>
 	<summary>展开</summary>
 
-*加入的版本：2.2.0*
+*加入的版本：2.2.1*
 
 **param**: `string` 维基文本  
 **param**: `string` 页面标题，可选  

@@ -3,15 +3,15 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [indent ✅](#indent)
+	- [indent 🌐](#indent)
 	- [dd](#dd)
-	- [dt ✅](#dt)
+	- [dt 🌐](#dt)
 	- [ul](#ul)
 	- [ol](#ol)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
-	- [getRange ✅](#getrange)
+	- [getRange 🌐](#getrange)
 
 </details>
 
@@ -31,7 +31,7 @@
 ## indent
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>🌐 展开</summary>
 
 *加入的版本：1.16.5*
 
@@ -39,7 +39,7 @@
 缩进数。在 [Browser](./Home#浏览器版本) 版本中为只读属性。
 
 ```js
-// indent
+// indent (print)
 var {firstChild} = Parser.parse("::a");
 assert.equal(firstChild, "::");
 assert.strictEqual(firstChild.indent, 2);
@@ -73,13 +73,13 @@ assert.ok(firstChild.dd);
 ## dt
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>🌐 展开</summary>
 
 **type**: `boolean`  
 是否包含`;`，只读。
 
 ```js
-// dt
+// dt (print)
 var {firstChild} = Parser.parse(";");
 assert.ok(firstChild.dt);
 ```
@@ -181,13 +181,13 @@ assert.deepStrictEqual(list.json(), {
 ## getRange
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>🌐 展开</summary>
 
 **returns**: [`Token`](./Token)  
 获取列表行的范围。
 
 ```js
-// getRange
+// getRange (print)
 var {firstChild} = Parser.parse(";a");
 assert.equal(firstChild.getRange(), "a");
 ({firstChild} = Parser.parse(";a:b"));

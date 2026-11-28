@@ -499,7 +499,7 @@ assert.strictEqual(range.offsetWidth, 1);
 <details>
 	<summary>Expand</summary>
 
-*version added: 2.2.0*
+*version added: 2.2.1*
 
 Destroy the instance.
 
