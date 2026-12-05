@@ -60,6 +60,13 @@ assert.strictEqual(previousSibling.type, "invoke-module");
 ({firstChild: {firstChild}} = Parser.parse("[[link]]"));
 assert.equal(firstChild, "link");
 assert.strictEqual(firstChild.type, "link-target");
+```
+
+```js
+// type (main)
+var {firstChild: {firstChild}} = Parser.parse("[[link]]");
+assert.equal(firstChild, "link");
+assert.strictEqual(firstChild.type, "link-target");
 
 firstChild.type = "arg-name";
 assert.strictEqual(firstChild.type, "arg-name");
