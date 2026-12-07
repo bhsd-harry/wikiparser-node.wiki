@@ -13,6 +13,7 @@
 - [示例](#示例)
 - [规则](#规则)
 - [测试](#测试)
+- [相关软件包](#相关软件包)
 
 # Other Languages
 
@@ -57,7 +58,7 @@ WikiParser-Node 是一款由 [Bhsd](https://github.com/bhsd-harry) 开发的基�
 
 为了确保在浏览器环境中获得最大的响应速度，解析器经过了速度和内存使用的优化，同时有意排除了语法树修改和 HTML 渲染功能，以防止阻塞主线程。
 
-### [WikiParser-HTML](https://www.npmjs.com/package/wikiparser-html)
+## [WikiParser-HTML](https://www.npmjs.com/package/wikiparser-html)
 
 一个仅支持浏览器环境下的解析和 HTML 渲染的版本。与 Node.js 版本相比，一些扩展标签不被支持。您可以在这个[演示网页](https://bhsd-harry.github.io/wikiparser-node/#renderer)中试用。
 
@@ -138,3 +139,13 @@ npm i ajv ajv-errors katex mathoid-texvcjs prismjs prism-wiki
 # 测试
 
 WikiParser-Node 已使用包含约 3,000 个测试用例的官方 [MediaWiki PHP 解析器测试集](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/refs/heads/master/tests/parser/)进行了广泛的测试，这些测试用例涵盖了维基文本的各种边缘情况和特殊情况。测试结果可在[这里](https://bhsd-harry.github.io/wikiparser-node/tests.html)查看。
+
+# 相关软件包
+
+|软件包|平台|描述|
+|:-:|:-:|-|
+|[wikiparser-node](https://www.npmjs.com/package/wikiparser-node)|Node.js<br>浏览器（除渲染功能）|功能齐全的维基文本解析器、语言服务和渲染器|
+|[wikilint](https://www.npmjs.com/package/wikilint)|Node.js|维基文本语法检查器|
+|[wikiparser-template](https://www.npmjs.com/package/wikiparser-template)|Node.js<br>browser|轻量级模板解析器|
+|[wikiparser-html](https://www.npmjs.com/package/wikiparser-html)|browser|维基文本渲染器|
+|[wikitext-lsp](https://www.npmjs.com/package/wikitext-lsp)|Node.js|维基文本语言服务器协议实现|

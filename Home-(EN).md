@@ -13,6 +13,7 @@
 - [Examples](#examples)
 - [Rules](#rules)
 - [Tests](#tests)
+- [Related packages](#related-packages)
 
 # Other Languages
 
@@ -57,7 +58,7 @@ A browser-compatible version, which can be used for code highlighting or as a [L
 
 To ensure maximum responsiveness within browser environments, the parser is optimized for speed and memory usage while AST manipulation and HTML rendering are intentionally excluded to prevent main-thread blocking.
 
-### [WikiParser-HTML](https://www.npmjs.com/package/wikiparser-html)
+## [WikiParser-HTML](https://www.npmjs.com/package/wikiparser-html)
 
 A version that only supports parsing and HTML rendering for the browser environment. Some extension tags are not supported compared to the Node.js version. You can try it out in the [browser demo](https://bhsd-harry.github.io/wikiparser-node/#renderer).
 
@@ -138,3 +139,13 @@ A full list of linting rules can be found [here](./Rules).
 # Tests
 
 WikiParser-Node has been extensively tested against the official [MediaWiki PHP parser tests](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/refs/heads/master/tests/parser/) with ~3,000 test cases, covering various edge cases and peculiarities of Wikitext. These tests are available [here](https://bhsd-harry.github.io/wikiparser-node/tests.html).
+
+# Related packages
+
+|Package|Platform|Description|
+|:-:|:-:|-|
+|[wikiparser-node](https://www.npmjs.com/package/wikiparser-node)|Node.js<br>browser (excluding renderer)|Full-featured Wikitext parser, language service and renderer|
+|[wikilint](https://www.npmjs.com/package/wikilint)|Node.js|Wikitext linter|
+|[wikiparser-template](https://www.npmjs.com/package/wikiparser-template)|Node.js<br>browser|Lightweight template parser|
+|[wikiparser-html](https://www.npmjs.com/package/wikiparser-html)|browser|Wikitext renderer|
+|[wikitext-lsp](https://www.npmjs.com/package/wikitext-lsp)|Node.js|Wikitext Language Server Protocol implementation|
