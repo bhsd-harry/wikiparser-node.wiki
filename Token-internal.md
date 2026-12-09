@@ -2,8 +2,9 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // insertAt (main)
+var {getAcceptable} = require("../lib/ranges");
 var root = Parser.parse("");
-root.setAttribute("acceptable", {AstText: 0});
+root.setAttribute("acceptable", getAcceptable({AstText: 0}));
 try {
 	root.insertAt("");
 } catch (e) {
@@ -24,8 +25,9 @@ try {
 
 ```js
 // removeAt (main)
+var {getAcceptable, Ranges} = require("../lib/ranges");
 var root = Parser.parse("a<b>");
-root.protectChildren(1);
+root.protectChildren(new Ranges(1));
 try {
 	root.removeAt(-1);
 } catch (e) {
@@ -34,7 +36,7 @@ try {
 		"Token cannot remove the child node at position 1!",
 	);
 }
-root.setAttribute("acceptable", {AstText: 0, HtmlToken: 1});
+root.setAttribute("acceptable", getAcceptable({AstText: 0, HtmlToken: 1}));
 try {
 	root.removeAt(0);
 } catch (e) {

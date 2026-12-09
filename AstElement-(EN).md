@@ -1026,7 +1026,7 @@ Modify the text child node.
 ```js
 // setText
 var root = Parser.parse("[[a]]b");
-root.setText("c", -1);
+root.setText("c", 1);
 assert.equal(root, "[[a]]c");
 ```
 

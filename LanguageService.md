@@ -970,6 +970,7 @@ y }} z
 	assert.deepStrictEqual(
 		await lsp.provideFoldingRanges(wikitext),
 		[
+			{startLine: 1, endLine: 5, kind: "region"},
 			{startLine: 2, endLine: 4, kind: "array"},
 			{startLine: 1, endLine: 5, kind: "object"},
 		],
