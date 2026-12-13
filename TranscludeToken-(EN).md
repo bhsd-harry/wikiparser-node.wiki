@@ -7,7 +7,7 @@
 	- [name ✅](#name)
 	- [module ✅](#module)
 	- [function ✅](#function)
-	- [anonCount](#anoncount)
+	- [anonCount ✅](#anoncount)
 	- [duplication](#duplication)
 - [Methods](#methods)
 	- [setModifier ✅](#setmodifier)
@@ -147,7 +147,7 @@ assert.strictEqual(firstChild.function, "a");
 ## anonCount
 
 <details>
-	<summary>Expand</summary>
+	<summary>✅ Expand</summary>
 
 *version added: 1.36.0*
 
@@ -155,7 +155,7 @@ assert.strictEqual(firstChild.function, "a");
 Number of anonymous parameters, read-only.
 
 ```js
-// anonCount (main)
+// anonCount
 var {firstChild} = Parser.parse("{{a|b|1=b}}");
 assert.equal(firstChild, "{{a|b|1=b}}");
 assert.strictEqual(firstChild.anonCount, 1);

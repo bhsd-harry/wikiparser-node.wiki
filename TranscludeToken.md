@@ -7,7 +7,7 @@
 	- [name ✅](#name)
 	- [module ✅](#module)
 	- [function ✅](#function)
-	- [anonCount](#anoncount)
+	- [anonCount ✅](#anoncount)
 	- [duplication](#duplication)
 - [Methods](#methods)
 	- [setModifier ✅](#setmodifier)
@@ -147,7 +147,7 @@ assert.strictEqual(firstChild.function, "a");
 ## anonCount
 
 <details>
-	<summary>展开</summary>
+	<summary>✅ 展开</summary>
 
 *加入的版本：1.36.0*
 
@@ -155,7 +155,7 @@ assert.strictEqual(firstChild.function, "a");
 匿名参数的个数，只读。
 
 ```js
-// anonCount (main)
+// anonCount
 var {firstChild} = Parser.parse("{{a|b|1=b}}");
 assert.equal(firstChild, "{{a|b|1=b}}");
 assert.strictEqual(firstChild.anonCount, 1);
