@@ -7,13 +7,11 @@
 	- [childNodes ✅](#childnodes)
 	- [eof](#eof)
 	- [firstChild ✅](#firstchild)
-	- [font](#font)
 	- [isConnected](#isconnected)
 	- [italic](#italic)
 	- [lastChild ✅](#lastchild)
 	- [nextElementSibling](#nextelementsibling)
 	- [nextSibling ✅](#nextsibling)
-	- [nextVisibleSibling](#nextvisiblesibling)
 	- [offsetHeight ✅](#offsetheight)
 	- [offsetLeft](#offsetleft)
 	- [offsetTop](#offsettop)
@@ -21,7 +19,6 @@
 	- [parentNode ✅](#parentnode)
 	- [previousElementSibling](#previouselementsibling)
 	- [previousSibling ✅](#previoussibling)
-	- [previousVisibleSibling](#previousvisiblesibling)
 	- [style](#style)
 - [Methods](#methods)
 	- [addEventListener](#addeventlistener)
@@ -34,8 +31,11 @@
 	- [getAbsoluteIndex ✅](#getabsoluteindex)
 	- [getAncestors](#getancestors)
 	- [getBoundingClientRect ✅](#getboundingclientrect)
+	- [getFont](#getfont)
 	- [getLine](#getline)
 	- [getLines ✅](#getlines)
+	- [getNextVisibleSibling](#getnextvisiblesibling)
+	- [getPreviousVisibleSibling](#getpreviousvisiblesibling)
 	- [getRelativeIndex ✅](#getrelativeindex)
 	- [getRootNode ✅](#getrootnode)
 	- [indexFromPos ✅](#indexfrompos)
@@ -156,57 +156,6 @@ assert.strictEqual(firstChild.firstChild, undefined);
 
 </details>
 
-## font
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本：1.8.0*
-
-**type**: `{bold: boolean, italic: boolean}`  
-字体样式。
-
-```js
-// font (main)
-var {lastChild} = Parser.parse("'''''a'''{{b}}\nc[[d]]"),
-	{previousSibling, previousElementSibling: {firstChild}} = lastChild;
-assert.equal(lastChild, "[[d]]");
-assert.equal(previousSibling, "\nc");
-assert.equal(firstChild, "b");
-assert.deepStrictEqual(lastChild.font, {
-	italic: false,
-	bold: false,
-});
-assert.deepStrictEqual(previousSibling.font, {
-	italic: true,
-	bold: false,
-});
-assert.deepStrictEqual(firstChild.font, {
-	italic: false,
-	bold: false,
-});
-({lastChild} = Parser.parse("<i>'''''<b></b></i>x"));
-assert.equal(lastChild, "x");
-assert.deepStrictEqual(lastChild.font, {
-	italic: false,
-	bold: true,
-});
-({lastChild} = Parser.parse("'''''[//a b''c]d"));
-({previousSibling: {lastChild: {firstChild}}} = lastChild);
-assert.equal(lastChild, "d");
-assert.equal(firstChild, "b");
-assert.deepStrictEqual(lastChild.font, {
-	italic: false,
-	bold: true,
-});
-assert.deepStrictEqual(firstChild.font, {
-	italic: true,
-	bold: true,
-});
-```
-
-</details>
-
 ## isConnected
 
 <details>
@@ -315,24 +264,6 @@ assert.equal(firstChild, "[[a]]");
 assert.equal(lastChild, "b");
 assert.strictEqual(firstChild.nextSibling, lastChild);
 assert.strictEqual(lastChild.nextSibling, undefined);
-```
-
-</details>
-
-## nextVisibleSibling
-
-<details>
-	<summary>展开</summary>
-
-**type**: `AstNode`  
-后一个可见的兄弟节点，只读。
-
-```js
-// nextVisibleSibling (main)
-var {firstChild, lastChild} = Parser.parse("[[a]]<!--b--><noinclude>c");
-assert.equal(firstChild, "[[a]]");
-assert.equal(lastChild, "c");
-assert.strictEqual(firstChild.nextVisibleSibling, lastChild);
 ```
 
 </details>
@@ -464,24 +395,6 @@ assert.equal(firstChild, "[[a]]");
 assert.equal(lastChild, "b");
 assert.strictEqual(lastChild.previousSibling, firstChild);
 assert.strictEqual(firstChild.previousSibling, undefined);
-```
-
-</details>
-
-## previousVisibleSibling
-
-<details>
-	<summary>展开</summary>
-
-**type**: `AstNode`  
-前一个可见的兄弟节点，只读。
-
-```js
-// previousVisibleSibling (main)
-var {firstChild, lastChild} = Parser.parse("a<!--b--><noinclude>{{c}}");
-assert.equal(firstChild, "a");
-assert.equal(lastChild, "{{c}}");
-assert.strictEqual(lastChild.previousVisibleSibling, firstChild);
 ```
 
 </details>
@@ -768,6 +681,57 @@ assert.deepStrictEqual(lastChild.getBoundingClientRect(), {
 
 </details>
 
+## getFont
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：2.4.0*
+
+**returns**: `{bold: boolean, italic: boolean}`  
+获取字体样式。
+
+```js
+// getFont (main)
+var {lastChild} = Parser.parse("'''''a'''{{b}}\nc[[d]]"),
+	{previousSibling, previousElementSibling: {firstChild}} = lastChild;
+assert.equal(lastChild, "[[d]]");
+assert.equal(previousSibling, "\nc");
+assert.equal(firstChild, "b");
+assert.deepStrictEqual(lastChild.getFont(), {
+	italic: false,
+	bold: false,
+});
+assert.deepStrictEqual(previousSibling.getFont(), {
+	italic: true,
+	bold: false,
+});
+assert.deepStrictEqual(firstChild.getFont(), {
+	italic: false,
+	bold: false,
+});
+({lastChild} = Parser.parse("<i>'''''<b></b></i>x"));
+assert.equal(lastChild, "x");
+assert.deepStrictEqual(lastChild.getFont(), {
+	italic: false,
+	bold: true,
+});
+({lastChild} = Parser.parse("'''''[//a b''c]d"));
+({previousSibling: {lastChild: {firstChild}}} = lastChild);
+assert.equal(lastChild, "d");
+assert.equal(firstChild, "b");
+assert.deepStrictEqual(lastChild.getFont(), {
+	italic: false,
+	bold: true,
+});
+assert.deepStrictEqual(firstChild.getFont(), {
+	italic: true,
+	bold: true,
+});
+```
+
+</details>
+
 ## getLine
 
 <details>
@@ -804,6 +768,46 @@ assert.deepStrictEqual(
 		["b", 2, 3],
 	],
 );
+```
+
+</details>
+
+## getNextVisibleSibling
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：2.4.0*
+
+**returns**: `AstNode`  
+查找后一个可见的兄弟节点。
+
+```js
+// getNextVisibleSibling (main)
+var {firstChild, lastChild} = Parser.parse("[[a]]<!--b--><noinclude>c");
+assert.equal(firstChild, "[[a]]");
+assert.equal(lastChild, "c");
+assert.strictEqual(firstChild.getNextVisibleSibling(), lastChild);
+```
+
+</details>
+
+## getPreviousVisibleSibling
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：2.4.0*
+
+**returns**: `AstNode`  
+查找前一个可见的兄弟节点。
+
+```js
+// getPreviousVisibleSibling (main)
+var {firstChild, lastChild} = Parser.parse("a<!--b--><noinclude>{{c}}");
+assert.equal(firstChild, "a");
+assert.equal(lastChild, "{{c}}");
+assert.strictEqual(lastChild.getPreviousVisibleSibling(), firstChild);
 ```
 
 </details>

@@ -5,12 +5,8 @@
 - [Properties](#properties)
 	- [startContainer](#startcontainer)
 	- [startOffset](#startoffset)
-	- [startIndex](#startindex)
-	- [startPos](#startpos)
 	- [endContainer](#endcontainer)
 	- [endOffset](#endoffset)
-	- [endIndex](#endindex)
-	- [endPos](#endpos)
 	- [collapsed](#collapsed)
 	- [commonAncestorContainer](#commonancestorcontainer)
 	- [childNodes](#childnodes)
@@ -33,6 +29,10 @@
 	- [selectNodeContents](#selectnodecontents)
 	- [selectNode](#selectnode)
 	- [collapse](#collapse)
+	- [getStartIndex](#getstartindex)
+	- [getStartPos](#getstartpos)
+	- [getEndIndex](#getendindex)
+	- [getEndPos](#getendpos)
 	- [comparePoint](#comparepoint)
 	- [isPointInRange](#ispointinrange)
 	- [cloneRange](#clonerange)
@@ -118,50 +118,6 @@ assert.strictEqual(range.startOffset, 1);
 
 </details>
 
-## startIndex
-
-<details>
-	<summary>Expand</summary>
-
-**type**: `number`  
-The absolute position of the start point, read-only.
-
-```js
-// startIndex (main)
-var root = Parser.parse("[[a]]bc"),
-	{lastChild} = root,
-	range = root.createRange();
-assert.equal(lastChild, "bc");
-range.setStart(root, 1);
-assert.strictEqual(range.startIndex, 5);
-range.setStart(lastChild, 1);
-assert.strictEqual(range.startIndex, 6);
-```
-
-</details>
-
-## startPos
-
-<details>
-	<summary>Expand</summary>
-
-**type**: `{top: number, left: number}`  
-The row and column position of the start point, read-only.
-
-```js
-// startPos (main)
-var root = Parser.parse("[[a]]\nb"),
-	{lastChild} = root,
-	range = root.createRange();
-assert.equal(lastChild, "\nb");
-range.setStart(root, 1);
-assert.deepStrictEqual(range.startPos, {top: 0, left: 5});
-range.setStart(lastChild, 1);
-assert.deepStrictEqual(range.startPos, {top: 1, left: 0});
-```
-
-</details>
-
 ## endContainer
 
 <details>
@@ -202,55 +158,6 @@ range.setEnd(root, 1);
 assert.strictEqual(range.endOffset, 1);
 range.setEnd(lastChild, 1);
 assert.strictEqual(range.endOffset, 1);
-```
-
-</details>
-
-## endIndex
-
-<details>
-	<summary>Expand</summary>
-
-**type**: `number`  
-The absolute position of the end point, read-only.
-
-```js
-// endIndex (main)
-var root = Parser.parse("[[a]]bc"),
-	{firstChild, lastChild} = root,
-	range = root.createRange();
-assert.equal(firstChild, "[[a]]");
-assert.equal(lastChild, "bc");
-range.setEnd(root, 1);
-assert.strictEqual(range.endIndex, 5);
-range.setEnd(lastChild, 1);
-assert.strictEqual(range.endIndex, 6);
-range.setEnd(firstChild, 1);
-assert.strictEqual(range.endIndex, 3);
-range.setStart(firstChild, 0);
-assert.strictEqual(range.endIndex, 3);
-```
-
-</details>
-
-## endPos
-
-<details>
-	<summary>Expand</summary>
-
-**type**: `{top: number, left: number}`  
-The row and column position of the end point, read-only.
-
-```js
-// endPos (main)
-var root = Parser.parse("[[a]]\nb"),
-	{lastChild} = root,
-	range = root.createRange();
-assert.equal(lastChild, "\nb");
-range.setEnd(root, 1);
-assert.deepStrictEqual(range.endPos, {top: 0, left: 5});
-range.setEnd(lastChild, 1);
-assert.deepStrictEqual(range.endPos, {top: 1, left: 0});
 ```
 
 </details>
@@ -671,6 +578,107 @@ range.setStart(root, 0);
 range.collapse(true);
 assert.strictEqual(range.endContainer, root);
 assert.strictEqual(range.endOffset, 0);
+```
+
+</details>
+
+## getStartIndex
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.4.0*
+
+**returns**: `number`  
+Get the absolute position of the start point.
+
+```js
+// getStartIndex (main)
+var root = Parser.parse("[[a]]bc"),
+	{lastChild} = root,
+	range = root.createRange();
+assert.equal(lastChild, "bc");
+range.setStart(root, 1);
+assert.strictEqual(range.getStartIndex(), 5);
+range.setStart(lastChild, 1);
+assert.strictEqual(range.getStartIndex(), 6);
+```
+
+</details>
+
+## getStartPos
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.4.0*
+
+**returns**: `{top: number, left: number}`  
+Get the row and column position of the start point.
+
+```js
+// getStartPos (main)
+var root = Parser.parse("[[a]]\nb"),
+	{lastChild} = root,
+	range = root.createRange();
+assert.equal(lastChild, "\nb");
+range.setStart(root, 1);
+assert.deepStrictEqual(range.getStartPos(), {top: 0, left: 5});
+range.setStart(lastChild, 1);
+assert.deepStrictEqual(range.getStartPos(), {top: 1, left: 0});
+```
+
+</details>
+
+## getEndIndex
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.4.0*
+
+**returns**: `number`  
+Get the absolute position of the end point.
+
+```js
+// getEndIndex (main)
+var root = Parser.parse("[[a]]bc"),
+	{firstChild, lastChild} = root,
+	range = root.createRange();
+assert.equal(firstChild, "[[a]]");
+assert.equal(lastChild, "bc");
+range.setEnd(root, 1);
+assert.strictEqual(range.getEndIndex(), 5);
+range.setEnd(lastChild, 1);
+assert.strictEqual(range.getEndIndex(), 6);
+range.setEnd(firstChild, 1);
+assert.strictEqual(range.getEndIndex(), 3);
+range.setStart(firstChild, 0);
+assert.strictEqual(range.getEndIndex(), 3);
+```
+
+</details>
+
+## getEndPos
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.4.0*
+
+**returns**: `{top: number, left: number}`  
+Get the row and column position of the end point.
+
+```js
+// getEndPos (main)
+var root = Parser.parse("[[a]]\nb"),
+	{lastChild} = root,
+	range = root.createRange();
+assert.equal(lastChild, "\nb");
+range.setEnd(root, 1);
+assert.deepStrictEqual(range.getEndPos(), {top: 0, left: 5});
+range.setEnd(lastChild, 1);
+assert.deepStrictEqual(range.getEndPos(), {top: 1, left: 0});
 ```
 
 </details>

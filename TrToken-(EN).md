@@ -1,4 +1,6 @@
 - [Introduction](#introduction)
+- [Properties](#properties)
+	- [colCount](#colcount)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
@@ -18,6 +20,27 @@
 Table row. This class inherits all the properties and methods of the [Token](./Token-%28EN%29) class which are not repeated here.
 
 ✅ Available in the [Mini](./Home-%28EN%29#wikilint) and [Browser](./Home-%28EN%29#browser-compatible) versions.  
+
+# Properties
+
+## colCount
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.4.0*
+
+**type**: `number`  
+Number of columns.
+
+```js
+// colCount (main)
+var tr = Parser.parse("{|\n|-\n|a\n|}").querySelector("tr");
+assert.equal(tr, "\n|-\n|a");
+assert.strictEqual(tr.colCount, 1);
+```
+
+</details>
 
 # Methods
 

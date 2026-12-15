@@ -77,9 +77,11 @@ assert.equal(firstChild, "==b==");
 
 ```js
 // id (main)
-var {firstChild} = Parser.parse("==a==");
+var {firstChild, lastChild} = Parser.parse("==a==\n==a==");
 assert.equal(firstChild, "==a==");
+assert.equal(lastChild, "==a==");
 assert.strictEqual(firstChild.id, "a");
+assert.strictEqual(lastChild.id, "a_2");
 ```
 
 </details>

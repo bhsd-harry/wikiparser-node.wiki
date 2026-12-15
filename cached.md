@@ -2,7 +2,8 @@ This is an internal document. For visitors, you can now go back to the [home pag
 
 ```js
 // cached (Node.js)
-var {cached} = require("../mixin/cached");
+var {cached} = require("../mixin/cached"),
+	{Shadow} = require("../util/debug");
 var obj = {
 	x: 0,
 	f() {
@@ -18,6 +19,7 @@ Parser.viewOnly = true;
 assert.strictEqual(obj.h(), 2);
 Parser.viewOnly = false;
 Parser.viewOnly = true;
+Shadow.rev++;
 assert.strictEqual(obj.h(), 3);
 assert.strictEqual(obj.h(), 3);
 ```

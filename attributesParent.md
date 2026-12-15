@@ -6,11 +6,11 @@ var {attributesParent} = require("../mixin/attributesParent");
 var AttributesParentBase, token;
 class S {
 	x = 0;
-	get attributes() {
+	getAttrs() {
 		return this.x;
 	}
 
-	set attributes(v) {
+	set attributes(v) { // eslint-disable-line accessor-pairs
 		this.x = v;
 	}
 }

@@ -3,19 +3,19 @@
 
 - [简介](#简介)
 - [Properties](#properties)
-	- [displayTitle](#displaytitle)
 	- [extension ✅](#extension)
 	- [fragment ✅](#fragment)
 	- [interwiki](#interwiki)
 	- [main ✅](#main)
 	- [ns ✅](#ns)
 	- [prefix ✅](#prefix)
-	- [title ✅](#title)
 	- [valid ✅](#valid)
 - [Methods](#methods)
 	- [autoConvert](#autoconvert)
+	- [getDisplayTitle](#getdisplaytitle)
 	- [getFileUrl](#getfileurl)
 	- [getRedirection](#getredirection)
+	- [getTitle ✅](#gettitle)
 	- [getUrl ✅](#geturl)
 	- [isRedirect](#isredirect)
 	- [isTalkPage](#istalkpage)
@@ -37,26 +37,6 @@ Title 对象由 [Parser.normalizeTitle](./Parser#normalizetitle) 方法生成，
 ✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
 
 # Properties
-
-## displayTitle
-
-<details>
-	<summary>展开</summary>
-
-*加入的版本：1.22.0*
-
-**type**: `string`  
-规范的完整标题，只读。注意首字母将大写且下划线被替换为空格。
-
-```js
-// displayTitle (main)
-assert.strictEqual(
-	Parser.normalizeTitle("user talk:a b").displayTitle,
-	"User talk:A b",
-);
-```
-
-</details>
 
 ## extension
 
@@ -210,34 +190,6 @@ assert.strictEqual(Parser.normalizeTitle("mw:user:a").prefix, "User:");
 
 </details>
 
-## title
-
-<details>
-	<summary>✅ 展开</summary>
-
-**type**: `string`  
-规范的完整标题，只读。注意首字母将大写且空格被替换为下划线。
-
-```js
-// title
-assert.strictEqual(
-	Parser.normalizeTitle("user talk:a b").title,
-	"User_talk:A_b",
-);
-```
-
-```js
-// title (main)
-Parser.conversionTable.set("漢", "汉");
-assert.strictEqual(Parser.normalizeTitle("漢").title, "汉");
-Parser.redirects.set("汉", "Chinese#Chinese");
-assert.strictEqual(Parser.normalizeTitle("漢").title, "Chinese");
-Parser.config.interwiki = ["mw"];
-assert.strictEqual(Parser.normalizeTitle("mw:a").title, "mw:A");
-```
-
-</details>
-
 ## valid
 
 <details>
@@ -286,6 +238,26 @@ Parser.conversionTable.set("首", "Head");
 title = Parser.normalizeTitle("首頁");
 title.autoConvert();
 assert.strictEqual(title.main, "Main page");
+```
+
+</details>
+
+## getDisplayTitle
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：2.4.0*
+
+**returns**: `string`  
+规范的完整标题，只读。注意首字母将大写且下划线被替换为空格。
+
+```js
+// getDisplayTitle (main)
+assert.strictEqual(
+	Parser.normalizeTitle("user talk:a b").getDisplayTitle(),
+	"User talk:A b",
+);
 ```
 
 </details>
@@ -347,6 +319,36 @@ title = Parser.normalizeTitle("漢");
 assert.deepStrictEqual(title.getRedirection(), [true, "Chinese"]);
 title = Parser.normalizeTitle("c");
 assert.deepStrictEqual(title.getRedirection(), [false, "C"]);
+```
+
+</details>
+
+## getTitle
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：2.4.0*
+
+**returns**: `string`  
+规范的完整标题，只读。注意首字母将大写且空格被替换为下划线。
+
+```js
+// getTitle
+assert.strictEqual(
+	Parser.normalizeTitle("user talk:a b").getTitle(),
+	"User_talk:A_b",
+);
+```
+
+```js
+// getTitle (main)
+Parser.conversionTable.set("漢", "汉");
+assert.strictEqual(Parser.normalizeTitle("漢").getTitle(), "汉");
+Parser.redirects.set("汉", "Chinese#Chinese");
+assert.strictEqual(Parser.normalizeTitle("漢").getTitle(), "Chinese");
+Parser.config.interwiki = ["mw"];
+assert.strictEqual(Parser.normalizeTitle("mw:a").getTitle(), "mw:A");
 ```
 
 </details>

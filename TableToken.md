@@ -4,6 +4,8 @@
 - [简介](#简介)
 - [Properties](#properties)
 	- [closed ✅](#closed)
+	- [rowCount](#rowcount)
+	- [colCount](#colcount)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [getAllRows ✅](#getallrows)
@@ -53,6 +55,45 @@ assert.ok(!firstChild.closed);
 var {firstChild} = Parser.parse("{|\n!a");
 firstChild.closed = true;
 assert.equal(firstChild, "{|\n!a\n|}");
+```
+
+</details>
+
+## rowCount
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：2.4.0*
+
+**type**: `number`  
+行数。
+
+```js
+// rowCount (main)
+var {firstChild} = Parser.parse("{|\n|a\n|-\n|}");
+assert.equal(firstChild, "{|\n|a\n|-\n|}");
+// 表格首行可以直接写在 TableToken 下，没有内容的表格行是无效行。
+assert.strictEqual(firstChild.rowCount, 1);
+```
+
+</details>
+
+## colCount
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：2.4.0*
+
+**type**: `number`  
+列数。仅用于直接写在 `TableToken` 下的表格首行。
+
+```js
+// colCount (main)
+var {firstChild} = Parser.parse("{|\n|a\n|}");
+assert.equal(firstChild, "{|\n|a\n|}");
+assert.strictEqual(firstChild.colCount, 1);
 ```
 
 </details>

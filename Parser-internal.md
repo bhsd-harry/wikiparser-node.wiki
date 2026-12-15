@@ -88,20 +88,21 @@ assert.strictEqual(Parser.msg("$1", "a"), "a");
 var title = Parser.normalizeTitle(
 	`<noinclude>a</noinclude><includeonly>b</includeonly>#{{{c||c}}}<!--d-->[[e]]`,
 );
-assert.strictEqual(title.title, "A");
+assert.strictEqual(title.getTitle(), "A");
 assert.strictEqual(title.fragment, "{{{c|}}}[[e]]");
 assert.strictEqual(
-	Parser.normalizeTitle("%25", 0, false, undefined, {decode: true}).title,
+	Parser.normalizeTitle("%25", 0, false, undefined, {decode: true})
+		.getTitle(),
 	"%",
 );
 title = Parser.normalizeTitle("&#x25;25", 0, false, undefined, {decode: true});
 assert.ok(!title.valid);
-assert.strictEqual(title.title, "%25");
+assert.strictEqual(title.getTitle(), "%25");
 title = Parser.normalizeTitle("%26amp;", 0, false, undefined, {decode: true});
 assert.ok(title.valid);
-assert.strictEqual(title.title, "&");
+assert.strictEqual(title.getTitle(), "&");
 title = Parser.normalizeTitle("{{{{foo|bar}}|baz}}");
-assert.strictEqual(title.title, "{{{{foo|bar}}|baz}}");
+assert.strictEqual(title.getTitle(), "{{{{foo|bar}}|baz}}");
 ```
 
 ```js

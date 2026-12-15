@@ -13,7 +13,7 @@
 	- [rules ✅](#rules)
 	- [templateDir](#templatedir)
 	- [templates](#templates)
-	- [viewOnly ✅](#viewonly)
+	- [viewOnly](#viewonly)
 	- [warning](#warning)
 - [Methods](#methods)
 	- [callParserFunction](#callparserfunction)
@@ -113,7 +113,7 @@ assert.strictEqual(Parser.getConfig().articlePath, "/wiki/$1");
 ```js
 // conversionTable (main)
 Parser.conversionTable.set("頁", "页");
-assert.strictEqual(Parser.normalizeTitle("首頁").title, "首页");
+assert.strictEqual(Parser.normalizeTitle("首頁").getTitle(), "首页");
 ```
 
 </details>
@@ -177,7 +177,7 @@ assert.strictEqual(message, "unclosed HTML comment");
 var title;
 Parser.redirects.set("main_page", "project : 首页#EN");
 title = Parser.normalizeTitle("main page");
-assert.strictEqual(title.title, "Project:首页");
+assert.strictEqual(title.getTitle(), "Project:首页");
 assert.equal(title, "Project:首页#EN");
 ```
 
@@ -280,7 +280,7 @@ assert.equal(Parser.parse("{{a}}").expand(), "1");
 ## viewOnly
 
 <details>
-	<summary>✅ 展开</summary>
+	<summary>展开</summary>
 
 *加入的版本：1.9.0*
 
@@ -411,7 +411,7 @@ assert.deepStrictEqual(
 	Parser.isInterwiki("mw :Main_Page"),
 	Object.assign(["mw :", "mw"], {
 		index: 0,
-		input: "mw :Main Page",
+		input: "mw :",
 		groups: undefined,
 		indices: Object.assign([[0, 4], [0, 2]], {groups: undefined}),
 	}),
@@ -448,7 +448,7 @@ assert.deepStrictEqual(
 ```js
 // normalizeTitle
 var title = Parser.normalizeTitle("lang#參考資料", 10);
-assert.strictEqual(title.title, "Template:Lang");
+assert.strictEqual(title.getTitle(), "Template:Lang");
 assert.strictEqual(title.fragment, "參考資料");
 title = Parser.normalizeTitle("File:<");
 assert.ok(!title.valid);

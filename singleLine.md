@@ -7,7 +7,15 @@ var SingleLineToken, token;
 class S {
 	type = "comment";
 	toString() {
-		return "a\nb\nc";
+		const [,, sep, prefix, suffix, post,, out] = this.pushToString(),
+			joined = prefix
+				+ (typeof sep === "string" ? out.join(sep) : sep(out))
+				+ suffix;
+		return post ? post(joined) : joined;
+	}
+
+	pushToString() {
+		return [this, false, "", "", "", undefined, 0, ["a\nb\nc"]];
 	}
 }
 SingleLineToken = singleLine(S);

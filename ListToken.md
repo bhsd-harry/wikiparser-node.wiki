@@ -11,7 +11,7 @@
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
-	- [getRange 🌐](#getrange)
+	- [getRange](#getrange)
 
 </details>
 
@@ -181,13 +181,13 @@ assert.deepStrictEqual(list.json(), {
 ## getRange
 
 <details>
-	<summary>🌐 展开</summary>
+	<summary>展开</summary>
 
 **returns**: [`Token`](./Token)  
 获取列表行的范围。
 
 ```js
-// getRange (print)
+// getRange (main)
 var {firstChild} = Parser.parse(";a");
 assert.equal(firstChild.getRange(), "a");
 ({firstChild} = Parser.parse(";a:b"));

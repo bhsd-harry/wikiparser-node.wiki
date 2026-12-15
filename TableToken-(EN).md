@@ -4,6 +4,8 @@
 - [Introduction](#introduction)
 - [Properties](#properties)
 	- [closed ✅](#closed)
+	- [rowCount](#rowcount)
+	- [colCount](#colcount)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [getAllRows ✅](#getallrows)
@@ -53,6 +55,45 @@ assert.ok(!firstChild.closed);
 var {firstChild} = Parser.parse("{|\n!a");
 firstChild.closed = true;
 assert.equal(firstChild, "{|\n!a\n|}");
+```
+
+</details>
+
+## rowCount
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.4.0*
+
+**type**: `number`  
+Number of rows.
+
+```js
+// rowCount (main)
+var {firstChild} = Parser.parse("{|\n|a\n|-\n|}");
+assert.equal(firstChild, "{|\n|a\n|-\n|}");
+// The first row can be the table itself. Empty rows are not counted.
+assert.strictEqual(firstChild.rowCount, 1);
+```
+
+</details>
+
+## colCount
+
+<details>
+	<summary>Expand</summary>
+
+*version added: 2.4.0*
+
+**type**: `number`  
+Number of columns. Only for `TableToken` itself when used as a row.
+
+```js
+// colCount (main)
+var {firstChild} = Parser.parse("{|\n|a\n|}");
+assert.equal(firstChild, "{|\n|a\n|}");
+assert.strictEqual(firstChild.colCount, 1);
 ```
 
 </details>

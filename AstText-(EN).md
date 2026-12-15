@@ -40,12 +40,10 @@ Text nodes modeled after the [Text](https://developer.mozilla.org/en-US/docs/Web
 
 - [bold](./AstNode-%28EN%29#bold)
 - [eof](./AstNode-%28EN%29#eof)
-- [font](./AstNode-%28EN%29#font)
 - [isConnected](./AstNode-%28EN%29#isconnected)
 - [italic](./AstNode-%28EN%29#italic)
 - [nextElementSibling](./AstNode-%28EN%29#nextelementsibling)
 - [nextSibling ✅](./AstNode-%28EN%29#nextsibling)
-- [nextVisibleSibling](./AstNode-%28EN%29#nextvisiblesibling)
 - [offsetHeight ✅](./AstNode-%28EN%29#offsetheight)
 - [offsetLeft](./AstNode-%28EN%29#offsetleft)
 - [offsetTop](./AstNode-%28EN%29#offsettop)
@@ -53,7 +51,6 @@ Text nodes modeled after the [Text](https://developer.mozilla.org/en-US/docs/Web
 - [parentNode ✅](./AstNode-%28EN%29#parentnode)
 - [previousElementSibling](./AstNode-%28EN%29#previouselementsibling)
 - [previousSibling ✅](./AstNode-%28EN%29#previoussibling)
-- [previousVisibleSibling](./AstNode-%28EN%29#previousvisiblesibling)
 - [style](./AstNode-%28EN%29#style)
 
 ## data
@@ -118,8 +115,11 @@ assert.strictEqual(firstChild.type, "text");
 - [dispatchEvent](./AstNode-%28EN%29#dispatchevent)
 - [getAbsoluteIndex ✅](./AstNode-%28EN%29#getabsoluteindex)
 - [getAncestors](./AstNode-%28EN%29#getancestors)
+- [getFont](./AstNode-%28EN%29#getfont)
 - [getLine](./AstNode-%28EN%29#getline)
 - [getLines ✅](./AstNode-%28EN%29#getlines)
+- [getNextVisibleSibling](./AstNode-%28EN%29#getnextvisiblesibling)
+- [getPreviousVisibleSibling](./AstNode-%28EN%29#getpreviousvisiblesibling)
 - [getRelativeIndex ✅](./AstNode-%28EN%29#getrelativeindex)
 - [getRootNode ✅](./AstNode-%28EN%29#getrootnode)
 - [indexFromPos ✅](./AstNode-%28EN%29#indexfrompos)

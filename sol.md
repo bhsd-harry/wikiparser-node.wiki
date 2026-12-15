@@ -13,7 +13,19 @@ var parent = {
 class S {
 	str = "test";
 	toString() {
-		return this.str;
+		const [,, sep, prefix, suffix, post,, out] = this.pushToString([]),
+			joined = prefix
+				+ (typeof sep === "string" ? out.join(sep) : sep(out))
+				+ suffix;
+		return post ? post(joined) : joined;
+	}
+
+	pushToString() {
+		return [this, false, "", "", "", undefined, 0, [this.str]];
+	}
+
+	getPreviousVisibleSibling() {
+		return previous;
 	}
 }
 SolToken = sol()(S);
@@ -28,18 +40,16 @@ token.type = "";
 parent.name = "poem";
 assert.strictEqual(token.toString(), "test");
 previous = new S();
-token.previousVisibleSibling = previous;
 assert.strictEqual(token.toString(), "\ntest");
 previous.str = "\n";
 assert.strictEqual(token.toString(), "test");
 SolToken = sol(true)(S);
 token = new SolToken();
-token.previousVisibleSibling = previous;
 assert.strictEqual(token.toString(), "test");
 ```
 
 ```js
-// getAttribute (main)
+// getPadding (main)
 var {sol} = require("../mixin/sol");
 var parent = {
 		type: "root",
@@ -51,34 +61,43 @@ var parent = {
 class S {
 	str = "test";
 	toString() {
-		return this.str;
+		const [,, sep, prefix, suffix, post,, out] = this.pushToString([]),
+			joined = prefix
+				+ (typeof sep === "string" ? out.join(sep) : sep(out))
+				+ suffix;
+		return post ? post(joined) : joined;
 	}
 
-	getAttribute(key) {
-		return key === "padding" && 0;
+	pushToString() {
+		return [this, false, "", "", "", undefined, 0, [this.str]];
+	}
+
+	getPadding() {
+		return 0;
+	}
+
+	getPreviousVisibleSibling() {
+		return previous;
 	}
 }
 SolToken = sol()(S);
 token = new SolToken();
-assert.strictEqual(token.getAttribute(), false);
-assert.strictEqual(token.getAttribute("padding"), 1);
+assert.strictEqual(token.getPadding(), 1);
 token.parentNode = parent;
-assert.strictEqual(token.getAttribute("padding"), 0);
+assert.strictEqual(token.getPadding(), 0);
 token.type = "list";
 parent.type = "ext-inner";
-assert.strictEqual(token.getAttribute("padding"), 0);
+assert.strictEqual(token.getPadding(), 0);
 token.type = "";
 parent.name = "poem";
-assert.strictEqual(token.getAttribute("padding"), 0);
+assert.strictEqual(token.getPadding(), 0);
 previous = new S();
-token.previousVisibleSibling = previous;
-assert.strictEqual(token.getAttribute("padding"), 1);
+assert.strictEqual(token.getPadding(), 1);
 previous.str = "\n";
-assert.strictEqual(token.getAttribute("padding"), 0);
+assert.strictEqual(token.getPadding(), 0);
 SolToken = sol(true)(S);
 token = new SolToken();
-token.previousVisibleSibling = previous;
-assert.strictEqual(token.getAttribute("padding"), 0);
+assert.strictEqual(token.getPadding(), 0);
 ```
 
 ```js
@@ -94,11 +113,23 @@ var parent = {
 class S {
 	str = "test";
 	toString() {
-		return this.str;
+		const [,, sep, prefix, suffix, post,, out] = this.pushToString([]),
+			joined = prefix
+				+ (typeof sep === "string" ? out.join(sep) : sep(out))
+				+ suffix;
+		return post ? post(joined) : joined;
+	}
+
+	pushToString() {
+		return [this, false, "", "", "", undefined, 0, [this.str]];
 	}
 
 	text() {
 		return "test";
+	}
+
+	getPreviousVisibleSibling() {
+		return previous;
 	}
 }
 SolToken = sol()(S);
@@ -113,12 +144,10 @@ token.type = "";
 parent.name = "poem";
 assert.strictEqual(token.toString(), "test");
 previous = new S();
-token.previousVisibleSibling = previous;
 assert.strictEqual(token.toString(), "\ntest");
 previous.str = "\n";
 assert.strictEqual(token.toString(), "test");
 SolToken = sol(true)(S);
 token = new SolToken();
-token.previousVisibleSibling = previous;
 assert.strictEqual(token.toString(), "test");
 ```

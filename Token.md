@@ -5,7 +5,6 @@
 - [Properties](#properties)
 	- [从 AstElement 继承的属性](#从-astelement-继承的属性)
 	- [从 AstNode 继承的属性](#从-astnode-继承的属性)
-	- [pageName ✅](#pagename)
 	- [type ✅](#type)
 - [Methods](#methods)
 	- [从 AstElement 继承的方法](#从-astelement-继承的方法)
@@ -20,6 +19,7 @@
 	- [findEnclosingHtml](#findenclosinghtml)
 	- [flatten](#flatten)
 	- [getCategories](#getcategories)
+	- [getPageName ✅](#getpagename)
 	- [isInterwiki](#isinterwiki)
 	- [lint ✅](#lint)
 	- [normalizeTitle ✅](#normalizetitle)
@@ -27,6 +27,7 @@
 	- [safeReplaceWith](#safereplacewith)
 	- [section](#section)
 	- [sections](#sections)
+	- [setPageName ✅](#setpagename)
 	- [solveConst](#solveconst)
 	- [toHtml](#tohtml)
 
@@ -66,13 +67,11 @@
 - [childNodes ✅](./AstNode#childnodes)
 - [eof](./AstNode#eof)
 - [firstChild ✅](./AstNode#firstchild)
-- [font](./AstNode#font)
 - [isConnected](./AstNode#isconnected)
 - [italic](./AstNode#italic)
 - [lastChild ✅](./AstNode#lastchild)
 - [nextElementSibling](./AstNode#nextelementsibling)
 - [nextSibling ✅](./AstNode#nextsibling)
-- [nextVisibleSibling](./AstNode#nextvisiblesibling)
 - [offsetHeight ✅](./AstNode#offsetheight)
 - [offsetLeft](./AstNode#offsetleft)
 - [offsetTop](./AstNode#offsettop)
@@ -80,34 +79,7 @@
 - [parentNode ✅](./AstNode#parentnode)
 - [previousElementSibling](./AstNode#previouselementsibling)
 - [previousSibling ✅](./AstNode#previoussibling)
-- [previousVisibleSibling](./AstNode#previousvisiblesibling)
 - [style](./AstNode#style)
-
-## pageName
-
-<details>
-	<summary>✅ 展开</summary>
-
-*加入的版本：1.29.0*
-
-**type**: `string | undefined`  
-与节点关联的页面名称。如果未设置页面名称则为 `undefined`。
-
-```js
-// pageName
-var root = Parser.parse("");
-assert.strictEqual(root.pageName, undefined);
-root.pageName = "help:wiki parser#fragment";
-assert.strictEqual(root.pageName, "Help:Wiki_parser");
-root.pageName = "|";
-assert.strictEqual(root.pageName, undefined);
-root.pageName = "";
-assert.strictEqual(root.pageName, "");
-root.pageName = undefined;
-assert.strictEqual(root.pageName, undefined);
-```
-
-</details>
 
 ## type
 
@@ -169,8 +141,11 @@ assert.strictEqual(root.type, "plain");
 - [dispatchEvent](./AstNode#dispatchevent)
 - [getAbsoluteIndex ✅](./AstNode#getabsoluteindex)
 - [getAncestors](./AstNode#getancestors)
+- [getFont](./AstNode#getfont)
 - [getLine](./AstNode#getline)
 - [getLines ✅](./AstNode#getlines)
+- [getNextVisibleSibling](./AstNode#getnextvisiblesibling)
+- [getPreviousVisibleSibling](./AstNode#getpreviousvisiblesibling)
 - [getRelativeIndex ✅](./AstNode#getrelativeindex)
 - [getRootNode ✅](./AstNode#getrootnode)
 - [indexFromPos ✅](./AstNode#indexfrompos)
@@ -294,13 +269,14 @@ assert.deepStrictEqual(root.json(), {
 
 ```js
 // cloneNode (main)
-var token = Parser.parse("<ref>a[[b]]</ref>").querySelector("ext-inner"),
+var root = Parser.parse("<ref>a[[b]]</ref>"),
+	token = root.querySelector("ext-inner"),
 	cloned;
-token.pageName = "A";
+root.setPageName("A");
 cloned = token.cloneNode();
 assert.strictEqual(cloned.type, token.type);
 assert.strictEqual(cloned.name, token.name);
-assert.strictEqual(cloned.pageName, token.pageName);
+assert.strictEqual(cloned.getPageName(), token.getPageName());
 assert.deepStrictEqual(cloned, token);
 ```
 
@@ -514,6 +490,26 @@ assert.deepStrictEqual(
 
 </details>
 
+## getPageName
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：2.4.0*
+
+**returns**: `string | undefined`  
+获取与节点关联的页面名称。如果未设置页面名称则为 `undefined`。
+
+```js
+// getPageName
+var root = Parser.parse("");
+assert.strictEqual(root.getPageName(), undefined);
+root.setPageName("help:wiki parser#fragment");
+assert.strictEqual(root.getPageName(), "Help:Wiki_parser");
+```
+
+</details>
+
 ## isInterwiki
 
 <details>
@@ -667,9 +663,9 @@ assert.strictEqual(root.lint().output, "<br>");
 // normalizeTitle
 var root = Parser.parse(""),
 	title;
-root.pageName = "Help:A/1";
+root.setPageName("Help:A/1");
 title = root.normalizeTitle("../2");
-assert.strictEqual(title.title, "Help:A/2");
+assert.strictEqual(title.getTitle(), "Help:A/2");
 ```
 
 </details>
@@ -776,6 +772,31 @@ assert.equal(s3, "==3==\nd");
 root = Parser.parse("a");
 [s0] = root.sections();
 assert.equal(s0, "a");
+```
+
+</details>
+
+## setPageName
+
+<details>
+	<summary>✅ 展开</summary>
+
+*加入的版本：2.4.0*
+
+**param**: `string | undefined`  
+设置与节点关联的页面名称。
+
+```js
+// setPageName
+var root = Parser.parse("");
+root.setPageName("help:wiki parser#fragment");
+assert.strictEqual(root.getPageName(), "Help:Wiki_parser");
+root.setPageName("|");
+assert.strictEqual(root.getPageName(), undefined);
+root.setPageName("");
+assert.strictEqual(root.getPageName(), "");
+root.setPageName();
+assert.strictEqual(root.getPageName(), undefined);
 ```
 
 </details>

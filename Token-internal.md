@@ -4,7 +4,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 // insertAt (main)
 var {getAcceptable} = require("../lib/ranges");
 var root = Parser.parse("");
-root.setAttribute("acceptable", getAcceptable({AstText: 0}));
+root.setAcceptable(getAcceptable({AstText: 0}));
 try {
 	root.insertAt("");
 } catch (e) {
@@ -36,7 +36,7 @@ try {
 		"Token cannot remove the child node at position 1!",
 	);
 }
-root.setAttribute("acceptable", getAcceptable({AstText: 0, HtmlToken: 1}));
+root.setAcceptable(getAcceptable({AstText: 0, HtmlToken: 1}));
 try {
 	root.removeAt(0);
 } catch (e) {

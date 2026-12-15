@@ -11,7 +11,7 @@
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [json 🌐](#json)
-	- [getRange 🌐](#getrange)
+	- [getRange](#getrange)
 
 </details>
 
@@ -181,13 +181,13 @@ assert.deepStrictEqual(list.json(), {
 ## getRange
 
 <details>
-	<summary>🌐 Expand</summary>
+	<summary>Expand</summary>
 
 **returns**: [`Token`](./Token-%28EN%29)  
 Get the range of the list.
 
 ```js
-// getRange (print)
+// getRange (main)
 var {firstChild} = Parser.parse(";a");
 assert.equal(firstChild.getRange(), "a");
 ({firstChild} = Parser.parse(";a:b"));

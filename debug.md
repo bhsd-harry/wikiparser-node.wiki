@@ -5,7 +5,7 @@ This is an internal document. For visitors, you can now go back to the [home pag
 var {Shadow} = require("../util/debug"),
 	{Token} = require("../src/index");
 var token = Shadow.run(() => new Token());
-assert.ok(token.getAttribute("built"));
+assert.ok(token.isBuilt());
 assert.ok(!Shadow.running);
 ```
 

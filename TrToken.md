@@ -1,4 +1,6 @@
 - [简介](#简介)
+- [Properties](#properties)
+	- [colCount](#colcount)
 - [Methods](#methods)
 	- [lint ✅](#lint)
 	- [cloneNode](#clonenode)
@@ -18,6 +20,27 @@
 表格行。这个类继承了 [Token](./Token) 类的全部属性和方法，这里不再列出。
 
 ✅ 在 [Mini](./Home#wikilint) 和 [Browser](./Home#浏览器版本) 版本中可用。  
+
+# Properties
+
+## colCount
+
+<details>
+	<summary>展开</summary>
+
+*加入的版本：2.4.0*
+
+**type**: `number`  
+列数。
+
+```js
+// colCount (main)
+var tr = Parser.parse("{|\n|-\n|a\n|}").querySelector("tr");
+assert.equal(tr, "\n|-\n|a");
+assert.strictEqual(tr.colCount, 1);
+```
+
+</details>
 
 # Methods
 

@@ -5,7 +5,6 @@
 - [Properties](#properties)
 	- [Inherited properties from AstElement](#inherited-properties-from-astelement)
 	- [Inherited properties from AstNode](#inherited-properties-from-astnode)
-	- [pageName ✅](#pagename)
 	- [type ✅](#type)
 - [Methods](#methods)
 	- [Inherited methods from AstElement](#inherited-methods-from-astelement)
@@ -20,6 +19,7 @@
 	- [findEnclosingHtml](#findenclosinghtml)
 	- [flatten](#flatten)
 	- [getCategories](#getcategories)
+	- [getPageName ✅](#getpagename)
 	- [isInterwiki](#isinterwiki)
 	- [lint ✅](#lint)
 	- [normalizeTitle ✅](#normalizetitle)
@@ -27,6 +27,7 @@
 	- [safeReplaceWith](#safereplacewith)
 	- [section](#section)
 	- [sections](#sections)
+	- [setPageName ✅](#setpagename)
 	- [solveConst](#solveconst)
 	- [toHtml](#tohtml)
 
@@ -66,13 +67,11 @@ This is the parent class of all specific [nodes](./Tokens-%28EN%29) correspondin
 - [childNodes ✅](./AstNode-%28EN%29#childnodes)
 - [eof](./AstNode-%28EN%29#eof)
 - [firstChild ✅](./AstNode-%28EN%29#firstchild)
-- [font](./AstNode-%28EN%29#font)
 - [isConnected](./AstNode-%28EN%29#isconnected)
 - [italic](./AstNode-%28EN%29#italic)
 - [lastChild ✅](./AstNode-%28EN%29#lastchild)
 - [nextElementSibling](./AstNode-%28EN%29#nextelementsibling)
 - [nextSibling ✅](./AstNode-%28EN%29#nextsibling)
-- [nextVisibleSibling](./AstNode-%28EN%29#nextvisiblesibling)
 - [offsetHeight ✅](./AstNode-%28EN%29#offsetheight)
 - [offsetLeft](./AstNode-%28EN%29#offsetleft)
 - [offsetTop](./AstNode-%28EN%29#offsettop)
@@ -80,34 +79,7 @@ This is the parent class of all specific [nodes](./Tokens-%28EN%29) correspondin
 - [parentNode ✅](./AstNode-%28EN%29#parentnode)
 - [previousElementSibling](./AstNode-%28EN%29#previouselementsibling)
 - [previousSibling ✅](./AstNode-%28EN%29#previoussibling)
-- [previousVisibleSibling](./AstNode-%28EN%29#previousvisiblesibling)
 - [style](./AstNode-%28EN%29#style)
-
-## pageName
-
-<details>
-	<summary>✅ Expand</summary>
-
-*version added: 1.29.0*
-
-**type**: `string | undefined`  
-The page name associated with this token. It is `undefined` if no page name is set.
-
-```js
-// pageName
-var root = Parser.parse("");
-assert.strictEqual(root.pageName, undefined);
-root.pageName = "help:wiki parser#fragment";
-assert.strictEqual(root.pageName, "Help:Wiki_parser");
-root.pageName = "|";
-assert.strictEqual(root.pageName, undefined);
-root.pageName = "";
-assert.strictEqual(root.pageName, "");
-root.pageName = undefined;
-assert.strictEqual(root.pageName, undefined);
-```
-
-</details>
 
 ## type
 
@@ -169,8 +141,11 @@ assert.strictEqual(root.type, "plain");
 - [dispatchEvent](./AstNode-%28EN%29#dispatchevent)
 - [getAbsoluteIndex ✅](./AstNode-%28EN%29#getabsoluteindex)
 - [getAncestors](./AstNode-%28EN%29#getancestors)
+- [getFont](./AstNode-%28EN%29#getfont)
 - [getLine](./AstNode-%28EN%29#getline)
 - [getLines ✅](./AstNode-%28EN%29#getlines)
+- [getNextVisibleSibling](./AstNode-%28EN%29#getnextvisiblesibling)
+- [getPreviousVisibleSibling](./AstNode-%28EN%29#getpreviousvisiblesibling)
 - [getRelativeIndex ✅](./AstNode-%28EN%29#getrelativeindex)
 - [getRootNode ✅](./AstNode-%28EN%29#getrootnode)
 - [indexFromPos ✅](./AstNode-%28EN%29#indexfrompos)
@@ -294,13 +269,14 @@ Deep clone the node. Different types of nodes use different algorithms.
 
 ```js
 // cloneNode (main)
-var token = Parser.parse("<ref>a[[b]]</ref>").querySelector("ext-inner"),
+var root = Parser.parse("<ref>a[[b]]</ref>"),
+	token = root.querySelector("ext-inner"),
 	cloned;
-token.pageName = "A";
+root.setPageName("A");
 cloned = token.cloneNode();
 assert.strictEqual(cloned.type, token.type);
 assert.strictEqual(cloned.name, token.name);
-assert.strictEqual(cloned.pageName, token.pageName);
+assert.strictEqual(cloned.getPageName(), token.getPageName());
 assert.deepStrictEqual(cloned, token);
 ```
 
@@ -514,6 +490,26 @@ assert.deepStrictEqual(
 
 </details>
 
+## getPageName
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 2.4.0*
+
+**returns**: `string | undefined`  
+Get the page name associated with this token. It is `undefined` if no page name is set.
+
+```js
+// getPageName
+var root = Parser.parse("");
+assert.strictEqual(root.getPageName(), undefined);
+root.setPageName("help:wiki parser#fragment");
+assert.strictEqual(root.getPageName(), "Help:Wiki_parser");
+```
+
+</details>
+
 ## isInterwiki
 
 <details>
@@ -667,9 +663,9 @@ Normalize the page title.
 // normalizeTitle
 var root = Parser.parse(""),
 	title;
-root.pageName = "Help:A/1";
+root.setPageName("Help:A/1");
 title = root.normalizeTitle("../2");
-assert.strictEqual(title.title, "Help:A/2");
+assert.strictEqual(title.getTitle(), "Help:A/2");
 ```
 
 </details>
@@ -776,6 +772,31 @@ assert.equal(s3, "==3==\nd");
 root = Parser.parse("a");
 [s0] = root.sections();
 assert.equal(s0, "a");
+```
+
+</details>
+
+## setPageName
+
+<details>
+	<summary>✅ Expand</summary>
+
+*version added: 2.4.0*
+
+**param**: `string | undefined`  
+Set the page name associated with this token.
+
+```js
+// setPageName
+var root = Parser.parse("");
+root.setPageName("help:wiki parser#fragment");
+assert.strictEqual(root.getPageName(), "Help:Wiki_parser");
+root.setPageName("|");
+assert.strictEqual(root.getPageName(), undefined);
+root.setPageName("");
+assert.strictEqual(root.getPageName(), "");
+root.setPageName();
+assert.strictEqual(root.getPageName(), undefined);
 ```
 
 </details>

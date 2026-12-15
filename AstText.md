@@ -40,12 +40,10 @@
 
 - [bold](./AstNode#bold)
 - [eof](./AstNode#eof)
-- [font](./AstNode#font)
 - [isConnected](./AstNode#isconnected)
 - [italic](./AstNode#italic)
 - [nextElementSibling](./AstNode#nextelementsibling)
 - [nextSibling ✅](./AstNode#nextsibling)
-- [nextVisibleSibling](./AstNode#nextvisiblesibling)
 - [offsetHeight ✅](./AstNode#offsetheight)
 - [offsetLeft](./AstNode#offsetleft)
 - [offsetTop](./AstNode#offsettop)
@@ -53,7 +51,6 @@
 - [parentNode ✅](./AstNode#parentnode)
 - [previousElementSibling](./AstNode#previouselementsibling)
 - [previousSibling ✅](./AstNode#previoussibling)
-- [previousVisibleSibling](./AstNode#previousvisiblesibling)
 - [style](./AstNode#style)
 
 ## data
@@ -118,8 +115,11 @@ assert.strictEqual(firstChild.type, "text");
 - [dispatchEvent](./AstNode#dispatchevent)
 - [getAbsoluteIndex ✅](./AstNode#getabsoluteindex)
 - [getAncestors](./AstNode#getancestors)
+- [getFont](./AstNode#getfont)
 - [getLine](./AstNode#getline)
 - [getLines ✅](./AstNode#getlines)
+- [getNextVisibleSibling](./AstNode#getnextvisiblesibling)
+- [getPreviousVisibleSibling](./AstNode#getpreviousvisiblesibling)
 - [getRelativeIndex ✅](./AstNode#getrelativeindex)
 - [getRootNode ✅](./AstNode#getrootnode)
 - [indexFromPos ✅](./AstNode#indexfrompos)
